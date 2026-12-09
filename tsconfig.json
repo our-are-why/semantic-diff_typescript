@@ -1,0 +1,33 @@
+{
+  // The rules semantic-diff is checked with. One for the whole project until
+  // its parts are laid out; then each part gets its own, giving it only what
+  // it may use.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    // Bun runs the code; tsc only checks it
+    "noEmit": true,
+    // imports name the file they import, extension included
+    "allowImportingTsExtensions": true,
+    // only syntax that erasing the types leaves as plain JavaScript: no
+    // enums, namespaces or parameter properties, and `import type` for
+    // anything only types use
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "lib": ["ES2024"],
+    "types": ["bun"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}
