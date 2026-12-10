@@ -5,31 +5,52 @@ cases, each judged by the user before anything's built.
 
 ## A round
 
-- A page, published as an artifact, private to the user: each case in a
-  frame of its own, a small real file, TypeScript or JavaScript in phase 1,
-  Markdown from phase 2, what changed said in a line.
+- A round is `target-outline/rounds/<n>/round.json`, Claude's, judged in the
+  judge, `bun run judge`. Each frame is a case: a small real file,
+  TypeScript or JavaScript in phase 1, Markdown from phase 2, what changed
+  said in a line.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
-  the proposed text, nothing else. **Sketched** where it isn't: drawn
-  by hand in the same style, said to be a sketch.
-- Each frame says the rule Claude would apply, its prediction written before
-  seeing the drawing, and, drawn, whether the drawing matched. Where Claude
-  departed from what the user chose, or the reading changed its mind, the
-  frame says so, apart from the rest.
-- Where readings compete, sketches A, B, C side by side, the user picking
-  one beside the verdict.
-- The user marks each **yay**, **kinda**, **nay** or **maybe**, with a note,
-  and copies the feedback back. Yay: right. Kinda: acceptable, close, could
-  be better. Nay: wrong. Maybe: undecided, could go either way; kinda and
-  maybe aren't the same.
-- A question about how something's drawn goes on such a page, with the
-  drawings, never in the question dialog.
+  the proposed text, nothing else. **Sketched** where it isn't: written by
+  Claude in the case format, drawn the same way.
+- Where readings compete, sketches A, B, C, the user picking one beside the
+  verdict.
+- **Judged blind.** A frame shows the case and its sketches, nothing else:
+  no settled case, no past verdict, nothing saying whether the case is new or
+  settled and judged again: "im not sure i should be able to compare cases
+  while judging.. that can compromise the resutls". Claude's rule, its
+  prediction, written before seeing the drawing, and its notes go in the
+  round file and are never shown in the judge.
+- The user marks each **yay**, **kinda**, **nay**, **maybe** or **idk**,
+  with a note. Yay: right. Kinda: acceptable, close, could be better. Nay:
+  wrong. Maybe: undecided, could go either way; kinda and maybe aren't the
+  same. Idk: can't say, the case isn't clear enough to judge; the frame's
+  fault, not the user's, so it's reworked.
+- The judge writes each verdict to the round's `verdicts.json` as it's
+  given; nothing's copied back.
+- A question about how something's drawn goes in a round, or on a reconcile
+  page, with the drawings, never in the question dialog.
 
 ## Between rounds
 
-- Verdicts in, Claude states the rules they give back, plainly, each with
-  the user's words; where verdicts contradict, it asks with the cases side
-  by side, never picks silently.
+- Verdicts in, Claude reports where its predictions missed and what that
+  says about its understanding, and states the rules the verdicts give back,
+  plainly, each with the user's words.
+- **Reconciling.** Claude compares the verdicts with each other and with the
+  settled cases. Each place they disagree goes in the round's
+  `reconcile.json`, and the judge draws both sides of it, each with its
+  verdict and the user's words; the user settles it: the first's right, the
+  second's, or both, being different situations. Claude never picks
+  silently.
+- **Settling.** Only a yay settles a case: "for a case to exist in cases it
+  has to be accepted", "only yay". Each frame judged yay, its sketch the one
+  picked, goes into `target-outline/cases/`, once whatever it's part of is
+  reconciled. Where the user's note says what isn't self-evident, a boundary
+  call or an exception, their words go in the case's `note$`; otherwise no
+  note. A frame judged kinda, nay, maybe or idk stays out, reworked for a
+  later round.
+- Rounds are working files, in `.gitignore`; what they settle is kept in
+  `cases/`, which is the record.
 - Nothing's built mid-round, nor before the round that tests a rule is
   judged: "continue giving me different cases to judge... where each round
   is built on your hopefully improved understanding".
@@ -37,8 +58,19 @@ cases, each judged by the user before anything's built.
   decides: "file kind semantics kind of matter". In phase 1, TypeScript and
   JavaScript, with the prose inside them, comments and strings; Markdown
   joins in phase 2.
+- Several subtle variations of a case, each a case of its own, so nothing
+  built can lean on one case's exact text: names, the code round it,
+  indentation, comments, unrelated literals, TypeScript and JavaScript.
 - What's to come after a branch, a concept the rounds found, is an item in
   `issues/`, its design in `notes/`, not built.
+
+## Consistency and drift
+
+- Settled cases are judged again, unmarked, among new ones, as Claude sees
+  fit: no rule on how many: "dont put any rules on ratios of new and
+  established mixed rounds". Later rounds may be almost all settled cases.
+- Drift is a settled case judged again and not given yay on its own target.
+  It's reconciled like any other disagreement.
 
 ## Alignment rounds
 
@@ -51,26 +83,37 @@ codebase".
 
 - Every aspect semantic-diff gives out: the pairing, the box tree, the
   reading's units and roles, the names renamed.
-- Drawn by semantic-diff as it is: some cases judged before, drawn again; some
+- Drawn by semantic-diff as it is: some settled cases, drawn again; some
   new, from what's changed since the last round; a few where the code's
-  moved most. Each frame says when it was last judged, if ever, and what's
-  changed since.
+  moved most. Judged blind like any round; when each was last judged, and
+  what's changed since, come in Claude's report after.
 - Small, a dozen frames, before a branch merges and when the user asks.
-- A verdict becomes the aspect's judged case, so the next round, and the
+- A verdict becomes the aspect's settled case, so the next round, and the
   suite, catch its drift.
 
 ## Building
 
-- Every judged case becomes a hand test, the drawing the user chose; a case
+- Every settled case becomes a hand test, the drawing the user chose; a case
   judged again is changed there first.
 - Then the rules are built until every case holds and the suite's green; a
   test pinning a drawing the user's since judged otherwise yields to it.
 - A round drawn by semantic-diff follows the build, so the user sees the rules
-  as built, the departures flagged.
+  as built; where the drawing departed from a settled case, Claude's report
+  after the round says so.
 
 ## The tools
 
-None yet. They go in `.claude-session/frames/`, outliving a restart: drawing
-a round's cases, a drawing written as markup, ⟪K: … ⟫ round each box, every
-judged case checked against the drawing as it stands, and the round pages'
-templates; the round pages in `.claude-session/artifacts/`.
+In `target-outline/tools/`:
+
+- **The judge**, `bun run judge`, port 3011, also through code-server at
+  `/proxy/3011/`: rounds, judging a frame, reconciling. The round, verdict,
+  reconcile and resolution formats are in
+  `target-outline/tools/judge/source/Round_Judge.ts`.
+- **The gallery**, `bun run gallery`, port 3010: the settled cases,
+  searched and filtered.
+- **shared/**: the case parser, the snippets and their boxes, the look, the
+  server both start from.
+
+The case format is `target-outline/Case_SemanticDiff.ts`. One-off pages and
+screenshots stay in `.claude-session/frames/` and
+`.claude-session/artifacts/`.
