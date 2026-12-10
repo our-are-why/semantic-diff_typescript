@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc -p tsconfig.json",
+    "check": "bun scripts/checkTrailingWhitespace.ts && tsc -p tsconfig.json",
     "test": "bun test"
   },
   "devDependencies": {
