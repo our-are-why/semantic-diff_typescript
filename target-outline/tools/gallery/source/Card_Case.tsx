@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks"
-import type { _Loaded_Case_ } from "./loadCase_SemanticDiff.ts"
-import { nameOf__Kind, kind$Of__Loaded, type _Hover_View_ } from "./shared.ts"
-import { Pair_Snippet } from "./Snippet_View.tsx"
+import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
+import { nameOf__Kind, kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
+import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import "./styles/Card_Case.css"
 
 export { Card_Case }

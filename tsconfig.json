@@ -29,5 +29,5 @@
     "types": ["bun"]
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "target-outline/gallery/source"]
+  "exclude": ["node_modules", "target-outline/tools/*/source"]
 }

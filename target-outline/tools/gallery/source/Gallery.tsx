@@ -3,9 +3,9 @@ import {
   loadCase_SemanticDiff,
   type _Kind_Diff_,
   type _Loaded_Case_
-} from "./loadCase_SemanticDiff.ts"
-import type { _Language_Case_ } from "../../Case_SemanticDiff.ts"
-import { KIND$, nameOf__Kind, kind$Of__Loaded } from "./shared.ts"
+} from "../../shared/source/loadCase_SemanticDiff.ts"
+import type { _Language_Case_ } from "../../../Case_SemanticDiff.ts"
+import { KIND$, nameOf__Kind, kind$Of__Loaded } from "../../shared/source/kinds.ts"
 import { Card_Case } from "./Card_Case.tsx"
 import { Filters_Gallery } from "./Filters_Gallery.tsx"
 import { View_Case } from "./View_Case.tsx"
@@ -85,7 +85,7 @@ function Gallery() {
         }}
       />
       <section class="cards-gallery" aria-label="Cases">
-        {shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((loaded) => <Card_Case key={loaded.id} loaded={loaded} />)}
+        {state.loaded$.length === 0 ? <p class="status-gallery">No settled cases yet.</p> : shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((loaded) => <Card_Case key={loaded.id} loaded={loaded} />)}
       </section>
       {page_count > 1
         ? (

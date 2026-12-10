@@ -1,0 +1,14 @@
+{
+  // the code the tools' pages share, which runs in the browser: the DOM's
+  // types, and JSX made by Preact, as the tools' own pages have. Bun's
+  // bundler reads its JSX from here.
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["source/**/*"],
+  "exclude": []
+}

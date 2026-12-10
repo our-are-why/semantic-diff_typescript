@@ -3,7 +3,7 @@ import type {
   _Language_Case_,
   _Diff_Case_,
   _Overlay_Diff_
-} from "../../Case_SemanticDiff.ts"
+} from "../../../Case_SemanticDiff.ts"
 
 export {
   loadCase_SemanticDiff,
@@ -14,6 +14,7 @@ export {
   type _UNPARSED_Loaded_,
   type _PARSED_Loaded_,
   type _Kind_Diff_,
+  type _Drawn_Snippet_,
   type _Side_Overlay_,
   type _Placed_Overlay_
 }
@@ -38,6 +39,9 @@ interface _PARSED_Loaded_ extends
 }
 
 type _Kind_Diff_ = _Diff_Case_["kind"]
+
+// what a pair of snippets is drawn from: a case, or a sketch of one
+type _Drawn_Snippet_ = Pick<_Case_SemanticDiff_, "snippet_original" | "snippet_proposed" | "diff$_target">
 
 type _Side_Overlay_ =
   | "ORIGINAL"

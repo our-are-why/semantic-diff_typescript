@@ -2,9 +2,9 @@ import { useState } from "preact/hooks"
 import {
   overlay$Of__Diff,
   type _Loaded_Case_
-} from "./loadCase_SemanticDiff.ts"
-import { nameOf__Kind, kind$Of__Loaded, shownText, type _Hover_View_ } from "./shared.ts"
-import { Pair_Snippet } from "./Snippet_View.tsx"
+} from "../../shared/source/loadCase_SemanticDiff.ts"
+import { nameOf__Kind, kind$Of__Loaded, shownText, type _Hover_View_ } from "../../shared/source/kinds.ts"
+import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import "./styles/View_Case.css"
 
 export { View_Case }

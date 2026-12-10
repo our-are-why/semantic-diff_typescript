@@ -1,0 +1,191 @@
+.top-frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--spacer) * 2);
+  row-gap: var(--spacer);
+  margin-bottom: calc(var(--spacer) * 4);
+}
+
+.where-frame {
+  color: var(--textSoftBlack);
+}
+
+.dots-frame {
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dot-frame {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #b9b4c4;
+  border-radius: 50%;
+}
+
+.dot-frame[data-mark] {
+  border-color: var(--markInk);
+  background-color: var(--markInk);
+}
+
+/* the ring round the frame shown, and any focus ring here, in black: a
+   colour none of the verdicts has */
+.dot-frame[aria-current="page"] {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.dot-frame:focus-visible,
+.mark-frame:focus-visible {
+  outline-color: #111;
+}
+
+/* pointing at a dot rings it in black, as the frame shown is, and keeps its
+   fill: no link purple, which is maybe's */
+.dot-frame:hover {
+  background-color: transparent;
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.dot-frame[data-mark]:hover {
+  background-color: var(--markInk);
+}
+
+.header-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+  margin-bottom: calc(var(--spacer) * 3);
+}
+
+.title-frame {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.description-frame {
+  color: var(--textSoftBlack);
+}
+
+.labels-frame {
+  display: flex;
+  gap: var(--spacer);
+}
+
+.sketches-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 3);
+  margin-bottom: calc(var(--spacer) * 4);
+}
+
+.sketch-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+  padding: calc(var(--spacer) * 1.5);
+  border: 1px solid var(--hairlineGrey);
+  border-radius: calc(var(--borderRadius) * 2);
+}
+
+.isPicked-sketch {
+  border-color: var(--linkPurple);
+  box-shadow: 0 0 0 1px var(--linkPurple);
+}
+
+.pickRow-frame {
+  display: flex;
+  align-items: center;
+  column-gap: var(--spacer);
+  cursor: pointer;
+}
+
+.sketchName-frame {
+  font-weight: 700;
+}
+
+.verdict-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 1.5);
+  margin-bottom: calc(var(--spacer) * 4);
+  padding: calc(var(--spacer) * 2);
+  border-radius: calc(var(--borderRadius) * 2);
+  background-color: #f4f2f7;
+}
+
+.marks-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer);
+}
+
+.mark-frame {
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--spacer);
+  padding: var(--spacer) calc(var(--spacer) * 2);
+  border: 1px solid color-mix(in srgb, var(--markInk) 35%, #fff);
+  border-radius: var(--borderRadius);
+  background-color: #fff;
+  color: var(--markInk);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mark-frame:hover:not(:disabled) {
+  border-color: var(--markInk);
+}
+
+.mark-frame[aria-pressed="true"] {
+  border-color: var(--markInk);
+  background-color: var(--markInk);
+  color: #fff;
+}
+
+.mark-frame:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hint-frame,
+.noteName-frame,
+.save-frame {
+  color: var(--textSoftBlack);
+  font-size: 13px;
+}
+
+.save-frame[data-save="FAILED"] {
+  color: var(--removeInk);
+}
+
+.note-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) / 2);
+}
+
+.noteText-frame,
+.noteText-reconcile {
+  padding: var(--spacer);
+  border: 1px solid #d9d4e2;
+  border-radius: var(--borderRadius);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.bottom-frame {
+  display: flex;
+  justify-content: space-between;
+}

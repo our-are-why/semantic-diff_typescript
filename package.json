@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "bun scripts/checkTrailingWhitespace.ts && tsc -p tsconfig.json && tsc -p target-outline/gallery/tsconfig.json",
-    "gallery": "bun target-outline/gallery/serveGallery.ts",
+    "check": "bun scripts/checkTrailingWhitespace.ts && tsc -p tsconfig.json && tsc -p target-outline/tools/shared/tsconfig.json && tsc -p target-outline/tools/gallery/tsconfig.json && tsc -p target-outline/tools/judge/tsconfig.json",
+    "gallery": "bun target-outline/tools/gallery/serveGallery.ts",
+    "judge": "bun target-outline/tools/judge/serveJudge.ts",
     "test": "bun test"
   },
   "devDependencies": {

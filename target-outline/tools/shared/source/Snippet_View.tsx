@@ -1,14 +1,12 @@
 import type { ComponentChildren } from "preact"
-import type {
-  _Case_SemanticDiff_,
-  _Overlay_Diff_
-} from "../../Case_SemanticDiff.ts"
+import type { _Overlay_Diff_ } from "../../../Case_SemanticDiff.ts"
 import {
   overlay$Of__Diff,
+  type _Drawn_Snippet_,
   type _Kind_Diff_,
   type _Side_Overlay_
 } from "./loadCase_SemanticDiff.ts"
-import { nameOf__Kind, type _Hover_View_ } from "./shared.ts"
+import { nameOf__Kind, type _Hover_View_ } from "./kinds.ts"
 import "./styles/Snippet_View.css"
 
 export {
@@ -39,7 +37,7 @@ function Pair_Snippet({
   hover,
   setHover
 }: {
-  case_SemanticDiff: _Case_SemanticDiff_
+  case_SemanticDiff: _Drawn_Snippet_
   hover: _Hover_View_
   setHover: (hover: _Hover_View_) => void
 }) {
@@ -63,7 +61,7 @@ function placed$Of({
   case_SemanticDiff,
   side
 }: {
-  case_SemanticDiff: _Case_SemanticDiff_
+  case_SemanticDiff: _Drawn_Snippet_
   side: _Side_Overlay_
 }): Array<_Placed_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
