@@ -1,0 +1,51 @@
+.container-card {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+  margin-bottom: calc(var(--spacer) * 7);
+  padding-left: 4px;
+}
+
+.isBroken-card {
+  padding-left: calc(var(--spacer) * 1.5);
+  border-left: 3px solid var(--removeInk);
+}
+
+.title-card {
+  align-self: flex-start;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.description-card {
+  color: var(--textSoftBlack);
+}
+
+.labels-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer);
+}
+
+.snippets-card {
+  margin-top: var(--spacer);
+}
+
+.snippets-card .pair-snippet {
+  row-gap: calc(var(--spacer) * 1.5);
+}
+
+.snippets-card .pane-snippet {
+  row-gap: calc(var(--spacer) / 2);
+}
+
+.snippets-card .paneTitle-snippet {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.snippets-card .container-snippet {
+  padding-block: var(--spacer);
+  font-size: 13px;
+  line-height: 1.5;
+}

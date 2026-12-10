@@ -1,5 +1,8 @@
 {
   "[typescript]": {
     "files.trimTrailingWhitespace": true
+  },
+  "[typescriptreact]": {
+    "files.trimTrailingWhitespace": true
   }
 }

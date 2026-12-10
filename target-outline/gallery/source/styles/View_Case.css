@@ -1,0 +1,123 @@
+.container-view {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(var(--spacer) * 4) calc(var(--spacer) * 2) calc(var(--spacer) * 8);
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 3);
+}
+
+.back-view {
+  align-self: flex-start;
+}
+
+.title-view {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.description-view {
+  color: var(--textSoftBlack);
+}
+
+.labels-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer);
+}
+
+.problems-view {
+  padding: calc(var(--spacer) * 2);
+  border-radius: var(--borderRadius);
+  background-color: var(--removeTint);
+  color: var(--removeInk);
+}
+
+.problemList-view {
+  margin: var(--spacer) 0 0;
+  padding-left: calc(var(--spacer) * 3);
+}
+
+.sectionTitle-view {
+  font-size: 15px;
+  color: var(--textSoftBlack);
+}
+
+.section-view {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+  padding-top: calc(var(--spacer) * 2);
+  border-top: 1px solid var(--hairlineGrey);
+}
+
+.diffs-view {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+}
+
+.diff-view {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  column-gap: calc(var(--spacer) * 2);
+  padding: var(--spacer);
+  border-radius: var(--borderRadius);
+  cursor: default;
+}
+
+.isHovered-diff {
+  background-color: var(--textBackgroundGrey);
+}
+
+.overlays-diff {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: calc(var(--spacer) * 2);
+  row-gap: calc(var(--spacer) / 2);
+  min-width: 0;
+  font-size: 13px;
+}
+
+.side-diff {
+  color: var(--textSoftBlack);
+}
+
+.text-diff {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notes-view {
+  margin: 0;
+  padding-left: calc(var(--spacer) * 3);
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+}
+
+.raw-view {
+  padding-top: calc(var(--spacer) * 2);
+  border-top: 1px solid var(--hairlineGrey);
+}
+
+.rawSummary-view {
+  cursor: pointer;
+  color: var(--textSoftBlack);
+}
+
+.rawText-view {
+  margin: var(--spacer) 0 0;
+  padding: calc(var(--spacer) * 1.5);
+  border-radius: var(--borderRadius);
+  background-color: var(--textBackgroundGrey);
+  font-family: inherit;
+  font-size: 13px;
+  overflow-x: auto;
+}

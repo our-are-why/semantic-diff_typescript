@@ -1,0 +1,186 @@
+import type { ComponentChildren } from "preact"
+import type {
+  _Case_SemanticDiff_,
+  _Overlay_Diff_
+} from "../../Case_SemanticDiff.ts"
+import {
+  overlay$Of__Diff,
+  type _Kind_Diff_,
+  type _Side_Overlay_
+} from "./loadCase_SemanticDiff.ts"
+import { nameOf__Kind, type _Hover_View_ } from "./shared.ts"
+import "./styles/Snippet_View.css"
+
+export {
+  Pair_Snippet
+}
+
+// an overlay on this side, with the diff it's from: its index among the
+// case's diffs, which part of the diff it is (a swap's first map or its
+// second; 0 for any other), and its kind
+interface _Placed_Snippet_ {
+  index: number
+  part: number
+  kind: _Kind_Diff_
+  overlay: _Overlay_Diff_
+}
+
+interface _Box_Snippet_ {
+  placed: _Placed_Snippet_
+  from: number
+  to: number
+  child$: Array<_Box_Snippet_>
+}
+
+// a case's two snippets, the original over the proposed, each with its
+// overlays drawn; pointing at a box lights its counterpart
+function Pair_Snippet({
+  case_SemanticDiff,
+  hover,
+  setHover
+}: {
+  case_SemanticDiff: _Case_SemanticDiff_
+  hover: _Hover_View_
+  setHover: (hover: _Hover_View_) => void
+}) {
+  return (
+    <div class="pair-snippet">
+      <section class="pane-snippet" aria-label="Original">
+        <h2 class="paneTitle-snippet">Original</h2>
+        <Snippet_View text={case_SemanticDiff.snippet_original} placed$={placed$Of({ case_SemanticDiff, side: "ORIGINAL" })} hover={hover} setHover={setHover} />
+      </section>
+      <section class="pane-snippet" aria-label="Proposed">
+        <h2 class="paneTitle-snippet">Proposed</h2>
+        <Snippet_View text={case_SemanticDiff.snippet_proposed} placed$={placed$Of({ case_SemanticDiff, side: "PROPOSED" })} hover={hover} setHover={setHover} />
+      </section>
+    </div>
+  )
+}
+
+// the overlays on one side, each with its diff's index and kind, and its
+// part: a swap's first map is part 0 and its second part 1
+function placed$Of({
+  case_SemanticDiff,
+  side
+}: {
+  case_SemanticDiff: _Case_SemanticDiff_
+  side: _Side_Overlay_
+}): Array<_Placed_Snippet_> {
+  return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
+    overlay$Of__Diff(diff).flatMap((placed, order) =>
+      placed.side === side ? [{ index, part: diff.kind === 5 ? Math.floor(order / 2) : 0, kind: diff.kind, overlay: placed.overlay }] : []
+    )
+  )
+}
+
+// a snippet with each overlay drawn as a box round the text it covers, a box
+// inside another where its overlay lies inside the other's. Each line is a
+// row of its own, its number beside it, and a long line wraps in its row; a
+// box over more than one line is drawn a piece in each. An overlay that
+// doesn't fit the snippet, or lies partly over another, isn't drawn: the
+// case's problems name it.
+function Snippet_View({
+  text,
+  placed$,
+  hover,
+  setHover
+}: {
+  text: string
+  placed$: Array<_Placed_Snippet_>
+  hover: _Hover_View_
+  setHover: (hover: _Hover_View_) => void
+}) {
+  const point$ = [...text]
+  const box$ = boxesOf({ point$, placed$ })
+  const row$ = rowsOf(point$)
+  // text, a line end in it a mark inside a box, so a box that takes a line
+  // end shows it, and nothing outside one: the row ends the line
+  const textOf = (from: number, to: number, isInBox: boolean): Array<ComponentChildren> =>
+    point$.slice(from, to).join("").split("\n").flatMap((piece, index) =>
+      index === 0 ? [piece] : isInBox ? [<span class="lineEnd-snippet" aria-hidden="true">¬</span>, piece] : [piece]
+    )
+  // what lies between from and to, each box cut to it
+  const draw = (from: number, to: number, child$: Array<_Box_Snippet_>, isInBox: boolean): Array<ComponentChildren> => {
+    const part$: Array<ComponentChildren> = []
+    let at = from
+    for (const box of child$) {
+      if (box.to <= from || box.from >= to) continue
+      const start = Math.max(box.from, from)
+      const end = Math.min(box.to, to)
+      if (start > at) part$.push(...textOf(at, start, isInBox))
+      const isHovered = (hover.kind === "DIFF" && hover.index === box.placed.index)
+        || (hover.kind === "PART" && hover.index === box.placed.index && hover.part === box.placed.part)
+      part$.push(
+        <span
+          class={isHovered ? "box-snippet isHovered-box" : "box-snippet"}
+          data-kind={nameOf__Kind(box.placed.kind)}
+          onMouseEnter={() => setHover({ kind: "PART", index: box.placed.index, part: box.placed.part })}
+          onMouseLeave={() => setHover({ kind: "NONE" })}
+        >
+          {draw(start, end, box.child$, true)}
+        </span>
+      )
+      at = end
+    }
+    if (at < to) part$.push(...textOf(at, to, isInBox))
+    return part$
+  }
+  return (
+    <div class="container-snippet" style={{ "--digitCount": String(String(row$.length).length) }}>
+      {row$.map((row, index) => (
+        <div class="row-snippet">
+          <span class="number-snippet" aria-hidden="true">{index + 1}</span>
+          <span class="text-snippet">{draw(row.from, row.to, box$, false)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// each line's points, its line end with it; no row for the nothing after a
+// last line end
+function rowsOf(point$: Array<string>): Array<{ from: number, to: number }> {
+  const row$: Array<{ from: number, to: number }> = []
+  let from = 0
+  point$.forEach((point, index) => {
+    if (point !== "\n") return
+    row$.push({ from, to: index + 1 })
+    from = index + 1
+  })
+  if (from < point$.length || row$.length === 0) row$.push({ from, to: point$.length })
+  return row$
+}
+
+function boxesOf({
+  point$,
+  placed$
+}: {
+  point$: Array<string>
+  placed$: Array<_Placed_Snippet_>
+}): Array<_Box_Snippet_> {
+  const fitting$ = placed$
+    .map((placed) => ({ placed, from: placed.overlay.pointStart, to: placed.overlay.pointStart + [...placed.overlay.expectedText].length }))
+    .filter(({ placed, from, to }) => to <= point$.length && point$.slice(from, to).join("") === placed.overlay.expectedText)
+    .sort((a, b) => a.from - b.from || b.to - a.to)
+  const root$: Array<_Box_Snippet_> = []
+  const open$: Array<_Box_Snippet_> = []
+  for (const fitting of fitting$) {
+    let isPartly = false
+    while (open$.length > 0) {
+      const open = open$.at(-1)!
+      if (fitting.from >= open.from && fitting.to <= open.to) break
+      if (fitting.from < open.to) {
+        isPartly = true
+        break
+      }
+      open$.pop()
+    }
+    if (isPartly) continue
+    const box: _Box_Snippet_ = { ...fitting, child$: [] }
+    const parent = open$.at(-1)
+    if (parent === undefined) root$.push(box)
+    else parent.child$.push(box)
+    open$.push(box)
+  }
+  return root$
+}

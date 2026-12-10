@@ -1,4 +1,4 @@
-const listed = await Bun.$`git ls-files --cached --others --exclude-standard -- '*.ts'`.text()
+const listed = await Bun.$`git ls-files --cached --others --exclude-standard -- '*.ts' '*.tsx'`.text()
 const files = listed.split("\n").filter((file) => file !== "")
 const found: Array<string> = []
 for (const file of files) {

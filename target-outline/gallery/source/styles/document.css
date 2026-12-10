@@ -1,0 +1,141 @@
+/* The gallery's look, after our.are.why's website: Courier Prime, grey
+   labels, purple links. A colour for each family of kinds: what's replaced
+   or wrapped, amber; what's moved or swapped, blue; what's put in, green;
+   what's taken out, red. */
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../../fonts/CourierPrime-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url("../../fonts/CourierPrime-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("../../fonts/CourierPrime-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+  src: url("../../fonts/CourierPrime-BoldItalic.woff2") format("woff2");
+}
+
+:root {
+  --spacer: 8px;
+  --borderRadius: 4px;
+
+  --textBackgroundGrey: #EEEEEE;
+  --textSoftBlack: #5C5C5C;
+  --hairlineGrey: #DDDDDD;
+  --linkPurple: #5e4d75;
+
+  --labelPaddingInline: calc(var(--spacer) * 5 / 8);
+  --labelPaddingBlock: calc(var(--spacer) * 3 / 8);
+
+  --replaceInk: #8a5a00;
+  --replaceTint: #fdf0d2;
+  --moveInk: #1f5f9e;
+  --moveTint: #e1ecf8;
+  --insertInk: #2b6e30;
+  --insertTint: #e2f2e3;
+  --removeInk: #a3271f;
+  --removeTint: #fae3e1;
+}
+
+[data-kind="REPLACE"], [data-kind="WRAP"], [data-kind="UNWRAP"], [data-kind="REWRAP"] {
+  --kindInk: var(--replaceInk);
+  --kindTint: var(--replaceTint);
+}
+
+[data-kind="MOVE"], [data-kind="SWAP"] {
+  --kindInk: var(--moveInk);
+  --kindTint: var(--moveTint);
+}
+
+[data-kind="INSERT"] {
+  --kindInk: var(--insertInk);
+  --kindTint: var(--insertTint);
+}
+
+[data-kind="REMOVE"] {
+  --kindInk: var(--removeInk);
+  --kindTint: var(--removeTint);
+}
+
+body {
+  margin: 0;
+  color: #111;
+  background: #fff;
+  font-family: "Courier Prime", monospace;
+  font-size: 15px;
+  line-height: calc(5 / 4);
+  text-wrap: pretty;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  padding: var(--labelPaddingBlock) var(--labelPaddingInline);
+  margin-inline: calc(var(--labelPaddingInline) * -1);
+  border-radius: var(--borderRadius);
+  color: var(--linkPurple);
+  font-style: italic;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: var(--linkPurple);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--linkPurple);
+  outline-offset: 2px;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+.label {
+  display: inline-block;
+  padding: var(--labelPaddingBlock) var(--labelPaddingInline);
+  border: 0;
+  border-radius: var(--borderRadius);
+  background-color: var(--textBackgroundGrey);
+  color: var(--textSoftBlack);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.kind-label {
+  background-color: var(--kindTint);
+  color: var(--kindInk);
+}
+
+.problem-label {
+  background-color: var(--removeTint);
+  color: var(--removeInk);
+}

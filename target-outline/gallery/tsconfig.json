@@ -1,0 +1,14 @@
+{
+  // the gallery's page, which runs in the browser: the DOM's types, and JSX
+  // made by Preact. Its server, serveGallery.ts, is Bun's, checked by the
+  // project's own tsconfig.json.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["source/**/*"],
+  "exclude": []
+}
