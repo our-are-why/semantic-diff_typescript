@@ -5,6 +5,7 @@ import type {
 
 export {
   type _Round_Judge_,
+  type _Stage_Round_,
   type _Frame_Round_,
   type _Origin_Frame_,
   type _NEW_Origin_,
@@ -29,6 +30,13 @@ interface _Round_Judge_ {
   description: string
   frame$: Array<_Frame_Round_>
 }
+
+// where a round stands: being judged, its verdicts open to change; or
+// submitted, target-outline/rounds/<n>/submitted.json there, its verdicts
+// locked, for Claude to go through
+type _Stage_Round_ =
+  | "JUDGING"
+  | "SUBMITTED"
 
 // a frame: a case to judge, and one or more sketches of the boxes it might
 // get. Only the case and the sketches are shown while judging; where the

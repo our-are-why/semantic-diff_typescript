@@ -10,7 +10,10 @@ export {
   type _SWAP_Diff_,
   type _INSERT_Diff_,
   type _REMOVE_Diff_,
-  type _Overlay_Diff_
+  type _Overlay_Diff_,
+  type _Notch_Diff_,
+  type _POINT_Notch_,
+  type _BOUNDARY_Notch_
 }
 
 interface _Case_SemanticDiff_ {
@@ -73,11 +76,13 @@ interface _SWAP_Diff_ extends
 
 interface _INSERT_Diff_ extends
   _$_Diff_Case_<6>,
+  _Notch_Original_,
   _Overlay_Proposal_ {}
 
 interface _REMOVE_Diff_ extends
   _$_Diff_Case_<7>,
-  _Overlay_Original_ {}
+  _Overlay_Original_,
+  _Notch_Proposal_ {}
 
 interface _$_Diff_Case_<__Kind__ extends number> {
   kind: __Kind__
@@ -106,6 +111,31 @@ interface _Overlay_Core__Original_ {
 
 interface _Overlay_Core__Proposal_ {
   overlay_core__proposal: _Overlay_Diff_
+}
+
+type _Notch_Diff_ =
+  _VerifyUniqueKind_<[
+    _POINT_Notch_,
+    _BOUNDARY_Notch_
+  ]>
+
+interface _POINT_Notch_ extends
+  _$_Notch_Diff_<0> {}
+
+interface _BOUNDARY_Notch_ extends
+  _$_Notch_Diff_<1> {}
+
+interface _$_Notch_Diff_<__Kind__ extends number> {
+  kind: __Kind__
+  point: number
+}
+
+interface _Notch_Original_ {
+  notch_original: _Notch_Diff_
+}
+
+interface _Notch_Proposal_ {
+  notch_proposal: _Notch_Diff_
 }
 
 type _VerifyUniqueKind_<

@@ -101,15 +101,28 @@ function Judge() {
     setSave({ kind: "SAVED" })
   }
 
+  // a round handed over: asked first, as its verdicts lock
+  const submitRound = async (round: _PARSED_Loaded_) => {
+    if (!window.confirm(`Submit ${round.round.title}? Its verdicts can't change after.`)) return
+    setSave({ kind: "SAVING" })
+    const response = await fetch(`./rounds/${encodeURIComponent(round.id)}/submit`, { method: "POST" })
+    if (!response.ok) {
+      setSave({ kind: "FAILED", message: await refusalOf(response) })
+      return
+    }
+    replaced({ ...round, stage: "SUBMITTED" })
+    setSave({ kind: "SAVED" })
+  }
+
   const round = state.round$.find((each) => each.id === route.round)
-  if (route.kind === "HOME" || round === undefined) return <Home_Judge round$={state.round$} />
-  if (round.kind === "UNPARSED") return <Home_Judge round$={state.round$} />
+  if (route.kind === "HOME" || round === undefined) return <Home_Judge round$={state.round$} save={save} submitRound={submitRound} />
+  if (round.kind === "UNPARSED") return <Home_Judge round$={state.round$} save={save} submitRound={submitRound} />
   if (route.kind === "RECONCILE") {
     return <Reconcile_Judge round={round} round$={state.round$} case$={state.case$} save={save} saveResolution={(id, resolution) => saveResolution(round, id, resolution)} />
   }
   const frame = round.round.frame$.find((each) => each.id === route.frame)
   if (frame === undefined) return <main class="container-judge"><p class="status-judge">Finding the frame…</p></main>
-  return <Frame_Judge key={`${round.id}/${frame.id}`} round={round} frame={frame} save={save} saveVerdict={(verdict) => saveVerdict(round, frame.id, verdict)} />
+  return <Frame_Judge key={`${round.id}/${frame.id}`} round={round} frame={frame} save={save} saveVerdict={(verdict) => saveVerdict(round, frame.id, verdict)} submitRound={() => submitRound(round)} />
 }
 
 type _Route_Judge_ =

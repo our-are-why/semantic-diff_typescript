@@ -47,6 +47,7 @@ serveTool({
       answer: (request, [id_Round = "", id_Frame = ""]) => written(async () => {
         const loaded = loadRound_Judge(await roundFileOf(id_Round))
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
+        if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted: its verdicts are locked`])
         const checked = verdictOf({ round: loaded.round, id: id_Frame, value: await request.json() })
         if (checked.kind === "REFUSED") return refused(checked.problem$)
         const verdict$ = Object.fromEntries(loaded.round.frame$.flatMap((frame) => {
@@ -55,6 +56,19 @@ serveTool({
         }))
         await Bun.write(`${DIRECTORY_ROUNDS}${id_Round}/verdicts.json`, `${JSON.stringify({ verdict$ }, null, 2)}\n`)
         return Response.json(checked.verdict)
+      })
+    },
+    {
+      method: "POST",
+      path: /^\/rounds\/([\w-]+)\/submit$/,
+      answer: (_request, [id_Round = ""]) => written(async () => {
+        const loaded = loadRound_Judge(await roundFileOf(id_Round))
+        if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
+        if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted already`])
+        const unjudged$ = loaded.round.frame$.filter((frame) => loaded.verdicts.verdict$[frame.id] === undefined).map((frame) => frame.id)
+        if (unjudged$.length > 0) return refused([`frames not judged yet: ${unjudged$.join(", ")}`])
+        await Bun.write(`${DIRECTORY_ROUNDS}${id_Round}/submitted.json`, `${JSON.stringify({ frame$: loaded.round.frame$.map((frame) => frame.id) }, null, 2)}\n`)
+        return Response.json({ stage: "SUBMITTED" })
       })
     },
     {
@@ -102,6 +116,7 @@ async function roundFileOf(id: string): Promise<_File_Round_> {
   }
   return {
     id,
+    stage: await Bun.file(`${DIRECTORY_ROUNDS}${id}/submitted.json`).exists() ? "SUBMITTED" : "JUDGING",
     text_round: await textOf("round.json", "not there"),
     text_verdicts: await textOf("verdicts.json", EMPTY.verdicts),
     text_reconcile: await textOf("reconcile.json", EMPTY.reconcile),

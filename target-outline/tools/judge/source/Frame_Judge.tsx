@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import type { _Hover_View_ } from "../../shared/source/kinds.ts"
 import {
   caseOf__Sketch,
@@ -46,12 +47,14 @@ function Frame_Judge({
   round,
   frame,
   save,
-  saveVerdict
+  saveVerdict,
+  submitRound
 }: {
   round: _PARSED_Loaded_
   frame: _Frame_Round_
   save: _Save_Judge_
   saveVerdict: (verdict: _Verdict_Frame_) => Promise<void>
+  submitRound: () => Promise<void>
 }) {
   const verdict = round.verdicts.verdict$[frame.id]
   const [pick, setPick] = useState<_Pick_Frame_>(
@@ -66,16 +69,19 @@ function Frame_Judge({
   const before = frame$[index - 1]
   const after = frame$[index + 1]
   const judged_count = frame$.filter((each) => round.verdicts.verdict$[each.id] !== undefined).length
+  const isLocked = round.stage === "SUBMITTED"
 
   const mark = (mark_next: _Mark_Verdict_) => {
-    if (pick.kind === "NONE") return
+    if (pick.kind === "NONE" || isLocked) return
     void saveVerdict({ mark: mark_next, sketch: pick.label, note })
   }
   const choose = (label: string) => {
+    if (isLocked) return
     setPick({ kind: "PICKED", label })
     if (verdict !== undefined && verdict.sketch !== label) void saveVerdict({ ...verdict, sketch: label, note })
   }
   const keepNote = () => {
+    if (isLocked) return
     if (verdict !== undefined && verdict.note !== note) void saveVerdict({ ...verdict, note })
   }
 
@@ -108,21 +114,36 @@ function Frame_Judge({
   return (
     <main class="container-judge">
       <nav class="top-frame" aria-label="Frames">
-        <a class="back-frame" href="#">← rounds</a>
-        <span class="where-frame">{round.round.title}, frame {index + 1} of {frame$.length}, {judged_count} judged</span>
-        <ol class="dots-frame">
-          {frame$.map((each, index_Each) => (
-            <li>
-              <a
-                class="dot-frame"
-                href={hrefOf(each.id)}
-                aria-label={`frame ${index_Each + 1}`}
-                aria-current={each.id === frame.id ? "page" : undefined}
-                data-mark={round.verdicts.verdict$[each.id]?.mark}
-              />
-            </li>
-          ))}
-        </ol>
+        <a class="back-frame" href="#">← {round.round.title}</a>
+        <div class="progress-frame">
+          <span class="position-frame">{index + 1} of {frame$.length}</span>
+          <ol class="dots-frame" style={{ "--dotGap": frame$.length > 80 ? "0px" : frame$.length > 40 ? "1px" : frame$.length > 20 ? "3px" : "6px" }}>
+            {frame$.map((each, index_Each) => (
+              <li>
+                <a
+                  class="dot-frame"
+                  href={hrefOf(each.id)}
+                  aria-label={`frame ${index_Each + 1}`}
+                  aria-current={each.id === frame.id ? "page" : undefined}
+                  data-mark={round.verdicts.verdict$[each.id]?.mark}
+                />
+              </li>
+            ))}
+          </ol>
+          {isLocked
+            ? <span class="submitted-frame">submitted</span>
+            : (
+              <button
+                type="button"
+                class="submitButton-frame"
+                disabled={judged_count < frame$.length}
+                title={judged_count < frame$.length ? `${frame$.length - judged_count} frames left to judge` : `submit ${round.round.title}`}
+                onClick={() => void submitRound()}
+              >
+                submit
+              </button>
+            )}
+        </div>
       </nav>
       <header class="header-frame">
         <h1 class="title-frame">{frame.title}</h1>
@@ -139,6 +160,7 @@ function Frame_Judge({
                   type="radio"
                   name={`sketch-${frame.id}`}
                   checked={pick.kind === "PICKED" && pick.label === sketch.label}
+                  disabled={isLocked}
                   onChange={() => choose(sketch.label)}
                 />
                 <span class="sketchName-frame">Sketch {sketch.label}</span>
@@ -156,10 +178,10 @@ function Frame_Judge({
               class="mark-frame"
               data-mark={mark_Each}
               aria-pressed={verdict?.mark === mark_Each}
-              disabled={pick.kind === "NONE"}
+              disabled={pick.kind === "NONE" || isLocked}
               onClick={() => mark(mark_Each)}
             >
-              {WORD_MARK[mark_Each]} <kbd class="key-frame">{Object.keys(KEY_MARK).find((key) => KEY_MARK[key] === mark_Each)}</kbd>
+              {WORD_MARK[mark_Each]}
             </button>
           ))}
         </div>
@@ -171,12 +193,14 @@ function Frame_Judge({
             rows={3}
             value={note}
             placeholder="why, in your words"
+            readOnly={isLocked}
             onInput={(event) => setNote(event.currentTarget.value)}
             onBlur={keepNote}
           />
         </label>
         <p class="save-frame" data-save={save.kind}>
-          {save.kind === "SAVING" ? "saving…" : save.kind === "SAVED" ? "saved" : save.kind === "FAILED" ? `not saved: ${save.message}` : verdict !== undefined ? "judged" : "not judged yet"}
+          {isLocked ? "submitted: the verdicts are locked"
+            : save.kind === "SAVING" ? "saving…" : save.kind === "SAVED" ? "saved" : save.kind === "FAILED" ? `not saved: ${save.message}` : verdict !== undefined ? "judged" : "not judged yet"}
         </p>
       </section>
       <nav class="bottom-frame" aria-label="Frame before and after">
@@ -195,5 +219,10 @@ function Sketch_Frame({
   sketch: _Sketch_Frame_
 }) {
   const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
-  return <Pair_Snippet case_SemanticDiff={caseOf__Sketch(frame, sketch)} hover={hover} setHover={setHover} />
+  return (
+    <div class="drawn-frame">
+      <Pair_Snippet case_SemanticDiff={caseOf__Sketch(frame, sketch)} hover={hover} setHover={setHover} />
+      <Diffs_View diff$={sketch.diff$_target} hover={hover} setHover={setHover} />
+    </div>
+  )
 }

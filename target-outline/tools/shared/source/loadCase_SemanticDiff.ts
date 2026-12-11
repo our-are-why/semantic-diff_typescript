@@ -1,5 +1,6 @@
 import type {
   _Case_SemanticDiff_,
+  _Notch_Diff_,
   _Language_Case_,
   _Diff_Case_,
   _Overlay_Diff_
@@ -8,6 +9,8 @@ import type {
 export {
   loadCase_SemanticDiff,
   overlay$Of__Diff,
+  notch$Of__Diff,
+  NAME_NOTCH,
   NAME_KIND,
   LANGUAGE$,
   type _Loaded_Case_,
@@ -17,7 +20,8 @@ export {
   type _Drawn_Snippet_,
   type _Side_Overlay_,
   type _Role_Overlay_,
-  type _Placed_Overlay_
+  type _Placed_Overlay_,
+  type _Placed_Notch_
 }
 
 type _Loaded_Case_ =
@@ -59,6 +63,18 @@ interface _Placed_Overlay_ {
   role: _Role_Overlay_
   overlay: _Overlay_Diff_
 }
+
+// a notch: on the side an insert's or a removal's text isn't on, where it
+// goes in or went, a point in a line or a boundary between lines
+interface _Placed_Notch_ {
+  side: _Side_Overlay_
+  notch: _Notch_Diff_
+}
+
+const NAME_NOTCH = {
+  0: "POINT",
+  1: "BOUNDARY"
+} satisfies Record<_Notch_Diff_["kind"], string>
 
 const NAME_KIND = {
   0: "REPLACE",
@@ -162,8 +178,8 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
     }
     return { kind: 5, pair_swap: [mapOf(pair[0], 0), mapOf(pair[1], 1)] }
   }
-  if (shape === "PROPOSAL") return { kind: 6, overlay_proposal: overlayAt("overlay_proposal") }
-  if (shape === "ORIGINAL") return { kind: 7, overlay_original: overlayAt("overlay_original") }
+  if (shape === "PROPOSAL") return { kind: 6, overlay_proposal: overlayAt("overlay_proposal"), notch_original: notchOf(record["notch_original"], `${where}.notch_original`, problem$) }
+  if (shape === "ORIGINAL") return { kind: 7, overlay_original: overlayAt("overlay_original"), notch_proposal: notchOf(record["notch_proposal"], `${where}.notch_proposal`, problem$) }
   const map = {
     overlay_original: overlayAt("overlay_original"),
     overlay_proposal: overlayAt("overlay_proposal")
@@ -200,6 +216,27 @@ function overlayOf(value: unknown, where: string, problem$: Array<string>): _Ove
   return {
     pointStart: typeof pointStart === "number" ? pointStart : 0,
     expectedText: typeof expectedText === "string" ? expectedText : ""
+  }
+}
+
+const PLACEHOLDER_NOTCH: _Notch_Diff_ = {
+  kind: 0,
+  point: 0
+}
+
+function notchOf(value: unknown, where: string, problem$: Array<string>): _Notch_Diff_ {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    problem$.push(`${where}: missing, or not an object`)
+    return PLACEHOLDER_NOTCH
+  }
+  const record = value as Record<string, unknown>
+  const kind = record["kind"]
+  if (kind !== 0 && kind !== 1) problem$.push(`${where}.kind: ${JSON.stringify(kind) ?? "missing"} is no notch kind, 0 (POINT) or 1 (BOUNDARY)`)
+  const point = record["point"]
+  if (typeof point !== "number" || !Number.isInteger(point) || point < 0) problem$.push(`${where}.point: ${JSON.stringify(point) ?? "missing"} is no whole number from 0`)
+  return {
+    kind: kind === 1 ? 1 : 0,
+    point: typeof point === "number" ? point : 0
   }
 }
 
@@ -248,9 +285,18 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   return whole$
 }
 
+// a diff's notches, each on its side: an insert's on the original, where
+// its text goes in; a removal's on the proposal, where its text went
+function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
+  if (diff.kind === 6) return [{ side: "ORIGINAL", notch: diff.notch_original }]
+  if (diff.kind === 7) return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
+  return []
+}
+
 // where the overlays don't hold: an overlay whose text isn't at its point,
 // or runs past its snippet; two on a side partly over each other; a core
-// that isn't inside its whole, or is all of it, leaving no wrapper
+// that isn't inside its whole, or is all of it, leaving no wrapper; a notch
+// past its snippet's end, or a boundary that isn't between lines
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
@@ -278,6 +324,12 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
       }
       span$[side].push({ from, to, where })
       placed$.push({ side, role, from, to, where })
+    }
+    for (const { side, notch } of notch$Of__Diff(diff)) {
+      const where = `diff$_target[${index}] (${NAME_KIND[diff.kind]}), ${side.toLowerCase()} notch`
+      const length = point$[side].length
+      if (notch.point > length) problem$.push(`${where}: ${notch.point} is past the snippet's end, ${length}`)
+      else if (notch.kind === 1 && notch.point !== 0 && notch.point !== length && point$[side][notch.point - 1] !== "\n") problem$.push(`${where}: a boundary at ${notch.point}, which isn't the start of a line`)
     }
     for (const core of placed$.filter((placed) => placed.role === "CORE")) {
       const whole = placed$.find((placed) => placed.role === "WHOLE" && placed.side === core.side)

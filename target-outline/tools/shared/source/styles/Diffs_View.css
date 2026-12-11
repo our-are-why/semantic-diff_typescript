@@ -1,0 +1,42 @@
+.container-diffs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+}
+
+.diff-diffs {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  column-gap: calc(var(--spacer) * 2);
+  padding: var(--spacer);
+  border-radius: var(--borderRadius);
+  cursor: default;
+}
+
+.isHovered-diffs {
+  background-color: var(--textBackgroundGrey);
+}
+
+.overlays-diffs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: calc(var(--spacer) * 2);
+  row-gap: calc(var(--spacer) / 2);
+  min-width: 0;
+  font-size: 13px;
+}
+
+.side-diffs {
+  color: var(--textSoftBlack);
+}
+
+.text-diffs {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

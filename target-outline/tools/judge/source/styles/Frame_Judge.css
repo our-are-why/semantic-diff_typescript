@@ -7,27 +7,55 @@
   margin-bottom: calc(var(--spacer) * 4);
 }
 
-.where-frame {
+/* which frame this is, beside the dots that show it */
+.position-frame {
   color: var(--textSoftBlack);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
+/* the dots and what follows from them, submitting, on one line, centred on
+   each other */
+.progress-frame {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: calc(var(--spacer) * 1.5);
+  min-width: 0;
+  margin-left: auto;
+}
+
+/* the frames on one line however many: a dot each while there's room,
+   each narrowing to a bar as there are more, never wrapping, the gaps
+   closing up as the count grows */
 .dots-frame {
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex: 0 1 auto;
+  gap: var(--dotGap, 6px);
+  min-width: 0;
+}
+
+.dots-frame > li {
+  display: flex;
+  flex: 0 1 10px;
+  width: 10px;
+  min-width: 1px;
 }
 
 .dot-frame {
   display: block;
-  width: 10px;
+  box-sizing: border-box;
+  width: 100%;
   height: 10px;
   margin: 0;
   padding: 0;
   border: 1.5px solid #b9b4c4;
-  border-radius: 50%;
+  border-radius: 5px;
 }
 
 .dot-frame[data-mark] {
@@ -188,4 +216,44 @@
 .bottom-frame {
   display: flex;
   justify-content: space-between;
+}
+
+.drawn-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 1.5);
+}
+
+/* submitting sits with the dots it follows from: off till every frame is
+   judged; then a round's submitted, said in its place */
+.submitButton-frame,
+.submitted-frame {
+  padding: 2px var(--spacer);
+  border: 1.5px solid var(--insertInk);
+  border-radius: var(--borderRadius);
+  background-color: #fff;
+  color: var(--insertInk);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.submitButton-frame {
+  cursor: pointer;
+}
+
+.submitButton-frame:hover:not(:disabled) {
+  background-color: var(--insertInk);
+  color: #fff;
+}
+
+.submitButton-frame:disabled {
+  border-color: #b9b4c4;
+  color: #b9b4c4;
+  cursor: default;
+}
+
+.submitted-frame {
+  border-color: transparent;
+  background-color: var(--insertTint);
 }

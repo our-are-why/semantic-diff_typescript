@@ -32,6 +32,7 @@
 }
 
 .number-snippet {
+  position: relative;
   padding-inline: var(--spacer);
   color: var(--textSoftBlack);
   text-align: right;
@@ -59,17 +60,76 @@
   color: #fff;
 }
 
-/* a core: the content a wrapper's round, kept, so plain inside the
-   wrapper's box, dashed; plain still when its diff is pointed at, so the
-   wrapper round it is what lights up */
-.isCore-box,
+/* a core: the content a wrapper's round, kept, underlined, dashed, inside the
+   wrapper's box rather than boxed itself; when its diff is pointed at it
+   lights with the wrapper, its underline still showing where it runs */
+.isCore-box {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  text-decoration: underline dashed;
+  text-decoration-color: var(--kindInk);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
 .isCore-box.isHovered-box {
-  border-style: dashed;
-  background-color: #fff;
-  color: #111;
+  background-color: transparent;
+  color: inherit;
+  text-decoration-color: currentColor;
 }
 
 .lineEnd-snippet {
   opacity: 0.55;
   user-select: none;
+}
+
+/* a notch: a wedge in the removal's colour that takes no room. A point's
+   sits over the row, its tip down on the point; a boundary's is cut into
+   the gutter on the line between two rows, its tip toward the text. Pointed
+   at, it grows, its diff lit with it */
+.notch-snippet {
+  --notchSize: 5px;
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+  pointer-events: auto;
+}
+
+.notch-snippet[data-at="POINT"] {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.notch-snippet[data-at="POINT"]::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--notchSize) * -1);
+  top: -2px;
+  border-style: solid;
+  border-color: var(--kindInk) transparent transparent transparent;
+  border-width: calc(var(--notchSize) * 1.4) var(--notchSize) 0 var(--notchSize);
+}
+
+.notch-snippet[data-at="BEFORE"],
+.notch-snippet[data-at="AFTER"] {
+  right: 0;
+  border-color: transparent transparent transparent var(--kindInk);
+  border-width: var(--notchSize) 0 var(--notchSize) calc(var(--notchSize) * 1.4);
+}
+
+.notch-snippet[data-at="BEFORE"] {
+  top: calc(var(--notchSize) * -1);
+}
+
+.notch-snippet[data-at="AFTER"] {
+  bottom: calc(var(--notchSize) * -1);
+}
+
+.isHovered-notch {
+  --notchSize: 7px;
 }

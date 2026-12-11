@@ -4,6 +4,7 @@ import {
 } from "../../shared/source/loadCase_SemanticDiff.ts"
 import type {
   _Round_Judge_,
+  _Stage_Round_,
   _Frame_Round_,
   _Sketch_Frame_,
   _Verdicts_Round_,
@@ -48,6 +49,7 @@ const CHOICE$: Array<_Choice_Resolution_> = [
 // where there's no file yet, of its empty form
 interface _File_Round_ {
   id: string
+  stage: _Stage_Round_
   text_round: string
   text_verdicts: string
   text_reconcile: string
@@ -67,6 +69,7 @@ interface _UNPARSED_Loaded_ {
 interface _PARSED_Loaded_ {
   kind: "PARSED"
   id: string
+  stage: _Stage_Round_
   round: _Round_Judge_
   verdicts: _Verdicts_Round_
   reconcile: _Reconcile_Round_
@@ -84,7 +87,7 @@ function loadRound_Judge(file: _File_Round_): _Loaded_Round_ {
   const reconcile = reconcileOf(jsonOf(file.text_reconcile, "reconcile.json", problem$), problem$)
   const resolutions = resolutionsOf(jsonOf(file.text_resolutions, "resolutions.json", problem$), reconcile, problem$)
   if (problem$.length > 0) return { kind: "UNPARSED", id: file.id, problem$ }
-  return { kind: "PARSED", id: file.id, round, verdicts, reconcile, resolutions, problem$: placement$ }
+  return { kind: "PARSED", id: file.id, stage: file.stage, round, verdicts, reconcile, resolutions, problem$: placement$ }
 }
 
 // what a sketch is drawn from: the frame's snippets and the sketch's diffs

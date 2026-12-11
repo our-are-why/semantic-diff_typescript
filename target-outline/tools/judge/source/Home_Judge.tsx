@@ -1,4 +1,9 @@
-import type { _Loaded_Round_ } from "./loadRound_Judge.ts"
+import type {
+  _Loaded_Round_,
+  _PARSED_Loaded_
+} from "./loadRound_Judge.ts"
+import { MARK$ } from "./loadRound_Judge.ts"
+import type { _Save_Judge_ } from "./Judge.tsx"
 import "./styles/Home_Judge.css"
 
 export { Home_Judge }
@@ -6,9 +11,13 @@ export { Home_Judge }
 // every round: how much of it's judged, and, once Claude has gone through
 // it, how much of what disagrees is settled
 function Home_Judge({
-  round$
+  round$,
+  save,
+  submitRound
 }: {
   round$: Array<_Loaded_Round_>
+  save: _Save_Judge_
+  submitRound: (round: _PARSED_Loaded_) => Promise<void>
 }) {
   return (
     <main class="container-judge">
@@ -29,18 +38,48 @@ function Home_Judge({
           const judged_count = round.round.frame$.filter((frame) => round.verdicts.verdict$[frame.id] !== undefined).length
           const item_count = round.reconcile.item$.length
           const settled_count = round.reconcile.item$.filter((item) => round.resolutions.resolution$[item.id] !== undefined).length
-          const next = round.round.frame$.findIndex((frame) => round.verdicts.verdict$[frame.id] === undefined)
-          const action = judged_count === 0 ? "Start judging"
-            : next >= 0 ? `Continue at frame ${next + 1}`
-            : "Go over the frames"
           return (
             <li class="round-home">
               <h2 class="title-home">{round.round.title}</h2>
               <p class="description-home">{round.round.description}</p>
-              <p class="progress-home">
-                {judged_count === frame_count ? `All ${frame_count} frames judged.` : `${judged_count} of ${frame_count} frames judged.`}
-              </p>
-              <a class="action-home" href={next >= 0 ? href : `${href}/${encodeURIComponent(round.round.frame$[0]?.id ?? "")}`}>{action} →</a>
+              <div class="standing-home">
+                <div
+                  class="progress-home"
+                  data-stage={round.stage === "SUBMITTED" ? "SUBMITTED" : judged_count === frame_count ? "READY" : "JUDGING"}
+                >
+                  <p class="stat-home">
+                    <span class="fraction-home">{judged_count}/{frame_count}</span>
+                    <span class="statWord-home">judged</span>
+                    <span class="stage-home">{round.stage === "SUBMITTED" ? "submitted, Claude's turn" : judged_count === frame_count ? "ready to submit" : "judging"}</span>
+                  </p>
+                  <div class="bar-home" role="img" aria-label={MARK$.map((mark) => `${round.round.frame$.filter((frame) => round.verdicts.verdict$[frame.id]?.mark === mark).length} ${mark.toLowerCase()}`).join(", ")}>
+                    {MARK$.map((mark) => {
+                      const count = round.round.frame$.filter((frame) => round.verdicts.verdict$[frame.id]?.mark === mark).length
+                      return count === 0 ? null : <span class="segment-home" data-mark={mark} style={{ flexGrow: String(count) }} title={`${count} ${mark.toLowerCase()}`} />
+                    })}
+                    {judged_count < frame_count ? <span class="segment-home" style={{ flexGrow: String(frame_count - judged_count) }} title={`${frame_count - judged_count} not judged`} /> : null}
+                  </div>
+                </div>
+                {round.stage === "JUDGING" && judged_count === frame_count
+                  ? <button type="button" class="submit-home" onClick={() => void submitRound(round)}>Submit {round.round.title}</button>
+                  : null}
+              </div>
+              <ol class="frames-home">
+                {round.round.frame$.map((frame, index) => {
+                  const verdict = round.verdicts.verdict$[frame.id]
+                  return (
+                    <li>
+                      <a class="frame-home" href={`${href}/${encodeURIComponent(frame.id)}`}>
+                        <span class="dot-home" data-mark={verdict?.mark} aria-hidden="true" />
+                        <span class="number-home">{index + 1}</span>
+                        <span class="frameTitle-home">{frame.title}</span>
+                        <span class="mark-home" data-mark={verdict?.mark}>{verdict === undefined ? "not judged" : verdict.mark.toLowerCase()}</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ol>
+              {save.kind === "FAILED" ? <p class="problem-home">Not submitted: {save.message}</p> : null}
               {item_count > 0
                 ? (
                   <a class="reconcile-home" href={`${href}/reconcile`}>

@@ -1,10 +1,8 @@
 import { useState } from "preact/hooks"
-import {
-  overlay$Of__Diff,
-  type _Loaded_Case_
-} from "../../shared/source/loadCase_SemanticDiff.ts"
-import { nameOf__Kind, kind$Of__Loaded, shownText, type _Hover_View_ } from "../../shared/source/kinds.ts"
+import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
+import { nameOf__Kind, kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import "./styles/View_Case.css"
 
 export { View_Case }
@@ -29,7 +27,6 @@ function View_Case({
   }
 
   const case_SemanticDiff = loaded.case_SemanticDiff
-  const isHovered = (index: number) => hover.kind !== "NONE" && hover.index === index
 
   return (
     <main class="container-view">
@@ -45,26 +42,7 @@ function View_Case({
       <Pair_Snippet case_SemanticDiff={case_SemanticDiff} hover={hover} setHover={setHover} />
       <section class="section-view" aria-label="Diffs">
         <h2 class="sectionTitle-view">Diffs</h2>
-        <ol class="diffs-view">
-          {case_SemanticDiff.diff$_target.map((diff, index) => (
-            <li
-              class={isHovered(index) ? "diff-view isHovered-diff" : "diff-view"}
-              tabIndex={0}
-              onMouseEnter={() => setHover({ kind: "DIFF", index })}
-              onMouseLeave={() => setHover({ kind: "NONE" })}
-              onFocus={() => setHover({ kind: "DIFF", index })}
-              onBlur={() => setHover({ kind: "NONE" })}
-            >
-              <span class="label kind-label" data-kind={nameOf__Kind(diff.kind)}>{nameOf__Kind(diff.kind)}</span>
-              <dl class="overlays-diff">
-                {overlay$Of__Diff(diff).map(({ side, role, overlay }) => [
-                  <dt class="side-diff">{side === "ORIGINAL" ? "original" : "proposal"}{role === "CORE" ? " core" : ""} at {overlay.pointStart}</dt>,
-                  <dd class="text-diff">{shownText(overlay.expectedText)}</dd>
-                ])}
-              </dl>
-            </li>
-          ))}
-        </ol>
+        <Diffs_View diff$={case_SemanticDiff.diff$_target} hover={hover} setHover={setHover} />
       </section>
       {case_SemanticDiff.note$.length > 0
         ? (
