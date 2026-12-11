@@ -29,7 +29,7 @@ const WORD_CHOICE: Record<_Choice_Resolution_, string> = {
   BOTH: "both: different situations"
 }
 
-// once a round's judged, each place Claude found its verdicts disagreeing,
+// once a round's judged, each place its author found its verdicts disagreeing,
 // with each other or with a settled case: both sides drawn, one over the
 // other, each with its verdict and the user's words, to settle
 function Reconcile_Judge({

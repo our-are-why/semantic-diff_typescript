@@ -163,7 +163,7 @@ The tests are the project's most valuable part. Each states a behaviour against 
 ## For the next session
 
 - **The user's working agreements** are under How we work above, and in
-  `.claude/rules/`.
+  the READMEs of `tests/` and the judge, `target-outline/tools/judge/`.
 - **Code style** is open: ask before writing the first code.
 - **The first item of work** is phase 1: the tree contract as tests, then
   the TypeScript adapter built both ways for the unist comparison.

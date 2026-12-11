@@ -8,7 +8,7 @@ FROM image_develop-base
 COPY --from=oven/bun:1.4.4-slim@sha256:1846adf22496bd711036aae8be147e57bdebbaea2e5264e3e0b5af1db187d9a4 \
     /usr/local/bin/bun /usr/local/bin/bun
 
-# Chromium, headless, to look at the pages Claude draws, driven through
+# Chromium, headless, to look at the pages an agent draws, driven through
 # playwright-core: Debian's own build, which has arm64, rather than one
 # Playwright downloads. The base has no fonts, and text has to be drawn to
 # be seen. image_develop-base ends as USER coder, so switch to root for the

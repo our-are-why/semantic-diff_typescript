@@ -8,7 +8,7 @@ import "./styles/Home_Judge.css"
 
 export { Home_Judge }
 
-// every round: how much of it's judged, and, once Claude has gone through
+// every round: how much of it's judged, and, once its author has gone through
 // it, how much of what disagrees is settled
 function Home_Judge({
   round$,
@@ -50,7 +50,7 @@ function Home_Judge({
                   <p class="stat-home">
                     <span class="fraction-home">{judged_count}/{frame_count}</span>
                     <span class="statWord-home">judged</span>
-                    <span class="stage-home">{round.stage === "SUBMITTED" ? "submitted, Claude's turn" : judged_count === frame_count ? "ready to submit" : "judging"}</span>
+                    <span class="stage-home">{round.stage === "SUBMITTED" ? "submitted" : judged_count === frame_count ? "ready to submit" : "judging"}</span>
                   </p>
                   <div class="bar-home" role="img" aria-label={MARK$.map((mark) => `${round.round.frame$.filter((frame) => round.verdicts.verdict$[frame.id]?.mark === mark).length} ${mark.toLowerCase()}`).join(", ")}>
                     {MARK$.map((mark) => {

@@ -24,7 +24,7 @@ export {
   type _Choice_Resolution_
 }
 
-// target-outline/rounds/<n>/round.json, Claude's: the frames to judge
+// target-outline/rounds/<n>/round.json, its author's: the frames to judge
 interface _Round_Judge_ {
   title: string
   description: string
@@ -33,15 +33,15 @@ interface _Round_Judge_ {
 
 // where a round stands: being judged, its verdicts open to change; or
 // submitted, target-outline/rounds/<n>/submitted.json there, its verdicts
-// locked, for Claude to go through
+// locked, for its author to go through
 type _Stage_Round_ =
   | "JUDGING"
   | "SUBMITTED"
 
 // a frame: a case to judge, and one or more sketches of the boxes it might
 // get. Only the case and the sketches are shown while judging; where the
-// frame comes from, Claude's rule and prediction and notes are Claude's own,
-// never shown in the judge
+// frame comes from, and its author's rule, prediction and notes, are the
+// author's own, never shown in the judge
 interface _Frame_Round_ extends
   Pick<
     _Case_SemanticDiff_,
@@ -107,7 +107,7 @@ type _Mark_Verdict_ =
   | "MAYBE"
   | "IDK"
 
-// target-outline/rounds/<n>/reconcile.json, Claude's, made once a round's
+// target-outline/rounds/<n>/reconcile.json, its author's, made once a round's
 // judged: each place its verdicts disagree with each other or with a
 // settled case, both sides to be shown together
 interface _Reconcile_Round_ {

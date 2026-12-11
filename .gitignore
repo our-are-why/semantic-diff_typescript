@@ -7,6 +7,10 @@
 # the packages bun install fetches; bun.lock records their versions
 node_modules/
 
-# the judge app's rounds: working files, Claude's frames and the user's
-# verdicts; what a round settles goes into target-outline/cases, which is kept
+# the judge's rounds: working files, the frames to judge and the verdicts
+# given them; what a round settles goes into target-outline/cases, which is kept
 target-outline/rounds/
+
+# what a machine keeps for itself while working: the test runner's logs,
+# scripts/testrun.sh's, among them
+.local/

@@ -49,7 +49,7 @@ look right by hiding a fault: the fault is counted and fixed at its root.
 ## What a commit needs
 
 - `bun run check` and the whole suite,
-  `bash .claude-session/watch/testrun.sh <name> 4500 bun test`, which records
+  `bash scripts/testrun.sh <name> 4500 bun test`, which records
   the peak memory. The commit message gives the pass count, the time and the
   peak memory, GiB as MiB / 1024.
 - Nothing more by default: no campaign, no measure, unless the change is to
@@ -63,21 +63,21 @@ look right by hiding a fault: the fault is counted and fixed at its root.
 
 ## One heavy job at a time
 
-The container has 6 GiB and no swap, VS Code and Claude holding about 2.5 of
-it, and its cgroup's limit is above the RAM, so nothing stops a job running it
-out but the kernel, too late: the machine freezes and the container's
+The container has 6 GiB and no swap, VS Code and the agent holding about 2.5
+of it, and its cgroup's limit is above the RAM, so nothing stops a job running
+it out but the kernel, too late: the machine freezes and the container's
 restarted, `/tmp` lost with it.
 
 - One heavy job at a time: the suite, a campaign, a measure, a property at
   length. A quick test file beside one is fine; a second heavy job isn't.
-- Each through `bash .claude-session/watch/testrun.sh <name> <MiB>
-  <command…>`, which kills it past the MiB given, 4500 as the suite's, and
-  keeps its output beside its memory log, in `.claude-session/watch/`, which
-  outlives a restart.
-- The watcher's guard, `.claude-session/watch/guard.sh`, kills the biggest
-  job past 4.75 GiB, whoever started it, and logs it in `guard-<date>.log`
-  there. A run stopped "killed from outside" was its doing: read the log, and
-  run one job at a time.
+- Each through `bash scripts/testrun.sh <name> <MiB> <command…>`, which
+  kills it past the MiB given, 4500 as the suite's, and keeps its output
+  beside its memory log, in `.local/testrun/`, ignored by git, which outlives
+  a restart.
+- A memory guard may run beside the agent, as one does here, started with its
+  session: it kills the biggest job past 4.75 GiB, whoever started it, and
+  logs it. A run stopped "killed from outside" was its doing: read its log,
+  and run one job at a time.
 
 ## Findings
 

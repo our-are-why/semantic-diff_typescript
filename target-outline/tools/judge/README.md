@@ -1,24 +1,24 @@
-# Judging by rounds
+# The judge: judging by rounds
 
-How the user and Claude tune what semantic-diff reads: rounds of concrete
-cases, each judged by the user before anything's built.
+How the user and the agent tune what semantic-diff reads: rounds of concrete
+cases, each judged by the user, in this tool, before anything's built.
 
 ## A round
 
-- A round is `target-outline/rounds/<n>/round.json`, Claude's, judged in the
-  judge, `bun run judge`. Each frame is a case: a small real file,
+- A round is `target-outline/rounds/<n>/round.json`, its author's, judged in
+  the judge, `bun run judge`. Each frame is a case: a small real file,
   TypeScript or JavaScript in phase 1, Markdown from phase 2, what changed
   said in a line.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by
-  Claude in the case format, drawn the same way.
+  the round's author in the case format, drawn the same way.
 - Where readings compete, sketches A, B, C, the user picking one beside the
   verdict.
 - **Judged blind.** A frame shows the case and its sketches, nothing else:
   no settled case, no past verdict, nothing saying whether the case is new or
   settled and judged again: "im not sure i should be able to compare cases
-  while judging.. that can compromise the resutls". Claude's rule, its
+  while judging.. that can compromise the resutls". The author's rule, its
   prediction, written before seeing the drawing, and its notes go in the
   round file and are never shown in the judge.
 - The user marks each **yay**, **kinda**, **nay**, **maybe** or **idk**,
@@ -33,14 +33,14 @@ cases, each judged by the user before anything's built.
 
 ## Between rounds
 
-- Verdicts in, Claude reports where its predictions missed and what that
+- Verdicts in, the author reports where its predictions missed and what that
   says about its understanding, and states the rules the verdicts give back,
   plainly, each with the user's words.
-- **Reconciling.** Claude compares the verdicts with each other and with the
-  settled cases. Each place they disagree goes in the round's
+- **Reconciling.** The author compares the verdicts with each other and with
+  the settled cases. Each place they disagree goes in the round's
   `reconcile.json`, and the judge draws both sides of it, each with its
   verdict and the user's words; the user settles it: the first's right, the
-  second's, or both, being different situations. Claude never picks
+  second's, or both, being different situations. The author never picks
   silently.
 - **Settling.** Only a yay settles a case: "for a case to exist in cases it
   has to be accepted", "only yay". Each frame judged yay, its sketch the one
@@ -66,7 +66,7 @@ cases, each judged by the user before anything's built.
 
 ## Consistency and drift
 
-- Settled cases are judged again, unmarked, among new ones, as Claude sees
+- Settled cases are judged again, unmarked, among new ones, as the author sees
   fit: no rule on how many: "dont put any rules on ratios of new and
   established mixed rounds". Later rounds may be almost all settled cases.
 - Drift is a settled case judged again and not given yay on its own target.
@@ -86,7 +86,7 @@ codebase".
 - Drawn by semantic-diff as it is: some settled cases, drawn again; some
   new, from what's changed since the last round; a few where the code's
   moved most. Judged blind like any round; when each was last judged, and
-  what's changed since, come in Claude's report after.
+  what's changed since, come in the author's report after.
 - Small, a dozen frames, before a branch merges and when the user asks.
 - A verdict becomes the aspect's settled case, so the next round, and the
   suite, catch its drift.
@@ -98,22 +98,21 @@ codebase".
 - Then the rules are built until every case holds and the suite's green; a
   test pinning a drawing the user's since judged otherwise yields to it.
 - A round drawn by semantic-diff follows the build, so the user sees the rules
-  as built; where the drawing departed from a settled case, Claude's report
-  after the round says so.
+  as built; where the drawing departed from a settled case, the author's
+  report after the round says so.
 
 ## The tools
 
 In `target-outline/tools/`:
 
-- **The judge**, `bun run judge`, port 3011, also through code-server at
-  `/proxy/3011/`: rounds, judging a frame, reconciling. The round, verdict,
-  reconcile and resolution formats are in
-  `target-outline/tools/judge/source/Round_Judge.ts`.
+- **The judge**, this folder, `bun run judge`, port 3011, also through
+  code-server at `/proxy/3011/`: rounds, judging a frame, reconciling. The
+  round, verdict, reconcile and resolution formats are in
+  `source/Round_Judge.ts`.
 - **The gallery**, `bun run gallery`, port 3010: the settled cases,
   searched and filtered.
 - **shared/**: the case parser, the snippets and their boxes, the look, the
   server both start from.
 
 The case format is `target-outline/Case_SemanticDiff.ts`. One-off pages and
-screenshots stay in `.claude-session/frames/` and
-`.claude-session/artifacts/`.
+screenshots are the agent's own, kept out of git.

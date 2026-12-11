@@ -26,7 +26,7 @@ until [ -d "$root/.apple-container" ] || [ "$root" = / ]; do
   root=$(dirname "$root")
 done
 
-# Claude Code and code-server together outgrow `container`'s default of 1 GB.
+# A coding agent and code-server together outgrow `container`'s default of 1 GB.
 # CPUs and memory are limits; the VM uses them as it needs them.
 # Add a -p line for each port the project serves.
 container run -it --rm \
