@@ -33,11 +33,12 @@ cases, each judged by the user, in this tool, before anything's built.
 
 ## Between rounds
 
-- Verdicts in, the author reports where its predictions missed and what that
-  says about its understanding, and states the rules the verdicts give back,
-  plainly, each with the user's words.
-- **Reconciling.** The author compares the verdicts with each other and with
-  the settled cases. Each place they disagree goes in the round's
+- Verdicts in, the author reports where its predictions missed. No rules are
+  formulated from the verdicts yet, nor conflicts read into them: "dont try
+  to formulate the rules that lead to my decisions... we will get to
+  that... not yet though".
+- **Reconciling.** The author compares the verdicts with the settled cases:
+  a settled case judged again and not given yay goes in the round's
   `reconcile.json`, and the judge draws both sides of it, each with its
   verdict and the user's words; the user settles it: the first's right, the
   second's, or both, being different situations. The author never picks
