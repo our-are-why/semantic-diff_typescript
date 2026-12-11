@@ -13,6 +13,8 @@ export {
   type _Sketch_Frame_,
   type _Verdicts_Round_,
   type _Verdict_Frame_,
+  type _SKETCHED_Verdict_,
+  type _UNSKETCHED_Verdict_,
   type _Mark_Verdict_,
   type _Reconcile_Round_,
   type _Item_Reconcile_,
@@ -91,10 +93,21 @@ interface _Verdicts_Round_ {
   verdict$: Record<string, _Verdict_Frame_>
 }
 
-// the mark, the sketch it's on, and the user's words
-interface _Verdict_Frame_ {
+// a verdict: on a sketch, its mark, the sketch, and the user's words; or an
+// idk given without a sketch picked, where there's more than one, its mark
+// and the user's words
+type _Verdict_Frame_ =
+  | _SKETCHED_Verdict_
+  | _UNSKETCHED_Verdict_
+
+interface _SKETCHED_Verdict_ {
   mark: _Mark_Verdict_
   sketch: string
+  note: string
+}
+
+interface _UNSKETCHED_Verdict_ {
+  mark: "IDK"
   note: string
 }
 

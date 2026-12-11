@@ -173,7 +173,7 @@ function foundOf({
     const frame = round.round.frame$.find((each) => each.id === side.frame)
     if (frame === undefined) return { kind: "MISSING", where }
     const verdict = round.verdicts.verdict$[frame.id]
-    const sketch = frame.sketch$.find((each) => each.label === verdict?.sketch) ?? frame.sketch$[0]
+    const sketch = frame.sketch$.find((each) => verdict !== undefined && "sketch" in verdict && each.label === verdict.sketch) ?? frame.sketch$[0]
     return {
       kind: "FOUND",
       where: frame.sketch$.length > 1 ? `${where}, sketch ${sketch.label}` : where,

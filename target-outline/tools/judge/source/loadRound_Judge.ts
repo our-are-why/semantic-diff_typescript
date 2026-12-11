@@ -205,9 +205,14 @@ function verdictOf({
   const record = recordOf(value, "the verdict", problem$)
   const mark = record["mark"]
   if (!MARK$.includes(mark as _Mark_Verdict_)) problem$.push(`mark: ${JSON.stringify(mark)} is none of ${MARK$.join(", ")}`)
+  const note = stringOf(record["note"], "note", problem$)
+  // an idk needs no sketch; any other mark is on one of the frame's
+  if (mark === "IDK" && !("sketch" in record)) {
+    if (problem$.length > 0) return { kind: "REFUSED", problem$ }
+    return { kind: "ACCEPTED", verdict: { mark: "IDK", note } }
+  }
   const sketch = stringOf(record["sketch"], "sketch", problem$)
   if (frame !== undefined && !frame.sketch$.some((each) => each.label === sketch)) problem$.push(`sketch: ${JSON.stringify(sketch)} is none of the frame's`)
-  const note = stringOf(record["note"], "note", problem$)
   if (problem$.length > 0) return { kind: "REFUSED", problem$ }
   return { kind: "ACCEPTED", verdict: { mark: mark as _Mark_Verdict_, sketch, note } }
 }

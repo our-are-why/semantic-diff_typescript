@@ -58,7 +58,7 @@ function Frame_Judge({
 }) {
   const verdict = round.verdicts.verdict$[frame.id]
   const [pick, setPick] = useState<_Pick_Frame_>(
-    verdict !== undefined ? { kind: "PICKED", label: verdict.sketch }
+    verdict !== undefined && "sketch" in verdict ? { kind: "PICKED", label: verdict.sketch }
       : frame.sketch$.length === 1 ? { kind: "PICKED", label: frame.sketch$[0].label }
       : { kind: "NONE" }
   )
@@ -72,13 +72,18 @@ function Frame_Judge({
   const isLocked = round.stage === "SUBMITTED"
 
   const mark = (mark_next: _Mark_Verdict_) => {
-    if (pick.kind === "NONE" || isLocked) return
+    if (isLocked) return
+    if (pick.kind === "NONE") {
+      // nothing picked: only an idk can be given, on no sketch
+      if (mark_next === "IDK") void saveVerdict({ mark: "IDK", note })
+      return
+    }
     void saveVerdict({ mark: mark_next, sketch: pick.label, note })
   }
   const choose = (label: string) => {
     if (isLocked) return
     setPick({ kind: "PICKED", label })
-    if (verdict !== undefined && verdict.sketch !== label) void saveVerdict({ ...verdict, sketch: label, note })
+    if (verdict !== undefined && (!("sketch" in verdict) || verdict.sketch !== label)) void saveVerdict({ mark: verdict.mark, sketch: label, note })
   }
   const keepNote = () => {
     if (isLocked) return
@@ -178,14 +183,14 @@ function Frame_Judge({
               class="mark-frame"
               data-mark={mark_Each}
               aria-pressed={verdict?.mark === mark_Each}
-              disabled={pick.kind === "NONE" || isLocked}
+              disabled={(pick.kind === "NONE" && mark_Each !== "IDK") || isLocked}
               onClick={() => mark(mark_Each)}
             >
               {WORD_MARK[mark_Each]}
             </button>
           ))}
         </div>
-        {pick.kind === "NONE" ? <p class="hint-frame">Pick a sketch first.</p> : null}
+        {pick.kind === "NONE" ? <p class="hint-frame">Pick a sketch first, or give idk without one.</p> : null}
         <label class="note-frame">
           <span class="noteName-frame">Note</span>
           <textarea
