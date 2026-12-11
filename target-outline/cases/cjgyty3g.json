@@ -1,0 +1,21 @@
+{
+  "title": "A default export made named",
+  "description": "parse is exported by name, not as the default.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export default function parse(text: string): Array<string> {\n  return text.split(\",\");\n}\n",
+  "snippet_proposal": "export function parse(text: string): Array<string> {\n  return text.split(\",\");\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 7,
+        "expectedText": "default "
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 7
+      }
+    }
+  ],
+  "note$": []
+}

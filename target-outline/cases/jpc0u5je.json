@@ -1,0 +1,21 @@
+{
+  "title": "A return type put in",
+  "description": "area says it returns a number.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function area(radius: number) {\n  return Math.PI * radius ** 2;\n}\n",
+  "snippet_proposal": "function area(radius: number): number {\n  return Math.PI * radius ** 2;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 29,
+        "expectedText": ": number"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 29
+      }
+    }
+  ],
+  "note$": []
+}

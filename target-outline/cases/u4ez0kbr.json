@@ -1,0 +1,21 @@
+{
+  "title": "A route taken out",
+  "description": "/legacy is no longer a route.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const routes = [\n  \"/\",\n  \"/about\",\n  \"/legacy\",\n  \"/contact\",\n];\nexport default routes;\n",
+  "snippet_proposal": "const routes = [\n  \"/\",\n  \"/about\",\n  \"/contact\",\n];\nexport default routes;\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 36,
+        "expectedText": "  \"/legacy\",\n"
+      },
+      "notch_proposal": {
+        "kind": 1,
+        "point": 36
+      }
+    }
+  ],
+  "note$": []
+}

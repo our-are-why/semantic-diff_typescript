@@ -1,0 +1,32 @@
+{
+  "title": "Two changes, two functions",
+  "description": "The discount is 0.85, and the log gets the time.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function discount(price) {\n  return price * 0.9;\n}\n\nexport function log(message) {\n  console.log(message);\n}\n",
+  "snippet_proposal": "export function discount(price) {\n  return price * 0.85;\n}\n\nexport function log(message) {\n  console.log(message, Date.now());\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 51,
+        "expectedText": "0.9"
+      },
+      "overlay_proposal": {
+        "pointStart": 51,
+        "expectedText": "0.85"
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 112,
+        "expectedText": ", Date.now()"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 111
+      }
+    }
+  ],
+  "note$": []
+}

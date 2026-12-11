@@ -1,0 +1,21 @@
+{
+  "title": "An import moved last",
+  "description": "The import of a goes after b and c.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "import { a } from \"./a.ts\";\nimport { b } from \"./b.ts\";\nimport { c } from \"./c.ts\";\n\nexport const all = [a, b, c];\n",
+  "snippet_proposal": "import { b } from \"./b.ts\";\nimport { c } from \"./c.ts\";\nimport { a } from \"./a.ts\";\n\nexport const all = [a, b, c];\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "import { a } from \"./a.ts\";"
+      },
+      "overlay_proposal": {
+        "pointStart": 56,
+        "expectedText": "import { a } from \"./a.ts\";"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Properties made shorthand",
+  "description": "name and age are written once each.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function person(name, age) {\n  return { name: name, age: age };\n}\n",
+  "snippet_proposal": "function person(name, age) {\n  return { name, age };\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 44,
+        "expectedText": ": name"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 44
+      }
+    },
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 55,
+        "expectedText": ": age"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 49
+      }
+    }
+  ],
+  "note$": []
+}

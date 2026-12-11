@@ -1,0 +1,21 @@
+{
+  "title": "A default put on a parameter",
+  "description": "times is three when it's not given.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "async function retry(task, times) {\n  for (let attempt = 0; attempt < times; attempt++) {\n    if (await task()) return true;\n  }\n  return false;\n}\n",
+  "snippet_proposal": "async function retry(task, times = 3) {\n  for (let attempt = 0; attempt < times; attempt++) {\n    if (await task()) return true;\n  }\n  return false;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 32,
+        "expectedText": " = 3"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 32
+      }
+    }
+  ],
+  "note$": []
+}

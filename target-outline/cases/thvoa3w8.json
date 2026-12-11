@@ -1,0 +1,21 @@
+{
+  "title": "A comment reflowed",
+  "description": "The comment's first line ends after settings, now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Reads the config file and returns its settings, or the defaults when the\n// file is missing.\nexport function readConfig(path: string): Config {\n  return load(path) ?? DEFAULTS;\n}\n",
+  "snippet_proposal": "// Reads the config file and returns its settings,\n// or the defaults when the file is missing.\nexport function readConfig(path: string): Config {\n  return load(path) ?? DEFAULTS;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 51,
+        "expectedText": "or the defaults when the"
+      },
+      "overlay_proposal": {
+        "pointStart": 54,
+        "expectedText": "or the defaults when the"
+      }
+    }
+  ],
+  "note$": []
+}

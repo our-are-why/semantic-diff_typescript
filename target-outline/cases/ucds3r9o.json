@@ -1,0 +1,21 @@
+{
+  "title": "A property taken out",
+  "description": "Settings no longer have legacyMode.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "interface Settings {\n  theme: string;\n  legacyMode: boolean;\n  language: string;\n}\n",
+  "snippet_proposal": "interface Settings {\n  theme: string;\n  language: string;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 38,
+        "expectedText": "  legacyMode: boolean;\n"
+      },
+      "notch_proposal": {
+        "kind": 1,
+        "point": 38
+      }
+    }
+  ],
+  "note$": []
+}

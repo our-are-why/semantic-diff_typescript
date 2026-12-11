@@ -1,0 +1,21 @@
+{
+  "title": "A member put in a union",
+  "description": "A status may be archived too.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "type Status = \"draft\" | \"published\";\n\nexport function label(status: Status): string {\n  return status.toUpperCase();\n}\n",
+  "snippet_proposal": "type Status = \"draft\" | \"published\" | \"archived\";\n\nexport function label(status: Status): string {\n  return status.toUpperCase();\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": " | \"archived\""
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 35
+      }
+    }
+  ],
+  "note$": []
+}

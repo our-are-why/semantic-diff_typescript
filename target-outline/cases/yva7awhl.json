@@ -1,0 +1,32 @@
+{
+  "title": "A parameter made optional",
+  "description": "name may be left out; you is greeted then.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function greet(name: string): string {\n  return `Hello, ${name}`;\n}\n",
+  "snippet_proposal": "function greet(name?: string): string {\n  return `Hello, ${name ?? \"you\"}`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 19,
+        "expectedText": "?"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 19
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": " ?? \"you\""
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 62
+      }
+    }
+  ],
+  "note$": []
+}

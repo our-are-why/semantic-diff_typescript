@@ -1,0 +1,32 @@
+{
+  "title": "A statement moved and changed",
+  "description": "The auth middleware becomes session, and goes last.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function setup(app) {\n  app.use(auth);\n  app.use(logger);\n  app.use(router);\n}\n",
+  "snippet_proposal": "function setup(app) {\n  app.use(logger);\n  app.use(router);\n  app.use(session);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "  app.use(auth);\n"
+      },
+      "notch_proposal": {
+        "kind": 1,
+        "point": 22
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 60,
+        "expectedText": "  app.use(session);\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 77
+      }
+    }
+  ],
+  "note$": []
+}
