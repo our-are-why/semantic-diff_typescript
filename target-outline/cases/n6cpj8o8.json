@@ -1,0 +1,21 @@
+{
+  "title": "A template's word changed",
+  "description": "Saved becomes Stored in the message.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function summary(count) {\n  return `Saved ${count} items`;\n}\n",
+  "snippet_proposal": "function summary(count) {\n  return `Stored ${count} items`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 36,
+        "expectedText": "Saved"
+      },
+      "overlay_proposal": {
+        "pointStart": 36,
+        "expectedText": "Stored"
+      }
+    }
+  ],
+  "note$": []
+}

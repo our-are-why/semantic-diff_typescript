@@ -1,0 +1,21 @@
+{
+  "title": "A property moved to the top",
+  "description": "monthly comes first now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const limits = {\n  daily: 100,\n  weekly: 500,\n  monthly: 2000,\n};\n",
+  "snippet_proposal": "const limits = {\n  monthly: 2000,\n  daily: 100,\n  weekly: 500,\n};\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "monthly: 2000,"
+      },
+      "overlay_proposal": {
+        "pointStart": 19,
+        "expectedText": "monthly: 2000,"
+      }
+    }
+  ],
+  "note$": []
+}

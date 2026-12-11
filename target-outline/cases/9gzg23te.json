@@ -1,0 +1,32 @@
+{
+  "title": "An object re-indented",
+  "description": "Its two properties are indented by four spaces instead of two.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const config = {\n  name: \"app\",\n  port: 8080,\n};\n",
+  "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 17,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 17,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 32,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 34,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

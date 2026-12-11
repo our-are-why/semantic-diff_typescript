@@ -1,0 +1,21 @@
+{
+  "title": "A property's type changed",
+  "description": "A user's id is a number, not a string.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "interface User {\n  id: string;\n  name: string;\n}\n",
+  "snippet_proposal": "interface User {\n  id: number;\n  name: string;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "string"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "number"
+      }
+    }
+  ],
+  "note$": []
+}

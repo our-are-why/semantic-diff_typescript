@@ -1,0 +1,43 @@
+{
+  "title": "A local renamed",
+  "description": "size becomes result, where it's declared and where it's used.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function area(width: number, height: number): number {\n  const size = width * height;\n  console.debug(\"area\", size);\n  return size;\n}\n",
+  "snippet_proposal": "function area(width: number, height: number): number {\n  const result = width * height;\n  console.debug(\"area\", result);\n  return result;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 63,
+        "expectedText": "size"
+      },
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": "result"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 110,
+        "expectedText": "size"
+      },
+      "overlay_proposal": {
+        "pointStart": 112,
+        "expectedText": "result"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 126,
+        "expectedText": "size"
+      },
+      "overlay_proposal": {
+        "pointStart": 130,
+        "expectedText": "result"
+      }
+    }
+  ],
+  "note$": []
+}

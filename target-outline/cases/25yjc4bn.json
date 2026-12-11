@@ -1,0 +1,21 @@
+{
+  "title": "A comment taken out",
+  "description": "The TODO above the function is gone.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// TODO: remove once the API is stable\nexport function fetchUser(id: number) {\n  return api.get(`/users/${id}`);\n}\n",
+  "snippet_proposal": "export function fetchUser(id: number) {\n  return api.get(`/users/${id}`);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "// TODO: remove once the API is stable\n"
+      },
+      "notch_proposal": {
+        "kind": 1,
+        "point": 0
+      }
+    }
+  ],
+  "note$": []
+}
