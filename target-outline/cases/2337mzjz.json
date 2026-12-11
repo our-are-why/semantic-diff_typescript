@@ -1,0 +1,21 @@
+{
+  "title": "An import moved to the top",
+  "description": "The local import moves above the two from node.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "import { readFile } from \"node:fs/promises\";\nimport { join } from \"node:path\";\nimport { parse } from \"./parse.ts\";\n\nexport const config = parse(await readFile(join(\"config\", \"app.json\"), \"utf8\"));\n",
+  "snippet_proposal": "import { parse } from \"./parse.ts\";\nimport { readFile } from \"node:fs/promises\";\nimport { join } from \"node:path\";\n\nexport const config = parse(await readFile(join(\"config\", \"app.json\"), \"utf8\"));\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 79,
+        "expectedText": "import { parse } from \"./parse.ts\";"
+      },
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "import { parse } from \"./parse.ts\";"
+      }
+    }
+  ],
+  "note$": []
+}

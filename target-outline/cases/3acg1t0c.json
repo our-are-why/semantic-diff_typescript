@@ -1,0 +1,35 @@
+{
+  "title": "Two calls trading places",
+  "description": "app.use now comes before app.listen.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function setup(app) {\n  app.listen(port);\n  app.use(router);\n}\n",
+  "snippet_proposal": "function setup(app) {\n  app.use(router);\n  app.listen(port);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 24,
+            "expectedText": "app.listen(port);"
+          },
+          "overlay_proposal": {
+            "pointStart": 43,
+            "expectedText": "app.listen(port);"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 44,
+            "expectedText": "app.use(router);"
+          },
+          "overlay_proposal": {
+            "pointStart": 24,
+            "expectedText": "app.use(router);"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

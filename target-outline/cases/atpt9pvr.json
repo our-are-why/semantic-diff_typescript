@@ -1,0 +1,25 @@
+{
+  "title": "A Promise.resolve taken off",
+  "description": "The cache lookup is awaited directly.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "async function load(id) {\n  const user = await Promise.resolve(cache.get(id));\n  return user;\n}\n",
+  "snippet_proposal": "async function load(id) {\n  const user = await cache.get(id);\n  return user;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 2,
+      "overlay_original": {
+        "pointStart": 47,
+        "expectedText": "Promise.resolve(cache.get(id))"
+      },
+      "overlay_proposal": {
+        "pointStart": 47,
+        "expectedText": "cache.get(id)"
+      },
+      "overlay_core__original": {
+        "pointStart": 63,
+        "expectedText": "cache.get(id)"
+      }
+    }
+  ],
+  "note$": []
+}

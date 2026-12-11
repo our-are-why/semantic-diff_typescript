@@ -1,0 +1,25 @@
+{
+  "title": "A return wrapped in Number",
+  "description": "The returned value is wrapped in a call to Number.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function parse(input) {\n  const value = input.trim();\n  return value;\n}\n",
+  "snippet_proposal": "function parse(input) {\n  const value = input.trim();\n  return Number(value);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 63,
+        "expectedText": "value"
+      },
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": "Number(value)"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 70,
+        "expectedText": "value"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "An argument taken out",
+  "description": "The stack is no longer passed to console.error.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function report(error) {\n  console.error(error.message, error.stack);\n}\n",
+  "snippet_proposal": "function report(error) {\n  console.error(error.message);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 54,
+        "expectedText": ", error.stack"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 54
+      }
+    }
+  ],
+  "note$": []
+}

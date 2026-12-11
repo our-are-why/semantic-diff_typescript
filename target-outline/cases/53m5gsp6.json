@@ -1,0 +1,29 @@
+{
+  "title": "Array.from made a spread",
+  "description": "The Set is spread into an array instead of passed to Array.from.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function unique(names: Array<string>): Array<string> {\n  return Array.from(new Set(names));\n}\n",
+  "snippet_proposal": "function unique(names: Array<string>): Array<string> {\n  return [...new Set(names)];\n}\n",
+  "diff$_target": [
+    {
+      "kind": 3,
+      "overlay_original": {
+        "pointStart": 64,
+        "expectedText": "Array.from(new Set(names))"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "[...new Set(names)]"
+      },
+      "overlay_core__original": {
+        "pointStart": 75,
+        "expectedText": "new Set(names)"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 68,
+        "expectedText": "new Set(names)"
+      }
+    }
+  ],
+  "note$": []
+}

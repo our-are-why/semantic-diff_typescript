@@ -1,0 +1,21 @@
+{
+  "title": "A greeting's word changed",
+  "description": "Hello becomes Hi inside the string.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function greet(name) {\n  return \"Hello, \" + name;\n}\n",
+  "snippet_proposal": "function greet(name) {\n  return \"Hi, \" + name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "Hello"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "Hi"
+      }
+    }
+  ],
+  "note$": []
+}

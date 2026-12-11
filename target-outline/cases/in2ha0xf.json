@@ -1,0 +1,21 @@
+{
+  "title": "A comment's word changed",
+  "description": "total becomes sum in the comment above the function.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// the total of every price, before tax\nfunction total(prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
+  "snippet_proposal": "// the sum of every price, before tax\nfunction total(prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 7,
+        "expectedText": "total"
+      },
+      "overlay_proposal": {
+        "pointStart": 7,
+        "expectedText": "sum"
+      }
+    }
+  ],
+  "note$": []
+}

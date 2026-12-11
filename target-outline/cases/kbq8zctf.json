@@ -1,0 +1,21 @@
+{
+  "title": "A property put in",
+  "description": "The options get a timeout.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function client(url: string) {\n  const options = { retries: 3 };\n  return connect(url, options);\n}\n",
+  "snippet_proposal": "export function client(url: string) {\n  const options = { retries: 3, timeout: 5000 };\n  return connect(url, options);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 68,
+        "expectedText": ", timeout: 5000"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 68
+      }
+    }
+  ],
+  "note$": []
+}

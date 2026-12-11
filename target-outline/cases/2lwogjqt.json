@@ -1,0 +1,21 @@
+{
+  "title": "A logging line put in",
+  "description": "A log.info call is put in between the validation and the write.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function save(record: Entry): void {\n  validate(record);\n  store.write(record);\n}\n",
+  "snippet_proposal": "function save(record: Entry): void {\n  validate(record);\n  log.info(\"saving\");\n  store.write(record);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 57,
+        "expectedText": "  log.info(\"saving\");\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 57
+      }
+    }
+  ],
+  "note$": []
+}

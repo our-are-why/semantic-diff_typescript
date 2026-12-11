@@ -1,0 +1,21 @@
+{
+  "title": "A filter's predicate replaced",
+  "description": "isActive becomes isVisible.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function visible(items: Array<Item>): Array<Item> {\n  const sorted = [...items].sort(byName);\n  return sorted.filter(isActive);\n}\n",
+  "snippet_proposal": "function visible(items: Array<Item>): Array<Item> {\n  const sorted = [...items].sort(byName);\n  return sorted.filter(isVisible);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 117,
+        "expectedText": "isActive"
+      },
+      "overlay_proposal": {
+        "pointStart": 117,
+        "expectedText": "isVisible"
+      }
+    }
+  ],
+  "note$": []
+}
