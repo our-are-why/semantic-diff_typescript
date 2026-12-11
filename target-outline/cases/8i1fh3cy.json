@@ -1,0 +1,21 @@
+{
+  "title": "A statement moved into a block",
+  "description": "The log only happens when the item is valid.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function save(item) {\n  log(item);\n  if (item.valid) {\n    store(item);\n  }\n}\n",
+  "snippet_proposal": "function save(item) {\n  if (item.valid) {\n    log(item);\n    store(item);\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 24,
+        "expectedText": "log(item);"
+      },
+      "overlay_proposal": {
+        "pointStart": 46,
+        "expectedText": "log(item);"
+      }
+    }
+  ],
+  "note$": []
+}

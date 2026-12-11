@@ -1,0 +1,25 @@
+{
+  "title": "Parentheses put in",
+  "description": "a + b is added first, then multiplied.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function total(a, b, c) {\n  return a + b * c;\n}\n",
+  "snippet_proposal": "function total(a, b, c) {\n  return (a + b) * c;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "a + b"
+      },
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": "(a + b)"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 36,
+        "expectedText": "a + b"
+      }
+    }
+  ],
+  "note$": []
+}

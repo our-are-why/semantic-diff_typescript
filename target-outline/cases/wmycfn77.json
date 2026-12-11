@@ -1,0 +1,21 @@
+{
+  "title": "A method made private",
+  "description": "refresh is private now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "class Session {\n  token = \"\";\n\n  refresh(): void {\n    this.token = issue();\n  }\n}\n",
+  "snippet_proposal": "class Session {\n  token = \"\";\n\n  private refresh(): void {\n    this.token = issue();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "private "
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 33
+      }
+    }
+  ],
+  "note$": []
+}

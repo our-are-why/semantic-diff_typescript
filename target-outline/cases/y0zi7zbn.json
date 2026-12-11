@@ -1,0 +1,21 @@
+{
+  "title": "A comparison made inclusive",
+  "description": "The limit itself counts as over now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function over(count: number, limit: number): boolean {\n  return count > limit;\n}\n",
+  "snippet_proposal": "function over(count: number, limit: number): boolean {\n  return count >= limit;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 70,
+        "expectedText": ">"
+      },
+      "overlay_proposal": {
+        "pointStart": 70,
+        "expectedText": ">="
+      }
+    }
+  ],
+  "note$": []
+}

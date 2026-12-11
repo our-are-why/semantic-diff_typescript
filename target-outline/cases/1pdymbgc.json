@@ -1,0 +1,25 @@
+{
+  "title": "Two statements wrapped in a try",
+  "description": "Reading and parsing are tried; a failure returns null.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "async function load(path) {\n  const text = await readFile(path, \"utf8\");\n  return JSON.parse(text);\n}\n",
+  "snippet_proposal": "async function load(path) {\n  try {\n    const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);\n  } catch {\n    return null;\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 30,
+        "expectedText": "const text = await readFile(path, \"utf8\");\n  return JSON.parse(text);"
+      },
+      "overlay_proposal": {
+        "pointStart": 30,
+        "expectedText": "try {\n    const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);\n  } catch {\n    return null;\n  }"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 40,
+        "expectedText": "const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);"
+      }
+    }
+  ],
+  "note$": []
+}

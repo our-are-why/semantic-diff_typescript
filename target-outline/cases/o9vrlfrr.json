@@ -1,0 +1,21 @@
+{
+  "title": "A word put in a message",
+  "description": "The toast says Saved draft.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function confirm() {\n  toast(\"Saved\");\n}\n",
+  "snippet_proposal": "function confirm() {\n  toast(\"Saved draft\");\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": " draft"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 35
+      }
+    }
+  ],
+  "note$": []
+}

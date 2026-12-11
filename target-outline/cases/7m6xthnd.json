@@ -1,0 +1,21 @@
+{
+  "title": "An element taken out",
+  "description": "24 is no longer one of the sizes.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const sizes = [8, 16, 24, 32];\nexport default sizes;\n",
+  "snippet_proposal": "const sizes = [8, 16, 32];\nexport default sizes;\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 20,
+        "expectedText": ", 24"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 20
+      }
+    }
+  ],
+  "note$": []
+}

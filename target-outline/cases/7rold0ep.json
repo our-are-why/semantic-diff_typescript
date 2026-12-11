@@ -1,0 +1,21 @@
+{
+  "title": "A label's word changed",
+  "description": "Saved becomes Stored, below the icon.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const icon = \"📦\";\nconst label = \"Saved\";\nexport { icon, label };\n",
+  "snippet_proposal": "const icon = \"📦\";\nconst label = \"Stored\";\nexport { icon, label };\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "Saved"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "Stored"
+      }
+    }
+  ],
+  "note$": []
+}

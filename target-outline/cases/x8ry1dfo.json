@@ -1,0 +1,21 @@
+{
+  "title": "A field put in",
+  "description": "The timer gets a stopped field.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "class Timer {\n  started = 0;\n\n  start(): void {\n    this.started = Date.now();\n  }\n}\n",
+  "snippet_proposal": "class Timer {\n  started = 0;\n  stopped = 0;\n\n  start(): void {\n    this.started = Date.now();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 29,
+        "expectedText": "  stopped = 0;\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 29
+      }
+    }
+  ],
+  "note$": []
+}

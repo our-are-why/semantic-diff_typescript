@@ -1,0 +1,32 @@
+{
+  "title": "A class renamed",
+  "description": "Store becomes Cache.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "class Store {\n  items = new Map();\n}\n\nexport const shared = new Store();\n",
+  "snippet_proposal": "class Cache {\n  items = new Map();\n}\n\nexport const shared = new Cache();\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 6,
+        "expectedText": "Store"
+      },
+      "overlay_proposal": {
+        "pointStart": 6,
+        "expectedText": "Cache"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 64,
+        "expectedText": "Store"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "Cache"
+      }
+    }
+  ],
+  "note$": []
+}

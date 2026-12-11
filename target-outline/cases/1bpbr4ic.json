@@ -1,0 +1,32 @@
+{
+  "title": "Made async",
+  "description": "load is async and awaits the fetch.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function load(url) {\n  return fetch(url);\n}\n",
+  "snippet_proposal": "async function load(url) {\n  return await fetch(url);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "async "
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 0
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 36,
+        "expectedText": "await "
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 30
+      }
+    }
+  ],
+  "note$": []
+}
