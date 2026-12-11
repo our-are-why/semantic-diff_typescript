@@ -144,7 +144,7 @@ function matches({
     case_SemanticDiff.description,
     case_SemanticDiff.language,
     case_SemanticDiff.snippet_original,
-    case_SemanticDiff.snippet_proposed,
+    case_SemanticDiff.snippet_proposal,
     ...case_SemanticDiff.note$,
     ...kind$.map(nameOf__Kind)
   ].join("\n").toLowerCase()

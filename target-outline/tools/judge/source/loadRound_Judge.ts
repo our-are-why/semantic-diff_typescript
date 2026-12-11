@@ -91,7 +91,7 @@ function loadRound_Judge(file: _File_Round_): _Loaded_Round_ {
 function caseOf__Sketch(frame: _Frame_Round_, sketch: _Sketch_Frame_): _Drawn_Snippet_ {
   return {
     snippet_original: frame.snippet_original,
-    snippet_proposed: frame.snippet_proposed,
+    snippet_proposal: frame.snippet_proposal,
     diff$_target: sketch.diff$_target
   }
 }
@@ -134,7 +134,7 @@ function frameOf(value: unknown, where: string, problem$: Array<string>, placeme
     description: stringOf(record["description"], `${where}.description`, problem$),
     language: record["language"] as _Frame_Round_["language"],
     snippet_original: stringOf(record["snippet_original"], `${where}.snippet_original`, problem$),
-    snippet_proposed: stringOf(record["snippet_proposed"], `${where}.snippet_proposed`, problem$),
+    snippet_proposal: stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$),
     sketch$: [{ label: "", diff$_target: [] }],
     rule: stringOf(record["rule"], `${where}.rule`, problem$),
     prediction: stringOf(record["prediction"], `${where}.prediction`, problem$),
@@ -157,7 +157,7 @@ function frameOf(value: unknown, where: string, problem$: Array<string>, placeme
         description: frame.description,
         language: record["language"],
         snippet_original: frame.snippet_original,
-        snippet_proposed: frame.snippet_proposed,
+        snippet_proposal: frame.snippet_proposal,
         diff$_target: recordSketch["diff$_target"],
         note$: []
       })

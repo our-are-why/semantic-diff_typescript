@@ -59,6 +59,16 @@
   color: #fff;
 }
 
+/* a core: the content a wrapper's round, kept, so plain inside the
+   wrapper's box, dashed; plain still when its diff is pointed at, so the
+   wrapper round it is what lights up */
+.isCore-box,
+.isCore-box.isHovered-box {
+  border-style: dashed;
+  background-color: #fff;
+  color: #111;
+}
+
 .lineEnd-snippet {
   opacity: 0.55;
   user-select: none;

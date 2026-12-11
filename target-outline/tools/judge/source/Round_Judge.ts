@@ -41,7 +41,7 @@ interface _Frame_Round_ extends
     | "description"
     | "language"
     | "snippet_original"
-    | "snippet_proposed"
+    | "snippet_proposal"
   > {
   id: string
   origin: _Origin_Frame_

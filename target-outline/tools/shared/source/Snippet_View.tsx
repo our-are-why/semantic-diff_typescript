@@ -4,6 +4,7 @@ import {
   overlay$Of__Diff,
   type _Drawn_Snippet_,
   type _Kind_Diff_,
+  type _Role_Overlay_,
   type _Side_Overlay_
 } from "./loadCase_SemanticDiff.ts"
 import { nameOf__Kind, type _Hover_View_ } from "./kinds.ts"
@@ -20,6 +21,7 @@ interface _Placed_Snippet_ {
   index: number
   part: number
   kind: _Kind_Diff_
+  role: _Role_Overlay_
   overlay: _Overlay_Diff_
 }
 
@@ -30,7 +32,7 @@ interface _Box_Snippet_ {
   child$: Array<_Box_Snippet_>
 }
 
-// a case's two snippets, the original over the proposed, each with its
+// a case's two snippets, the original over the proposal, each with its
 // overlays drawn; pointing at a box lights its counterpart
 function Pair_Snippet({
   case_SemanticDiff,
@@ -47,9 +49,9 @@ function Pair_Snippet({
         <h2 class="paneTitle-snippet">Original</h2>
         <Snippet_View text={case_SemanticDiff.snippet_original} placed$={placed$Of({ case_SemanticDiff, side: "ORIGINAL" })} hover={hover} setHover={setHover} />
       </section>
-      <section class="pane-snippet" aria-label="Proposed">
-        <h2 class="paneTitle-snippet">Proposed</h2>
-        <Snippet_View text={case_SemanticDiff.snippet_proposed} placed$={placed$Of({ case_SemanticDiff, side: "PROPOSED" })} hover={hover} setHover={setHover} />
+      <section class="pane-snippet" aria-label="Proposal">
+        <h2 class="paneTitle-snippet">Proposal</h2>
+        <Snippet_View text={case_SemanticDiff.snippet_proposal} placed$={placed$Of({ case_SemanticDiff, side: "PROPOSAL" })} hover={hover} setHover={setHover} />
       </section>
     </div>
   )
@@ -66,7 +68,7 @@ function placed$Of({
 }): Array<_Placed_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
     overlay$Of__Diff(diff).flatMap((placed, order) =>
-      placed.side === side ? [{ index, part: diff.kind === 5 ? Math.floor(order / 2) : 0, kind: diff.kind, overlay: placed.overlay }] : []
+      placed.side === side ? [{ index, part: diff.kind === 5 ? Math.floor(order / 2) : 0, kind: diff.kind, role: placed.role, overlay: placed.overlay }] : []
     )
   )
 }
@@ -110,7 +112,7 @@ function Snippet_View({
         || (hover.kind === "PART" && hover.index === box.placed.index && hover.part === box.placed.part)
       part$.push(
         <span
-          class={isHovered ? "box-snippet isHovered-box" : "box-snippet"}
+          class={["box-snippet", box.placed.role === "CORE" ? "isCore-box" : "", isHovered ? "isHovered-box" : ""].filter((name) => name !== "").join(" ")}
           data-kind={nameOf__Kind(box.placed.kind)}
           onMouseEnter={() => setHover({ kind: "PART", index: box.placed.index, part: box.placed.part })}
           onMouseLeave={() => setHover({ kind: "NONE" })}

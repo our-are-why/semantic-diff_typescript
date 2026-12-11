@@ -18,7 +18,7 @@ interface _Case_SemanticDiff_ {
   description: string
   language: _Language_Case_
   snippet_original: string
-  snippet_proposed: string
+  snippet_proposal: string
   diff$_target: Array<_Diff_Case_>
   note$: Array<string>
 }
@@ -45,15 +45,19 @@ interface _REPLACE_Diff_ extends
 
 interface _WRAP_Diff_ extends
   _$_Diff_Case_<1>,
-  _Map_Overlay_ {}
+  _Map_Overlay_,
+  _Overlay_Core__Proposal_ {}
 
 interface _UNWRAP_Diff_ extends
   _$_Diff_Case_<2>,
-  _Map_Overlay_ {}
+  _Map_Overlay_,
+  _Overlay_Core__Original_ {}
 
 interface _REWRAP_Diff_ extends
   _$_Diff_Case_<3>,
-  _Map_Overlay_ {}
+  _Map_Overlay_,
+  _Overlay_Core__Original_,
+  _Overlay_Core__Proposal_ {}
 
 interface _MOVE_Diff_ extends
   _$_Diff_Case_<4>,
@@ -69,11 +73,11 @@ interface _SWAP_Diff_ extends
 
 interface _INSERT_Diff_ extends
   _$_Diff_Case_<6>,
-  _Proposed_Overlay_ {}
+  _Overlay_Proposal_ {}
 
 interface _REMOVE_Diff_ extends
   _$_Diff_Case_<7>,
-  _Original_Overlay_ {}
+  _Overlay_Original_ {}
 
 interface _$_Diff_Case_<__Kind__ extends number> {
   kind: __Kind__
@@ -84,17 +88,25 @@ interface _Overlay_Diff_ {
   expectedText: string
 }
 
-interface _Original_Overlay_ {
+interface _Overlay_Original_ {
   overlay_original: _Overlay_Diff_
 }
 
-interface _Proposed_Overlay_ {
-  overlay_proposed: _Overlay_Diff_
+interface _Overlay_Proposal_ {
+  overlay_proposal: _Overlay_Diff_
 }
 
 interface _Map_Overlay_ extends
-  _Original_Overlay_,
-  _Proposed_Overlay_ {}
+  _Overlay_Original_,
+  _Overlay_Proposal_ {}
+
+interface _Overlay_Core__Original_ {
+  overlay_core__original: _Overlay_Diff_
+}
+
+interface _Overlay_Core__Proposal_ {
+  overlay_core__proposal: _Overlay_Diff_
+}
 
 type _VerifyUniqueKind_<
   __TupleSet__ extends Array<{ kind: number }> & _RejectRepeatedKind_<__TupleSet__>

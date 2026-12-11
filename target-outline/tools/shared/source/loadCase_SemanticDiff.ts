@@ -16,6 +16,7 @@ export {
   type _Kind_Diff_,
   type _Drawn_Snippet_,
   type _Side_Overlay_,
+  type _Role_Overlay_,
   type _Placed_Overlay_
 }
 
@@ -41,14 +42,21 @@ interface _PARSED_Loaded_ extends
 type _Kind_Diff_ = _Diff_Case_["kind"]
 
 // what a pair of snippets is drawn from: a case, or a sketch of one
-type _Drawn_Snippet_ = Pick<_Case_SemanticDiff_, "snippet_original" | "snippet_proposed" | "diff$_target">
+type _Drawn_Snippet_ = Pick<_Case_SemanticDiff_, "snippet_original" | "snippet_proposal" | "diff$_target">
 
 type _Side_Overlay_ =
   | "ORIGINAL"
-  | "PROPOSED"
+  | "PROPOSAL"
+
+// an overlay is a diff's whole on a side, or, in a wrap, an unwrap or a
+// rewrap, its core: the content the wrapper's round, kept, inside the whole
+type _Role_Overlay_ =
+  | "WHOLE"
+  | "CORE"
 
 interface _Placed_Overlay_ {
   side: _Side_Overlay_
+  role: _Role_Overlay_
   overlay: _Overlay_Diff_
 }
 
@@ -65,14 +73,14 @@ const NAME_KIND = {
 
 const SHAPE_KIND = {
   0: "MAP",
-  1: "MAP",
-  2: "MAP",
-  3: "MAP",
+  1: "WRAP",
+  2: "UNWRAP",
+  3: "REWRAP",
   4: "MAP",
   5: "PAIR_SWAP",
-  6: "PROPOSED",
+  6: "PROPOSAL",
   7: "ORIGINAL"
-} satisfies Record<_Kind_Diff_, "MAP" | "PAIR_SWAP" | "PROPOSED" | "ORIGINAL">
+} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "PAIR_SWAP" | "PROPOSAL" | "ORIGINAL">
 
 const LANGUAGE$: Array<_Language_Case_> = [
   "JAVASCRIPT",
@@ -125,7 +133,7 @@ function caseOf(value: unknown, problem$: Array<string>): _Case_SemanticDiff_ {
     description: stringOf(record["description"], "description", problem$),
     language: language as _Language_Case_,
     snippet_original: stringOf(record["snippet_original"], "snippet_original", problem$),
-    snippet_proposed: stringOf(record["snippet_proposed"], "snippet_proposed", problem$),
+    snippet_proposal: stringOf(record["snippet_proposal"], "snippet_proposal", problem$),
     diff$_target: arrayOf(record["diff$_target"], "diff$_target", problem$).map((diff, index) => diffOf(diff, `diff$_target[${index}]`, problem$)),
     note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
   }
@@ -136,34 +144,41 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
   const kind = record["kind"]
   if (typeof kind !== "number" || !(kind in SHAPE_KIND)) {
     problem$.push(`${where}.kind: ${JSON.stringify(kind)} is no kind, 0 to 7`)
-    return { kind: 0, overlay_original: PLACEHOLDER_OVERLAY, overlay_proposed: PLACEHOLDER_OVERLAY }
+    return { kind: 0, overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
   }
   const kind_Diff = kind as _Kind_Diff_
   const shape = SHAPE_KIND[kind_Diff]
+  const overlayAt = (key: string) => overlayOf(record[key], `${where}.${key}`, problem$)
   if (shape === "PAIR_SWAP") {
     const pair = arrayOf(record["pair_swap"], `${where}.pair_swap`, problem$)
     if (pair.length !== 2) problem$.push(`${where}.pair_swap: ${pair.length} maps, not 2`)
     const mapOf = (map: unknown, index: number) => {
-      if (map === undefined) return { overlay_original: PLACEHOLDER_OVERLAY, overlay_proposed: PLACEHOLDER_OVERLAY }
+      if (map === undefined) return { overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
       const recordMap = recordOf(map, `${where}.pair_swap[${index}]`, problem$)
       return {
         overlay_original: overlayOf(recordMap["overlay_original"], `${where}.pair_swap[${index}].overlay_original`, problem$),
-        overlay_proposed: overlayOf(recordMap["overlay_proposed"], `${where}.pair_swap[${index}].overlay_proposed`, problem$)
+        overlay_proposal: overlayOf(recordMap["overlay_proposal"], `${where}.pair_swap[${index}].overlay_proposal`, problem$)
       }
     }
     return { kind: 5, pair_swap: [mapOf(pair[0], 0), mapOf(pair[1], 1)] }
   }
-  if (shape === "PROPOSED") {
-    return { kind: 6, overlay_proposed: overlayOf(record["overlay_proposed"], `${where}.overlay_proposed`, problem$) }
+  if (shape === "PROPOSAL") return { kind: 6, overlay_proposal: overlayAt("overlay_proposal") }
+  if (shape === "ORIGINAL") return { kind: 7, overlay_original: overlayAt("overlay_original") }
+  const map = {
+    overlay_original: overlayAt("overlay_original"),
+    overlay_proposal: overlayAt("overlay_proposal")
   }
-  if (shape === "ORIGINAL") {
-    return { kind: 7, overlay_original: overlayOf(record["overlay_original"], `${where}.overlay_original`, problem$) }
+  if (shape === "WRAP") return { kind: 1, ...map, overlay_core__proposal: overlayAt("overlay_core__proposal") }
+  if (shape === "UNWRAP") return { kind: 2, ...map, overlay_core__original: overlayAt("overlay_core__original") }
+  if (shape === "REWRAP") {
+    return {
+      kind: 3,
+      ...map,
+      overlay_core__original: overlayAt("overlay_core__original"),
+      overlay_core__proposal: overlayAt("overlay_core__proposal")
+    }
   }
-  return {
-    kind: kind_Diff as 0 | 1 | 2 | 3 | 4,
-    overlay_original: overlayOf(record["overlay_original"], `${where}.overlay_original`, problem$),
-    overlay_proposed: overlayOf(record["overlay_proposed"], `${where}.overlay_proposed`, problem$)
-  }
+  return { kind: kind_Diff as 0 | 4, ...map }
 }
 
 const PLACEHOLDER_OVERLAY: _Overlay_Diff_ = {
@@ -206,37 +221,52 @@ function arrayOf(value: unknown, where: string, problem$: Array<string>): Array<
   return []
 }
 
+// a diff's overlays, each on its side, its whole and, for the wraps, its
+// core; a swap's in its maps' order, each map's original then its proposal
 function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   if (diff.kind === 5) {
     return diff.pair_swap.flatMap((map) => [
-      { side: "ORIGINAL" as const, overlay: map.overlay_original },
-      { side: "PROPOSED" as const, overlay: map.overlay_proposed }
+      { side: "ORIGINAL" as const, role: "WHOLE" as const, overlay: map.overlay_original },
+      { side: "PROPOSAL" as const, role: "WHOLE" as const, overlay: map.overlay_proposal }
     ])
   }
-  if (diff.kind === 6) return [{ side: "PROPOSED", overlay: diff.overlay_proposed }]
-  if (diff.kind === 7) return [{ side: "ORIGINAL", overlay: diff.overlay_original }]
-  return [
-    { side: "ORIGINAL", overlay: diff.overlay_original },
-    { side: "PROPOSED", overlay: diff.overlay_proposed }
+  if (diff.kind === 6) return [{ side: "PROPOSAL", role: "WHOLE", overlay: diff.overlay_proposal }]
+  if (diff.kind === 7) return [{ side: "ORIGINAL", role: "WHOLE", overlay: diff.overlay_original }]
+  const whole$: Array<_Placed_Overlay_> = [
+    { side: "ORIGINAL", role: "WHOLE", overlay: diff.overlay_original },
+    { side: "PROPOSAL", role: "WHOLE", overlay: diff.overlay_proposal }
   ]
+  if (diff.kind === 1) return [...whole$, { side: "PROPOSAL", role: "CORE", overlay: diff.overlay_core__proposal }]
+  if (diff.kind === 2) return [...whole$, { side: "ORIGINAL", role: "CORE", overlay: diff.overlay_core__original }]
+  if (diff.kind === 3) {
+    return [
+      ...whole$,
+      { side: "ORIGINAL", role: "CORE", overlay: diff.overlay_core__original },
+      { side: "PROPOSAL", role: "CORE", overlay: diff.overlay_core__proposal }
+    ]
+  }
+  return whole$
 }
 
+// where the overlays don't hold: an overlay whose text isn't at its point,
+// or runs past its snippet; two on a side partly over each other; a core
+// that isn't inside its whole, or is all of it, leaving no wrapper
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
     ORIGINAL: [...case_SemanticDiff.snippet_original],
-    PROPOSED: [...case_SemanticDiff.snippet_proposed]
+    PROPOSAL: [...case_SemanticDiff.snippet_proposal]
   }
   const span$ = {
     ORIGINAL: [] as Array<{ from: number, to: number, where: string }>,
-    PROPOSED: [] as Array<{ from: number, to: number, where: string }>
+    PROPOSAL: [] as Array<{ from: number, to: number, where: string }>
   }
   case_SemanticDiff.diff$_target.forEach((diff, index) => {
-    for (const { side, overlay } of overlay$Of__Diff(diff)) {
-      const where = `diff$_target[${index}] (${NAME_KIND[diff.kind]}), ${side.toLowerCase()}`
-      const length = [...overlay.expectedText].length
+    const placed$: Array<{ side: _Side_Overlay_, role: _Role_Overlay_, from: number, to: number, where: string }> = []
+    for (const { side, role, overlay } of overlay$Of__Diff(diff)) {
+      const where = `diff$_target[${index}] (${NAME_KIND[diff.kind]}), ${side.toLowerCase()}${role === "CORE" ? " core" : ""}`
       const from = overlay.pointStart
-      const to = from + length
+      const to = from + [...overlay.expectedText].length
       if (to > point$[side].length) {
         problem$.push(`${where}: ${JSON.stringify(overlay.expectedText)} at ${from} runs past the snippet's end, ${point$[side].length}`)
         continue
@@ -247,9 +277,16 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
         continue
       }
       span$[side].push({ from, to, where })
+      placed$.push({ side, role, from, to, where })
+    }
+    for (const core of placed$.filter((placed) => placed.role === "CORE")) {
+      const whole = placed$.find((placed) => placed.role === "WHOLE" && placed.side === core.side)
+      if (whole === undefined) continue
+      if (core.from < whole.from || core.to > whole.to) problem$.push(`${core.where}: not inside its whole`)
+      else if (core.from === whole.from && core.to === whole.to) problem$.push(`${core.where}: all of its whole, leaving no wrapper`)
     }
   })
-  for (const side of ["ORIGINAL", "PROPOSED"] as const) {
+  for (const side of ["ORIGINAL", "PROPOSAL"] as const) {
     const spans = span$[side]
     spans.forEach((a, i) => {
       spans.slice(i + 1).forEach((b) => {

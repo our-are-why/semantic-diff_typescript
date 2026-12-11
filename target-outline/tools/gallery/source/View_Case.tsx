@@ -57,8 +57,8 @@ function View_Case({
             >
               <span class="label kind-label" data-kind={nameOf__Kind(diff.kind)}>{nameOf__Kind(diff.kind)}</span>
               <dl class="overlays-diff">
-                {overlay$Of__Diff(diff).map(({ side, overlay }) => [
-                  <dt class="side-diff">{side === "ORIGINAL" ? "original" : "proposed"} at {overlay.pointStart}</dt>,
+                {overlay$Of__Diff(diff).map(({ side, role, overlay }) => [
+                  <dt class="side-diff">{side === "ORIGINAL" ? "original" : "proposal"}{role === "CORE" ? " core" : ""} at {overlay.pointStart}</dt>,
                   <dd class="text-diff">{shownText(overlay.expectedText)}</dd>
                 ])}
               </dl>
