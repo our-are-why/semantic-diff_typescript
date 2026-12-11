@@ -1,0 +1,73 @@
+{
+  "title": "Two parameters swapped",
+  "description": "end now comes before start.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function range(start: number, end: number): Array<number> {\n  return Array.from({ length: end - start }, (_, index) => start + index);\n}\n",
+  "snippet_proposal": "function range(end: number, start: number): Array<number> {\n  return Array.from({ length: end - start }, (_, index) => start + index);\n}\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 5,
+          "pair_swap": [
+            {
+              "overlay_original": {
+                "pointStart": 15,
+                "expectedText": "start"
+              },
+              "overlay_proposal": {
+                "pointStart": 28,
+                "expectedText": "start"
+              }
+            },
+            {
+              "overlay_original": {
+                "pointStart": 30,
+                "expectedText": "end"
+              },
+              "overlay_proposal": {
+                "pointStart": 15,
+                "expectedText": "end"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 5,
+          "pair_swap": [
+            {
+              "overlay_original": {
+                "pointStart": 15,
+                "expectedText": "start: number"
+              },
+              "overlay_proposal": {
+                "pointStart": 28,
+                "expectedText": "start: number"
+              }
+            },
+            {
+              "overlay_original": {
+                "pointStart": 30,
+                "expectedText": "end: number"
+              },
+              "overlay_proposal": {
+                "pointStart": 15,
+                "expectedText": "end: number"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 3 (maybe, on the parameters swapped with their types): \"hmmmm.... this is valid... but the question is should we just switch names in this case and not the argument/parameter declaration... im leaning towards this one as being correct in this case... but i dont know... i think we might run into trouble if we start trying to make this a semantic thing... meaning for algorithmic consistency in might be easier and more deterministic to just do start <-> end and not start: number <-> end: number\"",
+    "The user, judging it in round 4 (idk, on no sketch): \"they are both valid and correct... like i said B is more semantic i think... A is more mechanical... even though B is more semantic, meaning more preferable... being consistent semantically is much more difficult than being consistent mechanically... \""
+  ]
+}

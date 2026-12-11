@@ -1,0 +1,44 @@
+{
+  "title": "A line duplicated",
+  "description": "The push is there twice now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function enqueue(queue: Array<Job>, job: Job): void {\n  queue.push(job);\n}\n",
+  "snippet_proposal": "function enqueue(queue: Array<Job>, job: Job): void {\n  queue.push(job);\n  queue.push(job);\n}\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 73,
+            "expectedText": "  queue.push(job);\n"
+          },
+          "notch_original": {
+            "kind": 1,
+            "point": 73
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 54,
+            "expectedText": "  queue.push(job);\n"
+          },
+          "notch_original": {
+            "kind": 1,
+            "point": 54
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 3 (idk): \"this is real interesting and truly tricky case... for one im thinking we might want to add a copy diff type.... though that wouldnt solve the bigger issue here and that is which thing got created and which thing was there already... the only time this happens is when its a copy/duplicate directly next to it... neither of your sketches is technically wrong... this might literally be the only case where we cant / wont tag bot sides like we do in swap... swap came about to remove the ambiguity... but i dont know how that sort of mechanism / trick would work here... i just dont know\""
+  ]
+}
