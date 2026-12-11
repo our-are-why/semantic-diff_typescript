@@ -1,0 +1,43 @@
+{
+  "title": "A cast made an annotation",
+  "description": "config is declared a Config, not cast to one.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function readConfig(text: string) {\n  const config = JSON.parse(text) as Config;\n  return config;\n}\n",
+  "snippet_proposal": "function readConfig(text: string) {\n  const config: Config = JSON.parse(text);\n  return config;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 73,
+        "expectedText": "Config"
+      },
+      "overlay_proposal": {
+        "pointStart": 52,
+        "expectedText": "Config"
+      }
+    },
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 69,
+        "expectedText": " as "
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 77
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": ": "
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 50
+      }
+    }
+  ],
+  "note$": []
+}

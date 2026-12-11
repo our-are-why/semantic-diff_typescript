@@ -1,0 +1,21 @@
+{
+  "title": "A blank line put in",
+  "description": "The two functions are set apart.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function open() {\n  return connect();\n}\nexport function close() {\n  return disconnect();\n}\n",
+  "snippet_proposal": "export function open() {\n  return connect();\n}\n\nexport function close() {\n  return disconnect();\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 47,
+        "expectedText": "\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 47
+      }
+    }
+  ],
+  "note$": []
+}

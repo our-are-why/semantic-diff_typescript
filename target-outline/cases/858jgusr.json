@@ -1,0 +1,32 @@
+{
+  "title": "A function moved and changed",
+  "description": "trim goes last, and lowercases what it trims.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function parse(text: string): Array<string> {\n  return text.split(\",\").map(trim);\n}\n\nfunction trim(part: string): string {\n  return part.trim();\n}\n\nexport function join(parts: Array<string>): string {\n  return parts.join(\",\");\n}\n",
+  "snippet_proposal": "export function parse(text: string): Array<string> {\n  return text.split(\",\").map(trim);\n}\n\nexport function join(parts: Array<string>): string {\n  return parts.join(\",\");\n}\n\nfunction trim(part: string): string {\n  return part.trim().toLowerCase();\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 92,
+        "expectedText": "function trim(part: string): string {\n  return part.trim();\n}"
+      },
+      "overlay_proposal": {
+        "pointStart": 174,
+        "expectedText": "function trim(part: string): string {\n  return part.trim().toLowerCase();\n}"
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 232,
+        "expectedText": ".toLowerCase()"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 150
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "A loop made a forEach",
+  "description": "Each item is sent from a forEach callback.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function notify(items) {\n  for (const item of items) {\n    send(item);\n  }\n}\n",
+  "snippet_proposal": "function notify(items) {\n  items.forEach((item) => {\n    send(item);\n  });\n}\n",
+  "diff$_target": [
+    {
+      "kind": 3,
+      "overlay_original": {
+        "pointStart": 27,
+        "expectedText": "for (const item of items) {\n    send(item);\n  }"
+      },
+      "overlay_proposal": {
+        "pointStart": 27,
+        "expectedText": "items.forEach((item) => {\n    send(item);\n  });"
+      },
+      "overlay_core__original": {
+        "pointStart": 59,
+        "expectedText": "send(item);"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 57,
+        "expectedText": "send(item);"
+      }
+    }
+  ],
+  "note$": []
+}

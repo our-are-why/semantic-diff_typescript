@@ -1,0 +1,32 @@
+{
+  "title": "A variable renamed",
+  "description": "count becomes total; the logged label stays count.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function report(items: Array<Item>): void {\n  const count = items.length;\n  console.log(\"count:\", count);\n}\n",
+  "snippet_proposal": "function report(items: Array<Item>): void {\n  const total = items.length;\n  console.log(\"count:\", total);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": "count"
+      },
+      "overlay_proposal": {
+        "pointStart": 52,
+        "expectedText": "total"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 98,
+        "expectedText": "count"
+      },
+      "overlay_proposal": {
+        "pointStart": 98,
+        "expectedText": "total"
+      }
+    }
+  ],
+  "note$": []
+}

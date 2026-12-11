@@ -1,0 +1,32 @@
+{
+  "title": "The last item, not the first",
+  "description": "pick returns the last item, and its comment says so.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Returns the first item, or undefined when there are none.\nexport function pick<T>(items: Array<T>): T | undefined {\n  return items[0];\n}\n",
+  "snippet_proposal": "// Returns the last item, or undefined when there are none.\nexport function pick<T>(items: Array<T>): T | undefined {\n  return items.at(-1);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 15,
+        "expectedText": "first"
+      },
+      "overlay_proposal": {
+        "pointStart": 15,
+        "expectedText": "last"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 133,
+        "expectedText": "[0]"
+      },
+      "overlay_proposal": {
+        "pointStart": 132,
+        "expectedText": ".at(-1)"
+      }
+    }
+  ],
+  "note$": []
+}

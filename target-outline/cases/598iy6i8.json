@@ -1,0 +1,21 @@
+{
+  "title": "An else taken out",
+  "description": "No warning when the id isn't found.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function check(list, id) {\n  const found = list.get(id);\n  if (found) {\n    use(found);\n  } else {\n    warn(id);\n  }\n}\n",
+  "snippet_proposal": "function check(list, id) {\n  const found = list.get(id);\n  if (found) {\n    use(found);\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 91,
+        "expectedText": " else {\n    warn(id);\n  }"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 91
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A doc comment put in",
+  "description": "clamp is documented.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function clamp(value: number, low: number, high: number): number {\n  return Math.min(Math.max(value, low), high);\n}\n",
+  "snippet_proposal": "/**\n * Keeps value between low and high.\n */\nexport function clamp(value: number, low: number, high: number): number {\n  return Math.min(Math.max(value, low), high);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "/**\n * Keeps value between low and high.\n */\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 0
+      }
+    }
+  ],
+  "note$": []
+}

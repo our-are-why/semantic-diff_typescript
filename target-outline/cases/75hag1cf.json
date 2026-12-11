@@ -1,0 +1,25 @@
+{
+  "title": "A condition taken away",
+  "description": "The state is logged every time, not only when debugging.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function render(state) {\n  if (debug) {\n    log(state);\n  }\n  draw(state);\n}\n",
+  "snippet_proposal": "function render(state) {\n  log(state);\n  draw(state);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 2,
+      "overlay_original": {
+        "pointStart": 27,
+        "expectedText": "if (debug) {\n    log(state);\n  }"
+      },
+      "overlay_proposal": {
+        "pointStart": 27,
+        "expectedText": "log(state);"
+      },
+      "overlay_core__original": {
+        "pointStart": 44,
+        "expectedText": "log(state);"
+      }
+    }
+  ],
+  "note$": []
+}
