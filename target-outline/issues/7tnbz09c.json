@@ -1,0 +1,52 @@
+{
+  "title": "Concatenation made a template",
+  "description": "The greeting is a template literal now.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function greet(name) {\n  return \"Hello, \" + name + \"!\";\n}\n",
+  "snippet_proposal": "function greet(name) {\n  return `Hello, ${name}!`;\n}\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 0,
+          "overlay_original": {
+            "pointStart": 32,
+            "expectedText": "\"Hello, \" + name + \"!\""
+          },
+          "overlay_proposal": {
+            "pointStart": 32,
+            "expectedText": "`Hello, ${name}!`"
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 3,
+          "overlay_original": {
+            "pointStart": 32,
+            "expectedText": "\"Hello, \" + name + \"!\""
+          },
+          "overlay_proposal": {
+            "pointStart": 32,
+            "expectedText": "`Hello, ${name}!`"
+          },
+          "overlay_core__original": {
+            "pointStart": 44,
+            "expectedText": "name"
+          },
+          "overlay_core__proposal": {
+            "pointStart": 42,
+            "expectedText": "name"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 5 (idk, on no sketch): \"hmmmm... interesting... A here isnt wrong... and is easy on the eyes.. though some semantics are lost... B i think is closer to correct in terms of diff categorization with rewrap... but im unsure if our rewrap diff type is too narrow here... like somehow i think the original core should be `Hello, \" + name + \"!` and the proposal core would then be `Hello, ${name}!` though that isnt great and as some flaws... for one the core undergoes a transformation... to this point cores have been exact 1 to 1 matches... that would change this... maybe cores should be able to have pieces/parts... so `Hello, ` `name` and `!`... that would probably be the most correct... but we dont support that at the moment\""
+  ]
+}

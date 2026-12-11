@@ -1,0 +1,66 @@
+{
+  "title": "A call split over lines",
+  "description": "connect's arguments each go on a line of their own.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function open(url: string, options: Options) {\n  return connect(url, options);\n}\n",
+  "snippet_proposal": "function open(url: string, options: Options) {\n  return connect(\n    url,\n    options\n  );\n}\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 64,
+            "expectedText": "\n    "
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 64
+          }
+        },
+        {
+          "kind": 0,
+          "overlay_original": {
+            "pointStart": 67,
+            "expectedText": ", "
+          },
+          "overlay_proposal": {
+            "pointStart": 72,
+            "expectedText": ",\n    "
+          }
+        },
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 85,
+            "expectedText": "\n  "
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 76
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 0,
+          "overlay_original": {
+            "pointStart": 56,
+            "expectedText": "connect(url, options)"
+          },
+          "overlay_proposal": {
+            "pointStart": 56,
+            "expectedText": "connect(\n    url,\n    options\n  )"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 5 (maybe, on sketch A): \"A is mechanically correct and granular... its just a little difficult on the eyes... meaning its a little noisy... B isnt wrong necessarily and is much easier on the eyes... but it communicates much less and with less precision... it could be interesting to explore a blending of the two somehow... like a new semantic diff type called format or something... similar to wraps with cores with outer context box...\""
+  ]
+}
