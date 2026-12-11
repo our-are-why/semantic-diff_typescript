@@ -1,0 +1,55 @@
+{
+  "title": "Digits grouped",
+  "description": "The limit is written with separators.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const LIMIT = 1000000;\nexport default LIMIT;\n",
+  "snippet_proposal": "const LIMIT = 1_000_000;\nexport default LIMIT;\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 0,
+          "overlay_original": {
+            "pointStart": 14,
+            "expectedText": "1000000"
+          },
+          "overlay_proposal": {
+            "pointStart": 14,
+            "expectedText": "1_000_000"
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 15,
+            "expectedText": "_"
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 15
+          }
+        },
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 19,
+            "expectedText": "_"
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 18
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 8 (idk, on no sketch): \"if we had a format type... this would be perfect for that\""
+  ]
+}

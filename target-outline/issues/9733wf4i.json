@@ -1,0 +1,55 @@
+{
+  "title": "An origin put in last",
+  "description": "c.example is allowed too.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const origins = [\n  \"https://a.example\",\n  \"https://b.example\"\n];\nexport default origins;\n",
+  "snippet_proposal": "const origins = [\n  \"https://a.example\",\n  \"https://b.example\",\n  \"https://c.example\"\n];\nexport default origins;\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 62,
+            "expectedText": ",\n  \"https://c.example\""
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 62
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 62,
+            "expectedText": ","
+          },
+          "notch_original": {
+            "kind": 0,
+            "point": 62
+          }
+        },
+        {
+          "kind": 6,
+          "overlay_proposal": {
+            "pointStart": 64,
+            "expectedText": "  \"https://c.example\"\n"
+          },
+          "notch_original": {
+            "kind": 1,
+            "point": 63
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 8 (idk, on no sketch): \"so A is more valid here i think because the comma is a side-effect of the new entry.... though in the old tmp project there were valid cases where the comma was separate... though i forget the conditions... also im not sure if in the ast if the comma belongs to the item before it or after it\""
+  ]
+}
