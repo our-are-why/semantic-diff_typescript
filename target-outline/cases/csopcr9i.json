@@ -1,0 +1,21 @@
+{
+  "title": "A trailing comment taken out",
+  "description": "The count's comment is gone.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function tick(state) {\n  state.count++; // one more\n  return state;\n}\n",
+  "snippet_proposal": "function tick(state) {\n  state.count++;\n  return state;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 39,
+        "expectedText": " // one more"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 39
+      }
+    }
+  ],
+  "note$": []
+}

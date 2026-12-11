@@ -1,0 +1,21 @@
+{
+  "title": "An interface extended",
+  "description": "An Admin is a User too.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "interface Admin {\n  permissions: Array<string>;\n}\n",
+  "snippet_proposal": "interface Admin extends User {\n  permissions: Array<string>;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 15,
+        "expectedText": " extends User"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 15
+      }
+    }
+  ],
+  "note$": []
+}

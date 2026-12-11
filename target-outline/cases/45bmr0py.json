@@ -1,0 +1,29 @@
+{
+  "title": "A line comment made a block",
+  "description": "The comment is written between /* and */.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Kept for old clients.\nexport function legacyLogin(token: string): Session {\n  return login({ token });\n}\n",
+  "snippet_proposal": "/* Kept for old clients. */\nexport function legacyLogin(token: string): Session {\n  return login({ token });\n}\n",
+  "diff$_target": [
+    {
+      "kind": 3,
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "// Kept for old clients."
+      },
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "/* Kept for old clients. */"
+      },
+      "overlay_core__original": {
+        "pointStart": 3,
+        "expectedText": "Kept for old clients."
+      },
+      "overlay_core__proposal": {
+        "pointStart": 3,
+        "expectedText": "Kept for old clients."
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Two properties trading places",
+  "description": "height comes before width.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const size = { width: 10, height: 20 };\nexport default size;\n",
+  "snippet_proposal": "const size = { height: 20, width: 10 };\nexport default size;\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 15,
+            "expectedText": "width: 10"
+          },
+          "overlay_proposal": {
+            "pointStart": 27,
+            "expectedText": "width: 10"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 26,
+            "expectedText": "height: 20"
+          },
+          "overlay_proposal": {
+            "pointStart": 15,
+            "expectedText": "height: 20"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

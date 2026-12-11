@@ -1,0 +1,47 @@
+{
+  "title": "One made many",
+  "description": "Several ids can be selected now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "let selected: string = \"\";\n\nexport function choose(id: string): void {\n  selected = id;\n}\n",
+  "snippet_proposal": "let selected: Array<string> = [];\n\nexport function choose(id: string): void {\n  selected.push(id);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 14,
+        "expectedText": "string"
+      },
+      "overlay_proposal": {
+        "pointStart": 14,
+        "expectedText": "Array<string>"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 20,
+        "expectedText": "string"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "\"\""
+      },
+      "overlay_proposal": {
+        "pointStart": 30,
+        "expectedText": "[]"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 81,
+        "expectedText": " = id"
+      },
+      "overlay_proposal": {
+        "pointStart": 88,
+        "expectedText": ".push(id)"
+      }
+    }
+  ],
+  "note$": []
+}

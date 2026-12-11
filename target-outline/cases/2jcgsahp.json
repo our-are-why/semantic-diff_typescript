@@ -1,0 +1,21 @@
+{
+  "title": "An or made a nullish fallback",
+  "description": "A port of 0 is kept now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function portOf(options: Options): number {\n  return options.port || 8080;\n}\n",
+  "snippet_proposal": "export function portOf(options: Options): number {\n  return options.port ?? 8080;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 73,
+        "expectedText": "||"
+      },
+      "overlay_proposal": {
+        "pointStart": 73,
+        "expectedText": "??"
+      }
+    }
+  ],
+  "note$": []
+}

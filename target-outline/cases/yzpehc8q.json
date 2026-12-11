@@ -1,0 +1,21 @@
+{
+  "title": "A list made constant",
+  "description": "SIZES is read-only, its strings literal types.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const SIZES = [\"small\", \"medium\", \"large\"];\n",
+  "snippet_proposal": "export const SIZES = [\"small\", \"medium\", \"large\"] as const;\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 49,
+        "expectedText": " as const"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 49
+      }
+    }
+  ],
+  "note$": []
+}

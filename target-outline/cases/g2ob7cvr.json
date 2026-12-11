@@ -1,0 +1,25 @@
+{
+  "title": "Parentheses taken out",
+  "description": "The sum is returned without them.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function sum(a, b) {\n  return (a + b);\n}\n",
+  "snippet_proposal": "function sum(a, b) {\n  return a + b;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 2,
+      "overlay_original": {
+        "pointStart": 30,
+        "expectedText": "(a + b)"
+      },
+      "overlay_proposal": {
+        "pointStart": 30,
+        "expectedText": "a + b"
+      },
+      "overlay_core__original": {
+        "pointStart": 31,
+        "expectedText": "a + b"
+      }
+    }
+  ],
+  "note$": []
+}

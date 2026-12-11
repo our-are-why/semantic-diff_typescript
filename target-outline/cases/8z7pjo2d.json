@@ -1,0 +1,21 @@
+{
+  "title": "An argument put in first",
+  "description": "The log is given its level.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function warn(message) {\n  log(message);\n}\n",
+  "snippet_proposal": "function warn(message) {\n  log(\"warn\", message);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 31,
+        "expectedText": "\"warn\", "
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 31
+      }
+    }
+  ],
+  "note$": []
+}
