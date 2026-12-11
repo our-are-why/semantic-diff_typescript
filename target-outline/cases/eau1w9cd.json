@@ -1,0 +1,21 @@
+{
+  "title": "A number replaced in a return",
+  "description": "One number replaced: 0.9 becomes 0.8.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function applyDiscount(price: number): number {\n  return price * 0.9;\n}\n",
+  "snippet_proposal": "function applyDiscount(price: number): number {\n  return price * 0.8;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 65,
+        "expectedText": "0.9"
+      },
+      "overlay_proposal": {
+        "pointStart": 65,
+        "expectedText": "0.8"
+      }
+    }
+  ],
+  "note$": []
+}

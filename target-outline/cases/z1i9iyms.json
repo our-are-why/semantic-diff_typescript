@@ -1,0 +1,35 @@
+{
+  "title": "Two arguments swapped",
+  "description": "copyFile's arguments trade places: source and target.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function backup(source: string, target: string): void {\n  copyFile(source, target);\n}\n",
+  "snippet_proposal": "function backup(source: string, target: string): void {\n  copyFile(target, source);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 67,
+            "expectedText": "source"
+          },
+          "overlay_proposal": {
+            "pointStart": 75,
+            "expectedText": "source"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 75,
+            "expectedText": "target"
+          },
+          "overlay_proposal": {
+            "pointStart": 67,
+            "expectedText": "target"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

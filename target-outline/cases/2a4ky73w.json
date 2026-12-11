@@ -1,0 +1,25 @@
+{
+  "title": "A sum wrapped in Math.round",
+  "description": "The reduce that sums the prices is wrapped in a call to Math.round.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function total(items) {\n  return items.reduce((sum, item) => sum + item.price, 0);\n}\n",
+  "snippet_proposal": "function total(items) {\n  return Math.round(items.reduce((sum, item) => sum + item.price, 0));\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "items.reduce((sum, item) => sum + item.price, 0)"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "Math.round(items.reduce((sum, item) => sum + item.price, 0))"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 44,
+        "expectedText": "items.reduce((sum, item) => sum + item.price, 0)"
+      }
+    }
+  ],
+  "note$": []
+}

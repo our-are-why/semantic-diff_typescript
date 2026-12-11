@@ -1,0 +1,21 @@
+{
+  "title": "A statement moved down two places",
+  "description": "The logger's app.use moves from first to third; the others keep their order.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function setup(app) {\n  app.use(logger);\n  app.use(auth);\n  app.use(router);\n  app.use(errors);\n}\n",
+  "snippet_proposal": "function setup(app) {\n  app.use(auth);\n  app.use(router);\n  app.use(logger);\n  app.use(errors);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 24,
+        "expectedText": "app.use(logger);"
+      },
+      "overlay_proposal": {
+        "pointStart": 60,
+        "expectedText": "app.use(logger);"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "An options argument put in",
+  "description": "addEventListener gets a third argument, { once: true }.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function listen(signal, onAbort) {\n  signal.addEventListener(\"abort\", onAbort);\n}\n",
+  "snippet_proposal": "function listen(signal, onAbort) {\n  signal.addEventListener(\"abort\", onAbort, { once: true });\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 77,
+        "expectedText": ", { once: true }"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 77
+      }
+    }
+  ],
+  "note$": []
+}

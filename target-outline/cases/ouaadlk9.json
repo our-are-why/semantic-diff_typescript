@@ -1,0 +1,21 @@
+{
+  "title": "A logging line taken out",
+  "description": "The console.log before the write is taken out.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function save(record: Record<string, string>): void {\n  console.log(\"saving\", record);\n  store.write(record);\n}\n",
+  "snippet_proposal": "function save(record: Record<string, string>): void {\n  store.write(record);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 54,
+        "expectedText": "  console.log(\"saving\", record);\n"
+      },
+      "notch_proposal": {
+        "kind": 1,
+        "point": 54
+      }
+    }
+  ],
+  "note$": []
+}

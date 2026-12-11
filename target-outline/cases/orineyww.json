@@ -1,0 +1,25 @@
+{
+  "title": "A String call taken off",
+  "description": "The String call round the trimmed name is taken off; the trim stays.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function label(name: string): string {\n  return String(name.trim());\n}\n",
+  "snippet_proposal": "function label(name: string): string {\n  return name.trim();\n}\n",
+  "diff$_target": [
+    {
+      "kind": 2,
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "String(name.trim())"
+      },
+      "overlay_proposal": {
+        "pointStart": 48,
+        "expectedText": "name.trim()"
+      },
+      "overlay_core__original": {
+        "pointStart": 55,
+        "expectedText": "name.trim()"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "An if made a while",
+  "description": "The if becomes a while; its condition and its body are kept.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function drain(queue: Array<number>): void {\n  if (queue.length > 0) {\n    queue.pop();\n  }\n}\n",
+  "snippet_proposal": "function drain(queue: Array<number>): void {\n  while (queue.length > 0) {\n    queue.pop();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 3,
+      "overlay_original": {
+        "pointStart": 47,
+        "expectedText": "if (queue.length > 0) {\n    queue.pop();\n  }"
+      },
+      "overlay_proposal": {
+        "pointStart": 47,
+        "expectedText": "while (queue.length > 0) {\n    queue.pop();\n  }"
+      },
+      "overlay_core__original": {
+        "pointStart": 50,
+        "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 53,
+        "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+      }
+    }
+  ],
+  "note$": []
+}
