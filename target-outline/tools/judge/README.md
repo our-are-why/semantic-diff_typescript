@@ -46,10 +46,12 @@ cases, each judged by the user, in this tool, before anything's built.
 - **Settling.** Only a yay settles a case: "for a case to exist in cases it
   has to be accepted", "only yay". Each frame judged yay, its sketch the one
   picked, goes into `target-outline/cases/`, once whatever it's part of is
-  reconciled. Where the user's note says what isn't self-evident, a boundary
-  call or an exception, their words go in the case's `note$`; otherwise no
-  note. A frame judged kinda, nay, maybe or idk stays out, reworked for a
-  later round.
+  reconciled, its file named by a random slug, eight lowercase letters and
+  digits, given when the frame's written: "json case file names need to be
+  random slugs". Where the user's note says what isn't self-evident, a
+  boundary call or an exception, their words go in the case's `note$`;
+  otherwise no note. A frame judged kinda, nay, maybe or idk stays out,
+  reworked for a later round.
 - Rounds are working files, in `.gitignore`; what they settle is kept in
   `cases/`, which is the record.
 - Nothing's built mid-round, nor before the round that tests a rule is

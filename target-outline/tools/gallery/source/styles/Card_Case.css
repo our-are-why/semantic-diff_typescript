@@ -49,3 +49,26 @@
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* the case's diffs, folded away till asked for; pointing at one lights its
+   boxes in the snippets above */
+.diffs-card {
+  margin-top: calc(var(--spacer) / 2);
+}
+
+.diffsSummary-card {
+  width: max-content;
+  padding: var(--labelPaddingBlock) var(--labelPaddingInline);
+  border-radius: var(--borderRadius);
+  color: var(--textSoftBlack);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.diffsSummary-card:hover {
+  background-color: var(--textBackgroundGrey);
+}
+
+.diffs-card[open] > .diffsSummary-card {
+  margin-bottom: calc(var(--spacer) / 2);
+}

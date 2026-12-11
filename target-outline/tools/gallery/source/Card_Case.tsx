@@ -2,6 +2,7 @@ import { useState } from "preact/hooks"
 import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
 import { nameOf__Kind, kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import "./styles/Card_Case.css"
 
 export { Card_Case }
@@ -37,6 +38,12 @@ function Card_Case({
       <div class="snippets-card">
         <Pair_Snippet case_SemanticDiff={case_SemanticDiff} hover={hover} setHover={setHover} />
       </div>
+      <details class="diffs-card">
+        <summary class="diffsSummary-card">
+          {case_SemanticDiff.diff$_target.length} {case_SemanticDiff.diff$_target.length === 1 ? "diff" : "diffs"}
+        </summary>
+        <Diffs_View diff$={case_SemanticDiff.diff$_target} hover={hover} setHover={setHover} />
+      </details>
     </article>
   )
 }

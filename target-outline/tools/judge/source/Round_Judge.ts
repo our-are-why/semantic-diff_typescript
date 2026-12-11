@@ -71,7 +71,8 @@ interface _Base_Origin_<__Kind__ extends string> {
   id_case: string
 }
 
-// a new case, settled under id_case if it's judged right
+// a new case, settled under id_case if it's judged right: a random slug,
+// eight lowercase letters and digits, the case file's name
 interface _NEW_Origin_ extends
   _Base_Origin_<"NEW"> {}
 
