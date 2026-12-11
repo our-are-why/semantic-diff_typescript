@@ -168,7 +168,12 @@ function Snippet_View({
         || (hover.kind === "PART" && hover.index === box.placed.index && hover.part === box.placed.part)
       part$.push(
         <span
-          class={["box-snippet", box.placed.role === "CORE" ? "isCore-box" : "", isHovered ? "isHovered-box" : ""].filter((name) => name !== "").join(" ")}
+          class={[
+            "box-snippet",
+            box.placed.role === "CORE" ? "isCore-box" : "",
+            box.child$.some((child) => child.from === box.from && child.to === box.to) ? "holdsSame-box" : "",
+            isHovered ? "isHovered-box" : ""
+          ].filter((name) => name !== "").join(" ")}
           data-kind={nameOf__Kind(box.placed.kind)}
           onMouseEnter={() => setHover({ kind: "PART", index: box.placed.index, part: box.placed.part })}
           onMouseLeave={() => setHover({ kind: "NONE" })}

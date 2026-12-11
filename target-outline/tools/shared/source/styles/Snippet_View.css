@@ -133,3 +133,10 @@
 .isHovered-notch {
   --notchSize: 7px;
 }
+
+/* a box holding another over exactly its text, two diffs on the same text: a
+   second ring round the outer one, in its colour, so both show, the text not
+   moved */
+.holdsSame-box {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--kindInk);
+}
