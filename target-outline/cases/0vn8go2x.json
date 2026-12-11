@@ -1,0 +1,35 @@
+{
+  "title": "Two cases trading places",
+  "description": "The case for b comes before the case for a.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function code(kind) {\n  switch (kind) {\n    case \"a\":\n      return 1;\n    case \"b\":\n      return 2;\n    default:\n      return 0;\n  }\n}\n",
+  "snippet_proposal": "function code(kind) {\n  switch (kind) {\n    case \"b\":\n      return 2;\n    case \"a\":\n      return 1;\n    default:\n      return 0;\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 44,
+            "expectedText": "case \"a\":\n      return 1;"
+          },
+          "overlay_proposal": {
+            "pointStart": 74,
+            "expectedText": "case \"a\":\n      return 1;"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 74,
+            "expectedText": "case \"b\":\n      return 2;"
+          },
+          "overlay_proposal": {
+            "pointStart": 44,
+            "expectedText": "case \"b\":\n      return 2;"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

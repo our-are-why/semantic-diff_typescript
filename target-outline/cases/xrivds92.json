@@ -1,0 +1,32 @@
+{
+  "title": "A destructured name changed",
+  "description": "The user's name is bound as label, and label returned.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function title(user) {\n  const { name } = user;\n  return name;\n}\n",
+  "snippet_proposal": "function title(user) {\n  const { name: label } = user;\n  return label;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 37,
+        "expectedText": ": label"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 37
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 57,
+        "expectedText": "name"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "label"
+      }
+    }
+  ],
+  "note$": []
+}

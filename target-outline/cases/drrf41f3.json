@@ -1,0 +1,21 @@
+{
+  "title": "An enum member put in",
+  "description": "Color gets Blue.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "enum Color {\n  Red,\n  Green,\n}\n",
+  "snippet_proposal": "enum Color {\n  Red,\n  Green,\n  Blue,\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 29,
+        "expectedText": "  Blue,\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 29
+      }
+    }
+  ],
+  "note$": []
+}

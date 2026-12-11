@@ -1,0 +1,43 @@
+{
+  "title": "Made generic",
+  "description": "first takes a type parameter, T, in place of string.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function first(items: Array<string>): string {\n  return items[0];\n}\n",
+  "snippet_proposal": "function first<T>(items: Array<T>): T {\n  return items[0];\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 14,
+        "expectedText": "<T>"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 14
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 28,
+        "expectedText": "string"
+      },
+      "overlay_proposal": {
+        "pointStart": 31,
+        "expectedText": "T"
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 38,
+        "expectedText": "string"
+      },
+      "overlay_proposal": {
+        "pointStart": 36,
+        "expectedText": "T"
+      }
+    }
+  ],
+  "note$": []
+}

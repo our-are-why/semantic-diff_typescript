@@ -1,0 +1,29 @@
+{
+  "title": "Quote marks changed",
+  "description": "The string's single quotes become double quotes.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const label = 'Save';\nexport default label;\n",
+  "snippet_proposal": "const label = \"Save\";\nexport default label;\n",
+  "diff$_target": [
+    {
+      "kind": 3,
+      "overlay_original": {
+        "pointStart": 14,
+        "expectedText": "'Save'"
+      },
+      "overlay_proposal": {
+        "pointStart": 14,
+        "expectedText": "\"Save\""
+      },
+      "overlay_core__original": {
+        "pointStart": 15,
+        "expectedText": "Save"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 15,
+        "expectedText": "Save"
+      }
+    }
+  ],
+  "note$": []
+}

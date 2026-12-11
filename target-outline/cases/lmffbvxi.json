@@ -1,0 +1,25 @@
+{
+  "title": "An arrow's body made a block",
+  "description": "The expression is returned from a block now.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const double = (x) => x * 2;\nexport default double;\n",
+  "snippet_proposal": "const double = (x) => {\n  return x * 2;\n};\nexport default double;\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "x * 2"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "{\n  return x * 2;\n}"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 33,
+        "expectedText": "x * 2"
+      }
+    }
+  ],
+  "note$": []
+}

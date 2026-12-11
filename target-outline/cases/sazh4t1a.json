@@ -1,0 +1,21 @@
+{
+  "title": "A call put in a chain",
+  "description": "The items are sorted between the filter and the map.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function names(items) {\n  return items.filter(isActive).map(toName);\n}\n",
+  "snippet_proposal": "function names(items) {\n  return items.filter(isActive).sort(byDate).map(toName);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 55,
+        "expectedText": ".sort(byDate)"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 55
+      }
+    }
+  ],
+  "note$": []
+}
