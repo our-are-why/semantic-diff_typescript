@@ -1,0 +1,25 @@
+{
+  "title": "Parentheses taken off",
+  "description": "The sum isn't parenthesised any more.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function total(price, tax) {\n  const sum = (price + tax);\n  return sum;\n}\n",
+  "snippet_proposal": "function total(price, tax) {\n  const sum = price + tax;\n  return sum;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 2,
+      "overlay_original": {
+        "pointStart": 43,
+        "expectedText": "(price + tax)"
+      },
+      "overlay_proposal": {
+        "pointStart": 43,
+        "expectedText": "price + tax"
+      },
+      "overlay_core__original": {
+        "pointStart": 44,
+        "expectedText": "price + tax"
+      }
+    }
+  ],
+  "note$": []
+}

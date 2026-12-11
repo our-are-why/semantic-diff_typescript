@@ -1,0 +1,21 @@
+{
+  "title": "An access made optional",
+  "description": "profile may be missing: its name is read with ?.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function displayName(user) {\n  return user.profile.name;\n}\n",
+  "snippet_proposal": "function displayName(user) {\n  return user.profile?.name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": "?"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 50
+      }
+    }
+  ],
+  "note$": []
+}

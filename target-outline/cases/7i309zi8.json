@@ -1,0 +1,43 @@
+{
+  "title": "An expression pulled out",
+  "description": "price * 1.2 is given a name, taxed, and the name is returned.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function withTax(price) {\n  return price * 1.2;\n}\n",
+  "snippet_proposal": "function withTax(price) {\n  const taxed = price * 1.2;\n  return taxed;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 26,
+        "expectedText": "  const taxed = price * 1.2;\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 26
+      }
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "price * 1.2"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "taxed"
+      }
+    },
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "price * 1.2"
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "price * 1.2"
+      }
+    }
+  ],
+  "note$": []
+}

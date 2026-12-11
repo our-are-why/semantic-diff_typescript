@@ -1,0 +1,21 @@
+{
+  "title": "A condition negated",
+  "description": "The check is now that it's not ready.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function maybeStart(ready: boolean): void {\n  if (ready) {\n    start();\n  }\n}\n",
+  "snippet_proposal": "function maybeStart(ready: boolean): void {\n  if (!ready) {\n    start();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": "!"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 50
+      }
+    }
+  ],
+  "note$": []
+}

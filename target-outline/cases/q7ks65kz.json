@@ -1,0 +1,21 @@
+{
+  "title": "A line put in a doc comment",
+  "description": "The comment says what happens when the text isn't a date.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "/**\n * Parses a date.\n */\nexport function parseDate(text: string): Date {\n  return new Date(text);\n}\n",
+  "snippet_proposal": "/**\n * Parses a date.\n * Returns an invalid date when the text isn't one.\n */\nexport function parseDate(text: string): Date {\n  return new Date(text);\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": " * Returns an invalid date when the text isn't one.\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 22
+      }
+    }
+  ],
+  "note$": []
+}

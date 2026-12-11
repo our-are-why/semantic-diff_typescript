@@ -1,0 +1,35 @@
+{
+  "title": "Two functions trading places",
+  "description": "main now comes before helper.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function helper(x) {\n  return x * 2;\n}\n\nfunction main() {\n  return helper(21);\n}\n",
+  "snippet_proposal": "function main() {\n  return helper(21);\n}\n\nfunction helper(x) {\n  return x * 2;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 0,
+            "expectedText": "function helper(x) {\n  return x * 2;\n}"
+          },
+          "overlay_proposal": {
+            "pointStart": 42,
+            "expectedText": "function helper(x) {\n  return x * 2;\n}"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 40,
+            "expectedText": "function main() {\n  return helper(21);\n}"
+          },
+          "overlay_proposal": {
+            "pointStart": 0,
+            "expectedText": "function main() {\n  return helper(21);\n}"
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

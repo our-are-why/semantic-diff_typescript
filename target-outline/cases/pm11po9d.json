@@ -1,0 +1,36 @@
+{
+  "title": "Wrapped, and changed inside",
+  "description": "The trimmed value is lowercased and wrapped in String.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function key(value) {\n  return value.trim();\n}\n",
+  "snippet_proposal": "function key(value) {\n  return String(value.trim().toLowerCase());\n}\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 31,
+        "expectedText": "value.trim()"
+      },
+      "overlay_proposal": {
+        "pointStart": 31,
+        "expectedText": "String(value.trim().toLowerCase())"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 38,
+        "expectedText": "value.trim()"
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": ".toLowerCase()"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 43
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Trailing spaces taken off",
+  "description": "The two spaces at the end of the first line are gone.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function reset(state: State): void {\n  state.count = 0;  \n  state.dirty = false;\n}\n",
+  "snippet_proposal": "function reset(state: State): void {\n  state.count = 0;\n  state.dirty = false;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 55,
+        "expectedText": "  "
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 55
+      }
+    }
+  ],
+  "note$": []
+}
