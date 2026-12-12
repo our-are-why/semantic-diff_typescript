@@ -1,0 +1,21 @@
+{
+  "title": "A space made two in a message",
+  "description": "\"Upload failed\" is written with two spaces between the words.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function fail(reason: string): never {\n  throw new Error(\"Upload failed: \" + reason);\n}\n",
+  "snippet_proposal": "export function fail(reason: string): never {\n  throw new Error(\"Upload  failed: \" + reason);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 71,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 71,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put inside an import's braces",
+  "description": "{readFile, writeFile} is written { readFile, writeFile }.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "import {readFile, writeFile} from \"node:fs/promises\";\n\nexport async function copy(from: string, to: string): Promise<void> {\n  await writeFile(to, await readFile(from));\n}\n",
+  "snippet_proposal": "import { readFile, writeFile } from \"node:fs/promises\";\n\nexport async function copy(from: string, to: string): Promise<void> {\n  await writeFile(to, await readFile(from));\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 7,
+        "expectedText": "{readFile, writeFile}"
+      },
+      "overlay_proposal": {
+        "pointStart": 7,
+        "expectedText": "{ readFile, writeFile }"
+      }
+    }
+  ],
+  "note$": []
+}

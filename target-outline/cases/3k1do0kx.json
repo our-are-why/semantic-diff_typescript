@@ -1,0 +1,21 @@
+{
+  "title": "A blank line taken out",
+  "description": "The two constants are no longer a line apart.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const MIN = 1;\n\nconst MAX = 10;\n\nexport function clamp(n: number): number {\n  return Math.min(MAX, Math.max(MIN, n));\n}\n",
+  "snippet_proposal": "const MIN = 1;\nconst MAX = 10;\n\nexport function clamp(n: number): number {\n  return Math.min(MAX, Math.max(MIN, n));\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 15,
+        "expectedText": "\n"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 15
+      }
+    }
+  ],
+  "note$": []
+}

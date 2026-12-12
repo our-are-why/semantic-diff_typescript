@@ -1,0 +1,32 @@
+{
+  "title": "Declarations aligned",
+  "description": "Spaces are put before the first two = so the three line up.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const host = \"localhost\";\nconst port = 8080;\nconst timeout = 30;\n\nexport const settings = { host, port, timeout };\n",
+  "snippet_proposal": "const host    = \"localhost\";\nconst port    = 8080;\nconst timeout = 30;\n\nexport const settings = { host, port, timeout };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 10,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 10,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 36,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 39,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

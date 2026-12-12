@@ -1,0 +1,21 @@
+{
+  "title": "One line's indent fixed",
+  "description": "A line indented by four spaces is indented by two, as the one above it.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function greet(name: string): string {\n  const greeting = \"Hello, \" + name;\n    return greeting;\n}\n",
+  "snippet_proposal": "export function greet(name: string): string {\n  const greeting = \"Hello, \" + name;\n  return greeting;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 83,
+        "expectedText": "  "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 83
+      }
+    }
+  ],
+  "note$": []
+}

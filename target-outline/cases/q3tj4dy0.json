@@ -1,0 +1,21 @@
+{
+  "title": "Trailing spaces put in",
+  "description": "Three spaces are left at the end of a line.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function stop(job) {\n  job.cancel();\n  return job.id;\n}\n",
+  "snippet_proposal": "export function stop(job) {\n  job.cancel();   \n  return job.id;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 43,
+        "expectedText": "   "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 43
+      }
+    }
+  ],
+  "note$": []
+}

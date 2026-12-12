@@ -1,0 +1,32 @@
+{
+  "title": "A chain's lines indented further",
+  "description": "The .filter and .map lines are indented by four spaces instead of two.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function openRows(items: Array<Item>): Array<Row> {\n  return items\n  .filter(isOpen)\n  .map(toRow);\n}\n",
+  "snippet_proposal": "export function openRows(items: Array<Item>): Array<Row> {\n  return items\n    .filter(isOpen)\n    .map(toRow);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 74,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 74,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 92,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 94,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

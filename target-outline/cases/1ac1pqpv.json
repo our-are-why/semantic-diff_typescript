@@ -1,0 +1,21 @@
+{
+  "title": "A blank line made two",
+  "description": "The constants are two blank lines apart instead of one.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const KB = 1024;\n\nexport const MB = KB * 1024;\n",
+  "snippet_proposal": "export const KB = 1024;\n\n\nexport const MB = KB * 1024;\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 24,
+        "expectedText": "\n"
+      },
+      "notch_original": {
+        "kind": "BOUNDARY",
+        "point": 24
+      }
+    }
+  ],
+  "note$": []
+}

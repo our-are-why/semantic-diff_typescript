@@ -1,0 +1,21 @@
+{
+  "title": "Two spaces after a sentence",
+  "description": "A comment's sentences are two spaces apart instead of one.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "// Saves the draft. Then closes the editor.\nexport function finish(editor) {\n  editor.save();\n  editor.close();\n}\n",
+  "snippet_proposal": "// Saves the draft.  Then closes the editor.\nexport function finish(editor) {\n  editor.save();\n  editor.close();\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 19,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 19,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

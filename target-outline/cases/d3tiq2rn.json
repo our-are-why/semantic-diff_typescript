@@ -1,0 +1,21 @@
+{
+  "title": "A trailing comment moved right",
+  "description": "More spaces are put before a comment at a line's end.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "let calls = 0; // made so far\n\nexport function call() {\n  calls += 1;\n}\n",
+  "snippet_proposal": "let calls = 0;    // made so far\n\nexport function call() {\n  calls += 1;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 14,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 14,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

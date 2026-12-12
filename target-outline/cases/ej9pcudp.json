@@ -1,0 +1,21 @@
+{
+  "title": "A column of numbers aligned",
+  "description": "A space is put before the last 0 so it lines up with the 10 above.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const matrix = [\n  [1, 0, 10],\n  [0, 1, 0],\n];\n\nexport default matrix;\n",
+  "snippet_proposal": "const matrix = [\n  [1, 0, 10],\n  [0, 1,  0],\n];\n\nexport default matrix;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 39,
+        "expectedText": " "
+      },
+      "overlay_proposal": {
+        "pointStart": 39,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

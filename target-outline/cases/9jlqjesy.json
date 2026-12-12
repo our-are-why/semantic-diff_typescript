@@ -1,0 +1,21 @@
+{
+  "title": "Trailing spaces grown",
+  "description": "A line ending in two spaces ends in four.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function clear(cache: Map<string, number>): number {\n  const size = cache.size;  \n  cache.clear();\n  return size;\n}\n",
+  "snippet_proposal": "export function clear(cache: Map<string, number>): number {\n  const size = cache.size;    \n  cache.clear();\n  return size;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 86,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 86,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

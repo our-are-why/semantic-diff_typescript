@@ -1,0 +1,32 @@
+{
+  "title": "A function body re-indented",
+  "description": "The body is indented by two spaces instead of four.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function area(width: number, height: number): number {\n    const size = width * height;\n    return size;\n}\n",
+  "snippet_proposal": "function area(width: number, height: number): number {\n  const size = width * height;\n  return size;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 55,
+        "expectedText": "  "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 55
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 88,
+        "expectedText": "  "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 86
+      }
+    }
+  ],
+  "note$": []
+}
