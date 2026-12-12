@@ -1,0 +1,29 @@
+{
+  "title": "A line duplicated",
+  "description": "The push is there twice now.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function enqueue(queue: Array<Job>, job: Job): void {\n  queue.push(job);\n}\n",
+  "snippet_proposal": "function enqueue(queue: Array<Job>, job: Job): void {\n  queue.push(job);\n  queue.push(job);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "COPY",
+      "overlay_original": {
+        "pointStart": 56,
+        "expectedText": "queue.push(job);"
+      },
+      "overlay$_proposal": [
+        {
+          "pointStart": 56,
+          "expectedText": "queue.push(job);"
+        },
+        {
+          "pointStart": 75,
+          "expectedText": "queue.push(job);"
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "The user, judging it: \"you know C here makes since because the proposed copies are direct neighbors so we cant distinguish which is the new one\""
+  ]
+}

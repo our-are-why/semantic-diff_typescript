@@ -1,0 +1,41 @@
+{
+  "title": "An assertion rewritten",
+  "description": "assert.equal becomes expect and toBe.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "test(\"sums\", () => {\n  const total = sum(1, 2);\n  assert.equal(total, 3);\n});\n",
+  "snippet_proposal": "test(\"sums\", () => {\n  const total = sum(1, 2);\n  expect(total).toBe(3);\n});\n",
+  "diff$_target": [
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 50,
+        "expectedText": "assert.equal(total, 3)"
+      },
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": "expect(total).toBe(3)"
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 63,
+          "expectedText": "total"
+        },
+        {
+          "pointStart": 70,
+          "expectedText": "3"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 57,
+          "expectedText": "total"
+        },
+        {
+          "pointStart": 69,
+          "expectedText": "3"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

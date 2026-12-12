@@ -1,0 +1,102 @@
+{
+  "title": "A format marks what is kept",
+  "description": "Its two properties are indented by four spaces instead of two.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const config = {\n  name: \"app\",\n  port: 8080,\n};\n",
+  "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": "FORMAT",
+          "overlay_original": {
+            "pointStart": 15,
+            "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
+          },
+          "overlay_proposal": {
+            "pointStart": 15,
+            "expectedText": "{\n    name: \"app\",\n    port: 8080,\n}"
+          },
+          "overlay$_core__original": [
+            {
+              "pointStart": 15,
+              "expectedText": "{"
+            },
+            {
+              "pointStart": 19,
+              "expectedText": "name: \"app\","
+            },
+            {
+              "pointStart": 34,
+              "expectedText": "port: 8080,"
+            },
+            {
+              "pointStart": 46,
+              "expectedText": "}"
+            }
+          ],
+          "overlay$_core__proposal": [
+            {
+              "pointStart": 15,
+              "expectedText": "{"
+            },
+            {
+              "pointStart": 21,
+              "expectedText": "name: \"app\","
+            },
+            {
+              "pointStart": 38,
+              "expectedText": "port: 8080,"
+            },
+            {
+              "pointStart": 50,
+              "expectedText": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": "FORMAT",
+          "overlay_original": {
+            "pointStart": 15,
+            "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
+          },
+          "overlay_proposal": {
+            "pointStart": 15,
+            "expectedText": "{\n    name: \"app\",\n    port: 8080,\n}"
+          },
+          "overlay$_core__original": [
+            {
+              "pointStart": 17,
+              "expectedText": "  "
+            },
+            {
+              "pointStart": 32,
+              "expectedText": "  "
+            }
+          ],
+          "overlay$_core__proposal": [
+            {
+              "pointStart": 17,
+              "expectedText": "    "
+            },
+            {
+              "pointStart": 34,
+              "expectedText": "    "
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "Sketch A is the case as settled: a format whose pieces are what is kept, as a wrap's core is. Sketch B is the same box with its pieces the parts that change, the indents, which the format's type doesn't mean by them.",
+    "The user, judging the case again in round 11 (yay, on the format): \"oh interesting... this is a format without a doubt... part of me wonders if the the thing that changed should be underlined in this case... hmmm... this is probably fine as is for now... and we can work that other part later perhaps\"",
+    "The user, after round 11: \"i think we need to revise our format type... i dont think we can use core overlays... its the inverse of wrapp... i think we want to identify the parts that are changing... though you know im not convinced... maybe make an issue about formatting possibly needing some semantic type adjsutments for identifying the parts that are changing rather than the parts that are staying the same... i dont know.. .maybe its fine\""
+  ]
+}

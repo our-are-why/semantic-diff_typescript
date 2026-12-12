@@ -6,29 +6,55 @@
   "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
   "diff$_target": [
     {
-      "kind": "REPLACE",
+      "kind": "FORMAT",
       "overlay_original": {
-        "pointStart": 17,
-        "expectedText": "  "
+        "pointStart": 15,
+        "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
       },
       "overlay_proposal": {
-        "pointStart": 17,
-        "expectedText": "    "
-      }
-    },
-    {
-      "kind": "REPLACE",
-      "overlay_original": {
-        "pointStart": 32,
-        "expectedText": "  "
+        "pointStart": 15,
+        "expectedText": "{\n    name: \"app\",\n    port: 8080,\n}"
       },
-      "overlay_proposal": {
-        "pointStart": 34,
-        "expectedText": "    "
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 15,
+          "expectedText": "{"
+        },
+        {
+          "pointStart": 19,
+          "expectedText": "name: \"app\","
+        },
+        {
+          "pointStart": 34,
+          "expectedText": "port: 8080,"
+        },
+        {
+          "pointStart": 46,
+          "expectedText": "}"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 15,
+          "expectedText": "{"
+        },
+        {
+          "pointStart": 21,
+          "expectedText": "name: \"app\","
+        },
+        {
+          "pointStart": 38,
+          "expectedText": "port: 8080,"
+        },
+        {
+          "pointStart": 50,
+          "expectedText": "}"
+        }
+      ]
     }
   ],
   "note$": [
-    "The user, judging it again in round 10 (yay): \"for now this is a yay... but if we do a format diff kind this would become that\""
+    "The user, judging it again in round 10 (yay): \"for now this is a yay... but if we do a format diff kind this would become that\"",
+    "The user, judging it again in round 11 (yay, on the format): \"oh interesting... this is a format without a doubt... part of me wonders if the the thing that changed should be underlined in this case... hmmm... this is probably fine as is for now... and we can work that other part later perhaps\""
   ]
 }
