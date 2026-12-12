@@ -13,6 +13,7 @@ import {
   type _PARSED_Loaded_
 } from "./loadRound_Judge.ts"
 import type {
+  _Frame_Round_,
   _Item_Reconcile_,
   _Side_Item_,
   _Resolution_Item_,
@@ -120,9 +121,10 @@ function Item_Reconcile({
   )
 }
 
-// one side: a frame, drawn with the sketch its verdict's on, or a settled
-// case, with the verdict that settled it; each with its diffs listed, their
-// kinds named, as a frame's are, so two sides drawn alike are told apart
+// one side: a frame, drawn with the sketch the item names, its verdict saying
+// which sketch it's on, if any; or a settled case, with the verdict that
+// settled it; each with its diffs listed, their kinds named, as a frame's
+// are, so two sides drawn alike are told apart
 function Side_Reconcile({
   side,
   name,
@@ -177,13 +179,14 @@ function foundOf({
     const frame = round.round.frame$.find((each) => each.id === side.frame)
     if (frame === undefined) return { kind: "MISSING", where }
     const verdict = round.verdicts.verdict$[frame.id]
-    const sketch = frame.sketch$.find((each) => verdict !== undefined && "sketch" in verdict && each.label === verdict.sketch) ?? frame.sketch$[0]
+    const sketch = frame.sketch$.find((each) => each.label === side.sketch)
+    if (sketch === undefined) return { kind: "MISSING", where: `${where}, sketch ${side.sketch}` }
     return {
       kind: "FOUND",
       where: frame.sketch$.length > 1 ? `${where}, sketch ${sketch.label}` : where,
       title: frame.title,
       drawn: caseOf__Sketch(frame, sketch),
-      verdict$: verdict === undefined ? [] : [{ where: "verdict", verdict }]
+      verdict$: verdict === undefined ? [] : [{ where: whereOf__Verdict(frame, verdict), verdict }]
     }
   }
   const where = `settled case ${side.id_case}`
@@ -195,4 +198,10 @@ function foundOf({
     return frame.origin.id_case === side.id_case && verdict !== undefined ? [{ where: `round ${round.id}, frame ${frame.id}`, verdict }] : []
   }))
   return { kind: "FOUND", where, title: loaded.case_SemanticDiff.title, drawn: loaded.case_SemanticDiff, verdict$ }
+}
+
+// a verdict, the sketch it's on said where there's more than one to be on
+function whereOf__Verdict(frame: _Frame_Round_, verdict: _Verdict_Frame_): string {
+  if (frame.sketch$.length === 1) return "verdict"
+  return "sketch" in verdict ? `verdict, on sketch ${verdict.sketch}` : "verdict, on no sketch"
 }

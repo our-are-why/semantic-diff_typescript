@@ -141,10 +141,13 @@ type _Side_Item_ =
   | _FRAME_Side_
   | _CASE_Side_
 
+// a frame, drawn with one of its sketches, by its label: the one its verdict's
+// on, or, where it's on none, the one the item asks about
 interface _FRAME_Side_ {
   kind: "FRAME"
   round: string
   frame: string
+  sketch: string
 }
 
 interface _CASE_Side_ {

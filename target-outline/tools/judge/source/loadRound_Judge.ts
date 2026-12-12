@@ -241,7 +241,8 @@ function sideOf(value: unknown, where: string, problem$: Array<string>): _Side_I
   return {
     kind: "FRAME",
     round: stringOf(record["round"], `${where}.round`, problem$),
-    frame: stringOf(record["frame"], `${where}.frame`, problem$)
+    frame: stringOf(record["frame"], `${where}.frame`, problem$),
+    sketch: stringOf(record["sketch"], `${where}.sketch`, problem$)
   }
 }
 
