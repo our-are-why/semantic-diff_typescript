@@ -1,0 +1,21 @@
+{
+  "title": "A double space made single",
+  "description": "The message has one space between its words.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function confirm() {\n  toast(\"Saved  draft\");\n}\n",
+  "snippet_proposal": "function confirm() {\n  toast(\"Saved draft\");\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": " "
+      }
+    }
+  ],
+  "note$": []
+}

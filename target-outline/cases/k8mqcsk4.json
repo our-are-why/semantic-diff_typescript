@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put round an operator",
+  "description": "a+b is written a + b.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function sum(a, b) {\n  return a+b;\n}\n",
+  "snippet_proposal": "function sum(a, b) {\n  return a + b;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 30,
+        "expectedText": "a+b"
+      },
+      "overlay_proposal": {
+        "pointStart": 30,
+        "expectedText": "a + b"
+      }
+    }
+  ],
+  "note$": []
+}

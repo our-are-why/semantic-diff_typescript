@@ -6,7 +6,7 @@
   "snippet_proposal": "function open(url: string, options: Options) {\n  return connect(\n    url,\n    options\n  );\n}\n",
   "diff$_target": [
     {
-      "kind": "REPLACE",
+      "kind": "RESPACE",
       "overlay_original": {
         "pointStart": 56,
         "expectedText": "connect(url, options)"

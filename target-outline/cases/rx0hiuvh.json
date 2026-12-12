@@ -1,0 +1,21 @@
+{
+  "title": "Parameters put over lines",
+  "description": "create's parameters each go on a line of their own.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function create(name: string, size: number): Item {\n  return { name, size };\n}\n",
+  "snippet_proposal": "export function create(\n  name: string,\n  size: number\n): Item {\n  return { name, size };\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "(name: string, size: number)"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "(\n  name: string,\n  size: number\n)"
+      }
+    }
+  ],
+  "note$": []
+}

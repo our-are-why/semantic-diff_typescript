@@ -1,0 +1,21 @@
+{
+  "title": "An object put on one line",
+  "description": "options is written on a single line.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const options = {\n  retries: 3,\n  delay: 100\n};\nexport default options;\n",
+  "snippet_proposal": "const options = { retries: 3, delay: 100 };\nexport default options;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 16,
+        "expectedText": "{\n  retries: 3,\n  delay: 100\n}"
+      },
+      "overlay_proposal": {
+        "pointStart": 16,
+        "expectedText": "{ retries: 3, delay: 100 }"
+      }
+    }
+  ],
+  "note$": []
+}
