@@ -60,12 +60,11 @@
   color: #fff;
 }
 
-/* a core's piece: the content a wrapper's round, or what a format keeps,
-   underlined, dashed, inside its diff's box rather than boxed itself. The
-   underline is drawn under the text, the text not moved, and stops short of
-   the piece's ends, so two pieces that touch show as two; when its diff is
-   pointed at it lights with the box, its underline still showing where it
-   runs */
+/* a core's piece: the content a wrapper's round, kept, underlined, dashed,
+   inside its diff's box rather than boxed itself. The underline is drawn
+   under the text, the text not moved, and stops short of the piece's ends,
+   so two pieces that touch show as two; when its diff is pointed at it
+   lights with the box, its underline still showing where it runs */
 .isCore-box {
   --coreLine: var(--kindInk);
   padding: 0;

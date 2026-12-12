@@ -51,9 +51,9 @@ type _Side_Overlay_ =
   | "ORIGINAL"
   | "PROPOSAL"
 
-// an overlay is a diff's whole on a side, or one piece of its core: in a
-// wrap, an unwrap or a rewrap, the content the wrapper's round, kept, inside
-// the whole; in a format, what's kept, the formatting between the pieces
+// an overlay is a diff's whole on a side, or, in a wrap, an unwrap or a
+// rewrap, one piece of its core: the content the wrapper's round, kept,
+// inside the whole
 type _Role_Overlay_ =
   | "WHOLE"
   | "CORE"
@@ -80,7 +80,6 @@ const SHAPE_KIND = {
   WRAP: "WRAP",
   UNWRAP: "UNWRAP",
   REWRAP: "REWRAP",
-  FORMAT: "REWRAP",
   MOVE: "MAP",
   SWAP: "PAIR_SWAP",
   COPY: "COPY",
@@ -200,7 +199,7 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
   if (shape === "UNWRAP") return { kind: "UNWRAP", ...map, overlay$_core__original: pieceAt("overlay$_core__original") }
   if (shape === "REWRAP") {
     return {
-      kind: kind_Diff as "REWRAP" | "FORMAT",
+      kind: "REWRAP",
       ...map,
       overlay$_core__original: pieceAt("overlay$_core__original"),
       overlay$_core__proposal: pieceAt("overlay$_core__proposal")
@@ -270,9 +269,9 @@ function arrayOf(value: unknown, where: string, problem$: Array<string>): Array<
   return []
 }
 
-// a diff's overlays, each on its side, its whole and, for the wraps and a
-// format, its core's pieces, in order; a swap's in its maps' order, each
-// map's original then its proposal; a copy's original, then each place it
+// a diff's overlays, each on its side, its whole and, for the wraps, its
+// core's pieces, in order; a swap's in its maps' order, each map's
+// original then its proposal; a copy's original, then each place it
 // stands in the proposal
 function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   const placed = (side: _Side_Overlay_, role: _Role_Overlay_, overlay: _Overlay_Diff_, part = 0): _Placed_Overlay_ => ({ side, role, part, overlay })
@@ -297,7 +296,7 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   const core$ = (side: _Side_Overlay_, piece$: Array<_Overlay_Diff_>) => piece$.map((piece) => placed(side, "CORE", piece))
   if (diff.kind === "WRAP") return [...whole$, ...core$("PROPOSAL", diff.overlay$_core__proposal)]
   if (diff.kind === "UNWRAP") return [...whole$, ...core$("ORIGINAL", diff.overlay$_core__original)]
-  if (diff.kind === "REWRAP" || diff.kind === "FORMAT") {
+  if (diff.kind === "REWRAP") {
     return [
       ...whole$,
       ...core$("ORIGINAL", diff.overlay$_core__original),
@@ -317,10 +316,10 @@ function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
 
 // where the overlays don't hold: an overlay whose text isn't at its point,
 // or runs past its snippet; two on a side partly over each other; a core's
-// piece that isn't inside its whole, or, in a wrap, is all of it, leaving no
-// wrapper; pieces out of order or over each other; a rewrap's or a
-// format's sides with different numbers of pieces, which pair in order; a
-// notch past its snippet's end, or a boundary that isn't between lines
+// piece that isn't inside its whole, or is all of it, leaving no wrapper;
+// pieces out of order or over each other; a rewrap's sides with different
+// numbers of pieces, which pair in order; a notch past its snippet's end, or
+// a boundary that isn't between lines
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
@@ -363,10 +362,10 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
         if (before !== undefined && piece.from < before.to) problem$.push(`${piece.where}, piece ${order}: not after the piece before it`)
         if (whole === undefined) return
         if (piece.from < whole.from || piece.to > whole.to) problem$.push(`${piece.where}, piece ${order}: not inside its whole`)
-        else if (diff.kind !== "FORMAT" && piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
+        else if (piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
       })
     }
-    if (diff.kind === "REWRAP" || diff.kind === "FORMAT") {
+    if (diff.kind === "REWRAP") {
       const original = diff.overlay$_core__original.length
       const proposal = diff.overlay$_core__proposal.length
       if (original !== proposal) problem$.push(`diff$_target[${index}] (${diff.kind}): ${original} pieces in the original's core, ${proposal} in the proposal's, which pair in order`)

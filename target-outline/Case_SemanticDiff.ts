@@ -6,7 +6,6 @@ export {
   type _WRAP_Diff_,
   type _UNWRAP_Diff_,
   type _REWRAP_Diff_,
-  type _FORMAT_Diff_,
   type _MOVE_Diff_,
   type _SWAP_Diff_,
   type _COPY_Diff_,
@@ -38,7 +37,6 @@ type _Diff_Case_ =
     _WRAP_Diff_,
     _UNWRAP_Diff_,
     _REWRAP_Diff_,
-    _FORMAT_Diff_,
     _MOVE_Diff_,
     _SWAP_Diff_,
     _COPY_Diff_,
@@ -62,12 +60,6 @@ interface _UNWRAP_Diff_ extends
 
 interface _REWRAP_Diff_ extends
   _$_Diff_Case_<"REWRAP">,
-  _Map_Overlay_,
-  _Overlay_Core__Original_,
-  _Overlay_Core__Proposal_ {}
-
-interface _FORMAT_Diff_ extends
-  _$_Diff_Case_<"FORMAT">,
   _Map_Overlay_,
   _Overlay_Core__Original_,
   _Overlay_Core__Proposal_ {}
