@@ -41,7 +41,8 @@ cases, each judged by the user, in this tool, before anything's built.
   a settled case judged again and not given yay goes in the round's
   `reconcile.json`, and the judge draws both sides of it, each with its
   verdict and the user's words; the user settles it: the first's right, the
-  second's, or both, being different situations. The author never picks
+  second's, both, being different situations, or neither, the case leaving
+  `cases/` to be drawn again in a later round. The author never picks
   silently.
 - **Settling.** Only a yay settles a case: "for a case to exist in cases it
   has to be accepted", "only yay". Each frame judged yay, its sketch the one

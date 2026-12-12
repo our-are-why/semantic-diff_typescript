@@ -42,7 +42,8 @@ const MARK$: Array<_Mark_Verdict_> = [
 const CHOICE$: Array<_Choice_Resolution_> = [
   "FIRST",
   "SECOND",
-  "BOTH"
+  "BOTH",
+  "NEITHER"
 ]
 
 // a round's files as the server reads them, each the text of its file, or,

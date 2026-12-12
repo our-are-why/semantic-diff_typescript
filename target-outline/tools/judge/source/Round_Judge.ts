@@ -163,9 +163,10 @@ interface _Resolution_Item_ {
   note: string
 }
 
-// the first side's right, the second's, or both, the two being different
-// situations
+// the first side's right, the second's, both, the two being different
+// situations, or neither, the case to be drawn again in a later round
 type _Choice_Resolution_ =
   | "FIRST"
   | "SECOND"
   | "BOTH"
+  | "NEITHER"

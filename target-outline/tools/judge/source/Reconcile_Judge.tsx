@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import type { _Hover_View_ } from "../../shared/source/kinds.ts"
 import type {
   _Drawn_Snippet_,
@@ -26,7 +27,8 @@ export { Reconcile_Judge }
 const WORD_CHOICE: Record<_Choice_Resolution_, string> = {
   FIRST: "the first is right",
   SECOND: "the second is right",
-  BOTH: "both: different situations"
+  BOTH: "both: different situations",
+  NEITHER: "neither: back to a round"
 }
 
 // once a round's judged, each place its author found its verdicts disagreeing,
@@ -119,7 +121,8 @@ function Item_Reconcile({
 }
 
 // one side: a frame, drawn with the sketch its verdict's on, or a settled
-// case, with the verdict that settled it
+// case, with the verdict that settled it; each with its diffs listed, their
+// kinds named, as a frame's are, so two sides drawn alike are told apart
 function Side_Reconcile({
   side,
   name,
@@ -142,6 +145,7 @@ function Side_Reconcile({
           <>
             <p class="sideTitle-reconcile">{found.title}</p>
             <Pair_Snippet case_SemanticDiff={found.drawn} hover={hover} setHover={setHover} />
+            <Diffs_View diff$={found.drawn.diff$_target} hover={hover} setHover={setHover} />
             {found.verdict$.map(({ where, verdict }) => (
               <p class="verdict-reconcile" data-mark={verdict.mark}>
                 {where}: <strong>{verdict.mark.toLowerCase()}</strong>{verdict.note !== "" ? `, “${verdict.note}”` : ""}
