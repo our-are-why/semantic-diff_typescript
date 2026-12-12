@@ -9,7 +9,7 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": "FORMAT",
+          "kind": "REWRAP",
           "overlay_original": {
             "pointStart": 15,
             "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
@@ -61,7 +61,7 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": "FORMAT",
+          "kind": "REWRAP",
           "overlay_original": {
             "pointStart": 15,
             "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
