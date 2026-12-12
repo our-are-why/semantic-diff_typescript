@@ -6,7 +6,7 @@
   "snippet_proposal": "// Returns the last item, or undefined when there are none.\nexport function pick<T>(items: Array<T>): T | undefined {\n  return items.at(-1);\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 15,
         "expectedText": "first"
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 133,
         "expectedText": "[0]"

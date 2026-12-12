@@ -6,13 +6,13 @@
   "snippet_proposal": "async function retry(task, times = 3) {\n  for (let attempt = 0; attempt < times; attempt++) {\n    if (await task()) return true;\n  }\n  return false;\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 32,
         "expectedText": " = 3"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 32
       }
     }

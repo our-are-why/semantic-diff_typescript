@@ -6,7 +6,7 @@
   "snippet_proposal": "function sum(a, b) {\n  return a + b;\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 30,
         "expectedText": "(a + b)"
@@ -15,10 +15,12 @@
         "pointStart": 30,
         "expectedText": "a + b"
       },
-      "overlay_core__original": {
-        "pointStart": 31,
-        "expectedText": "a + b"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 31,
+          "expectedText": "a + b"
+        }
+      ]
     }
   ],
   "note$": []

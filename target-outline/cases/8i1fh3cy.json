@@ -6,7 +6,7 @@
   "snippet_proposal": "function save(item) {\n  if (item.valid) {\n    log(item);\n    store(item);\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 24,
         "expectedText": "log(item);"

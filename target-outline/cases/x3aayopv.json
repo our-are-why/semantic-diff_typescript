@@ -6,18 +6,18 @@
   "snippet_proposal": "function withTax(price: number): number {\n  return price * 1.2;\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 42,
         "expectedText": "  const taxed = price * 1.2;\n"
       },
       "notch_proposal": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 42
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 80,
         "expectedText": "taxed"
@@ -28,7 +28,7 @@
       }
     },
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 58,
         "expectedText": "price * 1.2"

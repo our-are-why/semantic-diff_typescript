@@ -6,24 +6,24 @@
   "snippet_proposal": "function setup(app) {\n  app.use(logger);\n  app.use(router);\n  app.use(session);\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 22,
         "expectedText": "  app.use(auth);\n"
       },
       "notch_proposal": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 22
       }
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 60,
         "expectedText": "  app.use(session);\n"
       },
       "notch_original": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 77
       }
     }

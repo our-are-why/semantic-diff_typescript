@@ -6,7 +6,7 @@
   "snippet_proposal": "const limits = {\n  monthly: 2000,\n  daily: 100,\n  weekly: 500,\n};\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 48,
         "expectedText": "monthly: 2000,"

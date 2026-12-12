@@ -6,7 +6,7 @@
   "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 17,
         "expectedText": "  "
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 32,
         "expectedText": "  "

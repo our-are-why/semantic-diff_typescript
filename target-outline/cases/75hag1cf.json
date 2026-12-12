@@ -6,7 +6,7 @@
   "snippet_proposal": "function render(state) {\n  log(state);\n  draw(state);\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 27,
         "expectedText": "if (debug) {\n    log(state);\n  }"
@@ -15,10 +15,12 @@
         "pointStart": 27,
         "expectedText": "log(state);"
       },
-      "overlay_core__original": {
-        "pointStart": 44,
-        "expectedText": "log(state);"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 44,
+          "expectedText": "log(state);"
+        }
+      ]
     }
   ],
   "note$": []

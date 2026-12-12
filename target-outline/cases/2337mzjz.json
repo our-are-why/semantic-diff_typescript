@@ -6,7 +6,7 @@
   "snippet_proposal": "import { parse } from \"./parse.ts\";\nimport { readFile } from \"node:fs/promises\";\nimport { join } from \"node:path\";\n\nexport const config = parse(await readFile(join(\"config\", \"app.json\"), \"utf8\"));\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 79,
         "expectedText": "import { parse } from \"./parse.ts\";"

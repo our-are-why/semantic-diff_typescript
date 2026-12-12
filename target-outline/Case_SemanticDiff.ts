@@ -6,8 +6,10 @@ export {
   type _WRAP_Diff_,
   type _UNWRAP_Diff_,
   type _REWRAP_Diff_,
+  type _FORMAT_Diff_,
   type _MOVE_Diff_,
   type _SWAP_Diff_,
+  type _COPY_Diff_,
   type _INSERT_Diff_,
   type _REMOVE_Diff_,
   type _Overlay_Diff_,
@@ -36,55 +38,73 @@ type _Diff_Case_ =
     _WRAP_Diff_,
     _UNWRAP_Diff_,
     _REWRAP_Diff_,
+    _FORMAT_Diff_,
     _MOVE_Diff_,
     _SWAP_Diff_,
+    _COPY_Diff_,
     _INSERT_Diff_,
     _REMOVE_Diff_
   ]>
 
 interface _REPLACE_Diff_ extends
-  _$_Diff_Case_<0>,
+  _$_Diff_Case_<"REPLACE">,
   _Map_Overlay_ {}
 
 interface _WRAP_Diff_ extends
-  _$_Diff_Case_<1>,
+  _$_Diff_Case_<"WRAP">,
   _Map_Overlay_,
   _Overlay_Core__Proposal_ {}
 
 interface _UNWRAP_Diff_ extends
-  _$_Diff_Case_<2>,
+  _$_Diff_Case_<"UNWRAP">,
   _Map_Overlay_,
   _Overlay_Core__Original_ {}
 
 interface _REWRAP_Diff_ extends
-  _$_Diff_Case_<3>,
+  _$_Diff_Case_<"REWRAP">,
+  _Map_Overlay_,
+  _Overlay_Core__Original_,
+  _Overlay_Core__Proposal_ {}
+
+interface _FORMAT_Diff_ extends
+  _$_Diff_Case_<"FORMAT">,
   _Map_Overlay_,
   _Overlay_Core__Original_,
   _Overlay_Core__Proposal_ {}
 
 interface _MOVE_Diff_ extends
-  _$_Diff_Case_<4>,
+  _$_Diff_Case_<"MOVE">,
   _Map_Overlay_ {}
 
 interface _SWAP_Diff_ extends
-  _$_Diff_Case_<5> {
+  _$_Diff_Case_<"SWAP"> {
   pair_swap: [
     _Map_Overlay_,
     _Map_Overlay_
   ]
 }
 
+interface _COPY_Diff_ extends
+  _$_Diff_Case_<"COPY">,
+  _Overlay_Original_ {
+  overlay$_proposal: [
+    _Overlay_Diff_,
+    _Overlay_Diff_,
+    ...Array<_Overlay_Diff_>
+  ]
+}
+
 interface _INSERT_Diff_ extends
-  _$_Diff_Case_<6>,
+  _$_Diff_Case_<"INSERT">,
   _Notch_Original_,
   _Overlay_Proposal_ {}
 
 interface _REMOVE_Diff_ extends
-  _$_Diff_Case_<7>,
+  _$_Diff_Case_<"REMOVE">,
   _Overlay_Original_,
   _Notch_Proposal_ {}
 
-interface _$_Diff_Case_<__Kind__ extends number> {
+interface _$_Diff_Case_<__Kind__ extends string> {
   kind: __Kind__
 }
 
@@ -106,11 +126,17 @@ interface _Map_Overlay_ extends
   _Overlay_Proposal_ {}
 
 interface _Overlay_Core__Original_ {
-  overlay_core__original: _Overlay_Diff_
+  overlay$_core__original: [
+    _Overlay_Diff_,
+    ...Array<_Overlay_Diff_>
+  ]
 }
 
 interface _Overlay_Core__Proposal_ {
-  overlay_core__proposal: _Overlay_Diff_
+  overlay$_core__proposal: [
+    _Overlay_Diff_,
+    ...Array<_Overlay_Diff_>
+  ]
 }
 
 type _Notch_Diff_ =
@@ -120,12 +146,12 @@ type _Notch_Diff_ =
   ]>
 
 interface _POINT_Notch_ extends
-  _$_Notch_Diff_<0> {}
+  _$_Notch_Diff_<"POINT"> {}
 
 interface _BOUNDARY_Notch_ extends
-  _$_Notch_Diff_<1> {}
+  _$_Notch_Diff_<"BOUNDARY"> {}
 
-interface _$_Notch_Diff_<__Kind__ extends number> {
+interface _$_Notch_Diff_<__Kind__ extends string> {
   kind: __Kind__
   point: number
 }
@@ -139,14 +165,14 @@ interface _Notch_Proposal_ {
 }
 
 type _VerifyUniqueKind_<
-  __TupleSet__ extends Array<{ kind: number }> & _RejectRepeatedKind_<__TupleSet__>
+  __TupleSet__ extends Array<{ kind: string }> & _RejectRepeatedKind_<__TupleSet__>
 > =
   __TupleSet__[number]
 
 type _RejectRepeatedKind_<__TupleSet__> =
   _FindRepeatedKind_<__TupleSet__> extends never
     ? unknown
-    : `kind ${_FindRepeatedKind_<__TupleSet__> & (string | number)} is repeated`
+    : `kind ${_FindRepeatedKind_<__TupleSet__> & string} is repeated`
 
 type _FindRepeatedKind_<
   __TupleSet__,

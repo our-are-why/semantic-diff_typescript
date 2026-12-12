@@ -6,7 +6,7 @@
   "snippet_proposal": "function area(width: number, height: number): number {\n  const result = width * height;\n  console.debug(\"area\", result);\n  return result;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 63,
         "expectedText": "size"
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 110,
         "expectedText": "size"
@@ -28,7 +28,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 126,
         "expectedText": "size"

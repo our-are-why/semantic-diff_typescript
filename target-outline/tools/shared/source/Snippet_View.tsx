@@ -11,7 +11,7 @@ import {
   type _Role_Overlay_,
   type _Side_Overlay_
 } from "./loadCase_SemanticDiff.ts"
-import { nameOf__Kind, type _Hover_View_ } from "./kinds.ts"
+import type { _Hover_View_ } from "./kinds.ts"
 import "./styles/Snippet_View.css"
 
 export {
@@ -19,8 +19,8 @@ export {
 }
 
 // an overlay on this side, with the diff it's from: its index among the
-// case's diffs, which part of the diff it is (a swap's first map or its
-// second; 0 for any other), and its kind
+// case's diffs, which part of the diff it is, as the parser places it, and
+// its kind
 interface _Placed_Snippet_ {
   index: number
   part: number
@@ -69,7 +69,7 @@ function Pair_Snippet({
 }
 
 // the overlays on one side, each with its diff's index and kind, and its
-// part: a swap's first map is part 0 and its second part 1
+// part
 function placed$Of({
   case_SemanticDiff,
   side
@@ -78,8 +78,8 @@ function placed$Of({
   side: _Side_Overlay_
 }): Array<_Placed_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
-    overlay$Of__Diff(diff).flatMap((placed, order) =>
-      placed.side === side ? [{ index, part: diff.kind === 5 ? Math.floor(order / 2) : 0, kind: diff.kind, role: placed.role, overlay: placed.overlay }] : []
+    overlay$Of__Diff(diff).flatMap((placed) =>
+      placed.side === side ? [{ index, part: placed.part, kind: diff.kind, role: placed.role, overlay: placed.overlay }] : []
     )
   )
 }
@@ -127,7 +127,7 @@ function Snippet_View({
     <span
       class={hover.kind !== "NONE" && hover.index === notched.index ? "notch-snippet isHovered-notch" : "notch-snippet"}
       data-at={at}
-      data-kind={nameOf__Kind(notched.kind)}
+      data-kind={notched.kind}
       aria-hidden="true"
       onMouseEnter={() => setHover({ kind: "DIFF", index: notched.index })}
       onMouseLeave={() => setHover({ kind: "NONE" })}
@@ -145,7 +145,7 @@ function Snippet_View({
     const part$: Array<ComponentChildren> = []
     let at = from
     const inside$ = fitting$
-      .filter(({ notch }) => notch.kind === 0 && ((notch.point >= from && notch.point < to) || (notch.point === to && to === point$.length)))
+      .filter(({ notch }) => notch.kind === "POINT" && ((notch.point >= from && notch.point < to) || (notch.point === to && to === point$.length)))
       .sort((a, b) => a.notch.point - b.notch.point)
     for (const notched of inside$) {
       if (notched.notch.point > at) part$.push(...pieceOf(at, notched.notch.point, isInBox))
@@ -174,7 +174,7 @@ function Snippet_View({
             box.child$.some((child) => child.from === box.from && child.to === box.to) ? "holdsSame-box" : "",
             isHovered ? "isHovered-box" : ""
           ].filter((name) => name !== "").join(" ")}
-          data-kind={nameOf__Kind(box.placed.kind)}
+          data-kind={box.placed.kind}
           onMouseEnter={() => setHover({ kind: "PART", index: box.placed.index, part: box.placed.part })}
           onMouseLeave={() => setHover({ kind: "NONE" })}
         >
@@ -192,9 +192,9 @@ function Snippet_View({
         <div class="row-snippet">
           <span class="number-snippet" aria-hidden="true">
             {index + 1}
-            {fitting$.filter(({ notch }) => notch.kind === 1 && notch.point === row.from).map((notched) => notchMark(notched, "BEFORE"))}
+            {fitting$.filter(({ notch }) => notch.kind === "BOUNDARY" && notch.point === row.from).map((notched) => notchMark(notched, "BEFORE"))}
             {index === row$.length - 1 && row.to === point$.length && point$.at(-1) === "\n"
-              ? fitting$.filter(({ notch }) => notch.kind === 1 && notch.point === point$.length).map((notched) => notchMark(notched, "AFTER"))
+              ? fitting$.filter(({ notch }) => notch.kind === "BOUNDARY" && notch.point === point$.length).map((notched) => notchMark(notched, "AFTER"))
               : null}
           </span>
           <span class="text-snippet">{draw(row.from, row.to, box$, false)}</span>

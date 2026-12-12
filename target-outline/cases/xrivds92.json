@@ -6,18 +6,18 @@
   "snippet_proposal": "function title(user) {\n  const { name: label } = user;\n  return label;\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 37,
         "expectedText": ": label"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 37
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 57,
         "expectedText": "name"

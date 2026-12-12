@@ -6,13 +6,13 @@
   "snippet_proposal": "/**\n * Keeps value between low and high.\n */\nexport function clamp(value: number, low: number, high: number): number {\n  return Math.min(Math.max(value, low), high);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 0,
         "expectedText": "/**\n * Keeps value between low and high.\n */\n"
       },
       "notch_original": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 0
       }
     }

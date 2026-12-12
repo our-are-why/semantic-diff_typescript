@@ -6,18 +6,18 @@
   "snippet_proposal": "function first<T>(items: Array<T>): T {\n  return items[0];\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 14,
         "expectedText": "<T>"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 14
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 28,
         "expectedText": "string"
@@ -28,7 +28,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 38,
         "expectedText": "string"

@@ -6,7 +6,7 @@
   "snippet_proposal": "function summary(count) {\n  return `Stored ${count} items`;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 36,
         "expectedText": "Saved"

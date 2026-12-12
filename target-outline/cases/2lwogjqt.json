@@ -6,13 +6,13 @@
   "snippet_proposal": "function save(record: Entry): void {\n  validate(record);\n  log.info(\"saving\");\n  store.write(record);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 57,
         "expectedText": "  log.info(\"saving\");\n"
       },
       "notch_original": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 57
       }
     }

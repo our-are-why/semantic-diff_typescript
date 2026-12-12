@@ -6,13 +6,13 @@
   "snippet_proposal": "const routes = [\n  \"/\",\n  \"/about\",\n  \"/contact\",\n];\nexport default routes;\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 36,
         "expectedText": "  \"/legacy\",\n"
       },
       "notch_proposal": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 36
       }
     }

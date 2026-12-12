@@ -6,13 +6,13 @@
   "snippet_proposal": "export function client(url: string) {\n  const options = { retries: 3, timeout: 5000 };\n  return connect(url, options);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 68,
         "expectedText": ", timeout: 5000"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 68
       }
     }

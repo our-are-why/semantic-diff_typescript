@@ -9,7 +9,7 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": 0,
+          "kind": "REPLACE",
           "overlay_original": {
             "pointStart": 32,
             "expectedText": "\"Hello, \" + name + \"!\""
@@ -25,7 +25,7 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": 3,
+          "kind": "REWRAP",
           "overlay_original": {
             "pointStart": 32,
             "expectedText": "\"Hello, \" + name + \"!\""
@@ -34,14 +34,18 @@
             "pointStart": 32,
             "expectedText": "`Hello, ${name}!`"
           },
-          "overlay_core__original": {
-            "pointStart": 44,
-            "expectedText": "name"
-          },
-          "overlay_core__proposal": {
-            "pointStart": 42,
-            "expectedText": "name"
-          }
+          "overlay$_core__original": [
+            {
+              "pointStart": 44,
+              "expectedText": "name"
+            }
+          ],
+          "overlay$_core__proposal": [
+            {
+              "pointStart": 42,
+              "expectedText": "name"
+            }
+          ]
         }
       ]
     }

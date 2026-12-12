@@ -6,7 +6,7 @@
   "snippet_proposal": "function setup(app) {\n  app.use(auth);\n  app.use(router);\n  app.use(logger);\n  app.use(errors);\n}\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 24,
         "expectedText": "app.use(logger);"

@@ -6,7 +6,7 @@
   "snippet_proposal": "const double = (x) => {\n  return x * 2;\n};\nexport default double;\n",
   "diff$_target": [
     {
-      "kind": 1,
+      "kind": "WRAP",
       "overlay_original": {
         "pointStart": 22,
         "expectedText": "x * 2"
@@ -15,10 +15,12 @@
         "pointStart": 22,
         "expectedText": "{\n  return x * 2;\n}"
       },
-      "overlay_core__proposal": {
-        "pointStart": 33,
-        "expectedText": "x * 2"
-      }
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 33,
+          "expectedText": "x * 2"
+        }
+      ]
     }
   ],
   "note$": []

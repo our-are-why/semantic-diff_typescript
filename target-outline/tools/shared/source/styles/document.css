@@ -1,7 +1,8 @@
 /* The gallery's look, after our.are.why's website: Courier Prime, grey
    labels, purple links. A colour for each family of kinds: what's replaced
-   or wrapped, amber; what's moved or swapped, blue; what's put in, green;
-   what's taken out, red. */
+   or wrapped, amber; what's formatted, its meaning the same, violet;
+   what's moved, swapped or copied, blue; what's put in, green; what's
+   taken out, red. */
 
 @font-face {
   font-family: "Courier Prime";
@@ -49,6 +50,8 @@
 
   --replaceInk: #8a5a00;
   --replaceTint: #fdf0d2;
+  --formatInk: #6b3fa0;
+  --formatTint: #efe6f8;
   --moveInk: #1f5f9e;
   --moveTint: #e1ecf8;
   --insertInk: #2b6e30;
@@ -62,7 +65,12 @@
   --kindTint: var(--replaceTint);
 }
 
-[data-kind="MOVE"], [data-kind="SWAP"] {
+[data-kind="FORMAT"] {
+  --kindInk: var(--formatInk);
+  --kindTint: var(--formatTint);
+}
+
+[data-kind="MOVE"], [data-kind="SWAP"], [data-kind="COPY"] {
   --kindInk: var(--moveInk);
   --kindTint: var(--moveTint);
 }

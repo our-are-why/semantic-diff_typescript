@@ -10,8 +10,7 @@ export {
   loadCase_SemanticDiff,
   overlay$Of__Diff,
   notch$Of__Diff,
-  NAME_NOTCH,
-  NAME_KIND,
+  KIND$,
   LANGUAGE$,
   type _Loaded_Case_,
   type _UNPARSED_Loaded_,
@@ -52,15 +51,19 @@ type _Side_Overlay_ =
   | "ORIGINAL"
   | "PROPOSAL"
 
-// an overlay is a diff's whole on a side, or, in a wrap, an unwrap or a
-// rewrap, its core: the content the wrapper's round, kept, inside the whole
+// an overlay is a diff's whole on a side, or one piece of its core: in a
+// wrap, an unwrap or a rewrap, the content the wrapper's round, kept, inside
+// the whole; in a format, what's kept, the formatting between the pieces
 type _Role_Overlay_ =
   | "WHOLE"
   | "CORE"
 
+// part: which of a diff's parts the overlay is, pointed at together: a
+// swap's first map or its second; 0 for any other diff, all one part
 interface _Placed_Overlay_ {
   side: _Side_Overlay_
   role: _Role_Overlay_
+  part: number
   overlay: _Overlay_Diff_
 }
 
@@ -71,32 +74,26 @@ interface _Placed_Notch_ {
   notch: _Notch_Diff_
 }
 
-const NAME_NOTCH = {
-  0: "POINT",
-  1: "BOUNDARY"
-} satisfies Record<_Notch_Diff_["kind"], string>
-
-const NAME_KIND = {
-  0: "REPLACE",
-  1: "WRAP",
-  2: "UNWRAP",
-  3: "REWRAP",
-  4: "MOVE",
-  5: "SWAP",
-  6: "INSERT",
-  7: "REMOVE"
-} satisfies Record<_Kind_Diff_, string>
-
+// each kind, in the kinds' order, with the shape of what it holds
 const SHAPE_KIND = {
-  0: "MAP",
-  1: "WRAP",
-  2: "UNWRAP",
-  3: "REWRAP",
-  4: "MAP",
-  5: "PAIR_SWAP",
-  6: "PROPOSAL",
-  7: "ORIGINAL"
-} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "PAIR_SWAP" | "PROPOSAL" | "ORIGINAL">
+  REPLACE: "MAP",
+  WRAP: "WRAP",
+  UNWRAP: "UNWRAP",
+  REWRAP: "REWRAP",
+  FORMAT: "REWRAP",
+  MOVE: "MAP",
+  SWAP: "PAIR_SWAP",
+  COPY: "COPY",
+  INSERT: "PROPOSAL",
+  REMOVE: "ORIGINAL"
+} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "PAIR_SWAP" | "COPY" | "PROPOSAL" | "ORIGINAL">
+
+const KIND$ = Object.keys(SHAPE_KIND) as Array<_Kind_Diff_>
+
+const NOTCH$: Array<_Notch_Diff_["kind"]> = [
+  "POINT",
+  "BOUNDARY"
+]
 
 const LANGUAGE$: Array<_Language_Case_> = [
   "JAVASCRIPT",
@@ -158,13 +155,24 @@ function caseOf(value: unknown, problem$: Array<string>): _Case_SemanticDiff_ {
 function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_Case_ {
   const record = recordOf(value, where, problem$)
   const kind = record["kind"]
-  if (typeof kind !== "number" || !(kind in SHAPE_KIND)) {
-    problem$.push(`${where}.kind: ${JSON.stringify(kind)} is no kind, 0 to 7`)
-    return { kind: 0, overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
+  if (typeof kind !== "string" || !KIND$.includes(kind as _Kind_Diff_)) {
+    problem$.push(`${where}.kind: ${JSON.stringify(kind) ?? "missing"} is none of ${KIND$.join(", ")}`)
+    return { kind: "REPLACE", overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
   }
   const kind_Diff = kind as _Kind_Diff_
   const shape = SHAPE_KIND[kind_Diff]
   const overlayAt = (key: string) => overlayOf(record[key], `${where}.${key}`, problem$)
+  // a list of overlays, at least the number given
+  const overlay$At = (key: string, least: number): Array<_Overlay_Diff_> => {
+    const list = arrayOf(record[key], `${where}.${key}`, problem$)
+    if (Array.isArray(record[key]) && list.length < least) problem$.push(`${where}.${key}: ${list.length} overlays, not ${least} or more`)
+    return list.map((overlay, index) => overlayOf(overlay, `${where}.${key}[${index}]`, problem$))
+  }
+  // a core: its pieces, one at least
+  const pieceAt = (key: string): [_Overlay_Diff_, ...Array<_Overlay_Diff_>] => {
+    const [first = PLACEHOLDER_OVERLAY, ...rest] = overlay$At(key, 1)
+    return [first, ...rest]
+  }
   if (shape === "PAIR_SWAP") {
     const pair = arrayOf(record["pair_swap"], `${where}.pair_swap`, problem$)
     if (pair.length !== 2) problem$.push(`${where}.pair_swap: ${pair.length} maps, not 2`)
@@ -176,25 +184,29 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
         overlay_proposal: overlayOf(recordMap["overlay_proposal"], `${where}.pair_swap[${index}].overlay_proposal`, problem$)
       }
     }
-    return { kind: 5, pair_swap: [mapOf(pair[0], 0), mapOf(pair[1], 1)] }
+    return { kind: "SWAP", pair_swap: [mapOf(pair[0], 0), mapOf(pair[1], 1)] }
   }
-  if (shape === "PROPOSAL") return { kind: 6, overlay_proposal: overlayAt("overlay_proposal"), notch_original: notchOf(record["notch_original"], `${where}.notch_original`, problem$) }
-  if (shape === "ORIGINAL") return { kind: 7, overlay_original: overlayAt("overlay_original"), notch_proposal: notchOf(record["notch_proposal"], `${where}.notch_proposal`, problem$) }
+  if (shape === "COPY") {
+    const [first = PLACEHOLDER_OVERLAY, second = PLACEHOLDER_OVERLAY, ...rest] = overlay$At("overlay$_proposal", 2)
+    return { kind: "COPY", overlay_original: overlayAt("overlay_original"), overlay$_proposal: [first, second, ...rest] }
+  }
+  if (shape === "PROPOSAL") return { kind: "INSERT", overlay_proposal: overlayAt("overlay_proposal"), notch_original: notchOf(record["notch_original"], `${where}.notch_original`, problem$) }
+  if (shape === "ORIGINAL") return { kind: "REMOVE", overlay_original: overlayAt("overlay_original"), notch_proposal: notchOf(record["notch_proposal"], `${where}.notch_proposal`, problem$) }
   const map = {
     overlay_original: overlayAt("overlay_original"),
     overlay_proposal: overlayAt("overlay_proposal")
   }
-  if (shape === "WRAP") return { kind: 1, ...map, overlay_core__proposal: overlayAt("overlay_core__proposal") }
-  if (shape === "UNWRAP") return { kind: 2, ...map, overlay_core__original: overlayAt("overlay_core__original") }
+  if (shape === "WRAP") return { kind: "WRAP", ...map, overlay$_core__proposal: pieceAt("overlay$_core__proposal") }
+  if (shape === "UNWRAP") return { kind: "UNWRAP", ...map, overlay$_core__original: pieceAt("overlay$_core__original") }
   if (shape === "REWRAP") {
     return {
-      kind: 3,
+      kind: kind_Diff as "REWRAP" | "FORMAT",
       ...map,
-      overlay_core__original: overlayAt("overlay_core__original"),
-      overlay_core__proposal: overlayAt("overlay_core__proposal")
+      overlay$_core__original: pieceAt("overlay$_core__original"),
+      overlay$_core__proposal: pieceAt("overlay$_core__proposal")
     }
   }
-  return { kind: kind_Diff as 0 | 4, ...map }
+  return { kind: kind_Diff as "REPLACE" | "MOVE", ...map }
 }
 
 const PLACEHOLDER_OVERLAY: _Overlay_Diff_ = {
@@ -220,7 +232,7 @@ function overlayOf(value: unknown, where: string, problem$: Array<string>): _Ove
 }
 
 const PLACEHOLDER_NOTCH: _Notch_Diff_ = {
-  kind: 0,
+  kind: "POINT",
   point: 0
 }
 
@@ -231,11 +243,11 @@ function notchOf(value: unknown, where: string, problem$: Array<string>): _Notch
   }
   const record = value as Record<string, unknown>
   const kind = record["kind"]
-  if (kind !== 0 && kind !== 1) problem$.push(`${where}.kind: ${JSON.stringify(kind) ?? "missing"} is no notch kind, 0 (POINT) or 1 (BOUNDARY)`)
+  if (!NOTCH$.includes(kind as _Notch_Diff_["kind"])) problem$.push(`${where}.kind: ${JSON.stringify(kind) ?? "missing"} is none of ${NOTCH$.join(", ")}`)
   const point = record["point"]
   if (typeof point !== "number" || !Number.isInteger(point) || point < 0) problem$.push(`${where}.point: ${JSON.stringify(point) ?? "missing"} is no whole number from 0`)
   return {
-    kind: kind === 1 ? 1 : 0,
+    kind: kind === "BOUNDARY" ? "BOUNDARY" : "POINT",
     point: typeof point === "number" ? point : 0
   }
 }
@@ -258,28 +270,38 @@ function arrayOf(value: unknown, where: string, problem$: Array<string>): Array<
   return []
 }
 
-// a diff's overlays, each on its side, its whole and, for the wraps, its
-// core; a swap's in its maps' order, each map's original then its proposal
+// a diff's overlays, each on its side, its whole and, for the wraps and a
+// format, its core's pieces, in order; a swap's in its maps' order, each
+// map's original then its proposal; a copy's original, then each place it
+// stands in the proposal
 function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
-  if (diff.kind === 5) {
-    return diff.pair_swap.flatMap((map) => [
-      { side: "ORIGINAL" as const, role: "WHOLE" as const, overlay: map.overlay_original },
-      { side: "PROPOSAL" as const, role: "WHOLE" as const, overlay: map.overlay_proposal }
+  const placed = (side: _Side_Overlay_, role: _Role_Overlay_, overlay: _Overlay_Diff_, part = 0): _Placed_Overlay_ => ({ side, role, part, overlay })
+  if (diff.kind === "SWAP") {
+    return diff.pair_swap.flatMap((map, part) => [
+      placed("ORIGINAL", "WHOLE", map.overlay_original, part),
+      placed("PROPOSAL", "WHOLE", map.overlay_proposal, part)
     ])
   }
-  if (diff.kind === 6) return [{ side: "PROPOSAL", role: "WHOLE", overlay: diff.overlay_proposal }]
-  if (diff.kind === 7) return [{ side: "ORIGINAL", role: "WHOLE", overlay: diff.overlay_original }]
-  const whole$: Array<_Placed_Overlay_> = [
-    { side: "ORIGINAL", role: "WHOLE", overlay: diff.overlay_original },
-    { side: "PROPOSAL", role: "WHOLE", overlay: diff.overlay_proposal }
+  if (diff.kind === "COPY") {
+    return [
+      placed("ORIGINAL", "WHOLE", diff.overlay_original),
+      ...diff.overlay$_proposal.map((overlay) => placed("PROPOSAL", "WHOLE", overlay))
+    ]
+  }
+  if (diff.kind === "INSERT") return [placed("PROPOSAL", "WHOLE", diff.overlay_proposal)]
+  if (diff.kind === "REMOVE") return [placed("ORIGINAL", "WHOLE", diff.overlay_original)]
+  const whole$ = [
+    placed("ORIGINAL", "WHOLE", diff.overlay_original),
+    placed("PROPOSAL", "WHOLE", diff.overlay_proposal)
   ]
-  if (diff.kind === 1) return [...whole$, { side: "PROPOSAL", role: "CORE", overlay: diff.overlay_core__proposal }]
-  if (diff.kind === 2) return [...whole$, { side: "ORIGINAL", role: "CORE", overlay: diff.overlay_core__original }]
-  if (diff.kind === 3) {
+  const core$ = (side: _Side_Overlay_, piece$: Array<_Overlay_Diff_>) => piece$.map((piece) => placed(side, "CORE", piece))
+  if (diff.kind === "WRAP") return [...whole$, ...core$("PROPOSAL", diff.overlay$_core__proposal)]
+  if (diff.kind === "UNWRAP") return [...whole$, ...core$("ORIGINAL", diff.overlay$_core__original)]
+  if (diff.kind === "REWRAP" || diff.kind === "FORMAT") {
     return [
       ...whole$,
-      { side: "ORIGINAL", role: "CORE", overlay: diff.overlay_core__original },
-      { side: "PROPOSAL", role: "CORE", overlay: diff.overlay_core__proposal }
+      ...core$("ORIGINAL", diff.overlay$_core__original),
+      ...core$("PROPOSAL", diff.overlay$_core__proposal)
     ]
   }
   return whole$
@@ -288,15 +310,17 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
 // a diff's notches, each on its side: an insert's on the original, where
 // its text goes in; a removal's on the proposal, where its text went
 function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
-  if (diff.kind === 6) return [{ side: "ORIGINAL", notch: diff.notch_original }]
-  if (diff.kind === 7) return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
+  if (diff.kind === "INSERT") return [{ side: "ORIGINAL", notch: diff.notch_original }]
+  if (diff.kind === "REMOVE") return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
   return []
 }
 
 // where the overlays don't hold: an overlay whose text isn't at its point,
-// or runs past its snippet; two on a side partly over each other; a core
-// that isn't inside its whole, or is all of it, leaving no wrapper; a notch
-// past its snippet's end, or a boundary that isn't between lines
+// or runs past its snippet; two on a side partly over each other; a core's
+// piece that isn't inside its whole, or, in a wrap, is all of it, leaving no
+// wrapper; pieces out of order or over each other; a rewrap's or a
+// format's sides with different numbers of pieces, which pair in order; a
+// notch past its snippet's end, or a boundary that isn't between lines
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
@@ -310,7 +334,7 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
   case_SemanticDiff.diff$_target.forEach((diff, index) => {
     const placed$: Array<{ side: _Side_Overlay_, role: _Role_Overlay_, from: number, to: number, where: string }> = []
     for (const { side, role, overlay } of overlay$Of__Diff(diff)) {
-      const where = `diff$_target[${index}] (${NAME_KIND[diff.kind]}), ${side.toLowerCase()}${role === "CORE" ? " core" : ""}`
+      const where = `diff$_target[${index}] (${diff.kind}), ${side.toLowerCase()}${role === "CORE" ? " core" : ""}`
       const from = overlay.pointStart
       const to = from + [...overlay.expectedText].length
       if (to > point$[side].length) {
@@ -326,16 +350,26 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
       placed$.push({ side, role, from, to, where })
     }
     for (const { side, notch } of notch$Of__Diff(diff)) {
-      const where = `diff$_target[${index}] (${NAME_KIND[diff.kind]}), ${side.toLowerCase()} notch`
+      const where = `diff$_target[${index}] (${diff.kind}), ${side.toLowerCase()} notch`
       const length = point$[side].length
       if (notch.point > length) problem$.push(`${where}: ${notch.point} is past the snippet's end, ${length}`)
-      else if (notch.kind === 1 && notch.point !== 0 && notch.point !== length && point$[side][notch.point - 1] !== "\n") problem$.push(`${where}: a boundary at ${notch.point}, which isn't the start of a line`)
+      else if (notch.kind === "BOUNDARY" && notch.point !== 0 && notch.point !== length && point$[side][notch.point - 1] !== "\n") problem$.push(`${where}: a boundary at ${notch.point}, which isn't the start of a line`)
     }
-    for (const core of placed$.filter((placed) => placed.role === "CORE")) {
-      const whole = placed$.find((placed) => placed.role === "WHOLE" && placed.side === core.side)
-      if (whole === undefined) continue
-      if (core.from < whole.from || core.to > whole.to) problem$.push(`${core.where}: not inside its whole`)
-      else if (core.from === whole.from && core.to === whole.to) problem$.push(`${core.where}: all of its whole, leaving no wrapper`)
+    for (const side of ["ORIGINAL", "PROPOSAL"] as const) {
+      const piece$ = placed$.filter((placed) => placed.role === "CORE" && placed.side === side)
+      const whole = placed$.find((placed) => placed.role === "WHOLE" && placed.side === side)
+      piece$.forEach((piece, order) => {
+        const before = piece$[order - 1]
+        if (before !== undefined && piece.from < before.to) problem$.push(`${piece.where}, piece ${order}: not after the piece before it`)
+        if (whole === undefined) return
+        if (piece.from < whole.from || piece.to > whole.to) problem$.push(`${piece.where}, piece ${order}: not inside its whole`)
+        else if (diff.kind !== "FORMAT" && piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
+      })
+    }
+    if (diff.kind === "REWRAP" || diff.kind === "FORMAT") {
+      const original = diff.overlay$_core__original.length
+      const proposal = diff.overlay$_core__proposal.length
+      if (original !== proposal) problem$.push(`diff$_target[${index}] (${diff.kind}): ${original} pieces in the original's core, ${proposal} in the proposal's, which pair in order`)
     }
   })
   for (const side of ["ORIGINAL", "PROPOSAL"] as const) {

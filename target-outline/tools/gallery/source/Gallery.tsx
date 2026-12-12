@@ -5,7 +5,7 @@ import {
   type _Loaded_Case_
 } from "../../shared/source/loadCase_SemanticDiff.ts"
 import type { _Language_Case_ } from "../../../Case_SemanticDiff.ts"
-import { KIND$, nameOf__Kind, kind$Of__Loaded } from "../../shared/source/kinds.ts"
+import { KIND$, kind$Of__Loaded } from "../../shared/source/kinds.ts"
 import { Card_Case } from "./Card_Case.tsx"
 import { Filters_Gallery } from "./Filters_Gallery.tsx"
 import { View_Case } from "./View_Case.tsx"
@@ -100,11 +100,17 @@ function Gallery() {
   )
 }
 
+// a kind's place in the kinds' order; no kind, a case without diffs, after
+// every kind
+function orderOf__Kind(kind: _Kind_Diff_ | undefined): number {
+  return kind === undefined ? KIND$.length : KIND$.indexOf(kind)
+}
+
 // the cases that don't parse first, then by their first kind, in the kinds'
 // order, then by title
 function ordered(loaded$: Array<_Loaded_Case_>): Array<_Loaded_Case_> {
   const keyOf = (loaded: _Loaded_Case_): [number, string] =>
-    loaded.kind === "UNPARSED" ? [-1, loaded.id] : [kind$Of__Loaded(loaded)[0] ?? KIND$.length, loaded.case_SemanticDiff.title]
+    loaded.kind === "UNPARSED" ? [-1, loaded.id] : [orderOf__Kind(kind$Of__Loaded(loaded)[0]), loaded.case_SemanticDiff.title]
   return [...loaded$].sort((a, b) => {
     const [kindA, titleA] = keyOf(a)
     const [kindB, titleB] = keyOf(b)
@@ -146,7 +152,7 @@ function matches({
     case_SemanticDiff.snippet_original,
     case_SemanticDiff.snippet_proposal,
     ...case_SemanticDiff.note$,
-    ...kind$.map(nameOf__Kind)
+    ...kind$
   ].join("\n").toLowerCase()
   return query.toLowerCase().split(/\s+/).filter((word) => word !== "").every((word) => haystack.includes(word))
 }

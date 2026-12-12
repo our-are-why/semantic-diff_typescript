@@ -6,13 +6,13 @@
   "snippet_proposal": "function save(record: Record<string, string>): void {\n  store.write(record);\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 54,
         "expectedText": "  console.log(\"saving\", record);\n"
       },
       "notch_proposal": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 54
       }
     }

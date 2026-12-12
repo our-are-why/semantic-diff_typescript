@@ -6,7 +6,7 @@
   "snippet_proposal": "function report(items: Array<Item>): void {\n  const total = items.length;\n  console.log(\"count:\", total);\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 52,
         "expectedText": "count"
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 98,
         "expectedText": "count"

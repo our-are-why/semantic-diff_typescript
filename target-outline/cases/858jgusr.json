@@ -6,7 +6,7 @@
   "snippet_proposal": "export function parse(text: string): Array<string> {\n  return text.split(\",\").map(trim);\n}\n\nexport function join(parts: Array<string>): string {\n  return parts.join(\",\");\n}\n\nfunction trim(part: string): string {\n  return part.trim().toLowerCase();\n}\n",
   "diff$_target": [
     {
-      "kind": 5,
+      "kind": "SWAP",
       "pair_swap": [
         {
           "overlay_original": {
@@ -31,13 +31,13 @@
       ]
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 232,
         "expectedText": ".toLowerCase()"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 150
       }
     }

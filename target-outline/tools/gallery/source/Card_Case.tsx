@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks"
 import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
-import { nameOf__Kind, kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
+import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import "./styles/Card_Case.css"
@@ -32,7 +32,7 @@ function Card_Case({
       <p class="description-card">{case_SemanticDiff.description}</p>
       <div class="labels-card">
         <span class="label">{case_SemanticDiff.language}</span>
-        {kind$Of__Loaded(loaded).map((kind) => <span class="label kind-label" data-kind={nameOf__Kind(kind)}>{nameOf__Kind(kind)}</span>)}
+        {kind$Of__Loaded(loaded).map((kind) => <span class="label kind-label" data-kind={kind}>{kind}</span>)}
         {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
       </div>
       <div class="snippets-card">

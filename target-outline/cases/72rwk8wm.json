@@ -6,7 +6,7 @@
   "snippet_proposal": "function readConfig(text: string) {\n  const config: Config = JSON.parse(text);\n  return config;\n}\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 73,
         "expectedText": "Config"
@@ -17,24 +17,24 @@
       }
     },
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 69,
         "expectedText": " as "
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 77
       }
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 50,
         "expectedText": ": "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 50
       }
     }

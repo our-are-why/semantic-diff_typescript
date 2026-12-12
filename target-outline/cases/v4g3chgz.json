@@ -6,7 +6,7 @@
   "snippet_proposal": "const label = \"Save\";\nexport default label;\n",
   "diff$_target": [
     {
-      "kind": 3,
+      "kind": "REWRAP",
       "overlay_original": {
         "pointStart": 14,
         "expectedText": "'Save'"
@@ -15,14 +15,18 @@
         "pointStart": 14,
         "expectedText": "\"Save\""
       },
-      "overlay_core__original": {
-        "pointStart": 15,
-        "expectedText": "Save"
-      },
-      "overlay_core__proposal": {
-        "pointStart": 15,
-        "expectedText": "Save"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 15,
+          "expectedText": "Save"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 15,
+          "expectedText": "Save"
+        }
+      ]
     }
   ],
   "note$": []

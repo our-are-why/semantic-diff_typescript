@@ -6,13 +6,13 @@
   "snippet_proposal": "export const SIZES = [\"small\", \"medium\", \"large\"] as const;\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 49,
         "expectedText": " as const"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 49
       }
     }

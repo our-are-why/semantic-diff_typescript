@@ -6,7 +6,7 @@
   "snippet_proposal": "function code(kind) {\n  switch (kind) {\n    case \"b\":\n      return 2;\n    case \"a\":\n      return 1;\n    default:\n      return 0;\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 5,
+      "kind": "SWAP",
       "pair_swap": [
         {
           "overlay_original": {

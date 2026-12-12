@@ -6,13 +6,13 @@
   "snippet_proposal": "export function parse(text: string): Array<string> {\n  return text.split(\",\");\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 0,
         "expectedText": "export "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 0
       }
     }

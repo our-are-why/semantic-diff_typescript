@@ -6,7 +6,7 @@
   "snippet_proposal": "function backup(source: string, target: string): void {\n  copyFile(target, source);\n}\n",
   "diff$_target": [
     {
-      "kind": 5,
+      "kind": "SWAP",
       "pair_swap": [
         {
           "overlay_original": {

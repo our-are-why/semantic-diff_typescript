@@ -6,13 +6,13 @@
   "snippet_proposal": "type Size = \"small\" | \"large\";\n\nexport function pixels(size: Size): number {\n  return size === \"small\" ? 12 : 16;\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 19,
         "expectedText": " | \"medium\""
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 19
       }
     }

@@ -1,21 +1,14 @@
 import {
-  NAME_KIND,
+  KIND$,
   type _Kind_Diff_,
   type _Loaded_Case_
 } from "./loadCase_SemanticDiff.ts"
 
 export {
   KIND$,
-  nameOf__Kind,
   kind$Of__Loaded,
   shownText,
   type _Hover_View_
-}
-
-const KIND$ = Object.keys(NAME_KIND).map(Number) as Array<_Kind_Diff_>
-
-function nameOf__Kind(kind: _Kind_Diff_): string {
-  return NAME_KIND[kind]
 }
 
 // a case's kinds, each once, in the kinds' order

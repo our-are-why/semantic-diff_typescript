@@ -6,13 +6,13 @@
   "snippet_proposal": "function priority(level) {\n  switch (level) {\n    case \"low\":\n      return 1;\n    case \"medium\":\n      return 2;\n    case \"high\":\n      return 3;\n    default:\n      return 0;\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 78,
         "expectedText": "    case \"medium\":\n      return 2;\n"
       },
       "notch_original": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 78
       }
     }

@@ -6,7 +6,7 @@
   "snippet_proposal": "// Reads the config file and returns its settings,\n// or the defaults when the file is missing.\nexport function readConfig(path: string): Config {\n  return load(path) ?? DEFAULTS;\n}\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 51,
         "expectedText": "or the defaults when the"

@@ -6,7 +6,7 @@
   "snippet_proposal": "function over(count: number, limit: number): boolean {\n  return count >= limit;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 70,
         "expectedText": ">"

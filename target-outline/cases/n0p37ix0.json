@@ -6,13 +6,13 @@
   "snippet_proposal": "function report(error) {\n  console.error(error.message);\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 54,
         "expectedText": ", error.stack"
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 54
       }
     }

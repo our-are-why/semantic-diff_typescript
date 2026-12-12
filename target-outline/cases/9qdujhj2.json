@@ -6,7 +6,7 @@
   "snippet_proposal": "const size = { height: 20, width: 10 };\nexport default size;\n",
   "diff$_target": [
     {
-      "kind": 5,
+      "kind": "SWAP",
       "pair_swap": [
         {
           "overlay_original": {

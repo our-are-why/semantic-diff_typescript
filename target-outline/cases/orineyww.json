@@ -6,7 +6,7 @@
   "snippet_proposal": "function label(name: string): string {\n  return name.trim();\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 48,
         "expectedText": "String(name.trim())"
@@ -15,10 +15,12 @@
         "pointStart": 48,
         "expectedText": "name.trim()"
       },
-      "overlay_core__original": {
-        "pointStart": 55,
-        "expectedText": "name.trim()"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 55,
+          "expectedText": "name.trim()"
+        }
+      ]
     }
   ],
   "note$": []

@@ -60,24 +60,26 @@
   color: #fff;
 }
 
-/* a core: the content a wrapper's round, kept, underlined, dashed, inside the
-   wrapper's box rather than boxed itself; when its diff is pointed at it
-   lights with the wrapper, its underline still showing where it runs */
+/* a core's piece: the content a wrapper's round, or what a format keeps,
+   underlined, dashed, inside its diff's box rather than boxed itself. The
+   underline is drawn under the text, the text not moved, and stops short of
+   the piece's ends, so two pieces that touch show as two; when its diff is
+   pointed at it lights with the box, its underline still showing where it
+   runs */
 .isCore-box {
+  --coreLine: var(--kindInk);
   padding: 0;
   border: 0;
   border-radius: 0;
-  background-color: transparent;
-  text-decoration: underline dashed;
-  text-decoration-color: var(--kindInk);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  background: repeating-linear-gradient(to right, var(--coreLine) 0 5px, transparent 5px 6.5px) no-repeat;
+  background-size: calc(100% - 4px) 1.5px;
+  background-position: 2px 100%;
 }
 
 .isCore-box.isHovered-box {
+  --coreLine: currentColor;
   background-color: transparent;
   color: inherit;
-  text-decoration-color: currentColor;
 }
 
 .lineEnd-snippet {

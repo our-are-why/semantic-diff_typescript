@@ -9,13 +9,13 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 62,
             "expectedText": ",\n  \"https://c.example\""
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 62
           }
         }
@@ -25,24 +25,24 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 62,
             "expectedText": ","
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 62
           }
         },
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 64,
             "expectedText": "  \"https://c.example\"\n"
           },
           "notch_original": {
-            "kind": 1,
+            "kind": "BOUNDARY",
             "point": 63
           }
         }

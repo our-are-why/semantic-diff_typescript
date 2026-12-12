@@ -6,7 +6,7 @@
   "snippet_proposal": "interface User {\n  id: number;\n  name: string;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 23,
         "expectedText": "string"

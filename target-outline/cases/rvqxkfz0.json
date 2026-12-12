@@ -6,7 +6,7 @@
   "snippet_proposal": "function parse(input) {\n  const value = input.trim();\n  return Number(value);\n}\n",
   "diff$_target": [
     {
-      "kind": 1,
+      "kind": "WRAP",
       "overlay_original": {
         "pointStart": 63,
         "expectedText": "value"
@@ -15,10 +15,12 @@
         "pointStart": 63,
         "expectedText": "Number(value)"
       },
-      "overlay_core__proposal": {
-        "pointStart": 70,
-        "expectedText": "value"
-      }
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 70,
+          "expectedText": "value"
+        }
+      ]
     }
   ],
   "note$": []

@@ -6,13 +6,13 @@
   "snippet_proposal": "import * as fs from \"node:fs\";\n\nexport function exists(path: string): boolean {\n  return fs.existsSync(path);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 7,
         "expectedText": "* as "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 7
       }
     }

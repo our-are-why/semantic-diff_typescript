@@ -6,7 +6,7 @@
   "snippet_proposal": "function total(a, b, c) {\n  return (a + b) * c;\n}\n",
   "diff$_target": [
     {
-      "kind": 1,
+      "kind": "WRAP",
       "overlay_original": {
         "pointStart": 35,
         "expectedText": "a + b"
@@ -15,10 +15,12 @@
         "pointStart": 35,
         "expectedText": "(a + b)"
       },
-      "overlay_core__proposal": {
-        "pointStart": 36,
-        "expectedText": "a + b"
-      }
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 36,
+          "expectedText": "a + b"
+        }
+      ]
     }
   ],
   "note$": []

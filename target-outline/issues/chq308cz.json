@@ -9,7 +9,7 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": 5,
+          "kind": "SWAP",
           "pair_swap": [
             {
               "overlay_original": {
@@ -39,7 +39,7 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": 5,
+          "kind": "SWAP",
           "pair_swap": [
             {
               "overlay_original": {

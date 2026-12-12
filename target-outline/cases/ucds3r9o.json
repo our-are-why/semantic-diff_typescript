@@ -6,13 +6,13 @@
   "snippet_proposal": "interface Settings {\n  theme: string;\n  language: string;\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 38,
         "expectedText": "  legacyMode: boolean;\n"
       },
       "notch_proposal": {
-        "kind": 1,
+        "kind": "BOUNDARY",
         "point": 38
       }
     }

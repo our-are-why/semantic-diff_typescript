@@ -6,7 +6,7 @@
   "snippet_proposal": "function drain(queue: Array<number>): void {\n  while (queue.length > 0) {\n    queue.pop();\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 3,
+      "kind": "REWRAP",
       "overlay_original": {
         "pointStart": 47,
         "expectedText": "if (queue.length > 0) {\n    queue.pop();\n  }"
@@ -15,14 +15,18 @@
         "pointStart": 47,
         "expectedText": "while (queue.length > 0) {\n    queue.pop();\n  }"
       },
-      "overlay_core__original": {
-        "pointStart": 50,
-        "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
-      },
-      "overlay_core__proposal": {
-        "pointStart": 53,
-        "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 50,
+          "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 53,
+          "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+        }
+      ]
     }
   ],
   "note$": []

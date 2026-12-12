@@ -6,7 +6,7 @@
   "snippet_proposal": "function total(price, tax) {\n  const sum = price + tax;\n  return sum;\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 43,
         "expectedText": "(price + tax)"
@@ -15,10 +15,12 @@
         "pointStart": 43,
         "expectedText": "price + tax"
       },
-      "overlay_core__original": {
-        "pointStart": 44,
-        "expectedText": "price + tax"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 44,
+          "expectedText": "price + tax"
+        }
+      ]
     }
   ],
   "note$": []

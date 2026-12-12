@@ -6,7 +6,7 @@
   "snippet_proposal": "class Engine {\n  halt() {\n    this.running = false;\n  }\n\n  start() {\n    this.running = true;\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 5,
+      "kind": "SWAP",
       "pair_swap": [
         {
           "overlay_original": {
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 59,
         "expectedText": "stop"

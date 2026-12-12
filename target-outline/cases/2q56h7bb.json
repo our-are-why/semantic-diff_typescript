@@ -6,7 +6,7 @@
   "snippet_proposal": "class Cache {\n  items = new Map();\n}\n\nexport const shared = new Cache();\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 6,
         "expectedText": "Store"
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 64,
         "expectedText": "Store"

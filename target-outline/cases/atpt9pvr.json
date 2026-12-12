@@ -6,7 +6,7 @@
   "snippet_proposal": "async function load(id) {\n  const user = await cache.get(id);\n  return user;\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 47,
         "expectedText": "Promise.resolve(cache.get(id))"
@@ -15,10 +15,12 @@
         "pointStart": 47,
         "expectedText": "cache.get(id)"
       },
-      "overlay_core__original": {
-        "pointStart": 63,
-        "expectedText": "cache.get(id)"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 63,
+          "expectedText": "cache.get(id)"
+        }
+      ]
     }
   ],
   "note$": []

@@ -6,7 +6,7 @@
   "snippet_proposal": "function applyDiscount(price: number): number {\n  return price * 0.8;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 65,
         "expectedText": "0.9"

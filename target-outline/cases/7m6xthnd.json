@@ -6,13 +6,13 @@
   "snippet_proposal": "const sizes = [8, 16, 32];\nexport default sizes;\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 20,
         "expectedText": ", 24"
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 20
       }
     }

@@ -6,24 +6,24 @@
   "snippet_proposal": "function person(name, age) {\n  return { name, age };\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 44,
         "expectedText": ": name"
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 44
       }
     },
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 55,
         "expectedText": ": age"
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 49
       }
     }

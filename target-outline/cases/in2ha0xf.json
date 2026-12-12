@@ -6,7 +6,7 @@
   "snippet_proposal": "// the sum of every price, before tax\nfunction total(prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 7,
         "expectedText": "total"

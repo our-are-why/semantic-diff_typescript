@@ -6,13 +6,13 @@
   "snippet_proposal": "function sign(n) {\n  if (n > 0) {\n    return 1;\n  } else if (n < 0) {\n    return -1;\n  } else {\n    return 0;\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 51,
         "expectedText": " else if (n < 0) {\n    return -1;\n  }"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 51
       }
     }

@@ -6,13 +6,13 @@
   "snippet_proposal": "function warn(message) {\n  log(\"warn\", message);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 31,
         "expectedText": "\"warn\", "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 31
       }
     }

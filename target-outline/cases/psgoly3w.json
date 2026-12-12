@@ -6,7 +6,7 @@
   "snippet_proposal": "export function discount(price) {\n  return price * 0.85;\n}\n\nexport function log(message) {\n  console.log(message, Date.now());\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 51,
         "expectedText": "0.9"
@@ -17,13 +17,13 @@
       }
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 112,
         "expectedText": ", Date.now()"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 111
       }
     }

@@ -4,7 +4,7 @@ import {
   type _Kind_Diff_
 } from "../../shared/source/loadCase_SemanticDiff.ts"
 import type { _Language_Case_ } from "../../../Case_SemanticDiff.ts"
-import { KIND$, nameOf__Kind } from "../../shared/source/kinds.ts"
+import { KIND$ } from "../../shared/source/kinds.ts"
 import "./styles/Filters_Gallery.css"
 
 export { Filters_Gallery }
@@ -75,11 +75,11 @@ function Filters_Gallery({
             <button
               type="button"
               class="chip-filters"
-              data-kind={nameOf__Kind(kind)}
+              data-kind={kind}
               aria-pressed={kind$_selected.includes(kind)}
               onClick={() => toggleKind(kind)}
             >
-              {nameOf__Kind(kind)}
+              {kind}
             </button>
           ))}
         </div>

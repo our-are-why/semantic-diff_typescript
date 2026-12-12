@@ -6,7 +6,7 @@
   "snippet_proposal": "function key(value) {\n  return String(value.trim().toLowerCase());\n}\n",
   "diff$_target": [
     {
-      "kind": 1,
+      "kind": "WRAP",
       "overlay_original": {
         "pointStart": 31,
         "expectedText": "value.trim()"
@@ -15,19 +15,21 @@
         "pointStart": 31,
         "expectedText": "String(value.trim().toLowerCase())"
       },
-      "overlay_core__proposal": {
-        "pointStart": 38,
-        "expectedText": "value.trim()"
-      }
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 38,
+          "expectedText": "value.trim()"
+        }
+      ]
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 50,
         "expectedText": ".toLowerCase()"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 43
       }
     }

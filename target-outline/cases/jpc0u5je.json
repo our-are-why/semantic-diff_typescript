@@ -6,13 +6,13 @@
   "snippet_proposal": "function area(radius: number): number {\n  return Math.PI * radius ** 2;\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 29,
         "expectedText": ": number"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 29
       }
     }

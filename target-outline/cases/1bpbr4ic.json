@@ -6,24 +6,24 @@
   "snippet_proposal": "async function load(url) {\n  return await fetch(url);\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 0,
         "expectedText": "async "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 0
       }
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 36,
         "expectedText": "await "
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 30
       }
     }

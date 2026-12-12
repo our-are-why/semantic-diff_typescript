@@ -6,7 +6,7 @@
   "snippet_proposal": "function greet(name) {\n  return `Welcome, ${name}!`;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 33,
         "expectedText": "Hello"

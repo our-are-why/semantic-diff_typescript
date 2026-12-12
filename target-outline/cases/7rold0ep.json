@@ -6,7 +6,7 @@
   "snippet_proposal": "const icon = \"📦\";\nconst label = \"Stored\";\nexport { icon, label };\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 33,
         "expectedText": "Saved"

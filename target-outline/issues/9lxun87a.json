@@ -9,7 +9,7 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": 0,
+          "kind": "REPLACE",
           "overlay_original": {
             "pointStart": 14,
             "expectedText": "1000000"
@@ -25,24 +25,24 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 15,
             "expectedText": "_"
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 15
           }
         },
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 19,
             "expectedText": "_"
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 18
           }
         }

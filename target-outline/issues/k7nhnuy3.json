@@ -9,18 +9,18 @@
       "label": "A",
       "diff$_target": [
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 64,
             "expectedText": "\n    "
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 64
           }
         },
         {
-          "kind": 0,
+          "kind": "REPLACE",
           "overlay_original": {
             "pointStart": 67,
             "expectedText": ", "
@@ -31,13 +31,13 @@
           }
         },
         {
-          "kind": 6,
+          "kind": "INSERT",
           "overlay_proposal": {
             "pointStart": 85,
             "expectedText": "\n  "
           },
           "notch_original": {
-            "kind": 0,
+            "kind": "POINT",
             "point": 76
           }
         }
@@ -47,7 +47,7 @@
       "label": "B",
       "diff$_target": [
         {
-          "kind": 0,
+          "kind": "REPLACE",
           "overlay_original": {
             "pointStart": 56,
             "expectedText": "connect(url, options)"

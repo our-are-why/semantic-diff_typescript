@@ -6,13 +6,13 @@
   "snippet_proposal": "import { readFile, writeFile } from \"node:fs/promises\";\n\nexport async function read(path: string): Promise<string> {\n  return readFile(path, \"utf8\");\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 17,
         "expectedText": ", writeFile"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 17
       }
     }

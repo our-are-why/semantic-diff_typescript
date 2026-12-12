@@ -6,7 +6,7 @@
   "snippet_proposal": "import { b } from \"./b.ts\";\nimport { c } from \"./c.ts\";\nimport { a } from \"./a.ts\";\n\nexport const all = [a, b, c];\n",
   "diff$_target": [
     {
-      "kind": 4,
+      "kind": "MOVE",
       "overlay_original": {
         "pointStart": 0,
         "expectedText": "import { a } from \"./a.ts\";"

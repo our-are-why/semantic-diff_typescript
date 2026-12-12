@@ -6,7 +6,7 @@
   "snippet_proposal": "interface Theme {\n  color: string;\n}\n\nexport function paint(theme: Theme): string {\n  return theme.color;\n}\n",
   "diff$_target": [
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 20,
         "expectedText": "colour"
@@ -17,7 +17,7 @@
       }
     },
     {
-      "kind": 0,
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 100,
         "expectedText": "colour"

@@ -6,13 +6,13 @@
   "snippet_proposal": "function tick(state) {\n  state.count++;\n  return state;\n}\n",
   "diff$_target": [
     {
-      "kind": 7,
+      "kind": "REMOVE",
       "overlay_original": {
         "pointStart": 39,
         "expectedText": " // one more"
       },
       "notch_proposal": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 39
       }
     }

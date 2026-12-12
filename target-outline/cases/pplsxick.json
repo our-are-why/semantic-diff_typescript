@@ -6,7 +6,7 @@
   "snippet_proposal": "export async function load(path: string): Promise<unknown> {\n  const text = await readFile(path, \"utf8\");\n  return JSON.parse(text);\n}\n",
   "diff$_target": [
     {
-      "kind": 2,
+      "kind": "UNWRAP",
       "overlay_original": {
         "pointStart": 63,
         "expectedText": "try {\n    const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);\n  } catch (error) {\n    report(error);\n    return null;\n  }"
@@ -15,10 +15,12 @@
         "pointStart": 63,
         "expectedText": "const text = await readFile(path, \"utf8\");\n  return JSON.parse(text);"
       },
-      "overlay_core__original": {
-        "pointStart": 73,
-        "expectedText": "const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);"
-      }
+      "overlay$_core__original": [
+        {
+          "pointStart": 73,
+          "expectedText": "const text = await readFile(path, \"utf8\");\n    return JSON.parse(text);"
+        }
+      ]
     }
   ],
   "note$": []

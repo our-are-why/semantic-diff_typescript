@@ -6,24 +6,24 @@
   "snippet_proposal": "function greet(name?: string): string {\n  return `Hello, ${name ?? \"you\"}`;\n}\n",
   "diff$_target": [
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 19,
         "expectedText": "?"
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 19
       }
     },
     {
-      "kind": 6,
+      "kind": "INSERT",
       "overlay_proposal": {
         "pointStart": 63,
         "expectedText": " ?? \"you\""
       },
       "notch_original": {
-        "kind": 0,
+        "kind": "POINT",
         "point": 62
       }
     }
