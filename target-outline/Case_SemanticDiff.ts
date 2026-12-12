@@ -3,6 +3,7 @@ export {
   type _Language_Case_,
   type _Diff_Case_,
   type _REPLACE_Diff_,
+  type _RESPACE_Diff_,
   type _WRAP_Diff_,
   type _UNWRAP_Diff_,
   type _REWRAP_Diff_,
@@ -34,6 +35,7 @@ type _Language_Case_ =
 type _Diff_Case_ =
   _VerifyUniqueKind_<[
     _REPLACE_Diff_,
+    _RESPACE_Diff_,
     _WRAP_Diff_,
     _UNWRAP_Diff_,
     _REWRAP_Diff_,
@@ -46,6 +48,10 @@ type _Diff_Case_ =
 
 interface _REPLACE_Diff_ extends
   _$_Diff_Case_<"REPLACE">,
+  _Map_Overlay_ {}
+
+interface _RESPACE_Diff_ extends
+  _$_Diff_Case_<"RESPACE">,
   _Map_Overlay_ {}
 
 interface _WRAP_Diff_ extends

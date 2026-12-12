@@ -77,6 +77,7 @@ interface _Placed_Notch_ {
 // each kind, in the kinds' order, with the shape of what it holds
 const SHAPE_KIND = {
   REPLACE: "MAP",
+  RESPACE: "MAP",
   WRAP: "WRAP",
   UNWRAP: "UNWRAP",
   REWRAP: "REWRAP",
@@ -205,7 +206,7 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
       overlay$_core__proposal: pieceAt("overlay$_core__proposal")
     }
   }
-  return { kind: kind_Diff as "REPLACE" | "MOVE", ...map }
+  return { kind: kind_Diff as "REPLACE" | "RESPACE" | "MOVE", ...map }
 }
 
 const PLACEHOLDER_OVERLAY: _Overlay_Diff_ = {
@@ -318,8 +319,9 @@ function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
 // or runs past its snippet; two on a side partly over each other; a core's
 // piece that isn't inside its whole, or is all of it, leaving no wrapper;
 // pieces out of order or over each other; a rewrap's sides with different
-// numbers of pieces, which pair in order; a notch past its snippet's end, or
-// a boundary that isn't between lines
+// numbers of pieces, which pair in order; a respace whose sides differ in
+// more than their whitespace, or not at all; a notch past its snippet's
+// end, or a boundary that isn't between lines
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
@@ -365,6 +367,13 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
         else if (piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
       })
     }
+    if (diff.kind === "RESPACE") {
+      const original = diff.overlay_original.expectedText
+      const proposal = diff.overlay_proposal.expectedText
+      const where = `diff$_target[${index}] (${diff.kind})`
+      if (withoutSpace(original) !== withoutSpace(proposal)) problem$.push(`${where}: ${JSON.stringify(original)} and ${JSON.stringify(proposal)} differ in more than their whitespace`)
+      else if (original === proposal) problem$.push(`${where}: ${JSON.stringify(original)} is the same on both sides`)
+    }
     if (diff.kind === "REWRAP") {
       const original = diff.overlay$_core__original.length
       const proposal = diff.overlay$_core__proposal.length
@@ -381,4 +390,9 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
     })
   }
   return problem$
+}
+
+// text with its whitespace taken out: what a respace keeps
+function withoutSpace(text: string): string {
+  return text.replace(/\s/gu, "")
 }
