@@ -1,0 +1,41 @@
+{
+  "title": "An if made a while",
+  "description": "The queue is drained, not just its first item.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function drain(queue) {\n  if (queue.length > 0) {\n    handle(queue.shift());\n  }\n}\n",
+  "snippet_proposal": "function drain(queue) {\n  while (queue.length > 0) {\n    handle(queue.shift());\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 26,
+        "expectedText": "if (queue.length > 0) {\n    handle(queue.shift());\n  }"
+      },
+      "overlay_proposal": {
+        "pointStart": 26,
+        "expectedText": "while (queue.length > 0) {\n    handle(queue.shift());\n  }"
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 30,
+          "expectedText": "queue.length > 0"
+        },
+        {
+          "pointStart": 54,
+          "expectedText": "handle(queue.shift());"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 33,
+          "expectedText": "queue.length > 0"
+        },
+        {
+          "pointStart": 57,
+          "expectedText": "handle(queue.shift());"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

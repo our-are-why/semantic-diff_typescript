@@ -1,0 +1,44 @@
+{
+  "title": "parseInt made Number",
+  "description": "The text is converted by Number.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function toCount(text) {\n  return parseInt(text, 10);\n}\n",
+  "snippet_proposal": "function toCount(text) {\n  return Number(text);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 34,
+        "expectedText": "parseInt(text, 10)"
+      },
+      "overlay_proposal": {
+        "pointStart": 34,
+        "expectedText": "Number(text)"
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 43,
+          "expectedText": "text"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 41,
+          "expectedText": "text"
+        }
+      ]
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 47,
+        "expectedText": ", 10"
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 45
+      }
+    }
+  ],
+  "note$": []
+}

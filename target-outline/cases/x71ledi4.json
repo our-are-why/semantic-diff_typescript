@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out round an operator",
+  "description": "width * height is written width*height.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function area(width: number, height: number): number {\n  return width * height;\n}\n",
+  "snippet_proposal": "function area(width: number, height: number): number {\n  return width*height;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 64,
+        "expectedText": "width * height"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "width*height"
+      }
+    }
+  ],
+  "note$": []
+}
