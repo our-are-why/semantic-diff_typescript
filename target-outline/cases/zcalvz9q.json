@@ -1,0 +1,21 @@
+{
+  "title": "A member taken out of a union",
+  "description": "There's no medium size any more.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "type Size = \"small\" | \"medium\" | \"large\";\n\nexport function pixels(size: Size): number {\n  return size === \"small\" ? 12 : 16;\n}\n",
+  "snippet_proposal": "type Size = \"small\" | \"large\";\n\nexport function pixels(size: Size): number {\n  return size === \"small\" ? 12 : 16;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 19,
+        "expectedText": " | \"medium\""
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 19
+      }
+    }
+  ],
+  "note$": []
+}

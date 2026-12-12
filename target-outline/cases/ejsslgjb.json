@@ -1,0 +1,21 @@
+{
+  "title": "A comment put in",
+  "description": "The check on the status is explained.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export async function send(request: Request): Promise<Response> {\n  const response = await fetch(request);\n  if (!response.ok) throw new Error(response.statusText);\n  return response;\n}\n",
+  "snippet_proposal": "export async function send(request: Request): Promise<Response> {\n  const response = await fetch(request);\n  // A failed status is an error to the caller.\n  if (!response.ok) throw new Error(response.statusText);\n  return response;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 107,
+        "expectedText": "  // A failed status is an error to the caller.\n"
+      },
+      "notch_original": {
+        "kind": 1,
+        "point": 107
+      }
+    }
+  ],
+  "note$": []
+}

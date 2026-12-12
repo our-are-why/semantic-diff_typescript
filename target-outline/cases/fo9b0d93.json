@@ -1,0 +1,21 @@
+{
+  "title": "A word taken out of a comment",
+  "description": "The comment no longer says full.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Returns the user's full display name.\nexport function displayName(user: User): string {\n  return user.name;\n}\n",
+  "snippet_proposal": "// Returns the user's display name.\nexport function displayName(user: User): string {\n  return user.name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": 7,
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": " full"
+      },
+      "notch_proposal": {
+        "kind": 0,
+        "point": 21
+      }
+    }
+  ],
+  "note$": []
+}

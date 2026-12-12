@@ -1,0 +1,32 @@
+{
+  "title": "A helper moved last and changed",
+  "description": "normalize goes after the two that use it, and normalizes the form too.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "function normalize(name: string): string {\n  return name.trim();\n}\n\nexport function encode(name: string): string {\n  return encodeURIComponent(normalize(name));\n}\n\nexport function decode(text: string): string {\n  return normalize(decodeURIComponent(text));\n}\n",
+  "snippet_proposal": "export function encode(name: string): string {\n  return encodeURIComponent(normalize(name));\n}\n\nexport function decode(text: string): string {\n  return normalize(decodeURIComponent(text));\n}\n\nfunction normalize(name: string): string {\n  return name.trim().normalize(\"NFC\");\n}\n",
+  "diff$_target": [
+    {
+      "kind": 4,
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "function normalize(name: string): string {\n  return name.trim();\n}"
+      },
+      "overlay_proposal": {
+        "pointStart": 192,
+        "expectedText": "function normalize(name: string): string {\n  return name.trim().normalize(\"NFC\");\n}"
+      }
+    },
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 255,
+        "expectedText": ".normalize(\"NFC\")"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 63
+      }
+    }
+  ],
+  "note$": []
+}

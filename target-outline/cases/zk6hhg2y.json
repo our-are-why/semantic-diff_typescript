@@ -1,0 +1,27 @@
+{
+  "title": "A parameter put in parentheses",
+  "description": "double's parameter is written (x).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const double = x => x * 2;\nexport default double;\n",
+  "snippet_proposal": "const double = (x) => x * 2;\nexport default double;\n",
+  "diff$_target": [
+    {
+      "kind": 1,
+      "overlay_original": {
+        "pointStart": 15,
+        "expectedText": "x"
+      },
+      "overlay_proposal": {
+        "pointStart": 15,
+        "expectedText": "(x)"
+      },
+      "overlay_core__proposal": {
+        "pointStart": 16,
+        "expectedText": "x"
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it: \"yay for now... though if we got a format diff kind this might become that... since the semantics dont change\""
+  ]
+}

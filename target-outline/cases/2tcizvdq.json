@@ -1,0 +1,21 @@
+{
+  "title": "An else if put in",
+  "description": "Negative numbers give -1.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function sign(n) {\n  if (n > 0) {\n    return 1;\n  } else {\n    return 0;\n  }\n}\n",
+  "snippet_proposal": "function sign(n) {\n  if (n > 0) {\n    return 1;\n  } else if (n < 0) {\n    return -1;\n  } else {\n    return 0;\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 6,
+      "overlay_proposal": {
+        "pointStart": 51,
+        "expectedText": " else if (n < 0) {\n    return -1;\n  }"
+      },
+      "notch_original": {
+        "kind": 0,
+        "point": 51
+      }
+    }
+  ],
+  "note$": []
+}

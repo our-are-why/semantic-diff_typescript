@@ -1,0 +1,46 @@
+{
+  "title": "Two methods trading places, one renamed",
+  "description": "stop is called halt, and comes first.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "class Engine {\n  start() {\n    this.running = true;\n  }\n\n  stop() {\n    this.running = false;\n  }\n}\n",
+  "snippet_proposal": "class Engine {\n  halt() {\n    this.running = false;\n  }\n\n  start() {\n    this.running = true;\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": 5,
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 17,
+            "expectedText": "start() {\n    this.running = true;\n  }"
+          },
+          "overlay_proposal": {
+            "pointStart": 59,
+            "expectedText": "start() {\n    this.running = true;\n  }"
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 59,
+            "expectedText": "stop() {\n    this.running = false;\n  }"
+          },
+          "overlay_proposal": {
+            "pointStart": 17,
+            "expectedText": "halt() {\n    this.running = false;\n  }"
+          }
+        }
+      ]
+    },
+    {
+      "kind": 0,
+      "overlay_original": {
+        "pointStart": 59,
+        "expectedText": "stop"
+      },
+      "overlay_proposal": {
+        "pointStart": 17,
+        "expectedText": "halt"
+      }
+    }
+  ],
+  "note$": []
+}
