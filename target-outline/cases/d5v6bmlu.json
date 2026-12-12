@@ -17,14 +17,22 @@
       },
       "overlay$_core__original": [
         {
-          "pointStart": 50,
-          "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+          "pointStart": 51,
+          "expectedText": "queue.length > 0"
+        },
+        {
+          "pointStart": 75,
+          "expectedText": "queue.pop();"
         }
       ],
       "overlay$_core__proposal": [
         {
-          "pointStart": 53,
-          "expectedText": "(queue.length > 0) {\n    queue.pop();\n  }"
+          "pointStart": 54,
+          "expectedText": "queue.length > 0"
+        },
+        {
+          "pointStart": 78,
+          "expectedText": "queue.pop();"
         }
       ]
     }

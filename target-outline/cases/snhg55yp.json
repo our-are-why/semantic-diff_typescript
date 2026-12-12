@@ -6,7 +6,7 @@
   "snippet_proposal": "const PRIMES = [\n  2, 3, 5,\n  7, 11, 13\n];\nexport default PRIMES;\n",
   "diff$_target": [
     {
-      "kind": "FORMAT",
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 15,
         "expectedText": "[2, 3, 5, 7, 11, 13]"
@@ -14,43 +14,7 @@
       "overlay_proposal": {
         "pointStart": 15,
         "expectedText": "[\n  2, 3, 5,\n  7, 11, 13\n]"
-      },
-      "overlay$_core__original": [
-        {
-          "pointStart": 15,
-          "expectedText": "["
-        },
-        {
-          "pointStart": 16,
-          "expectedText": "2, 3, 5,"
-        },
-        {
-          "pointStart": 25,
-          "expectedText": "7, 11, 13"
-        },
-        {
-          "pointStart": 34,
-          "expectedText": "]"
-        }
-      ],
-      "overlay$_core__proposal": [
-        {
-          "pointStart": 15,
-          "expectedText": "["
-        },
-        {
-          "pointStart": 19,
-          "expectedText": "2, 3, 5,"
-        },
-        {
-          "pointStart": 30,
-          "expectedText": "7, 11, 13"
-        },
-        {
-          "pointStart": 40,
-          "expectedText": "]"
-        }
-      ]
+      }
     }
   ],
   "note$": []

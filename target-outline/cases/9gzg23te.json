@@ -6,51 +6,26 @@
   "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
   "diff$_target": [
     {
-      "kind": "FORMAT",
+      "kind": "REPLACE",
       "overlay_original": {
-        "pointStart": 15,
-        "expectedText": "{\n  name: \"app\",\n  port: 8080,\n}"
+        "pointStart": 17,
+        "expectedText": "  "
       },
       "overlay_proposal": {
-        "pointStart": 15,
-        "expectedText": "{\n    name: \"app\",\n    port: 8080,\n}"
+        "pointStart": 17,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 32,
+        "expectedText": "  "
       },
-      "overlay$_core__original": [
-        {
-          "pointStart": 15,
-          "expectedText": "{"
-        },
-        {
-          "pointStart": 19,
-          "expectedText": "name: \"app\","
-        },
-        {
-          "pointStart": 34,
-          "expectedText": "port: 8080,"
-        },
-        {
-          "pointStart": 46,
-          "expectedText": "}"
-        }
-      ],
-      "overlay$_core__proposal": [
-        {
-          "pointStart": 15,
-          "expectedText": "{"
-        },
-        {
-          "pointStart": 21,
-          "expectedText": "name: \"app\","
-        },
-        {
-          "pointStart": 38,
-          "expectedText": "port: 8080,"
-        },
-        {
-          "pointStart": 50,
-          "expectedText": "}"
-        }
-      ]
+      "overlay_proposal": {
+        "pointStart": 34,
+        "expectedText": "    "
+      }
     }
   ],
   "note$": [

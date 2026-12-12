@@ -6,7 +6,7 @@
   "snippet_proposal": "const LIMIT = 1_000_000;\nexport default LIMIT;\n",
   "diff$_target": [
     {
-      "kind": "FORMAT",
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 14,
         "expectedText": "1000000"
@@ -14,35 +14,7 @@
       "overlay_proposal": {
         "pointStart": 14,
         "expectedText": "1_000_000"
-      },
-      "overlay$_core__original": [
-        {
-          "pointStart": 14,
-          "expectedText": "1"
-        },
-        {
-          "pointStart": 15,
-          "expectedText": "000"
-        },
-        {
-          "pointStart": 18,
-          "expectedText": "000"
-        }
-      ],
-      "overlay$_core__proposal": [
-        {
-          "pointStart": 14,
-          "expectedText": "1"
-        },
-        {
-          "pointStart": 16,
-          "expectedText": "000"
-        },
-        {
-          "pointStart": 20,
-          "expectedText": "000"
-        }
-      ]
+      }
     }
   ],
   "note$": []

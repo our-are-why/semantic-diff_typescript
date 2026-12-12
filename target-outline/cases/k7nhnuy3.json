@@ -6,7 +6,7 @@
   "snippet_proposal": "function open(url: string, options: Options) {\n  return connect(\n    url,\n    options\n  );\n}\n",
   "diff$_target": [
     {
-      "kind": "FORMAT",
+      "kind": "REPLACE",
       "overlay_original": {
         "pointStart": 56,
         "expectedText": "connect(url, options)"
@@ -14,43 +14,7 @@
       "overlay_proposal": {
         "pointStart": 56,
         "expectedText": "connect(\n    url,\n    options\n  )"
-      },
-      "overlay$_core__original": [
-        {
-          "pointStart": 56,
-          "expectedText": "connect("
-        },
-        {
-          "pointStart": 64,
-          "expectedText": "url,"
-        },
-        {
-          "pointStart": 69,
-          "expectedText": "options"
-        },
-        {
-          "pointStart": 76,
-          "expectedText": ")"
-        }
-      ],
-      "overlay$_core__proposal": [
-        {
-          "pointStart": 56,
-          "expectedText": "connect("
-        },
-        {
-          "pointStart": 69,
-          "expectedText": "url,"
-        },
-        {
-          "pointStart": 78,
-          "expectedText": "options"
-        },
-        {
-          "pointStart": 88,
-          "expectedText": ")"
-        }
-      ]
+      }
     }
   ],
   "note$": []
