@@ -6,7 +6,7 @@
   "snippet_proposal": "export function charge(total: number, fee: number, tax: number): number {\n  return total + fee;\n}\n",
   "diff$_target": [
     {
-      "kind": "REPLACE",
+      "kind": "RESPACE",
       "overlay_original": {
         "pointStart": 83,
         "expectedText": "total+tax"
@@ -14,6 +14,17 @@
       "overlay_proposal": {
         "pointStart": 83,
         "expectedText": "total + fee"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 89,
+        "expectedText": "tax"
+      },
+      "overlay_proposal": {
+        "pointStart": 91,
+        "expectedText": "fee"
       }
     }
   ],

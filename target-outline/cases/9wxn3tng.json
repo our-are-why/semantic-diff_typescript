@@ -1,0 +1,38 @@
+{
+  "title": "A call split over lines, an argument wrapped",
+  "description": "send(id,payload) goes over lines, payload wrapped in JSON.stringify.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function post(id, payload) {\n  return send(id,payload);\n}\n",
+  "snippet_proposal": "export function post(id, payload) {\n  return send(\n    id,\n    JSON.stringify(payload)\n  );\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 45,
+        "expectedText": "send(id,payload)"
+      },
+      "overlay_proposal": {
+        "pointStart": 45,
+        "expectedText": "send(\n    id,\n    JSON.stringify(payload)\n  )"
+      }
+    },
+    {
+      "kind": "WRAP",
+      "overlay_original": {
+        "pointStart": 53,
+        "expectedText": "payload"
+      },
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": "JSON.stringify(payload)"
+      },
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 78,
+          "expectedText": "payload"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
