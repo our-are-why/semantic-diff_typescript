@@ -1,0 +1,27 @@
+{
+  "title": "A double negation taken off",
+  "description": "!!settings.enabled is returned as settings.enabled.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function isOn(settings) {\n  return !!settings.enabled;\n}\n",
+  "snippet_proposal": "export function isOn(settings) {\n  return settings.enabled;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "UNWRAP",
+      "overlay_original": {
+        "pointStart": 42,
+        "expectedText": "!!settings.enabled"
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "settings.enabled"
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 44,
+          "expectedText": "settings.enabled"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

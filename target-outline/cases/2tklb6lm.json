@@ -1,0 +1,32 @@
+{
+  "title": "Spaces taken out after commas in a string",
+  "description": "\"id, name, email\" is written \"id,name,email\".",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function header(): string {\n  return \"id, name, email\";\n}\n",
+  "snippet_proposal": "export function header(): string {\n  return \"id,name,email\";\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_REMOVE",
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 48
+      }
+    },
+    {
+      "kind": "RESPACE_REMOVE",
+      "overlay_original": {
+        "pointStart": 54,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 53
+      }
+    }
+  ],
+  "note$": []
+}

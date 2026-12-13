@@ -1,0 +1,43 @@
+{
+  "title": "A template inlined",
+  "description": "text is gone; its template is returned directly.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function greeting(name) {\n  const text = `Hello, ${name}`;\n  return text;\n}\n",
+  "snippet_proposal": "export function greeting(name) {\n  return `Hello, ${name}`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "  const text = `Hello, ${name}`;\n"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 33
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 75,
+        "expectedText": "text"
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "`Hello, ${name}`"
+      }
+    },
+    {
+      "kind": "MOVE",
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "`Hello, ${name}`"
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "`Hello, ${name}`"
+      }
+    }
+  ],
+  "note$": []
+}

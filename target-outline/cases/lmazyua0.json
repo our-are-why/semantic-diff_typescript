@@ -1,0 +1,35 @@
+{
+  "title": "A conditional's two outcomes traded",
+  "description": "paid ? \"Paid\" : \"Due\" is written paid ? \"Due\" : \"Paid\".",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function badge(paid: boolean): string {\n  return paid ? \"Paid\" : \"Due\";\n}\n",
+  "snippet_proposal": "export function badge(paid: boolean): string {\n  return paid ? \"Due\" : \"Paid\";\n}\n",
+  "diff$_target": [
+    {
+      "kind": "SWAP",
+      "pair_swap": [
+        {
+          "overlay_original": {
+            "pointStart": 63,
+            "expectedText": "\"Paid\""
+          },
+          "overlay_proposal": {
+            "pointStart": 71,
+            "expectedText": "\"Paid\""
+          }
+        },
+        {
+          "overlay_original": {
+            "pointStart": 72,
+            "expectedText": "\"Due\""
+          },
+          "overlay_proposal": {
+            "pointStart": 63,
+            "expectedText": "\"Due\""
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
