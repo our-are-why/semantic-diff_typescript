@@ -6,7 +6,7 @@
   "snippet_proposal": "function reset(state: State): void {\n  state.count = 0;\n  state.dirty = false;\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 55,
         "expectedText": "  "

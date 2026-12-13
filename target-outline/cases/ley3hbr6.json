@@ -6,7 +6,7 @@
   "snippet_proposal": "export const PAGE = 20; // rows per page\n\nexport function pages(total) {\n  return Math.ceil(total / PAGE);\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 26,
         "expectedText": " "

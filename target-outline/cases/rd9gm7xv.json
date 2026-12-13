@@ -6,7 +6,7 @@
   "snippet_proposal": "export function find(items, id) {\n  const item = items.get(id);\n  if (!item) throw new Error(\"Not found, try again\");\n  return item;\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 104,
         "expectedText": " "

@@ -6,7 +6,7 @@
   "snippet_proposal": "export function total(prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 21,
         "expectedText": " "

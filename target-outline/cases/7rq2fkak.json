@@ -6,7 +6,7 @@
   "snippet_proposal": "export const retry = { attempts:3, delay: 250 };\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 32,
         "expectedText": " "

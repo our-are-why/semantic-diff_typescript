@@ -6,7 +6,7 @@
   "snippet_proposal": "function load(url) {\n  const response = fetch(url);\n\n  return response.then(parse);\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 52,
         "expectedText": "\n"

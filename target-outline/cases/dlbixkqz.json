@@ -6,7 +6,7 @@
   "snippet_proposal": "export function first(list) {\n  const head = list[0];\n  return head;\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 52,
         "expectedText": " "

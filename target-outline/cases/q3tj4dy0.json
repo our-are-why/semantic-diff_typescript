@@ -6,7 +6,7 @@
   "snippet_proposal": "export function stop(job) {\n  job.cancel();   \n  return job.id;\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 43,
         "expectedText": "   "

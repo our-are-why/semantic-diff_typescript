@@ -1,0 +1,32 @@
+{
+  "title": "A line's indent fixed and a space put in it",
+  "description": "The moveTo line is indented as the others, and 0,0 is written 0, 0.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function draw(ctx: Context): void {\n  ctx.beginPath();\n    ctx.moveTo(0,0);\n  ctx.lineTo(10, 10);\n  ctx.stroke();\n}\n",
+  "snippet_proposal": "export function draw(ctx: Context): void {\n  ctx.beginPath();\n  ctx.moveTo(0, 0);\n  ctx.lineTo(10, 10);\n  ctx.stroke();\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 62,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 62,
+        "expectedText": "  "
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 77,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 79
+      }
+    }
+  ],
+  "note$": []
+}

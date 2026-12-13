@@ -1,0 +1,21 @@
+{
+  "title": "A blank line's spaces taken out",
+  "description": "The blank line between the two statements held two spaces; it's empty now.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function save(record) {\n  validate(record);\n  \n  return store.put(record);\n}\n",
+  "snippet_proposal": "export function save(record) {\n  validate(record);\n\n  return store.put(record);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_REMOVE",
+      "overlay_original": {
+        "pointStart": 51,
+        "expectedText": "  "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 51
+      }
+    }
+  ],
+  "note$": []
+}

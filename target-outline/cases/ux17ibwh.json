@@ -6,7 +6,7 @@
   "snippet_proposal": "export function gross(total: number, tax: number): number {\n  return total + tax;\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 76,
         "expectedText": " "

@@ -6,7 +6,7 @@
   "snippet_proposal": "export function drain(queue) {\n  while(queue.length > 0) {\n    queue.pop();\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 38,
         "expectedText": " "

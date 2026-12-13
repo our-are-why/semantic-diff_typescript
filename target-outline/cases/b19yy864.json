@@ -1,0 +1,21 @@
+{
+  "title": "A line end taken off the file's end",
+  "description": "The file no longer ends with a line end.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export type Mode = \"light\" | \"dark\";\n\nexport const DEFAULT_MODE: Mode = \"light\";\n",
+  "snippet_proposal": "export type Mode = \"light\" | \"dark\";\n\nexport const DEFAULT_MODE: Mode = \"light\";",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_REMOVE",
+      "overlay_original": {
+        "pointStart": 80,
+        "expectedText": "\n"
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 80
+      }
+    }
+  ],
+  "note$": []
+}

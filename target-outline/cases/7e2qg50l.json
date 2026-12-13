@@ -1,0 +1,43 @@
+{
+  "title": "Tabs made spaces",
+  "description": "The function is indented with spaces instead of tabs.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function boot(ready) {\n\tif (ready) {\n\t\tstart();\n\t}\n}\n",
+  "snippet_proposal": "function boot(ready) {\n  if (ready) {\n    start();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "\t"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "  "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 37,
+        "expectedText": "\t\t"
+      },
+      "overlay_proposal": {
+        "pointStart": 38,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "\t"
+      },
+      "overlay_proposal": {
+        "pointStart": 51,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

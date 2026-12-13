@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put in a for loop's header",
+  "description": "for (let i=0;i<list.length;i++) is written for (let i = 0; i < list.length; i++).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function sum(list) {\n  let total = 0;\n  for (let i=0;i<list.length;i++) total += list[i];\n  return total;\n}\n",
+  "snippet_proposal": "export function sum(list) {\n  let total = 0;\n  for (let i = 0; i < list.length; i++) total += list[i];\n  return total;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": "let i=0;i<list.length;i++"
+      },
+      "overlay_proposal": {
+        "pointStart": 52,
+        "expectedText": "let i = 0; i < list.length; i++"
+      }
+    }
+  ],
+  "note$": []
+}

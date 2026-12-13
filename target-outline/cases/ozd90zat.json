@@ -6,7 +6,7 @@
   "snippet_proposal": "export const totals: Map<string, number> = new Map();\n\nexport function add(key: string, amount: number): void {\n  totals.set(key, (totals.get(key) ?? 0) + amount);\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 32,
         "expectedText": " "

@@ -6,7 +6,7 @@
   "snippet_proposal": "import { join } from \"node:path\";\n\nexport const root = join(import.meta.dirname, \"..\");\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 34,
         "expectedText": "\n"

@@ -6,7 +6,7 @@
   "snippet_proposal": "const MIN = 1;\nconst MAX = 10;\n\nexport function clamp(n: number): number {\n  return Math.min(MAX, Math.max(MIN, n));\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 15,
         "expectedText": "\n"

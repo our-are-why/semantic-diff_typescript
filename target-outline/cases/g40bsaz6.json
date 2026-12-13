@@ -6,7 +6,7 @@
   "snippet_proposal": "export class Queue {\n  // Items waiting, oldest first.\n  private items: Array<string> = [];\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 25,
         "expectedText": " "

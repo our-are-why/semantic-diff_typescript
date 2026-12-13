@@ -1,0 +1,21 @@
+{
+  "title": "A line end put at the file's end",
+  "description": "The file ends with a line end now.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const NAME = \"atlas\";\nexport const VERSION = \"1.2.0\";",
+  "snippet_proposal": "export const NAME = \"atlas\";\nexport const VERSION = \"1.2.0\";\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 60,
+        "expectedText": "\n"
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 60
+      }
+    }
+  ],
+  "note$": []
+}

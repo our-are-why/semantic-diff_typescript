@@ -6,7 +6,7 @@
   "snippet_proposal": "function shift(point) {\n  return move(point.x, point.y);\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 46,
         "expectedText": " "

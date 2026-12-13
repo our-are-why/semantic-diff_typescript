@@ -6,7 +6,7 @@
   "snippet_proposal": "export const retry = { attempts: 3, delay: 250 };\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 32,
         "expectedText": " "

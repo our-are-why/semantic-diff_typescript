@@ -6,7 +6,7 @@
   "snippet_proposal": "export const KB = 1024;\n\n\nexport const MB = KB * 1024;\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 24,
         "expectedText": "\n"

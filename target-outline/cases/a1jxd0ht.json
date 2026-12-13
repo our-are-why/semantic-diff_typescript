@@ -6,7 +6,7 @@
   "snippet_proposal": "export function midpoint(a, b) {\n  return average(a,b);\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE_REMOVE",
       "overlay_original": {
         "pointStart": 52,
         "expectedText": " "

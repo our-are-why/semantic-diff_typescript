@@ -6,7 +6,7 @@
   "snippet_proposal": "export function poll(queue) {\n  if (queue.length > 0) {\n    flush(queue);\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 34,
         "expectedText": " "

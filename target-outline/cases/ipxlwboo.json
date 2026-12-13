@@ -6,7 +6,7 @@
   "snippet_proposal": "export function greet (name: string): string {\n  return \"Hello, \" + name;\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 21,
         "expectedText": " "

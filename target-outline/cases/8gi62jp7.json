@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put in a condition",
+  "description": "if(a>b) is written if (a > b).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function larger(a, b) {\n  if(a>b) return a;\n  return b;\n}\n",
+  "snippet_proposal": "export function larger(a, b) {\n  if (a > b) return a;\n  return b;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "if(a>b)"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "if (a > b)"
+      }
+    }
+  ],
+  "note$": []
+}

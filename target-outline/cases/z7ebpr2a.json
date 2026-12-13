@@ -6,7 +6,7 @@
   "snippet_proposal": "export function open() {\n  return connect();\n}\n\nexport function close() {\n  return disconnect();\n}\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
+      "kind": "RESPACE_INSERT",
       "overlay_proposal": {
         "pointStart": 47,
         "expectedText": "\n"
