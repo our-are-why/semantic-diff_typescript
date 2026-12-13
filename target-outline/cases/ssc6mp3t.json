@@ -1,0 +1,32 @@
+{
+  "title": "A number replaced and its line's trailing spaces taken off",
+  "description": "10 becomes 20, and the spaces after the line go.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const LIMIT = 10;   \nexport const STEP = 2;\n",
+  "snippet_proposal": "export const LIMIT = 20;\nexport const STEP = 2;\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "10"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "20"
+      }
+    },
+    {
+      "kind": "RESPACE_REMOVE",
+      "overlay_original": {
+        "pointStart": 24,
+        "expectedText": "   "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 24
+      }
+    }
+  ],
+  "note$": []
+}

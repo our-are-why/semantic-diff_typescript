@@ -1,0 +1,21 @@
+{
+  "title": "A comment's word replaced and the space before it shrunk",
+  "description": "the  total is written the sum.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Adds the  total of the prices.\nexport function sum(prices: Array<number>): number {\n  return prices.reduce((a, b) => a + b, 0);\n}\n",
+  "snippet_proposal": "// Adds the sum of the prices.\nexport function sum(prices: Array<number>): number {\n  return prices.reduce((a, b) => a + b, 0);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 11,
+        "expectedText": "  total"
+      },
+      "overlay_proposal": {
+        "pointStart": 11,
+        "expectedText": " sum"
+      }
+    }
+  ],
+  "note$": []
+}

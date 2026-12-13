@@ -1,0 +1,32 @@
+{
+  "title": "A call renamed, its argument replaced and spaced",
+  "description": "fetchOne(id,cache) is written fetchMany(id, store).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function load(id, cache, store) {\n  return fetchOne(id,cache);\n}\n",
+  "snippet_proposal": "export function load(id, cache, store) {\n  return fetchMany(id, store);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 50,
+        "expectedText": "fetchOne"
+      },
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": "fetchMany"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 62,
+        "expectedText": "cache"
+      },
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": " store"
+      }
+    }
+  ],
+  "note$": []
+}

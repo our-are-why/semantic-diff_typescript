@@ -1,0 +1,21 @@
+{
+  "title": "A line put in with a blank line before it",
+  "description": "A logging line goes in, set apart by a blank line.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function save(record: Entry): void {\n  validate(record);\n  store.write(record);\n}\n",
+  "snippet_proposal": "export function save(record: Entry): void {\n  validate(record);\n\n  log.info(\"saving\");\n  store.write(record);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "\n  log.info(\"saving\");\n"
+      },
+      "notch_original": {
+        "kind": "BOUNDARY",
+        "point": 64
+      }
+    }
+  ],
+  "note$": []
+}

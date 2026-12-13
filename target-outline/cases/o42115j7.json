@@ -1,0 +1,21 @@
+{
+  "title": "A line taken out with the blank line after it",
+  "description": "app.use(logger) goes, and the blank line below it.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function setup(app) {\n  app.use(logger);\n\n  app.use(router);\n}\n",
+  "snippet_proposal": "function setup(app) {\n  app.use(router);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "  app.use(logger);\n\n"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 22
+      }
+    }
+  ],
+  "note$": []
+}
