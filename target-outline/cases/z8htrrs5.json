@@ -1,0 +1,21 @@
+{
+  "title": "A statement moved last and spaced",
+  "description": "app.use(logger) goes last, written app.use( logger ).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function setup(app) {\n  app.use(logger);\n  app.use(auth);\n  app.use(router);\n}\n",
+  "snippet_proposal": "function setup(app) {\n  app.use(auth);\n  app.use(router);\n  app.use( logger );\n}\n",
+  "diff$_target": [
+    {
+      "kind": "MOVE",
+      "overlay_original": {
+        "pointStart": 24,
+        "expectedText": "app.use(logger);"
+      },
+      "overlay_proposal": {
+        "pointStart": 60,
+        "expectedText": "app.use( logger );"
+      }
+    }
+  ],
+  "note$": []
+}

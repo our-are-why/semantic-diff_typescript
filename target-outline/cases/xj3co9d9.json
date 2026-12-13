@@ -1,0 +1,27 @@
+{
+  "title": "A sum wrapped in Math.round and spaced",
+  "description": "a+b is written Math.round(a + b).",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function total(a: number, b: number): number {\n  return a+b;\n}\n",
+  "snippet_proposal": "export function total(a: number, b: number): number {\n  return Math.round(a + b);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "WRAP",
+      "overlay_original": {
+        "pointStart": 63,
+        "expectedText": "a+b"
+      },
+      "overlay_proposal": {
+        "pointStart": 63,
+        "expectedText": "Math.round(a + b)"
+      },
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 74,
+          "expectedText": "a + b"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

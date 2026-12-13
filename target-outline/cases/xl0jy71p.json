@@ -1,0 +1,32 @@
+{
+  "title": "A line's indent fixed and its call renamed",
+  "description": "start() is called begin(), and its line is indented as it should be.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function boot(ready: boolean): void {\n  if (ready) {\n      start();\n  }\n}\n",
+  "snippet_proposal": "export function boot(ready: boolean): void {\n  if (ready) {\n    begin();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 60,
+        "expectedText": "      "
+      },
+      "overlay_proposal": {
+        "pointStart": 60,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 66,
+        "expectedText": "start"
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "begin"
+      }
+    }
+  ],
+  "note$": []
+}

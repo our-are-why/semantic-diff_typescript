@@ -1,0 +1,32 @@
+{
+  "title": "A call renamed and a space put in it",
+  "description": "paint(ctx,frame) is written render(ctx, frame).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function draw(ctx, frame) {\n  return paint(ctx,frame);\n}\n",
+  "snippet_proposal": "export function draw(ctx, frame) {\n  return render(ctx, frame);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 44,
+        "expectedText": "paint"
+      },
+      "overlay_proposal": {
+        "pointStart": 44,
+        "expectedText": "render"
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 55,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 54
+      }
+    }
+  ],
+  "note$": []
+}
