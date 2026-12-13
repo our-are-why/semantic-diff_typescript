@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a comment's //",
+  "description": "//Items waiting is written // Items waiting.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export class Queue {\n  //Items waiting, oldest first.\n  private items: Array<string> = [];\n}\n",
+  "snippet_proposal": "export class Queue {\n  // Items waiting, oldest first.\n  private items: Array<string> = [];\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 25,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 25
+      }
+    }
+  ],
+  "note$": []
+}

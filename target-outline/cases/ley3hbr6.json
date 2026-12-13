@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a trailing comment's //",
+  "description": "//rows per page is written // rows per page.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const PAGE = 20; //rows per page\n\nexport function pages(total) {\n  return Math.ceil(total / PAGE);\n}\n",
+  "snippet_proposal": "export const PAGE = 20; // rows per page\n\nexport function pages(total) {\n  return Math.ceil(total / PAGE);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 26,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 26
+      }
+    }
+  ],
+  "note$": []
+}

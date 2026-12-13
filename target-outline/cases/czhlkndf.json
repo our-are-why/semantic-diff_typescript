@@ -1,0 +1,21 @@
+{
+  "title": "A line broken after = in an assignment",
+  "description": "The sum goes on the next line, indented.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function apply(state, order) {\n  state.total = order.subtotal + order.shipping + order.tax;\n  return state;\n}\n",
+  "snippet_proposal": "export function apply(state, order) {\n  state.total =\n    order.subtotal + order.shipping + order.tax;\n  return state;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 40,
+        "expectedText": "state.total = order.subtotal + order.shipping + order.tax;"
+      },
+      "overlay_proposal": {
+        "pointStart": 40,
+        "expectedText": "state.total =\n    order.subtotal + order.shipping + order.tax;"
+      }
+    }
+  ],
+  "note$": []
+}

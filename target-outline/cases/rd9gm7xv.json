@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a comma in a string",
+  "description": "\"Not found,try again\" is written \"Not found, try again\".",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function find(items, id) {\n  const item = items.get(id);\n  if (!item) throw new Error(\"Not found,try again\");\n  return item;\n}\n",
+  "snippet_proposal": "export function find(items, id) {\n  const item = items.get(id);\n  if (!item) throw new Error(\"Not found, try again\");\n  return item;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 104,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 104
+      }
+    }
+  ],
+  "note$": []
+}

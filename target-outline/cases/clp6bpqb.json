@@ -6,14 +6,14 @@
   "snippet_proposal": "export function poll(queue) {\n  if (queue.length > 0) {\n    flush(queue);\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": "RESPACE",
-      "overlay_original": {
-        "pointStart": 32,
-        "expectedText": "if(queue.length > 0)"
-      },
+      "kind": "INSERT",
       "overlay_proposal": {
-        "pointStart": 32,
-        "expectedText": "if (queue.length > 0)"
+        "pointStart": 34,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 34
       }
     }
   ],

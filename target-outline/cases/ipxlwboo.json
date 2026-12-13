@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a function's name",
+  "description": "greet(name: string) is written greet (name: string).",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function greet(name: string): string {\n  return \"Hello, \" + name;\n}\n",
+  "snippet_proposal": "export function greet (name: string): string {\n  return \"Hello, \" + name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 21
+      }
+    }
+  ],
+  "note$": []
+}

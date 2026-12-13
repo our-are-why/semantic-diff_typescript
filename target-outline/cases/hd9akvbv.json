@@ -1,0 +1,21 @@
+{
+  "title": "A line broken after =>",
+  "description": "An arrow function's body goes on the next line, indented.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const double = (n: number): number => n * 2;\n\nexport const triple = (n: number): number => n * 3;\n",
+  "snippet_proposal": "export const double = (n: number): number =>\n  n * 2;\n\nexport const triple = (n: number): number => n * 3;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "(n: number): number => n * 2"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "(n: number): number =>\n  n * 2"
+      }
+    }
+  ],
+  "note$": []
+}

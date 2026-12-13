@@ -1,0 +1,21 @@
+{
+  "title": "An else put after its brace",
+  "description": "The else goes on the line of the } before it.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function sign(n) {\n  if (n < 0) {\n    return -1;\n  }\n  else {\n    return 1;\n  }\n}\n",
+  "snippet_proposal": "export function sign(n) {\n  if (n < 0) {\n    return -1;\n  } else {\n    return 1;\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 28,
+        "expectedText": "if (n < 0) {\n    return -1;\n  }\n  else {\n    return 1;\n  }"
+      },
+      "overlay_proposal": {
+        "pointStart": 28,
+        "expectedText": "if (n < 0) {\n    return -1;\n  } else {\n    return 1;\n  }"
+      }
+    }
+  ],
+  "note$": []
+}

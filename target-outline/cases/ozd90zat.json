@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a comma in a type",
+  "description": "Map<string,number> is written Map<string, number>.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const totals: Map<string,number> = new Map();\n\nexport function add(key: string, amount: number): void {\n  totals.set(key, (totals.get(key) ?? 0) + amount);\n}\n",
+  "snippet_proposal": "export const totals: Map<string, number> = new Map();\n\nexport function add(key: string, amount: number): void {\n  totals.set(key, (totals.get(key) ?? 0) + amount);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 32,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 32
+      }
+    }
+  ],
+  "note$": []
+}
