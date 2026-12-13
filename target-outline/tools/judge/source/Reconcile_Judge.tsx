@@ -122,9 +122,10 @@ function Item_Reconcile({
 }
 
 // one side: a frame, drawn with the sketch the item names, its verdict saying
-// which sketch it's on, if any; or a settled case, with the verdict that
-// settled it; each with its diffs listed, their kinds named, as a frame's
-// are, so two sides drawn alike are told apart
+// which sketch it's on, if any; or a settled case, with every verdict given
+// on it, each saying whether it was on the drawing shown; each with its diffs
+// listed, their kinds named, as a frame's are, so two sides drawn alike are
+// told apart
 function Side_Reconcile({
   side,
   name,
@@ -192,12 +193,28 @@ function foundOf({
   const where = `settled case ${side.id_case}`
   const loaded = case$.find((each) => each.id === side.id_case)
   if (loaded === undefined || loaded.kind === "UNPARSED") return { kind: "MISSING", where }
-  // every verdict given on the case, in any round, as new or judged again
+  // every verdict given on the case, in any round, as new or judged again,
+  // each saying whether it was given on the drawing shown
   const verdict$ = round$.flatMap((round) => round.kind === "UNPARSED" ? [] : round.round.frame$.flatMap((frame) => {
     const verdict = round.verdicts.verdict$[frame.id]
-    return frame.origin.id_case === side.id_case && verdict !== undefined ? [{ where: `round ${round.id}, frame ${frame.id}`, verdict }] : []
+    if (frame.origin.id_case !== side.id_case || verdict === undefined) return []
+    return [{ where: `round ${round.id}, frame ${frame.id}${drawingOf__Verdict(frame, verdict, loaded.case_SemanticDiff)}`, verdict }]
   }))
   return { kind: "FOUND", where, title: loaded.case_SemanticDiff.title, drawn: loaded.case_SemanticDiff, verdict$ }
+}
+
+// which drawing a verdict on a settled case was given on: the case as it's
+// drawn now, or another, a sketch beside it or the case before it was redrawn
+function drawingOf__Verdict(frame: _Frame_Round_, verdict: _Verdict_Frame_, drawn: _Drawn_Snippet_): string {
+  const label = "sketch" in verdict ? verdict.sketch : frame.sketch$.length === 1 ? frame.sketch$[0]?.label : undefined
+  const sketch = frame.sketch$.find((each) => each.label === label)
+  if (sketch === undefined) return ", on no sketch"
+  const same = frame.snippet_original === drawn.snippet_original
+    && frame.snippet_proposal === drawn.snippet_proposal
+    && JSON.stringify(sketch.diff$_target) === JSON.stringify(drawn.diff$_target)
+  const named = frame.sketch$.length > 1 ? `, on sketch ${sketch.label}` : ""
+  if (same) return named === "" ? "" : `${named}, this drawing`
+  return `${named === "" ? ", on" : `${named},`} another drawing`
 }
 
 // a verdict, the sketch it's on said where there's more than one to be on
