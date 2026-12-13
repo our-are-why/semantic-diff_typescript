@@ -1,0 +1,32 @@
+{
+  "title": "A chain put over lines, a call renamed",
+  "description": "Each call goes on its own line, and map becomes flatMap.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function names(users) {\n  return users.filter((user) => user.active).map((user) => user.name);\n}\n",
+  "snippet_proposal": "export function names(users) {\n  return users\n    .filter((user) => user.active)\n    .flatMap((user) => user.name);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 40,
+        "expectedText": "users.filter((user) => user.active).map((user) => user.name)"
+      },
+      "overlay_proposal": {
+        "pointStart": 40,
+        "expectedText": "users\n    .filter((user) => user.active)\n    .flatMap((user) => user.name)"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 76,
+        "expectedText": "map"
+      },
+      "overlay_proposal": {
+        "pointStart": 86,
+        "expectedText": "flatMap"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,32 @@
+{
+  "title": "A call split over lines, an argument put in",
+  "description": "log(message) goes over lines, \"warn\" put in before message.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function warn(message) {\n  return log(message);\n}\n",
+  "snippet_proposal": "export function warn(message) {\n  return log(\n    \"warn\",\n    message\n  );\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 41,
+        "expectedText": "log(message)"
+      },
+      "overlay_proposal": {
+        "pointStart": 41,
+        "expectedText": "log(\n    \"warn\",\n    message\n  )"
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 50,
+        "expectedText": "\"warn\","
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 45
+      }
+    }
+  ],
+  "note$": []
+}

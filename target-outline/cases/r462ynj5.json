@@ -1,0 +1,43 @@
+{
+  "title": "A declaration joined, its name replaced",
+  "description": "The declaration goes on one line, and result is named area.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function circle(r: number): number {\n  const result =\n    Math.PI * r * r;\n  return result;\n}\n",
+  "snippet_proposal": "export function circle(r: number): number {\n  const area = Math.PI * r * r;\n  return area;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 46,
+        "expectedText": "const result =\n    Math.PI * r * r;"
+      },
+      "overlay_proposal": {
+        "pointStart": 46,
+        "expectedText": "const area = Math.PI * r * r;"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": "result"
+      },
+      "overlay_proposal": {
+        "pointStart": 52,
+        "expectedText": "area"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 91,
+        "expectedText": "result"
+      },
+      "overlay_proposal": {
+        "pointStart": 85,
+        "expectedText": "area"
+      }
+    }
+  ],
+  "note$": []
+}

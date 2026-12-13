@@ -1,0 +1,32 @@
+{
+  "title": "An array put over lines, an element replaced",
+  "description": "Each element goes on its own line, and 5 becomes 7.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const primes = [2, 3, 5];\n",
+  "snippet_proposal": "export const primes = [\n  2,\n  3,\n  7\n];\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "[2, 3, 5]"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "[\n  2,\n  3,\n  7\n]"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 29,
+        "expectedText": "5"
+      },
+      "overlay_proposal": {
+        "pointStart": 36,
+        "expectedText": "7"
+      }
+    }
+  ],
+  "note$": []
+}

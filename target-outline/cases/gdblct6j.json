@@ -1,0 +1,34 @@
+{
+  "title": "A call split over lines, an argument replaced",
+  "description": "connect(url, options) goes over lines, settings in place of options.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function open(url: string, options: Options, settings: Options) {\n  return connect(url, options);\n}\n",
+  "snippet_proposal": "export function open(url: string, options: Options, settings: Options) {\n  return connect(\n    url,\n    settings\n  );\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 82,
+        "expectedText": "connect(url, options)"
+      },
+      "overlay_proposal": {
+        "pointStart": 82,
+        "expectedText": "connect(\n    url,\n    settings\n  )"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 95,
+        "expectedText": "options"
+      },
+      "overlay_proposal": {
+        "pointStart": 104,
+        "expectedText": "settings"
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 31 (nay, on the call replaced): \"neither... i think is should be a respace with a nested replace\""
+  ]
+}

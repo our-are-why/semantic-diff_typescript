@@ -1,0 +1,32 @@
+{
+  "title": "An object put on one line, a value replaced",
+  "description": "The object's properties go on one line, and attempts becomes 5.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const retry = {\n  attempts: 3,\n  delay: 100\n};\n",
+  "snippet_proposal": "export const retry = { attempts: 5, delay: 100 };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "{\n  attempts: 3,\n  delay: 100\n}"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "{ attempts: 5, delay: 100 }"
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "3"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "5"
+      }
+    }
+  ],
+  "note$": []
+}
