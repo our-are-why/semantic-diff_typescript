@@ -1,0 +1,65 @@
+{
+  "title": "Nested lines indented less",
+  "description": "The body is indented by two spaces a level instead of four.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function count(rows: Array<string>): number {\n    let total = 0;\n    for (const row of rows) {\n        total += row.length;\n    }\n    return total;\n}\n",
+  "snippet_proposal": "export function count(rows: Array<string>): number {\n  let total = 0;\n  for (const row of rows) {\n    total += row.length;\n  }\n  return total;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 53,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 53,
+        "expectedText": "  "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 72,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 70,
+        "expectedText": "  "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 102,
+        "expectedText": "        "
+      },
+      "overlay_proposal": {
+        "pointStart": 98,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 131,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 123,
+        "expectedText": "  "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 137,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 127,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

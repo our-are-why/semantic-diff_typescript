@@ -1,0 +1,21 @@
+{
+  "title": "A call's arguments put over lines in a declaration",
+  "description": "Each argument of the call goes on a line of its own.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export async function profile(id: string) {\n  const user = await load(id, { cache: true });\n  return user.name;\n}\n",
+  "snippet_proposal": "export async function profile(id: string) {\n  const user = await load(\n    id,\n    { cache: true }\n  );\n  return user.name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 65,
+        "expectedText": "load(id, { cache: true })"
+      },
+      "overlay_proposal": {
+        "pointStart": 65,
+        "expectedText": "load(\n    id,\n    { cache: true }\n  )"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -6,14 +6,14 @@
   "snippet_proposal": "export function greet(name: string): string {\n  const greeting = \"Hello, \" + name;\n  return greeting;\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE",
       "overlay_original": {
         "pointStart": 83,
-        "expectedText": "  "
+        "expectedText": "    "
       },
-      "notch_proposal": {
-        "kind": "POINT",
-        "point": 83
+      "overlay_proposal": {
+        "pointStart": 83,
+        "expectedText": "  "
       }
     }
   ],

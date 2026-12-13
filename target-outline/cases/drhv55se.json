@@ -6,27 +6,29 @@
   "snippet_proposal": "function area(width: number, height: number): number {\n  const size = width * height;\n  return size;\n}\n",
   "diff$_target": [
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE",
       "overlay_original": {
         "pointStart": 55,
-        "expectedText": "  "
+        "expectedText": "    "
       },
-      "notch_proposal": {
-        "kind": "POINT",
-        "point": 55
+      "overlay_proposal": {
+        "pointStart": 55,
+        "expectedText": "  "
       }
     },
     {
-      "kind": "REMOVE",
+      "kind": "RESPACE",
       "overlay_original": {
         "pointStart": 88,
-        "expectedText": "  "
+        "expectedText": "    "
       },
-      "notch_proposal": {
-        "kind": "POINT",
-        "point": 86
+      "overlay_proposal": {
+        "pointStart": 86,
+        "expectedText": "  "
       }
     }
   ],
-  "note$": []
+  "note$": [
+    "The user, judging it again in round 20 (nay, on two spaces taken out of each indent): \"these should be respaces since whitespace remains... its a trim of the existing whitespace not a complete removal\""
+  ]
 }

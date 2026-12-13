@@ -1,0 +1,21 @@
+{
+  "title": "A space taken out after while",
+  "description": "while (queue.length > 0) is written while(queue.length > 0).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function drain(queue) {\n  while (queue.length > 0) {\n    queue.pop();\n  }\n}\n",
+  "snippet_proposal": "export function drain(queue) {\n  while(queue.length > 0) {\n    queue.pop();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "while (queue.length > 0)"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "while(queue.length > 0)"
+      }
+    }
+  ],
+  "note$": []
+}

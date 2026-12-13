@@ -1,0 +1,21 @@
+{
+  "title": "A conditional put over lines",
+  "description": "Each branch of a ? : goes on a line of its own.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function status(done: boolean): string {\n  const label = done ? \"finished\" : \"pending\";\n  return label;\n}\n",
+  "snippet_proposal": "export function status(done: boolean): string {\n  const label = done\n    ? \"finished\"\n    : \"pending\";\n  return label;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 64,
+        "expectedText": "done ? \"finished\" : \"pending\""
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "done\n    ? \"finished\"\n    : \"pending\""
+      }
+    }
+  ],
+  "note$": []
+}

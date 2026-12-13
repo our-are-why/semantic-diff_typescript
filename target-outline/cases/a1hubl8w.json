@@ -8,12 +8,12 @@
     {
       "kind": "RESPACE",
       "overlay_original": {
-        "pointStart": 39,
-        "expectedText": "return users.filter((user) => user.active).map((user) => user.name);"
+        "pointStart": 46,
+        "expectedText": "users.filter((user) => user.active).map((user) => user.name)"
       },
       "overlay_proposal": {
-        "pointStart": 39,
-        "expectedText": "return users\n    .filter((user) => user.active)\n    .map((user) => user.name);"
+        "pointStart": 46,
+        "expectedText": "users\n    .filter((user) => user.active)\n    .map((user) => user.name)"
       }
     }
   ],

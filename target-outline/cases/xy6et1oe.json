@@ -1,0 +1,43 @@
+{
+  "title": "Nested lines indented further",
+  "description": "The body is indented by four spaces a level instead of two.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function check(list) {\n  for (const item of list) {\n    validate(item);\n  }\n}\n",
+  "snippet_proposal": "function check(list) {\n    for (const item of list) {\n        validate(item);\n    }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 54,
+        "expectedText": "        "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 72,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 78,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}

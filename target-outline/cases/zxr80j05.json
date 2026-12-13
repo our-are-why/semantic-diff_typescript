@@ -8,12 +8,12 @@
     {
       "kind": "RESPACE",
       "overlay_original": {
-        "pointStart": 41,
-        "expectedText": "return user.active && session.valid;"
+        "pointStart": 48,
+        "expectedText": "user.active && session.valid"
       },
       "overlay_proposal": {
-        "pointStart": 41,
-        "expectedText": "return user.active &&\n    session.valid;"
+        "pointStart": 48,
+        "expectedText": "user.active &&\n    session.valid"
       }
     }
   ],
