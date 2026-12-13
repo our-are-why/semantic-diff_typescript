@@ -1,0 +1,21 @@
+{
+  "title": "A space put in a template's text",
+  "description": "`${total}items` is written `${total} items`.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function count(total: number): string {\n  return `${total}items`;\n}\n",
+  "snippet_proposal": "export function count(total: number): string {\n  return `${total} items`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 65,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 65
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Spaces put after commas in a comment",
+  "description": "// Waits a second,then retries,then gives up. gets a space after each comma.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Waits a second,then retries,then gives up.\nexport const RETRY_DELAY_MS = 1000;\n",
+  "snippet_proposal": "// Waits a second, then retries, then gives up.\nexport const RETRY_DELAY_MS = 1000;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 18,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 18
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 32,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 31
+      }
+    }
+  ],
+  "note$": []
+}

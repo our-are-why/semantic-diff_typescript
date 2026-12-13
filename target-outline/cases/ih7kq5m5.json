@@ -1,0 +1,32 @@
+{
+  "title": "Spaces put in a template's words",
+  "description": "`Saved ${count}files to${dir}` is written `Saved ${count} files to ${dir}`.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function report(count, dir) {\n  return `Saved ${count}files to${dir}`;\n}\n",
+  "snippet_proposal": "export function report(count, dir) {\n  return `Saved ${count} files to ${dir}`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 61,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 61
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 70,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 69
+      }
+    }
+  ],
+  "note$": []
+}

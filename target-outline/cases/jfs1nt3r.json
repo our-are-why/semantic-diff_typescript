@@ -1,0 +1,32 @@
+{
+  "title": "Spaces put after commas in a string",
+  "description": "\"Title missing,draft kept,nothing sent\" gets a space after each comma.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function save(draft) {\n  if (!draft.title) throw new Error(\"Title missing,draft kept,nothing sent\");\n  return send(draft);\n}\n",
+  "snippet_proposal": "export function save(draft) {\n  if (!draft.title) throw new Error(\"Title missing, draft kept, nothing sent\");\n  return send(draft);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 81,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 81
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 93,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 92
+      }
+    }
+  ],
+  "note$": []
+}
