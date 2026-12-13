@@ -1,0 +1,21 @@
+{
+  "title": "A call and the object in it put over lines",
+  "description": "send({id, body}) goes over lines, the object over lines inside it.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function post(id, body) {\n  return send({id, body});\n}\n",
+  "snippet_proposal": "export function post(id, body) {\n  return send(\n    {\n      id,\n      body\n    }\n  );\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 42,
+        "expectedText": "send({id, body})"
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "send(\n    {\n      id,\n      body\n    }\n  )"
+      }
+    }
+  ],
+  "note$": []
+}

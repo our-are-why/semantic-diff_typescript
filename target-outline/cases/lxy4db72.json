@@ -1,0 +1,43 @@
+{
+  "title": "An import put over lines, a name put in",
+  "description": "The names go one to a line, each with a comma after it, and dirname comes in.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "import { join, resolve } from \"node:path\";\n",
+  "snippet_proposal": "import {\n  join,\n  resolve,\n  dirname,\n} from \"node:path\";\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 7,
+        "expectedText": "{ join, resolve }"
+      },
+      "overlay_proposal": {
+        "pointStart": 7,
+        "expectedText": "{\n  join,\n  resolve,\n  dirname,\n}"
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 26,
+        "expectedText": ","
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 22
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 30,
+        "expectedText": "dirname,"
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 22
+      }
+    }
+  ],
+  "note$": []
+}

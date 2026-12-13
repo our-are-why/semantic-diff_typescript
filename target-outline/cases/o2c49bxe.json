@@ -1,0 +1,54 @@
+{
+  "title": "A block re-indented, a call renamed in it",
+  "description": "The body is indented by four spaces a level, and validate is called verify.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function check(list) {\n  for (const item of list) {\n    validate(item);\n  }\n}\n",
+  "snippet_proposal": "function check(list) {\n    for (const item of list) {\n        verify(item);\n    }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 54,
+        "expectedText": "        "
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 56,
+        "expectedText": "validate"
+      },
+      "overlay_proposal": {
+        "pointStart": 62,
+        "expectedText": "verify"
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 72,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 76,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}
