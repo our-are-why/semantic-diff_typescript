@@ -1,0 +1,21 @@
+{
+  "title": "A space taken out after a comma",
+  "description": "average(a, b) is written average(a,b).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function midpoint(a, b) {\n  return average(a, b);\n}\n",
+  "snippet_proposal": "export function midpoint(a, b) {\n  return average(a,b);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 52
+      }
+    }
+  ],
+  "note$": []
+}

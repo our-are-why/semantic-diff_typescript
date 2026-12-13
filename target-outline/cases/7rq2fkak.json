@@ -1,0 +1,21 @@
+{
+  "title": "A space taken out after a colon",
+  "description": "attempts: 3 is written attempts:3.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const retry = { attempts: 3, delay: 250 };\n",
+  "snippet_proposal": "export const retry = { attempts:3, delay: 250 };\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 32,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 32
+      }
+    }
+  ],
+  "note$": []
+}

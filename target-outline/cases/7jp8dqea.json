@@ -1,0 +1,21 @@
+{
+  "title": "A space taken out after a comment's //",
+  "description": "// Sorted is written //Sorted.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "// Sorted, newest first.\nexport function recent(posts) {\n  return [...posts].sort((a, b) => b.date - a.date);\n}\n",
+  "snippet_proposal": "//Sorted, newest first.\nexport function recent(posts) {\n  return [...posts].sort((a, b) => b.date - a.date);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 2,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 2
+      }
+    }
+  ],
+  "note$": []
+}

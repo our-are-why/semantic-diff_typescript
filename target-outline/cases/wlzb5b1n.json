@@ -1,0 +1,21 @@
+{
+  "title": "A space put after a comma",
+  "description": "The arguments are written with a space between them.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function shift(point) {\n  return move(point.x,point.y);\n}\n",
+  "snippet_proposal": "function shift(point) {\n  return move(point.x, point.y);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 46,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 46
+      }
+    }
+  ],
+  "note$": []
+}

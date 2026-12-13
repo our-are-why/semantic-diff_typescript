@@ -1,0 +1,21 @@
+{
+  "title": "A space put after an operator",
+  "description": "total +tax is written total + tax.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function gross(total: number, tax: number): number {\n  return total +tax;\n}\n",
+  "snippet_proposal": "export function gross(total: number, tax: number): number {\n  return total + tax;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 76,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 76
+      }
+    }
+  ],
+  "note$": []
+}

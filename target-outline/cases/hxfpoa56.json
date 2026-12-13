@@ -1,0 +1,21 @@
+{
+  "title": "A space taken out after a function's name",
+  "description": "total (prices: Array<number>) is written total(prices: Array<number>).",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function total (prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
+  "snippet_proposal": "export function total(prices: Array<number>): number {\n  return prices.reduce((sum, price) => sum + price, 0);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 21
+      }
+    }
+  ],
+  "note$": []
+}

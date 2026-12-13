@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put after a call's commas",
+  "description": "clamp(value,0,100) is written clamp(value, 0, 100).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function percent(value) {\n  return clamp(value,0,100);\n}\n",
+  "snippet_proposal": "export function percent(value) {\n  return clamp(value, 0, 100);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "value,0,100"
+      },
+      "overlay_proposal": {
+        "pointStart": 48,
+        "expectedText": "value, 0, 100"
+      }
+    }
+  ],
+  "note$": []
+}

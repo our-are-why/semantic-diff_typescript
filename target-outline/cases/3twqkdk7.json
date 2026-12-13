@@ -6,14 +6,14 @@
   "snippet_proposal": "export function drain(queue) {\n  while(queue.length > 0) {\n    queue.pop();\n  }\n}\n",
   "diff$_target": [
     {
-      "kind": "RESPACE",
+      "kind": "REMOVE",
       "overlay_original": {
-        "pointStart": 33,
-        "expectedText": "while (queue.length > 0)"
+        "pointStart": 38,
+        "expectedText": " "
       },
-      "overlay_proposal": {
-        "pointStart": 33,
-        "expectedText": "while(queue.length > 0)"
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 38
       }
     }
   ],
