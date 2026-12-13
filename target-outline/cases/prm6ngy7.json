@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out inside a function's parentheses",
+  "description": "area( width, height ) is written area(width, height).",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function area( width: number, height: number ): number {\n  return width * height;\n}\n",
+  "snippet_proposal": "export function area(width: number, height: number): number {\n  return width * height;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 20,
+        "expectedText": "( width: number, height: number )"
+      },
+      "overlay_proposal": {
+        "pointStart": 20,
+        "expectedText": "(width: number, height: number)"
+      }
+    }
+  ],
+  "note$": []
+}

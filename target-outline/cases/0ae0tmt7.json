@@ -1,0 +1,27 @@
+{
+  "title": "Two statements wrapped in an if",
+  "description": "The two statements run only when the queue holds something.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function flush(queue) {\n  send(queue);\n  queue.clear();\n}\n",
+  "snippet_proposal": "export function flush(queue) {\n  if (queue.size > 0) {\n    send(queue);\n    queue.clear();\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "WRAP",
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "send(queue);\n  queue.clear();"
+      },
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "if (queue.size > 0) {\n    send(queue);\n    queue.clear();\n  }"
+      },
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 59,
+          "expectedText": "send(queue);\n    queue.clear();"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

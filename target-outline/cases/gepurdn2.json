@@ -8,12 +8,12 @@
     {
       "kind": "RESPACE",
       "overlay_original": {
-        "pointStart": 49,
-        "expectedText": " a.width, b.width "
+        "pointStart": 48,
+        "expectedText": "( a.width, b.width )"
       },
       "overlay_proposal": {
-        "pointStart": 49,
-        "expectedText": "a.width, b.width"
+        "pointStart": 48,
+        "expectedText": "(a.width, b.width)"
       }
     }
   ],

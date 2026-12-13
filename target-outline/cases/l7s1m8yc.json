@@ -8,12 +8,12 @@
     {
       "kind": "RESPACE",
       "overlay_original": {
-        "pointStart": 64,
-        "expectedText": " n * 2 "
+        "pointStart": 63,
+        "expectedText": "( n * 2 )"
       },
       "overlay_proposal": {
-        "pointStart": 64,
-        "expectedText": "n * 2"
+        "pointStart": 63,
+        "expectedText": "(n * 2)"
       }
     }
   ],

@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out inside type arguments",
+  "description": "Array< string > is written Array<string>.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function names(users: Array<User>): Array< string > {\n  return users.map((user) => user.name);\n}\n",
+  "snippet_proposal": "export function names(users: Array<User>): Array<string> {\n  return users.map((user) => user.name);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 48,
+        "expectedText": "< string >"
+      },
+      "overlay_proposal": {
+        "pointStart": 48,
+        "expectedText": "<string>"
+      }
+    }
+  ],
+  "note$": []
+}

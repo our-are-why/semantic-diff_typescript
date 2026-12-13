@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out inside a condition's parentheses",
+  "description": "if ( state.ready ) is written if (state.ready).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function start(state) {\n  if ( state.ready ) launch();\n}\n",
+  "snippet_proposal": "export function start(state) {\n  if (state.ready) launch();\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 36,
+        "expectedText": "( state.ready )"
+      },
+      "overlay_proposal": {
+        "pointStart": 36,
+        "expectedText": "(state.ready)"
+      }
+    }
+  ],
+  "note$": []
+}

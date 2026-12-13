@@ -23,5 +23,7 @@
       ]
     }
   ],
-  "note$": []
+  "note$": [
+    "The user, judging it again in round 29 (yay, beside the second statement's indent a respace): \"respaces are never embedded i think... they must be the only change on that content... if new whitespace is added thats incidental or a side-effect of content changes they shouldnt be a respace of any kind\""
+  ]
 }
