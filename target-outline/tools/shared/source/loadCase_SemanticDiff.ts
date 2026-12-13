@@ -370,7 +370,9 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
         else if (piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
       })
     }
-    problem$.push(...spaceProblem$Of(diff, `diff$_target[${index}] (${diff.kind})`))
+    const nested$ = case_SemanticDiff.diff$_target.filter((other, at) => at !== index && isNested__Diff(other, diff)).flatMap(whole$Of__Diff)
+    const own = (side: _Side_Overlay_, overlay: _Overlay_Diff_) => ownTextOf(overlay, nested$.filter((placed) => placed.side === side))
+    problem$.push(...spaceProblem$Of(diff, own, `diff$_target[${index}] (${diff.kind})`))
     if (diff.kind === "REWRAP") {
       const original = diff.overlay$_core__original.length
       const proposal = diff.overlay$_core__proposal.length
@@ -389,25 +391,57 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
   return problem$
 }
 
-// where a diff's whitespace doesn't hold: a respace whose sides differ in
-// more than their whitespace, or not at all; a respace's insert or removal
-// that holds more than whitespace; an insert or a removal that holds only
-// whitespace, which is a respace's
-function spaceProblem$Of(diff: _Diff_Case_, where: string): Array<string> {
+// where a diff's whitespace doesn't hold, in its boxes' own text, what's
+// nested in them left to the diffs that draw it: a respace whose sides
+// differ in more than their whitespace, or not at all; a respace's insert
+// or removal that holds more than whitespace; an insert or a removal that
+// holds only whitespace, which is a respace's
+function spaceProblem$Of(diff: _Diff_Case_, own: (side: _Side_Overlay_, overlay: _Overlay_Diff_) => string, where: string): Array<string> {
   if (diff.kind === "RESPACE") {
-    const original = diff.overlay_original.expectedText
-    const proposal = diff.overlay_proposal.expectedText
+    const original = own("ORIGINAL", diff.overlay_original)
+    const proposal = own("PROPOSAL", diff.overlay_proposal)
     if (withoutSpace(original) !== withoutSpace(proposal)) return [`${where}: ${JSON.stringify(original)} and ${JSON.stringify(proposal)} differ in more than their whitespace`]
     if (original === proposal) return [`${where}: ${JSON.stringify(original)} is the same on both sides`]
     return []
   }
-  const overlay = "notch_original" in diff ? diff.overlay_proposal : "notch_proposal" in diff ? diff.overlay_original : undefined
-  if (overlay === undefined || overlay.expectedText === "") return []
-  const only = withoutSpace(overlay.expectedText) === ""
+  const text = "notch_original" in diff ? own("PROPOSAL", diff.overlay_proposal) : "notch_proposal" in diff ? own("ORIGINAL", diff.overlay_original) : ""
+  if (text === "") return []
+  const only = withoutSpace(text) === ""
   const respace = diff.kind === "RESPACE_INSERT" || diff.kind === "RESPACE_REMOVE"
-  if (respace && !only) return [`${where}: ${JSON.stringify(overlay.expectedText)} is more than whitespace`]
-  if (!respace && only) return [`${where}: ${JSON.stringify(overlay.expectedText)} is only whitespace, a ${diff.kind === "INSERT" ? "RESPACE_INSERT" : "RESPACE_REMOVE"}`]
+  if (respace && !only) return [`${where}: ${JSON.stringify(text)} is more than whitespace`]
+  if (!respace && only) return [`${where}: ${JSON.stringify(text)} is only whitespace, a ${diff.kind === "INSERT" ? "RESPACE_INSERT" : "RESPACE_REMOVE"}`]
   return []
+}
+
+// whether one diff is nested in another: each of its boxes inside one of
+// the other's on its side, and each of its notches within one, and not the
+// other way round, as two diffs with the same boxes would be
+function isNested__Diff(inner: _Diff_Case_, outer: _Diff_Case_): boolean {
+  return isWithin__Diff(inner, outer) && !isWithin__Diff(outer, inner)
+}
+
+function isWithin__Diff(inner: _Diff_Case_, outer: _Diff_Case_): boolean {
+  const box$ = whole$Of__Diff(outer)
+  const holds = (side: _Side_Overlay_, start: number, end: number) => box$.some(({ side: sideBox, overlay }) => sideBox === side && overlay.pointStart <= start && end <= overlay.pointStart + [...overlay.expectedText].length)
+  return whole$Of__Diff(inner).every(({ side, overlay }) => holds(side, overlay.pointStart, overlay.pointStart + [...overlay.expectedText].length))
+    && notch$Of__Diff(inner).every(({ side, notch }) => holds(side, notch.point, notch.point))
+}
+
+// a diff's whole boxes, its cores left out, which lie inside them
+function whole$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
+  return overlay$Of__Diff(diff).filter((placed) => placed.role === "WHOLE")
+}
+
+// a box's own text: its text less the points that the boxes of a diff
+// nested in it hold, which that diff draws
+function ownTextOf(overlay: _Overlay_Diff_, other$: Array<_Placed_Overlay_>): string {
+  const from = overlay.pointStart
+  const point$ = [...overlay.expectedText]
+  const to = from + point$.length
+  const inner$ = other$
+    .map(({ overlay: other }) => ({ start: other.pointStart, end: other.pointStart + [...other.expectedText].length }))
+    .filter(({ start, end }) => start >= from && end <= to)
+  return point$.filter((_, offset) => !inner$.some(({ start, end }) => from + offset >= start && from + offset < end)).join("")
 }
 
 // text with its whitespace taken out: what a respace keeps
