@@ -57,7 +57,7 @@
   --removeTint: #fae3e1;
 }
 
-[data-kind="REPLACE"], [data-kind="RESPACE"], [data-kind="WRAP"], [data-kind="UNWRAP"], [data-kind="REWRAP"] {
+[data-kind="REPLACE"], [data-kind="RESPACE"], [data-kind="RESPACE_INSERT"], [data-kind="RESPACE_REMOVE"], [data-kind="WRAP"], [data-kind="UNWRAP"], [data-kind="REWRAP"] {
   --kindInk: var(--replaceInk);
   --kindTint: var(--replaceTint);
 }

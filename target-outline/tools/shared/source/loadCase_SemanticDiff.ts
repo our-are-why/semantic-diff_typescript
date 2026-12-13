@@ -78,6 +78,8 @@ interface _Placed_Notch_ {
 const SHAPE_KIND = {
   REPLACE: "MAP",
   RESPACE: "MAP",
+  RESPACE_INSERT: "PROPOSAL",
+  RESPACE_REMOVE: "ORIGINAL",
   WRAP: "WRAP",
   UNWRAP: "UNWRAP",
   REWRAP: "REWRAP",
@@ -190,8 +192,8 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
     const [first = PLACEHOLDER_OVERLAY, second = PLACEHOLDER_OVERLAY, ...rest] = overlay$At("overlay$_proposal", 2)
     return { kind: "COPY", overlay_original: overlayAt("overlay_original"), overlay$_proposal: [first, second, ...rest] }
   }
-  if (shape === "PROPOSAL") return { kind: "INSERT", overlay_proposal: overlayAt("overlay_proposal"), notch_original: notchOf(record["notch_original"], `${where}.notch_original`, problem$) }
-  if (shape === "ORIGINAL") return { kind: "REMOVE", overlay_original: overlayAt("overlay_original"), notch_proposal: notchOf(record["notch_proposal"], `${where}.notch_proposal`, problem$) }
+  if (shape === "PROPOSAL") return { kind: kind_Diff as "INSERT" | "RESPACE_INSERT", overlay_proposal: overlayAt("overlay_proposal"), notch_original: notchOf(record["notch_original"], `${where}.notch_original`, problem$) }
+  if (shape === "ORIGINAL") return { kind: kind_Diff as "REMOVE" | "RESPACE_REMOVE", overlay_original: overlayAt("overlay_original"), notch_proposal: notchOf(record["notch_proposal"], `${where}.notch_proposal`, problem$) }
   const map = {
     overlay_original: overlayAt("overlay_original"),
     overlay_proposal: overlayAt("overlay_proposal")
@@ -288,8 +290,8 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
       ...diff.overlay$_proposal.map((overlay) => placed("PROPOSAL", "WHOLE", overlay))
     ]
   }
-  if (diff.kind === "INSERT") return [placed("PROPOSAL", "WHOLE", diff.overlay_proposal)]
-  if (diff.kind === "REMOVE") return [placed("ORIGINAL", "WHOLE", diff.overlay_original)]
+  if ("notch_original" in diff) return [placed("PROPOSAL", "WHOLE", diff.overlay_proposal)]
+  if ("notch_proposal" in diff) return [placed("ORIGINAL", "WHOLE", diff.overlay_original)]
   const whole$ = [
     placed("ORIGINAL", "WHOLE", diff.overlay_original),
     placed("PROPOSAL", "WHOLE", diff.overlay_proposal)
@@ -307,11 +309,12 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   return whole$
 }
 
-// a diff's notches, each on its side: an insert's on the original, where
-// its text goes in; a removal's on the proposal, where its text went
+// a diff's notches, each on its side: an insert's, of whitespace or not, on
+// the original, where its text goes in; a removal's, of whitespace or not,
+// on the proposal, where its text went
 function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
-  if (diff.kind === "INSERT") return [{ side: "ORIGINAL", notch: diff.notch_original }]
-  if (diff.kind === "REMOVE") return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
+  if ("notch_original" in diff) return [{ side: "ORIGINAL", notch: diff.notch_original }]
+  if ("notch_proposal" in diff) return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
   return []
 }
 
@@ -319,9 +322,9 @@ function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
 // or runs past its snippet; two on a side partly over each other; a core's
 // piece that isn't inside its whole, or is all of it, leaving no wrapper;
 // pieces out of order or over each other; a rewrap's sides with different
-// numbers of pieces, which pair in order; a respace whose sides differ in
-// more than their whitespace, or not at all; a notch past its snippet's
-// end, or a boundary that isn't between lines
+// numbers of pieces, which pair in order; whitespace that doesn't hold, as
+// spaceProblem$Of says; a notch past its snippet's end, or a boundary that
+// isn't between lines
 function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<string> {
   const problem$: Array<string> = []
   const point$ = {
@@ -367,13 +370,7 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
         else if (piece.from === whole.from && piece.to === whole.to) problem$.push(`${piece.where}, piece ${order}: all of its whole, leaving no wrapper`)
       })
     }
-    if (diff.kind === "RESPACE") {
-      const original = diff.overlay_original.expectedText
-      const proposal = diff.overlay_proposal.expectedText
-      const where = `diff$_target[${index}] (${diff.kind})`
-      if (withoutSpace(original) !== withoutSpace(proposal)) problem$.push(`${where}: ${JSON.stringify(original)} and ${JSON.stringify(proposal)} differ in more than their whitespace`)
-      else if (original === proposal) problem$.push(`${where}: ${JSON.stringify(original)} is the same on both sides`)
-    }
+    problem$.push(...spaceProblem$Of(diff, `diff$_target[${index}] (${diff.kind})`))
     if (diff.kind === "REWRAP") {
       const original = diff.overlay$_core__original.length
       const proposal = diff.overlay$_core__proposal.length
@@ -390,6 +387,27 @@ function placementProblem$Of(case_SemanticDiff: _Case_SemanticDiff_): Array<stri
     })
   }
   return problem$
+}
+
+// where a diff's whitespace doesn't hold: a respace whose sides differ in
+// more than their whitespace, or not at all; a respace's insert or removal
+// that holds more than whitespace; an insert or a removal that holds only
+// whitespace, which is a respace's
+function spaceProblem$Of(diff: _Diff_Case_, where: string): Array<string> {
+  if (diff.kind === "RESPACE") {
+    const original = diff.overlay_original.expectedText
+    const proposal = diff.overlay_proposal.expectedText
+    if (withoutSpace(original) !== withoutSpace(proposal)) return [`${where}: ${JSON.stringify(original)} and ${JSON.stringify(proposal)} differ in more than their whitespace`]
+    if (original === proposal) return [`${where}: ${JSON.stringify(original)} is the same on both sides`]
+    return []
+  }
+  const overlay = "notch_original" in diff ? diff.overlay_proposal : "notch_proposal" in diff ? diff.overlay_original : undefined
+  if (overlay === undefined || overlay.expectedText === "") return []
+  const only = withoutSpace(overlay.expectedText) === ""
+  const respace = diff.kind === "RESPACE_INSERT" || diff.kind === "RESPACE_REMOVE"
+  if (respace && !only) return [`${where}: ${JSON.stringify(overlay.expectedText)} is more than whitespace`]
+  if (!respace && only) return [`${where}: ${JSON.stringify(overlay.expectedText)} is only whitespace, a ${diff.kind === "INSERT" ? "RESPACE_INSERT" : "RESPACE_REMOVE"}`]
+  return []
 }
 
 // text with its whitespace taken out: what a respace keeps
