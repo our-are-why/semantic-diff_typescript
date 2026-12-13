@@ -1,0 +1,32 @@
+{
+  "title": "Two double spaces in a comment made single",
+  "description": "// Saves the draft.  Then closes it.  Then exits. gets one space after each sentence.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "// Saves the draft.  Then closes it.  Then exits.\nexport function finish(editor) {\n  editor.save();\n  editor.close();\n}\n",
+  "snippet_proposal": "// Saves the draft. Then closes it. Then exits.\nexport function finish(editor) {\n  editor.save();\n  editor.close();\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 19,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 19,
+        "expectedText": " "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 36,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": " "
+      }
+    }
+  ],
+  "note$": []
+}

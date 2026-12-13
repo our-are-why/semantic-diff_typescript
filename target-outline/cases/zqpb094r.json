@@ -1,0 +1,21 @@
+{
+  "title": "Code in a comment spaced out",
+  "description": "// total=price*qty, rounded down gets spaces round = and *.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "// total=price*qty, rounded down\nexport function total(price, qty) {\n  return Math.floor(price * qty);\n}\n",
+  "snippet_proposal": "// total = price * qty, rounded down\nexport function total(price, qty) {\n  return Math.floor(price * qty);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 3,
+        "expectedText": "total=price*qty"
+      },
+      "overlay_proposal": {
+        "pointStart": 3,
+        "expectedText": "total = price * qty"
+      }
+    }
+  ],
+  "note$": []
+}

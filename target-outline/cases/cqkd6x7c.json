@@ -1,0 +1,32 @@
+{
+  "title": "An interpolation padded, a space put in its template's text",
+  "description": "`${count}files` is written `${ count } files`.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function label(count: number): string {\n  return `${count}files`;\n}\n",
+  "snippet_proposal": "export function label(count: number): string {\n  return `${ count } files`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 57,
+        "expectedText": "${count}"
+      },
+      "overlay_proposal": {
+        "pointStart": 57,
+        "expectedText": "${ count }"
+      }
+    },
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 67,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 65
+      }
+    }
+  ],
+  "note$": []
+}
