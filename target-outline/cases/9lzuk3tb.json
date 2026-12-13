@@ -1,0 +1,67 @@
+{
+  "title": "An object spaced out, its quote marks changed",
+  "description": "{'Accept':'json'} is written { \"Accept\": \"json\" }.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const headers = {'Accept':'json'};\n",
+  "snippet_proposal": "export const headers = { \"Accept\": \"json\" };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "{'Accept':'json'}"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "{ \"Accept\": \"json\" }"
+      }
+    },
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 24,
+        "expectedText": "'Accept'"
+      },
+      "overlay_proposal": {
+        "pointStart": 25,
+        "expectedText": "\"Accept\""
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 25,
+          "expectedText": "Accept"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 26,
+          "expectedText": "Accept"
+        }
+      ]
+    },
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 33,
+        "expectedText": "'json'"
+      },
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": "\"json\""
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 34,
+          "expectedText": "json"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 36,
+          "expectedText": "json"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Quote marks changed, spaces put round an operator",
+  "description": "'Hello, '+name is written \"Hello, \" + name.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function greet(name) {\n  return 'Hello, '+name;\n}\n",
+  "snippet_proposal": "export function greet(name) {\n  return \"Hello, \" + name;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 39,
+        "expectedText": "'Hello, '+name"
+      },
+      "overlay_proposal": {
+        "pointStart": 39,
+        "expectedText": "\"Hello, \" + name"
+      }
+    },
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 39,
+        "expectedText": "'Hello, '"
+      },
+      "overlay_proposal": {
+        "pointStart": 39,
+        "expectedText": "\"Hello, \""
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 40,
+          "expectedText": "Hello, "
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 40,
+          "expectedText": "Hello, "
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
