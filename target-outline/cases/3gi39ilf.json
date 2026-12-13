@@ -1,0 +1,32 @@
+{
+  "title": "An object put over lines, a property taken out",
+  "description": "Each property goes on its own line, and trace goes.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const flags = { debug: true, trace: false, color: true };\n",
+  "snippet_proposal": "export const flags = {\n  debug: true,\n  color: true\n};\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "{ debug: true, trace: false, color: true }"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "{\n  debug: true,\n  color: true\n}"
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 34,
+        "expectedText": ", trace: false"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 38
+      }
+    }
+  ],
+  "note$": []
+}

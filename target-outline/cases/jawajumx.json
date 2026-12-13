@@ -1,0 +1,32 @@
+{
+  "title": "An array put on one line, an element taken out",
+  "description": "The elements go on one line, and 16 goes.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const sizes = [\n  8,\n  16,\n  32\n];\n",
+  "snippet_proposal": "export const sizes = [8, 32];\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "[\n  8,\n  16,\n  32\n]"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "[8, 32]"
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 30,
+        "expectedText": "16,"
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 25
+      }
+    }
+  ],
+  "note$": []
+}

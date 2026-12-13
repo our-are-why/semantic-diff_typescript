@@ -1,0 +1,32 @@
+{
+  "title": "An object put on one line, a property put in",
+  "description": "The properties go on one line, and verbose comes in.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const options = {\n  strict: true,\n  quiet: false\n};\n",
+  "snippet_proposal": "export const options = { strict: true, verbose: true, quiet: false };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "{\n  strict: true,\n  quiet: false\n}"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "{ strict: true, verbose: true, quiet: false }"
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 37,
+        "expectedText": ", verbose: true"
+      },
+      "notch_original": {
+        "kind": "BOUNDARY",
+        "point": 41
+      }
+    }
+  ],
+  "note$": []
+}
