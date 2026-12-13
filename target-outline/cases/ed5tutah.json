@@ -1,0 +1,21 @@
+{
+  "title": "Two statements put on one line",
+  "description": "Two declarations on two lines are put on one, a space between them.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "const low = 0;\nconst high = 100;\n\nexport function clamp(value: number): number {\n  return Math.min(Math.max(value, low), high);\n}\n",
+  "snippet_proposal": "const low = 0; const high = 100;\n\nexport function clamp(value: number): number {\n  return Math.min(Math.max(value, low), high);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "const low = 0;\nconst high = 100;"
+      },
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "const low = 0; const high = 100;"
+      }
+    }
+  ],
+  "note$": []
+}

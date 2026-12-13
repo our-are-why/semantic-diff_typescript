@@ -1,0 +1,32 @@
+{
+  "title": "An alignment undone",
+  "description": "The = are no longer lined up: one space before each.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const name    = \"report\";\nconst version = 3;\nconst draft   = false;\n\nexport default { name, version, draft };\n",
+  "snippet_proposal": "const name = \"report\";\nconst version = 3;\nconst draft = false;\n\nexport default { name, version, draft };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 10,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 10,
+        "expectedText": " "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 56,
+        "expectedText": "   "
+      },
+      "overlay_proposal": {
+        "pointStart": 53,
+        "expectedText": " "
+      }
+    }
+  ],
+  "note$": []
+}

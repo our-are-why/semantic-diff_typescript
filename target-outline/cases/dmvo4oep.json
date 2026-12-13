@@ -1,0 +1,21 @@
+{
+  "title": "A trailing comment moved left",
+  "description": "Fewer spaces are left before a comment at a line's end.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const retries = 3;      // before giving up\n\nexport function attempt(task) {\n  return task.run(retries);\n}\n",
+  "snippet_proposal": "const retries = 3; // before giving up\n\nexport function attempt(task) {\n  return task.run(retries);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 18,
+        "expectedText": "      "
+      },
+      "overlay_proposal": {
+        "pointStart": 18,
+        "expectedText": " "
+      }
+    }
+  ],
+  "note$": []
+}

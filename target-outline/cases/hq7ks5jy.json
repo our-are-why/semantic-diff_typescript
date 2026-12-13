@@ -1,0 +1,21 @@
+{
+  "title": "One line's tab made spaces",
+  "description": "A line indented with a tab is indented with two spaces, as the one above it.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function greet(name) {\n  const text = \"Hi, \" + name;\n\tconsole.log(text);\n}\n",
+  "snippet_proposal": "function greet(name) {\n  const text = \"Hi, \" + name;\n  console.log(text);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 53,
+        "expectedText": "\t"
+      },
+      "overlay_proposal": {
+        "pointStart": 53,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put after commas",
+  "description": "The arguments are written with a space after each comma.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "import { mix } from \"./color.js\";\n\nexport const palette = mix(red,green,blue);\n",
+  "snippet_proposal": "import { mix } from \"./color.js\";\n\nexport const palette = mix(red, green, blue);\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 62,
+        "expectedText": "red,green,blue"
+      },
+      "overlay_proposal": {
+        "pointStart": 62,
+        "expectedText": "red, green, blue"
+      }
+    }
+  ],
+  "note$": []
+}

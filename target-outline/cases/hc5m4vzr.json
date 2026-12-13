@@ -1,0 +1,23 @@
+{
+  "title": "Trailing spaces shrunk",
+  "description": "A line ending in four spaces ends in two.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function total(prices: Array<number>): number {\n  let sum = 0;    \n  for (const price of prices) sum += price;\n  return sum;\n}\n",
+  "snippet_proposal": "export function total(prices: Array<number>): number {\n  let sum = 0;  \n  for (const price of prices) sum += price;\n  return sum;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 69,
+        "expectedText": "    "
+      },
+      "overlay_proposal": {
+        "pointStart": 69,
+        "expectedText": "  "
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it: \"these are separate things... A vs B are saying they are slightly different... either way its a remove if all the white space is removed... otherwise if whitespace remains then B... oh nevermind its B... because whitespace remains\""
+  ]
+}

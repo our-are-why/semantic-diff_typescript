@@ -1,0 +1,21 @@
+{
+  "title": "Two blank lines made one",
+  "description": "The import and the constant are one blank line apart instead of two.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "import { join } from \"node:path\";\n\n\nexport const root = join(import.meta.dirname, \"..\");\n",
+  "snippet_proposal": "import { join } from \"node:path\";\n\nexport const root = join(import.meta.dirname, \"..\");\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 34,
+        "expectedText": "\n"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 34
+      }
+    }
+  ],
+  "note$": []
+}

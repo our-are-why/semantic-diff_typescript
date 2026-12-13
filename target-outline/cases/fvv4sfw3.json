@@ -1,0 +1,23 @@
+{
+  "title": "Two statements put on two lines",
+  "description": "The space between two statements on one line is made a line end.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "let width = 640; let height = 480;\n\nexport const size = { width, height };\n",
+  "snippet_proposal": "let width = 640;\nlet height = 480;\n\nexport const size = { width, height };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "let width = 640; let height = 480;"
+      },
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "let width = 640;\nlet height = 480;"
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 18 (idk, on A): \"im thinking that it should be a respace... but where both statements are covered\""
+  ]
+}

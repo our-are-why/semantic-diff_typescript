@@ -1,0 +1,21 @@
+{
+  "title": "One space after a sentence",
+  "description": "A comment's sentences are one space apart instead of two.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "// Reads the file.  Throws if it is missing.\nexport function read(path: string): string {\n  return readFileSync(path, \"utf8\");\n}\n",
+  "snippet_proposal": "// Reads the file. Throws if it is missing.\nexport function read(path: string): string {\n  return readFileSync(path, \"utf8\");\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 18,
+        "expectedText": "  "
+      },
+      "overlay_proposal": {
+        "pointStart": 18,
+        "expectedText": " "
+      }
+    }
+  ],
+  "note$": []
+}

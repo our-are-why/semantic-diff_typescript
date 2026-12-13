@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out inside a call's parentheses",
+  "description": "Math.max( a.width, b.width ) is written Math.max(a.width, b.width).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function widest(a, b) {\n  return Math.max( a.width, b.width );\n}\n",
+  "snippet_proposal": "export function widest(a, b) {\n  return Math.max(a.width, b.width);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 49,
+        "expectedText": " a.width, b.width "
+      },
+      "overlay_proposal": {
+        "pointStart": 49,
+        "expectedText": "a.width, b.width"
+      }
+    }
+  ],
+  "note$": []
+}

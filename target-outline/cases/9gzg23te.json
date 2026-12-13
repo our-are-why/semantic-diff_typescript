@@ -6,30 +6,31 @@
   "snippet_proposal": "const config = {\n    name: \"app\",\n    port: 8080,\n};\n",
   "diff$_target": [
     {
-      "kind": "INSERT",
-      "overlay_proposal": {
+      "kind": "RESPACE",
+      "overlay_original": {
         "pointStart": 17,
         "expectedText": "  "
       },
-      "notch_original": {
-        "kind": "POINT",
-        "point": 17
+      "overlay_proposal": {
+        "pointStart": 17,
+        "expectedText": "    "
       }
     },
     {
-      "kind": "INSERT",
-      "overlay_proposal": {
-        "pointStart": 34,
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 32,
         "expectedText": "  "
       },
-      "notch_original": {
-        "kind": "POINT",
-        "point": 32
+      "overlay_proposal": {
+        "pointStart": 34,
+        "expectedText": "    "
       }
     }
   ],
   "note$": [
     "The user, judging it again in round 10 (yay): \"for now this is a yay... but if we do a format diff kind this would become that\"",
-    "The user, judging it again in round 11 (yay, on the format): \"oh interesting... this is a format without a doubt... part of me wonders if the the thing that changed should be underlined in this case... hmmm... this is probably fine as is for now... and we can work that other part later perhaps\""
+    "The user, judging it again in round 11 (yay, on the format): \"oh interesting... this is a format without a doubt... part of me wonders if the the thing that changed should be underlined in this case... hmmm... this is probably fine as is for now... and we can work that other part later perhaps\"",
+    "The user, judging it again in round 19 (nay, on two spaces put in each indent): \"this needs to be a two seperate respaces i think\""
   ]
 }

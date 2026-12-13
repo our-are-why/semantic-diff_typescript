@@ -1,0 +1,21 @@
+{
+  "title": "A line joined",
+  "description": "A declaration over two lines is put on one.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function area(r: number): number {\n  const result =\n    Math.PI * r * r;\n  return result;\n}\n",
+  "snippet_proposal": "export function area(r: number): number {\n  const result = Math.PI * r * r;\n  return result;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 44,
+        "expectedText": "const result =\n    Math.PI * r * r;"
+      },
+      "overlay_proposal": {
+        "pointStart": 44,
+        "expectedText": "const result = Math.PI * r * r;"
+      }
+    }
+  ],
+  "note$": []
+}

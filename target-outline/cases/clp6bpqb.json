@@ -1,0 +1,21 @@
+{
+  "title": "A space put after if",
+  "description": "if(queue.length > 0) is written if (queue.length > 0).",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function poll(queue) {\n  if(queue.length > 0) {\n    flush(queue);\n  }\n}\n",
+  "snippet_proposal": "export function poll(queue) {\n  if (queue.length > 0) {\n    flush(queue);\n  }\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 32,
+        "expectedText": "if(queue.length > 0)"
+      },
+      "overlay_proposal": {
+        "pointStart": 32,
+        "expectedText": "if (queue.length > 0)"
+      }
+    }
+  ],
+  "note$": []
+}

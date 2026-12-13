@@ -1,0 +1,21 @@
+{
+  "title": "A space before a semicolon taken out",
+  "description": "list[0] ; is written list[0];.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function first(list) {\n  const head = list[0] ;\n  return head;\n}\n",
+  "snippet_proposal": "export function first(list) {\n  const head = list[0];\n  return head;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 52,
+        "expectedText": " "
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 52
+      }
+    }
+  ],
+  "note$": []
+}

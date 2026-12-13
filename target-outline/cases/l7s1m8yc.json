@@ -1,0 +1,23 @@
+{
+  "title": "Spaces taken out inside parentheses",
+  "description": "Math.round( n * 2 ) is written Math.round(n * 2).",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function double(n: number): number {\n  return Math.round( n * 2 );\n}\n",
+  "snippet_proposal": "export function double(n: number): number {\n  return Math.round(n * 2);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 64,
+        "expectedText": " n * 2 "
+      },
+      "overlay_proposal": {
+        "pointStart": 64,
+        "expectedText": "n * 2"
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 18 (kinda, on B): \"im thinking in this case just the argument expression needs to be covered/highlighted\""
+  ]
+}

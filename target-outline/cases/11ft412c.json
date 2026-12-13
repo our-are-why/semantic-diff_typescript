@@ -1,0 +1,21 @@
+{
+  "title": "A line broken after =",
+  "description": "The sum goes on the next line, indented.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function invoice(order) {\n  const total = order.subtotal + order.shipping + order.tax;\n  return { ...order, total };\n}\n",
+  "snippet_proposal": "export function invoice(order) {\n  const total =\n    order.subtotal + order.shipping + order.tax;\n  return { ...order, total };\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 35,
+        "expectedText": "const total = order.subtotal + order.shipping + order.tax;"
+      },
+      "overlay_proposal": {
+        "pointStart": 35,
+        "expectedText": "const total =\n    order.subtotal + order.shipping + order.tax;"
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A chain put over lines",
+  "description": "Each call in a chain goes on a line of its own.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function activeNames(users) {\n  return users.filter((user) => user.active).map((user) => user.name);\n}\n",
+  "snippet_proposal": "export function activeNames(users) {\n  return users\n    .filter((user) => user.active)\n    .map((user) => user.name);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 39,
+        "expectedText": "return users.filter((user) => user.active).map((user) => user.name);"
+      },
+      "overlay_proposal": {
+        "pointStart": 39,
+        "expectedText": "return users\n    .filter((user) => user.active)\n    .map((user) => user.name);"
+      }
+    }
+  ],
+  "note$": []
+}

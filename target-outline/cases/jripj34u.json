@@ -1,0 +1,32 @@
+{
+  "title": "A chain's lines indented less",
+  "description": "The .filter and .map lines are indented by four spaces instead of six.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function names(users) {\n  return users\n      .filter((user) => user.active)\n      .map((user) => user.name);\n}\n",
+  "snippet_proposal": "export function names(users) {\n  return users\n    .filter((user) => user.active)\n    .map((user) => user.name);\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 46,
+        "expectedText": "      "
+      },
+      "overlay_proposal": {
+        "pointStart": 46,
+        "expectedText": "    "
+      }
+    },
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 83,
+        "expectedText": "      "
+      },
+      "overlay_proposal": {
+        "pointStart": 81,
+        "expectedText": "    "
+      }
+    }
+  ],
+  "note$": []
+}
