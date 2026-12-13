@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put round an operator, a word replaced",
+  "description": "total+tax is written total + fee.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function charge(total: number, fee: number, tax: number): number {\n  return total+tax;\n}\n",
+  "snippet_proposal": "export function charge(total: number, fee: number, tax: number): number {\n  return total + fee;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 83,
+        "expectedText": "total+tax"
+      },
+      "overlay_proposal": {
+        "pointStart": 83,
+        "expectedText": "total + fee"
+      }
+    }
+  ],
+  "note$": []
+}

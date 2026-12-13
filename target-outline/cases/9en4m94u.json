@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put inside an object's braces",
+  "description": "{x: 0, y: 0} is written { x: 0, y: 0 }.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const origin = {x: 0, y: 0};\n",
+  "snippet_proposal": "export const origin = { x: 0, y: 0 };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "{x: 0, y: 0}"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "{ x: 0, y: 0 }"
+      }
+    }
+  ],
+  "note$": []
+}

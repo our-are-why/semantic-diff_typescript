@@ -1,0 +1,21 @@
+{
+  "title": "Spaces taken out inside an object's braces",
+  "description": "{ width: 640, height: 480 } is written {width: 640, height: 480}.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const size = { width: 640, height: 480 };\n",
+  "snippet_proposal": "export const size = {width: 640, height: 480};\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 20,
+        "expectedText": "{ width: 640, height: 480 }"
+      },
+      "overlay_proposal": {
+        "pointStart": 20,
+        "expectedText": "{width: 640, height: 480}"
+      }
+    }
+  ],
+  "note$": []
+}

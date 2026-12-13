@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put inside an array's brackets",
+  "description": "[2, 3, 5, 7] is written [ 2, 3, 5, 7 ].",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const primes = [2, 3, 5, 7];\n",
+  "snippet_proposal": "export const primes = [ 2, 3, 5, 7 ];\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "[2, 3, 5, 7]"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "[ 2, 3, 5, 7 ]"
+      }
+    }
+  ],
+  "note$": []
+}

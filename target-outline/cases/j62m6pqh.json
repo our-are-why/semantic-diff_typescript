@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put inside an interpolation",
+  "description": "${name} is written ${ name }.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function greet(name) {\n  return `Hello, ${name}!`;\n}\n",
+  "snippet_proposal": "export function greet(name) {\n  return `Hello, ${ name }!`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 47,
+        "expectedText": "${name}"
+      },
+      "overlay_proposal": {
+        "pointStart": 47,
+        "expectedText": "${ name }"
+      }
+    }
+  ],
+  "note$": []
+}
