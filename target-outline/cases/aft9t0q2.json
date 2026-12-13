@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put in a template's text",
+  "description": "`${a}+${b}` is written `${a} + ${b}`: the spaces are text, not code.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function sum(a, b) {\n  return `${a}+${b}`;\n}\n",
+  "snippet_proposal": "export function sum(a, b) {\n  return `${a} + ${b}`;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 37,
+        "expectedText": "`${a}+${b}`"
+      },
+      "overlay_proposal": {
+        "pointStart": 37,
+        "expectedText": "`${a} + ${b}`"
+      }
+    }
+  ],
+  "note$": []
+}

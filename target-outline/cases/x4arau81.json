@@ -1,0 +1,21 @@
+{
+  "title": "An arrow function spaced out",
+  "description": "(x)=>x*2 is written (x) => x * 2.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const double = (x)=>x*2;\n",
+  "snippet_proposal": "export const double = (x) => x * 2;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 22,
+        "expectedText": "(x)=>x*2"
+      },
+      "overlay_proposal": {
+        "pointStart": 22,
+        "expectedText": "(x) => x * 2"
+      }
+    }
+  ],
+  "note$": []
+}

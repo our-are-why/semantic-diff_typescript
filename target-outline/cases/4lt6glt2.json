@@ -1,0 +1,21 @@
+{
+  "title": "Spaces put inside a block comment's marks",
+  "description": "/*Retries before failing.*/ is written /* Retries before failing. */.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "/*Retries before failing.*/\nexport const RETRIES = 3;\n",
+  "snippet_proposal": "/* Retries before failing. */\nexport const RETRIES = 3;\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 0,
+        "expectedText": "/*Retries before failing.*/"
+      },
+      "overlay_proposal": {
+        "pointStart": 0,
+        "expectedText": "/* Retries before failing. */"
+      }
+    }
+  ],
+  "note$": []
+}

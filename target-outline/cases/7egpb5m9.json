@@ -1,0 +1,21 @@
+{
+  "title": "A space put between two statements on a line",
+  "description": "state.count = 0;state.done = false; gets a space after the first semicolon.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function reset(state) {\n  state.count = 0;state.done = false;\n}\n",
+  "snippet_proposal": "export function reset(state) {\n  state.count = 0; state.done = false;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE_INSERT",
+      "overlay_proposal": {
+        "pointStart": 49,
+        "expectedText": " "
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 49
+      }
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Quote marks changed, a space put after the colon",
+  "description": "'mode':'dark' is written \"mode\": \"dark\".",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const theme = { 'mode':'dark' };\n",
+  "snippet_proposal": "export const theme = { \"mode\": \"dark\" };\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "'mode':'dark'"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "\"mode\": \"dark\""
+      }
+    },
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 23,
+        "expectedText": "'mode'"
+      },
+      "overlay_proposal": {
+        "pointStart": 23,
+        "expectedText": "\"mode\""
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 24,
+          "expectedText": "mode"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 24,
+          "expectedText": "mode"
+        }
+      ]
+    },
+    {
+      "kind": "REWRAP",
+      "overlay_original": {
+        "pointStart": 30,
+        "expectedText": "'dark'"
+      },
+      "overlay_proposal": {
+        "pointStart": 31,
+        "expectedText": "\"dark\""
+      },
+      "overlay$_core__original": [
+        {
+          "pointStart": 31,
+          "expectedText": "dark"
+        }
+      ],
+      "overlay$_core__proposal": [
+        {
+          "pointStart": 32,
+          "expectedText": "dark"
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
