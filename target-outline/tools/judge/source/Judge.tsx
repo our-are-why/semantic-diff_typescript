@@ -101,9 +101,8 @@ function Judge() {
     setSave({ kind: "SAVED" })
   }
 
-  // a round handed over: asked first, as its verdicts lock
+  // a round handed over, its verdicts locked
   const submitRound = async (round: _PARSED_Loaded_) => {
-    if (!window.confirm(`Submit ${round.round.title}? Its verdicts can't change after.`)) return
     setSave({ kind: "SAVING" })
     const response = await fetch(`./rounds/${encodeURIComponent(round.id)}/submit`, { method: "POST" })
     if (!response.ok) {
