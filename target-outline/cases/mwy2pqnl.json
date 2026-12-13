@@ -1,0 +1,57 @@
+{
+  "title": "An array put over lines, an element out, another in",
+  "description": "Each element goes on its own line; 2 goes, 4 comes.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const ids = [1, 2, 3];\n",
+  "snippet_proposal": "export const ids = [\n  1,\n  3,\n  4\n];\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 19,
+        "expectedText": "[1, 2, 3]"
+      },
+      "overlay_proposal": {
+        "pointStart": 19,
+        "expectedText": "[\n  1,\n  3,\n  4\n]"
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": ", 2"
+      },
+      "notch_proposal": {
+        "kind": "BOUNDARY",
+        "point": 26
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 29,
+        "expectedText": ","
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 27
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 33,
+        "expectedText": "4"
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 27
+      }
+    }
+  ],
+  "note$": [
+    "The user, judging it in round 33 (maybe, on the array replaced): \"maybe B here... A could be considered kinda of correct... the notch needs to be line level in that case for it to be possibly be correct\"",
+    "The user, judging it in round 34 (maybe, on the element put in with its comma): \"A could be the best option... im just wondering if there would be a way to ignore the new comma in this case... i dont know\""
+  ]
+}

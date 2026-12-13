@@ -1,0 +1,32 @@
+{
+  "title": "An array put on one line, its trailing comma taken out",
+  "description": "The elements go on one line, without the comma after the last.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export const sizes = [\n  8,\n  16,\n];\n",
+  "snippet_proposal": "export const sizes = [8, 16];\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "[\n  8,\n  16,\n]"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "[8, 16]"
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "overlay_original": {
+        "pointStart": 32,
+        "expectedText": ","
+      },
+      "notch_proposal": {
+        "kind": "POINT",
+        "point": 27
+      }
+    }
+  ],
+  "note$": []
+}

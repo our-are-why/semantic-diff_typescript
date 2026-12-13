@@ -1,0 +1,32 @@
+{
+  "title": "An object put over lines, a trailing comma put in",
+  "description": "Each property goes on its own line, the last with a comma after it.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export const point = { x: 1, y: 2 };\n",
+  "snippet_proposal": "export const point = {\n  x: 1,\n  y: 2,\n};\n",
+  "diff$_target": [
+    {
+      "kind": "RESPACE",
+      "overlay_original": {
+        "pointStart": 21,
+        "expectedText": "{ x: 1, y: 2 }"
+      },
+      "overlay_proposal": {
+        "pointStart": 21,
+        "expectedText": "{\n  x: 1,\n  y: 2,\n}"
+      }
+    },
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 37,
+        "expectedText": ","
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 33
+      }
+    }
+  ],
+  "note$": []
+}
