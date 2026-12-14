@@ -1,0 +1,32 @@
+{
+  "title": "Optional chaining put in",
+  "description": "user.address.city is written user?.address?.city.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "export function city(user) {\n  return user.address.city;\n}\n",
+  "snippet_proposal": "export function city(user) {\n  return user?.address?.city;\n}\n",
+  "diff$_target": [
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 42,
+        "expectedText": "."
+      },
+      "overlay_proposal": {
+        "pointStart": 42,
+        "expectedText": "?."
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 50,
+        "expectedText": "."
+      },
+      "overlay_proposal": {
+        "pointStart": 51,
+        "expectedText": "?."
+      }
+    }
+  ],
+  "note$": []
+}
