@@ -5,10 +5,10 @@ cases, each judged by the user, in this tool, before anything's built.
 
 ## A round
 
-- A round is `target-outline/rounds/<n>/round.json`, its author's, judged in
-  the judge, `bun run judge`. Each frame is a case: a small real file,
-  TypeScript or JavaScript in phase 1, Markdown from phase 2, what changed
-  said in a line.
+- A round is `rounds/<n>/round.json` in its target's folder, such as
+  `target-outline/diff/`, its author's, judged in the judge, `bun run
+  judge`. Each frame is a case: a small real file, TypeScript or JavaScript
+  in phase 1, Markdown from phase 2, what changed said in a line.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by
@@ -46,7 +46,7 @@ cases, each judged by the user, in this tool, before anything's built.
   silently.
 - **Settling.** Only a yay settles a case: "for a case to exist in cases it
   has to be accepted", "only yay". Each frame judged yay, its sketch the one
-  picked, goes into `target-outline/cases/`, once whatever it's part of is
+  picked, goes into its target's `cases/`, once whatever it's part of is
   reconciled, its file named by a random slug, eight lowercase letters and
   digits, given when the frame's written: "json case file names need to be
   random slugs". Where the user's note says what isn't self-evident, a
@@ -107,7 +107,8 @@ codebase".
 
 ## The tools
 
-In `target-outline/tools/`:
+In `target-outline/tools/`, serving every target listed in
+`shared/source/targets.ts`:
 
 - **The judge**, this folder, `bun run judge`, port 3011, also through
   code-server at `/proxy/3011/`: rounds, judging a frame, reconciling. The
@@ -118,5 +119,5 @@ In `target-outline/tools/`:
 - **shared/**: the case parser, the snippets and their boxes, the look, the
   server both start from.
 
-The case format is `target-outline/Case_SemanticDiff.ts`. One-off pages and
-screenshots are the agent's own, kept out of git.
+A diff case's format is `target-outline/diff/Case_SemanticDiff.ts`. One-off
+pages and screenshots are the agent's own, kept out of git.

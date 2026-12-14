@@ -4,7 +4,7 @@ import type {
   _Language_Case_,
   _Diff_Case_,
   _Overlay_Diff_
-} from "../../../Case_SemanticDiff.ts"
+} from "../../../diff/Case_SemanticDiff.ts"
 
 export {
   loadCase_SemanticDiff,

@@ -3,7 +3,7 @@ import {
   notch$Of__Diff
 } from "./loadCase_SemanticDiff.ts"
 import { shownText, type _Hover_View_ } from "./kinds.ts"
-import type { _Diff_Case_ } from "../../../Case_SemanticDiff.ts"
+import type { _Diff_Case_ } from "../../../diff/Case_SemanticDiff.ts"
 import "./styles/Diffs_View.css"
 
 export { Diffs_View }

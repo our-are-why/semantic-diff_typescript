@@ -1,23 +1,22 @@
 // The judge: rounds of cases judged blind, and, once a round's judged,
-// where its verdicts disagree, settled side by side. The rounds are read
-// each time they're asked for, every folder in target-outline/rounds, with
-// the settled cases, for the page to parse; a verdict or a resolution is
-// written to its round's folder as soon as it's given, checked first against
-// the round as it stands on disk.
+// where its verdicts disagree, settled side by side, for every target. The
+// rounds are read each time they're asked for, every folder in each target's
+// rounds folder, with its settled cases, for the page to parse; a verdict or
+// a resolution is written to its round's folder as soon as it's given,
+// checked first against the round as it stands on disk.
 //
 //   bun run judge          PORT=<port> bun run judge
 
 import { readdir } from "node:fs/promises"
 import { serveTool } from "../shared/serveTool.ts"
-import { caseFile$ } from "../shared/caseFile.ts"
+import { caseFile$, directoryOf } from "../shared/caseFile.ts"
+import { TARGET$, targetOf, type _Target_ } from "../shared/source/targets.ts"
 import {
   loadRound_Judge,
   verdictOf,
   resolutionOf,
   type _File_Round_
 } from "./source/loadRound_Judge.ts"
-
-const DIRECTORY_ROUNDS = new URL("../../rounds/", import.meta.url).pathname
 
 // what each file reads as before there is one
 const EMPTY = {
@@ -39,13 +38,18 @@ serveTool({
     {
       method: "GET",
       path: "/data.json",
-      answer: async () => Response.json({ round$: await roundFile$(), case$: await caseFile$() }, { headers: { "Cache-Control": "no-store" } })
+      answer: async () => Response.json(
+        { target$: await Promise.all(TARGET$.map(async (target) => ({ id: target.id, round$: await roundFile$(target), case$: await caseFile$(target) }))) },
+        { headers: { "Cache-Control": "no-store" } }
+      )
     },
     {
       method: "PUT",
-      path: /^\/rounds\/([\w-]+)\/verdicts\/([\w-]+)$/,
-      answer: (request, [id_Round = "", id_Frame = ""]) => written(async () => {
-        const loaded = loadRound_Judge(await roundFileOf(id_Round))
+      path: /^\/targets\/([\w-]+)\/rounds\/([\w-]+)\/verdicts\/([\w-]+)$/,
+      answer: (request, [id_Target = "", id_Round = "", id_Frame = ""]) => written(async () => {
+        const target = targetOf(id_Target)
+        if (target === undefined) return refused([`no target ${id_Target}`])
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted: its verdicts are locked`])
         const checked = verdictOf({ round: loaded.round, id: id_Frame, value: await request.json() })
@@ -54,28 +58,32 @@ serveTool({
           const verdict = frame.id === id_Frame ? checked.verdict : loaded.verdicts.verdict$[frame.id]
           return verdict === undefined ? [] : [[frame.id, verdict]]
         }))
-        await Bun.write(`${DIRECTORY_ROUNDS}${id_Round}/verdicts.json`, `${JSON.stringify({ verdict$ }, null, 2)}\n`)
+        await Bun.write(`${directoryOf(target, "rounds")}${id_Round}/verdicts.json`, `${JSON.stringify({ verdict$ }, null, 2)}\n`)
         return Response.json(checked.verdict)
       })
     },
     {
       method: "POST",
-      path: /^\/rounds\/([\w-]+)\/submit$/,
-      answer: (_request, [id_Round = ""]) => written(async () => {
-        const loaded = loadRound_Judge(await roundFileOf(id_Round))
+      path: /^\/targets\/([\w-]+)\/rounds\/([\w-]+)\/submit$/,
+      answer: (_request, [id_Target = "", id_Round = ""]) => written(async () => {
+        const target = targetOf(id_Target)
+        if (target === undefined) return refused([`no target ${id_Target}`])
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted already`])
         const unjudged$ = loaded.round.frame$.filter((frame) => loaded.verdicts.verdict$[frame.id] === undefined).map((frame) => frame.id)
         if (unjudged$.length > 0) return refused([`frames not judged yet: ${unjudged$.join(", ")}`])
-        await Bun.write(`${DIRECTORY_ROUNDS}${id_Round}/submitted.json`, `${JSON.stringify({ frame$: loaded.round.frame$.map((frame) => frame.id) }, null, 2)}\n`)
+        await Bun.write(`${directoryOf(target, "rounds")}${id_Round}/submitted.json`, `${JSON.stringify({ frame$: loaded.round.frame$.map((frame) => frame.id) }, null, 2)}\n`)
         return Response.json({ stage: "SUBMITTED" })
       })
     },
     {
       method: "PUT",
-      path: /^\/rounds\/([\w-]+)\/resolutions\/([\w-]+)$/,
-      answer: (request, [id_Round = "", id_Item = ""]) => written(async () => {
-        const loaded = loadRound_Judge(await roundFileOf(id_Round))
+      path: /^\/targets\/([\w-]+)\/rounds\/([\w-]+)\/resolutions\/([\w-]+)$/,
+      answer: (request, [id_Target = "", id_Round = "", id_Item = ""]) => written(async () => {
+        const target = targetOf(id_Target)
+        if (target === undefined) return refused([`no target ${id_Target}`])
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         const checked = resolutionOf({ reconcile: loaded.reconcile, id: id_Item, value: await request.json() })
         if (checked.kind === "REFUSED") return refused(checked.problem$)
@@ -83,7 +91,7 @@ serveTool({
           const resolution = item.id === id_Item ? checked.resolution : loaded.resolutions.resolution$[item.id]
           return resolution === undefined ? [] : [[item.id, resolution]]
         }))
-        await Bun.write(`${DIRECTORY_ROUNDS}${id_Round}/resolutions.json`, `${JSON.stringify({ resolution$ }, null, 2)}\n`)
+        await Bun.write(`${directoryOf(target, "rounds")}${id_Round}/resolutions.json`, `${JSON.stringify({ resolution$ }, null, 2)}\n`)
         return Response.json(checked.resolution)
       })
     }
@@ -100,23 +108,28 @@ function refused(problem$: Array<string>): Response {
   return Response.json({ problem$ }, { status: 422 })
 }
 
-// every round, by its folder's name, in number order
-async function roundFile$(): Promise<Array<_File_Round_>> {
-  const id$ = (await readdir(DIRECTORY_ROUNDS, { withFileTypes: true }))
+// every round of a target's, by its folder's name, in number order; no
+// folder yet, before its first round, is no rounds
+async function roundFile$(target: _Target_): Promise<Array<_File_Round_>> {
+  const id$ = (await readdir(directoryOf(target, "rounds"), { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return []
+    throw error
+  }))
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort((a, b) => Number(a) - Number(b) || a.localeCompare(b))
-  return Promise.all(id$.map(roundFileOf))
+  return Promise.all(id$.map((id) => roundFileOf(target, id)))
 }
 
-async function roundFileOf(id: string): Promise<_File_Round_> {
+async function roundFileOf(target: _Target_, id: string): Promise<_File_Round_> {
+  const directory = directoryOf(target, "rounds")
   const textOf = async (name: string, empty: string) => {
-    const file = Bun.file(`${DIRECTORY_ROUNDS}${id}/${name}`)
+    const file = Bun.file(`${directory}${id}/${name}`)
     return await file.exists() ? file.text() : empty
   }
   return {
     id,
-    stage: await Bun.file(`${DIRECTORY_ROUNDS}${id}/submitted.json`).exists() ? "SUBMITTED" : "JUDGING",
+    stage: await Bun.file(`${directory}${id}/submitted.json`).exists() ? "SUBMITTED" : "JUDGING",
     text_round: await textOf("round.json", "not there"),
     text_verdicts: await textOf("verdicts.json", EMPTY.verdicts),
     text_reconcile: await textOf("reconcile.json", EMPTY.reconcile),

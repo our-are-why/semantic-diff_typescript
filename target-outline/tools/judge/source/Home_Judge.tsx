@@ -3,28 +3,52 @@ import type {
   _PARSED_Loaded_
 } from "./loadRound_Judge.ts"
 import { MARK$ } from "./loadRound_Judge.ts"
-import type { _Save_Judge_ } from "./Judge.tsx"
+import type { _Save_Judge_, _Loaded_Target_ } from "./Judge.tsx"
+import type { _Target_ } from "../../shared/source/targets.ts"
 import "./styles/Home_Judge.css"
 
 export { Home_Judge }
 
-// every round: how much of it's judged, and, once its author has gone through
-// it, how much of what disagrees is settled
+// every target, and each of its rounds: how much of it's judged, and, once
+// its author has gone through it, how much of what disagrees is settled
 function Home_Judge({
+  target$,
+  save,
+  submitRound
+}: {
+  target$: Array<_Loaded_Target_>
+  save: _Save_Judge_
+  submitRound: (target: _Target_, round: _PARSED_Loaded_) => Promise<void>
+}) {
+  return (
+    <main class="container-judge">
+      {target$.map(({ target, round$ }) => (
+        <section class="target-home" aria-label={target.title}>
+          <h1 class="targetTitle-home">{target.title}</h1>
+          <Rounds_Home target={target} round$={round$} save={save} submitRound={(round) => submitRound(target, round)} />
+        </section>
+      ))}
+    </main>
+  )
+}
+
+function Rounds_Home({
+  target,
   round$,
   save,
   submitRound
 }: {
+  target: _Target_
   round$: Array<_Loaded_Round_>
   save: _Save_Judge_
   submitRound: (round: _PARSED_Loaded_) => Promise<void>
 }) {
   return (
-    <main class="container-judge">
+    <>
       {round$.length === 0 ? <p class="status-judge">No rounds yet.</p> : null}
       <ol class="rounds-home">
         {[...round$].reverse().map((round) => {
-          const href = `#${encodeURIComponent(round.id)}`
+          const href = `#${encodeURIComponent(target.id)}/${encodeURIComponent(round.id)}`
           if (round.kind === "UNPARSED") {
             return (
               <li class="round-home isBroken-home">
@@ -94,6 +118,6 @@ function Home_Judge({
           )
         })}
       </ol>
-    </main>
+    </>
   )
 }

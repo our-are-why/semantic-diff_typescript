@@ -14,6 +14,7 @@ import type {
   _Mark_Verdict_
 } from "./Round_Judge.ts"
 import type { _Save_Judge_ } from "./Judge.tsx"
+import type { _Target_ } from "../../shared/source/targets.ts"
 import "./styles/Frame_Judge.css"
 
 export { Frame_Judge }
@@ -44,12 +45,14 @@ const WORD_MARK: Record<_Mark_Verdict_, string> = {
 // verdict saved as soon as it's given. y, k, n, m, i mark it; a sketch's
 // letter picks it; ← and → go to the frame before and after
 function Frame_Judge({
+  target,
   round,
   frame,
   save,
   saveVerdict,
   submitRound
 }: {
+  target: _Target_
   round: _PARSED_Loaded_
   frame: _Frame_Round_
   save: _Save_Judge_
@@ -65,7 +68,7 @@ function Frame_Judge({
   const [note, setNote] = useState(verdict?.note ?? "")
   const frame$ = round.round.frame$
   const index = frame$.findIndex((each) => each.id === frame.id)
-  const hrefOf = (id: string) => `#${encodeURIComponent(round.id)}/${encodeURIComponent(id)}`
+  const hrefOf = (id: string) => `#${encodeURIComponent(target.id)}/${encodeURIComponent(round.id)}/${encodeURIComponent(id)}`
   const before = frame$[index - 1]
   const after = frame$[index + 1]
   const judged_count = frame$.filter((each) => round.verdicts.verdict$[each.id] !== undefined).length

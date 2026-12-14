@@ -4,34 +4,48 @@ import {
   type _Kind_Diff_,
   type _Loaded_Case_
 } from "../../shared/source/loadCase_SemanticDiff.ts"
-import type { _Language_Case_ } from "../../../Case_SemanticDiff.ts"
+import type { _Language_Case_ } from "../../../diff/Case_SemanticDiff.ts"
 import { KIND$, kind$Of__Loaded } from "../../shared/source/kinds.ts"
 import { Card_Case } from "./Card_Case.tsx"
 import { Filters_Gallery } from "./Filters_Gallery.tsx"
 import { View_Case } from "./View_Case.tsx"
+import { TARGET$, type _Target_ } from "../../shared/source/targets.ts"
 import "./styles/Gallery.css"
 
-export { Gallery }
+export {
+  Gallery,
+  type _Shown_Case_
+}
+
+// a settled case, read, and the target it's in
+interface _Shown_Case_ {
+  target: _Target_
+  loaded: _Loaded_Case_
+}
 
 const CASE_COUNT__PAGE = 10
 
 type _State_Gallery_ =
   | { kind: "LOADING" }
   | { kind: "FAILED", message: string }
-  | { kind: "LOADED", loaded$: Array<_Loaded_Case_> }
+  | { kind: "LOADED", shown$: Array<_Shown_Case_> }
 
 function Gallery() {
   const [state, setState] = useState<_State_Gallery_>({ kind: "LOADING" })
   const [id_shown, setId_shown] = useState(idOf__Hash())
   const [query, setQuery] = useState("")
+  const [target$_selected, setTarget$_selected] = useState<Array<string>>([])
   const [kind$_selected, setKind$_selected] = useState<Array<_Kind_Diff_>>([])
   const [language$_selected, setLanguage$_selected] = useState<Array<_Language_Case_>>([])
   const [page, setPage] = useState(0)
 
   useEffect(() => {
     fetch("./cases.json")
-      .then((response) => response.json() as Promise<Array<{ id: string, text: string }>>)
-      .then((file$) => setState({ kind: "LOADED", loaded$: ordered(file$.map(loadCase_SemanticDiff)) }))
+      .then((response) => response.json() as Promise<{ target$: Array<{ id: string, case$: Array<{ id: string, text: string }> }> }>)
+      .then((data) => setState({
+        kind: "LOADED",
+        shown$: TARGET$.flatMap((target) => ordered((data.target$.find((each) => each.id === target.id)?.case$ ?? []).map(loadCase_SemanticDiff)).map((loaded) => ({ target, loaded })))
+      }))
       .catch((error) => setState({ kind: "FAILED", message: String(error) }))
   }, [])
 
@@ -47,10 +61,10 @@ function Gallery() {
   if (state.kind === "LOADING") return <main class="container-gallery"><p class="status-gallery">Loading the cases…</p></main>
   if (state.kind === "FAILED") return <main class="container-gallery"><p class="status-gallery">The cases didn't load: {state.message}</p></main>
 
-  const loaded_shown = state.loaded$.find((loaded) => loaded.id === id_shown)
-  if (loaded_shown !== undefined) return <View_Case loaded={loaded_shown} />
+  const one = state.shown$.find((shown) => hrefOf__Shown(shown) === `#${id_shown}`)
+  if (one !== undefined) return <View_Case loaded={one.loaded} />
 
-  const shown$ = state.loaded$.filter((loaded) => matches({ loaded, query, kind$_selected, language$_selected }))
+  const shown$ = state.shown$.filter((shown) => matches({ shown, query, target$_selected, kind$_selected, language$_selected }))
   const page_count = Math.max(1, Math.ceil(shown$.length / CASE_COUNT__PAGE))
   const page_shown = Math.min(page, page_count - 1)
   const onPage$ = shown$.slice(page_shown * CASE_COUNT__PAGE, (page_shown + 1) * CASE_COUNT__PAGE)
@@ -67,6 +81,11 @@ function Gallery() {
           setQuery(query_next)
           setPage(0)
         }}
+        target$_selected={target$_selected}
+        toggleTarget={(id) => {
+          setTarget$_selected(toggled(target$_selected, id))
+          setPage(0)
+        }}
         kind$_selected={kind$_selected}
         toggleKind={(kind) => {
           setKind$_selected(toggled(kind$_selected, kind))
@@ -79,13 +98,14 @@ function Gallery() {
         }}
         clear={() => {
           setQuery("")
+          setTarget$_selected([])
           setKind$_selected([])
           setLanguage$_selected([])
           setPage(0)
         }}
       />
       <section class="cards-gallery" aria-label="Cases">
-        {state.loaded$.length === 0 ? <p class="status-gallery">No settled cases yet.</p> : shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((loaded) => <Card_Case key={loaded.id} loaded={loaded} />)}
+        {state.shown$.length === 0 ? <p class="status-gallery">No settled cases yet.</p> : shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((shown) => <Card_Case key={hrefOf__Shown(shown)} loaded={shown.loaded} href={hrefOf__Shown(shown)} />)}
       </section>
       {page_count > 1
         ? (
@@ -118,8 +138,13 @@ function ordered(loaded$: Array<_Loaded_Case_>): Array<_Loaded_Case_> {
   })
 }
 
+// #<target>/<case>, a case shown on its own
 function idOf__Hash(): string {
   return decodeURIComponent(window.location.hash.slice(1))
+}
+
+function hrefOf__Shown(shown: _Shown_Case_): string {
+  return `#${shown.target.id}/${shown.loaded.id}`
 }
 
 function toggled<__Item__>(item$: Array<__Item__>, item: __Item__): Array<__Item__> {
@@ -129,17 +154,21 @@ function toggled<__Item__>(item$: Array<__Item__>, item: __Item__): Array<__Item
 // a case that didn't parse is always shown, its problems with it, whatever's
 // searched for or selected: a filter never hides a broken case
 function matches({
-  loaded,
+  shown,
   query,
+  target$_selected,
   kind$_selected,
   language$_selected
 }: {
-  loaded: _Loaded_Case_
+  shown: _Shown_Case_
   query: string
+  target$_selected: Array<string>
   kind$_selected: Array<_Kind_Diff_>
   language$_selected: Array<_Language_Case_>
 }): boolean {
+  const loaded = shown.loaded
   if (loaded.kind === "UNPARSED") return true
+  if (target$_selected.length > 0 && !target$_selected.includes(shown.target.id)) return false
   const case_SemanticDiff = loaded.case_SemanticDiff
   const kind$ = kind$Of__Loaded(loaded)
   if (kind$_selected.length > 0 && !kind$_selected.some((kind) => kind$.includes(kind))) return false

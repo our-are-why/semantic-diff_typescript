@@ -4,10 +4,15 @@ The cases semantic-diff is held to: a representation of the diffs wanted,
 standalone from semantic-diff's code and its models, so the code can change
 under it without the cases changing with it.
 
-- `Case_SemanticDiff.ts`: the format of a case.
-- `cases/`: the settled cases, each a file named by a random slug.
-- `rounds/`: the rounds being judged, working files, ignored by git.
-- `tools/`: the gallery and the judge, and the code they share.
+Each target is a folder of its own, judged and shown by the same tools:
+
+- `diff/`: what's drawn between two snippets, for every language.
+  - `Case_SemanticDiff.ts`: the format of a case.
+  - `cases/`: the settled cases, each a file named by a random slug.
+  - `rounds/`: the rounds being judged, working files, ignored by git.
+  - `issues/`: what's to come, each with its repro.
+- `tools/`: the gallery and the judge, and the code they share. The targets
+  they serve are listed in `tools/shared/source/targets.ts`.
 
 ## Drawing
 

@@ -1,10 +1,11 @@
-// The gallery of target-outline's settled cases, each read when it's asked
+// The gallery of every target's settled cases, each read when it's asked
 // for and sent as it is, for the page to parse and check.
 //
 //   bun run gallery          PORT=<port> bun run gallery
 
 import { serveTool } from "../shared/serveTool.ts"
 import { caseFile$ } from "../shared/caseFile.ts"
+import { TARGET$ } from "../shared/source/targets.ts"
 
 serveTool({
   name: "gallery",
@@ -15,7 +16,10 @@ serveTool({
     {
       method: "GET",
       path: "/cases.json",
-      answer: async () => Response.json(await caseFile$(), { headers: { "Cache-Control": "no-store" } })
+      answer: async () => Response.json(
+        { target$: await Promise.all(TARGET$.map(async (target) => ({ id: target.id, case$: await caseFile$(target) }))) },
+        { headers: { "Cache-Control": "no-store" } }
+      )
     }
   ]
 })

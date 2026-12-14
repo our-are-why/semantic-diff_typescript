@@ -1,7 +1,7 @@
 import type {
   _Case_SemanticDiff_,
   _Diff_Case_
-} from "../../../Case_SemanticDiff.ts"
+} from "../../../diff/Case_SemanticDiff.ts"
 
 export {
   type _Round_Judge_,
@@ -26,7 +26,7 @@ export {
   type _Choice_Resolution_
 }
 
-// target-outline/rounds/<n>/round.json, its author's: the frames to judge
+// rounds/<n>/round.json in a target's folder, its author's: the frames to judge
 interface _Round_Judge_ {
   title: string
   description: string
@@ -34,7 +34,7 @@ interface _Round_Judge_ {
 }
 
 // where a round stands: being judged, its verdicts open to change; or
-// submitted, target-outline/rounds/<n>/submitted.json there, its verdicts
+// submitted, rounds/<n>/submitted.json there, its verdicts
 // locked, for its author to go through
 type _Stage_Round_ =
   | "JUDGING"
@@ -87,7 +87,7 @@ interface _Sketch_Frame_ {
   diff$_target: Array<_Diff_Case_>
 }
 
-// target-outline/rounds/<n>/verdicts.json, the judge's: each judged
+// rounds/<n>/verdicts.json, the judge's: each judged
 // frame's verdict, by the frame's id; a frame not judged yet has none
 interface _Verdicts_Round_ {
   verdict$: Record<string, _Verdict_Frame_>
@@ -121,7 +121,7 @@ type _Mark_Verdict_ =
   | "MAYBE"
   | "IDK"
 
-// target-outline/rounds/<n>/reconcile.json, its author's, made once a round's
+// rounds/<n>/reconcile.json, its author's, made once a round's
 // judged: each place its verdicts disagree with each other or with a
 // settled case, both sides to be shown together
 interface _Reconcile_Round_ {
@@ -155,7 +155,7 @@ interface _CASE_Side_ {
   id_case: string
 }
 
-// target-outline/rounds/<n>/resolutions.json, the judge's: how each
+// rounds/<n>/resolutions.json, the judge's: how each
 // item's settled, by the item's id
 interface _Resolutions_Round_ {
   resolution$: Record<string, _Resolution_Item_>

@@ -3,8 +3,9 @@ import {
   LANGUAGE$,
   type _Kind_Diff_
 } from "../../shared/source/loadCase_SemanticDiff.ts"
-import type { _Language_Case_ } from "../../../Case_SemanticDiff.ts"
+import type { _Language_Case_ } from "../../../diff/Case_SemanticDiff.ts"
 import { KIND$ } from "../../shared/source/kinds.ts"
+import { TARGET$ } from "../../shared/source/targets.ts"
 import "./styles/Filters_Gallery.css"
 
 export { Filters_Gallery }
@@ -14,6 +15,8 @@ export { Filters_Gallery }
 function Filters_Gallery({
   query,
   setQuery,
+  target$_selected,
+  toggleTarget,
   kind$_selected,
   toggleKind,
   language$_selected,
@@ -22,6 +25,8 @@ function Filters_Gallery({
 }: {
   query: string
   setQuery: (query: string) => void
+  target$_selected: Array<string>
+  toggleTarget: (id: string) => void
   kind$_selected: Array<_Kind_Diff_>
   toggleKind: (kind: _Kind_Diff_) => void
   language$_selected: Array<_Language_Case_>
@@ -40,7 +45,7 @@ function Filters_Gallery({
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
-  const isFiltered = query !== "" || kind$_selected.length > 0 || language$_selected.length > 0
+  const isFiltered = query !== "" || target$_selected.length > 0 || kind$_selected.length > 0 || language$_selected.length > 0
 
   return (
     <section class="container-filters" role="search" aria-label="Search and filters">
@@ -67,6 +72,21 @@ function Filters_Gallery({
             setQuery("")
             inputElement.current?.focus()
           }}>×</button>}
+      </div>
+      <div class="row-filters">
+        <span class="name-filters">Targets</span>
+        <div class="chips-filters">
+          {TARGET$.map((target) => (
+            <button
+              type="button"
+              class="chip-filters"
+              aria-pressed={target$_selected.includes(target.id)}
+              onClick={() => toggleTarget(target.id)}
+            >
+              {target.title}
+            </button>
+          ))}
+        </div>
       </div>
       <div class="row-filters">
         <span class="name-filters">Kinds</span>

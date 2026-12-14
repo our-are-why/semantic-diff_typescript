@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact"
 import type {
   _Overlay_Diff_,
   _Notch_Diff_
-} from "../../../Case_SemanticDiff.ts"
+} from "../../../diff/Case_SemanticDiff.ts"
 import {
   overlay$Of__Diff,
   notch$Of__Diff,

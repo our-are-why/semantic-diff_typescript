@@ -8,12 +8,13 @@ import "./styles/Card_Case.css"
 export { Card_Case }
 
 function Card_Case({
-  loaded
+  loaded,
+  href
 }: {
   loaded: _Loaded_Case_
+  href: string
 }) {
   const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
-  const href = `#${encodeURIComponent(loaded.id)}`
   if (loaded.kind === "UNPARSED") {
     return (
       <article class="container-card isBroken-card">
