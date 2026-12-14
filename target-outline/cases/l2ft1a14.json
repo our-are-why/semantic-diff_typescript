@@ -1,0 +1,32 @@
+{
+  "title": "A destructured property given its own name",
+  "description": "const { name } = user is written const { name: label } = user, and label used.",
+  "language": "TYPESCRIPT",
+  "snippet_original": "export function title(user: User): string {\n  const { name } = user;\n  return name.toUpperCase();\n}\n",
+  "snippet_proposal": "export function title(user: User): string {\n  const { name: label } = user;\n  return label.toUpperCase();\n}\n",
+  "diff$_target": [
+    {
+      "kind": "INSERT",
+      "overlay_proposal": {
+        "pointStart": 58,
+        "expectedText": ": label"
+      },
+      "notch_original": {
+        "kind": "POINT",
+        "point": 58
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "overlay_original": {
+        "pointStart": 78,
+        "expectedText": "name"
+      },
+      "overlay_proposal": {
+        "pointStart": 85,
+        "expectedText": "label"
+      }
+    }
+  ],
+  "note$": []
+}
