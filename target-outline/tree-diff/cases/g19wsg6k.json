@@ -1,0 +1,271 @@
+{
+  "title": "A shorthand written in full",
+  "description": "const entry = { id }; written const entry = { id: id };",
+  "language": "TYPESCRIPT",
+  "original": {
+    "snippet": "const entry = { id };\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "ObjectLiteralExpression",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "properties",
+                      "node": {
+                        "variant": "PropertyAssignment",
+                        "part$": [
+                          {
+                            "kind": "SHARED",
+                            "label$": [
+                              "name",
+                              "value"
+                            ],
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    16,
+                                    18
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        19,
+                        20
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  20,
+                  21
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "const entry = { id: id };\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "ObjectLiteralExpression",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "properties",
+                      "node": {
+                        "variant": "PropertyAssignment",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "name",
+                            "node": {
+                              "variant": "IdentifierName",
+                              "part$": [
+                                {
+                                  "kind": "NAME",
+                                  "span": [
+                                    16,
+                                    18
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              18,
+                              19
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "value",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    20,
+                                    22
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        23,
+                        24
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  24,
+                  25
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          1
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          1
+        ],
+        "part": [
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "note$": []
+}
