@@ -51,11 +51,14 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseIfBlock", template: [syntax("else"), syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseBlock", template: [syntax("else"), slot("body")] },
-    // a chain nested to the left, each level its object and one member, the member a unit: .name(args) a MethodCall,
-    // .name a PropertyAccess; a plain call a CallExpression
+    // a chain nested to the left, each access a level, its object and one member, a unit, .name a PropertyAccess, [index]
+    // an ElementAccess; a call a CallExpression round whatever it calls, access and call composing
     { variant: "AccessExpression", template: [slot("object"), slot("member")] },
-    { variant: "MethodCall", template: [syntax("."), slot("name"), slot("arguments")] },
-    { variant: "PropertyAccess", template: [syntax("."), slot("name")] },
+    // its dot chosen, . or ?., as const or let: ?. short-circuits as && does, in its token
+    { variant: "PropertyAccess", template: [syntax(".", "?."), slot("name")] },
+    { variant: "ElementAccess", template: [syntax("["), slot("index"), syntax("]")] },
+    { variant: "ArrowFunction", template: [zeroOrOne(slot("execution")), slot("parameters"), syntax("=>"), slot("body")] },
+    { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
     { variant: "CallExpression", template: [slot("callee"), slot("arguments")] },
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
     { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },

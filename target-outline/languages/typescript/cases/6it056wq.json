@@ -16,49 +16,25 @@
               "kind": "SLOT",
               "label": "expression",
               "node": {
-                "variant": "AccessExpression",
+                "variant": "CallExpression",
                 "part$": [
                   {
                     "kind": "SLOT",
-                    "label": "object",
+                    "label": "callee",
                     "node": {
-                      "variant": "IdentifierReference",
+                      "variant": "AccessExpression",
                       "part$": [
-                        {
-                          "kind": "REFERENCE",
-                          "span": [
-                            0,
-                            5
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "kind": "SLOT",
-                    "label": "member",
-                    "node": {
-                      "variant": "MethodCall",
-                      "part$": [
-                        {
-                          "kind": "SYNTAX",
-                          "span": [
-                            5,
-                            6
-                          ],
-                          "freedom": "FIXED"
-                        },
                         {
                           "kind": "SLOT",
-                          "label": "name",
+                          "label": "object",
                           "node": {
-                            "variant": "IdentifierName",
+                            "variant": "IdentifierReference",
                             "part$": [
                               {
-                                "kind": "NAME",
+                                "kind": "REFERENCE",
                                 "span": [
-                                  6,
-                                  10
+                                  0,
+                                  5
                                 ]
                               }
                             ]
@@ -66,44 +42,77 @@
                         },
                         {
                           "kind": "SLOT",
-                          "label": "arguments",
+                          "label": "member",
                           "node": {
-                            "variant": "ArgumentList",
+                            "variant": "PropertyAccess",
                             "part$": [
                               {
                                 "kind": "SYNTAX",
                                 "span": [
-                                  10,
-                                  11
+                                  5,
+                                  6
                                 ],
-                                "freedom": "FIXED"
+                                "freedom": "CHOSEN"
                               },
                               {
                                 "kind": "SLOT",
-                                "label": "items",
+                                "label": "name",
                                 "node": {
-                                  "variant": "IdentifierReference",
+                                  "variant": "IdentifierName",
                                   "part$": [
                                     {
-                                      "kind": "REFERENCE",
+                                      "kind": "NAME",
                                       "span": [
-                                        11,
-                                        14
+                                        6,
+                                        10
                                       ]
                                     }
                                   ]
                                 }
-                              },
-                              {
-                                "kind": "SYNTAX",
-                                "span": [
-                                  14,
-                                  15
-                                ],
-                                "freedom": "FIXED"
                               }
                             ]
                           }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "arguments",
+                    "node": {
+                      "variant": "ArgumentList",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            10,
+                            11
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "items",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  11,
+                                  14
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            14,
+                            15
+                          ],
+                          "freedom": "FIXED"
                         }
                       ]
                     }

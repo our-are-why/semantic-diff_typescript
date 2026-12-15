@@ -16,11 +16,11 @@
               "kind": "SLOT",
               "label": "expression",
               "node": {
-                "variant": "AccessExpression",
+                "variant": "CallExpression",
                 "part$": [
                   {
                     "kind": "SLOT",
-                    "label": "object",
+                    "label": "callee",
                     "node": {
                       "variant": "AccessExpression",
                       "part$": [
@@ -28,14 +28,56 @@
                           "kind": "SLOT",
                           "label": "object",
                           "node": {
-                            "variant": "IdentifierReference",
+                            "variant": "AccessExpression",
                             "part$": [
                               {
-                                "kind": "REFERENCE",
-                                "span": [
-                                  0,
-                                  4
-                                ]
+                                "kind": "SLOT",
+                                "label": "object",
+                                "node": {
+                                  "variant": "IdentifierReference",
+                                  "part$": [
+                                    {
+                                      "kind": "REFERENCE",
+                                      "span": [
+                                        0,
+                                        4
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "member",
+                                "node": {
+                                  "variant": "PropertyAccess",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        4,
+                                        5
+                                      ],
+                                      "freedom": "CHOSEN"
+                                    },
+                                    {
+                                      "kind": "SLOT",
+                                      "label": "name",
+                                      "node": {
+                                        "variant": "IdentifierName",
+                                        "part$": [
+                                          {
+                                            "kind": "NAME",
+                                            "span": [
+                                              5,
+                                              12
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             ]
                           }
@@ -49,10 +91,10 @@
                               {
                                 "kind": "SYNTAX",
                                 "span": [
-                                  4,
-                                  5
+                                  12,
+                                  13
                                 ],
-                                "freedom": "FIXED"
+                                "freedom": "CHOSEN"
                               },
                               {
                                 "kind": "SLOT",
@@ -63,8 +105,8 @@
                                     {
                                       "kind": "NAME",
                                       "span": [
-                                        5,
-                                        12
+                                        13,
+                                        19
                                       ]
                                     }
                                   ]
@@ -78,58 +120,25 @@
                   },
                   {
                     "kind": "SLOT",
-                    "label": "member",
+                    "label": "arguments",
                     "node": {
-                      "variant": "MethodCall",
+                      "variant": "ArgumentList",
                       "part$": [
                         {
                           "kind": "SYNTAX",
                           "span": [
-                            12,
-                            13
+                            19,
+                            20
                           ],
                           "freedom": "FIXED"
                         },
                         {
-                          "kind": "SLOT",
-                          "label": "name",
-                          "node": {
-                            "variant": "IdentifierName",
-                            "part$": [
-                              {
-                                "kind": "NAME",
-                                "span": [
-                                  13,
-                                  19
-                                ]
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "kind": "SLOT",
-                          "label": "arguments",
-                          "node": {
-                            "variant": "ArgumentList",
-                            "part$": [
-                              {
-                                "kind": "SYNTAX",
-                                "span": [
-                                  19,
-                                  20
-                                ],
-                                "freedom": "FIXED"
-                              },
-                              {
-                                "kind": "SYNTAX",
-                                "span": [
-                                  20,
-                                  21
-                                ],
-                                "freedom": "FIXED"
-                              }
-                            ]
-                          }
+                          "kind": "SYNTAX",
+                          "span": [
+                            20,
+                            21
+                          ],
+                          "freedom": "FIXED"
                         }
                       ]
                     }
