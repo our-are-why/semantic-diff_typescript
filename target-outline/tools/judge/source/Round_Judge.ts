@@ -8,6 +8,10 @@ import type {
   _Node_Tree_
 } from "../../../languages/Case_Tree.ts"
 import type { _Variant_Description_ } from "../../../languages/Variant_Tree.ts"
+import type {
+  _Case_TreeDiff_,
+  _Diff_TreeDiff_
+} from "../../../tree-diff/Case_TreeDiff.ts"
 import type { _Kind_Target_ } from "../../shared/source/targets.ts"
 
 export {
@@ -16,12 +20,14 @@ export {
   type _Frame_Round_,
   type _DIFF_Frame_,
   type _TREE_Frame_,
+  type _TREE_DIFF_Frame_,
   type _Origin_Frame_,
   type _NEW_Origin_,
   type _SETTLED_Origin_,
   type _Sketch_Frame_,
   type _DIFF_Sketch_,
   type _TREE_Sketch_,
+  type _TREE_DIFF_Sketch_,
   type _Verdicts_Round_,
   type _Verdict_Frame_,
   type _SKETCHED_Verdict_,
@@ -56,10 +62,13 @@ type _Stage_Round_ =
 // frame comes from, and its author's rule, prediction and notes, are the
 // author's own, never shown in the judge. Its kind is its target's, not
 // written in round.json: a diff's frame holds two snippets, each sketch the
-// diffs between them; a tree's, a snippet, each sketch the tree it's read as
+// diffs between them; a tree's, a snippet, each sketch the tree it's read as;
+// a tree diff's, two snippets and their trees, each sketch the diffs between
+// the trees
 type _Frame_Round_ =
   | _DIFF_Frame_
   | _TREE_Frame_
+  | _TREE_DIFF_Frame_
 
 interface _Base_Frame_<__Kind__ extends _Kind_Target_> {
   kind: __Kind__
@@ -116,9 +125,23 @@ interface _NEW_Origin_ extends
 interface _SETTLED_Origin_ extends
   _Base_Origin_<"SETTLED"> {}
 
+interface _TREE_DIFF_Frame_ extends
+  _Base_Frame_<"TREE_DIFF">,
+  Pick<
+    _Case_TreeDiff_,
+    | "original"
+    | "proposal"
+  > {
+  sketch$: [
+    _TREE_DIFF_Sketch_,
+    ...Array<_TREE_DIFF_Sketch_>
+  ]
+}
+
 type _Sketch_Frame_ =
   | _DIFF_Sketch_
   | _TREE_Sketch_
+  | _TREE_DIFF_Sketch_
 
 interface _DIFF_Sketch_ {
   label: string
@@ -132,6 +155,12 @@ interface _TREE_Sketch_ {
   label: string
   tree: _Node_Tree_
   template$: Array<_Variant_Description_>
+}
+
+// a tree diff sketch: the diffs between the two trees
+interface _TREE_DIFF_Sketch_ {
+  label: string
+  diff$: Array<_Diff_TreeDiff_>
 }
 
 // rounds/<n>/verdicts.json, the judge's: each judged

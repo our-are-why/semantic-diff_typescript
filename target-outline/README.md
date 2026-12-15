@@ -22,6 +22,12 @@ Each target is a folder of its own, judged and shown by the same tools:
     Markdown's, plain text's, each its description, `Variants_<language>.ts`,
     and its own `cases/` and `rounds/` as the diff target has them, and
     `issues/` once it has any.
+- `tree-diff/`: pairs of snippets in one language, each read as its tree,
+  and the diffs between the two trees, of the diff target's kinds, each
+  over runs of a node's parts and places between them instead of stretches
+  of text. Shared by every language, as the trees are.
+  - `Case_TreeDiff.ts`: the format of a tree diff case.
+  - `cases/` and `rounds/`, as the other targets have them.
 - `tools/`: the gallery and the judge, and the code they share. The targets
   they serve are listed in `tools/shared/source/targets.ts`.
 

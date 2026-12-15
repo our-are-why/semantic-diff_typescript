@@ -12,7 +12,9 @@ cases, each judged by the user, in this tool, before anything's built.
   language's target, a frame is a snippet, each sketch a tree it might be
   read as, with the templates it proposes for its variants, drawn as its
   description in place of the language's; the sketch picked, judged yay,
-  its templates go into the language's description.
+  its templates go into the language's description. In the tree diff
+  target, a frame is two snippets and their trees, each sketch the diffs
+  between the trees.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by

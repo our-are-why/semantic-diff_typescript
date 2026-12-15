@@ -1,0 +1,377 @@
+import type {
+  _Case_TreeDiff_,
+  _Side_TreeDiff_,
+  _Diff_TreeDiff_,
+  _Kind_TreeDiff_,
+  _Map_TreeDiff_,
+  _Run_TreeDiff_,
+  _Place_TreeDiff_,
+  _Path_TreeDiff_
+} from "../../../tree-diff/Case_TreeDiff.ts"
+import type {
+  _Diff_Case_,
+  _Overlay_Diff_,
+  _Notch_Diff_
+} from "../../../diff/Case_SemanticDiff.ts"
+import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
+import {
+  nodeOf,
+  placedOf,
+  recordOf,
+  stringOf,
+  arrayOf,
+  LANGUAGE$,
+  type _Placed_Node_
+} from "./loadCase_Tree.ts"
+import type { _Drawn_Snippet_ } from "./loadCase_SemanticDiff.ts"
+
+export {
+  loadCase_TreeDiff,
+  sideOf__TreeDiff,
+  diff$Of__TreeDiff,
+  placedOf__TreeDiff,
+  SIDE$,
+  KIND$__TreeDiff,
+  type _Loaded_TreeDiff_,
+  type _Drawn_TreeDiff_,
+  type _Which_Side_,
+  type _Placed_TreeDiff_,
+  type _Placed_Side_,
+  type _Mark_Part_,
+  type _Mark_Place_
+}
+
+type _Loaded_TreeDiff_ =
+  | { kind: "UNPARSED", id: string, text: string, problem$: Array<string> }
+  | { kind: "PARSED", id: string, text: string, problem$: Array<string>, case_TreeDiff: _Case_TreeDiff_ }
+
+// what a tree diff is drawn from: a case, or a sketch of one
+type _Drawn_TreeDiff_ = Pick<_Case_TreeDiff_, "language" | "original" | "proposal" | "diff$">
+
+type _Which_Side_ =
+  | "ORIGINAL"
+  | "PROPOSAL"
+
+const SIDE$: Array<_Which_Side_> = [
+  "ORIGINAL",
+  "PROPOSAL"
+]
+
+const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
+  "REPLACE",
+  "MOVE",
+  "SWAP",
+  "COPY",
+  "INSERT",
+  "REMOVE",
+  "WRAP",
+  "UNWRAP",
+  "REWRAP"
+]
+
+// a part a diff takes: the diff, by its index, its kind, and whether the
+// part is in its whole or in its core, what a wrap keeps inside it
+interface _Mark_Part_ {
+  diff: number
+  kind: _Kind_TreeDiff_
+  role: "WHOLE" | "CORE"
+}
+
+// a place a diff notches: the diff, by its index, and its kind
+interface _Mark_Place_ {
+  diff: number
+  kind: _Kind_TreeDiff_
+}
+
+// a side, placed: its snippet, its tree where it lies, and the parts and
+// places each diff takes, each by its node's index and the part's index
+interface _Placed_Side_ {
+  snippet: string
+  root: _Placed_Node_
+  mark$: Map<string, Array<_Mark_Part_>>
+  place$: Map<string, Array<_Mark_Place_>>
+}
+
+// a tree diff where it lies: each side placed; the diffs as a snippet diff
+// has them, each run the stretch of text from its first part to its last,
+// each place a point, or, where the run it stands for is whole lines, the
+// start of its line, as a snippet diff notches a line put in or taken out;
+// and its problems
+interface _Placed_TreeDiff_ {
+  side: Record<_Which_Side_, _Placed_Side_>
+  snippetDiff: _Drawn_Snippet_
+  problem$: Array<string>
+}
+
+// a tree diff case read from its file: its shape checked, and then each
+// side's tree where it lies and against its language's description, and its
+// diffs against the two trees
+function loadCase_TreeDiff({
+  id,
+  text
+}: {
+  id: string
+  text: string
+}): _Loaded_TreeDiff_ {
+  const problem$: Array<string> = []
+  let value: unknown
+  try {
+    value = JSON.parse(text)
+  } catch (error) {
+    return { kind: "UNPARSED", id, text, problem$: [`not JSON: ${error instanceof Error ? error.message : String(error)}`] }
+  }
+  const record = recordOf(value, "the case", problem$)
+  const language = record["language"]
+  if (!LANGUAGE$.includes(language as _Language_Case_)) problem$.push(`language: ${JSON.stringify(language)} is none of ${LANGUAGE$.join(", ")}`)
+  const case_TreeDiff: _Case_TreeDiff_ = {
+    title: stringOf(record["title"], "title", problem$),
+    description: stringOf(record["description"], "description", problem$),
+    language: language as _Language_Case_,
+    original: sideOf__TreeDiff(record["original"], "original", problem$),
+    proposal: sideOf__TreeDiff(record["proposal"], "proposal", problem$),
+    diff$: diff$Of__TreeDiff(record["diff$"], "diff$", problem$),
+    note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
+  }
+  if (problem$.length > 0) return { kind: "UNPARSED", id, text, problem$ }
+  return { kind: "PARSED", id, text, problem$: placedOf__TreeDiff(case_TreeDiff).problem$, case_TreeDiff }
+}
+
+// a side's shape: its snippet, and its tree, as a tree case's
+function sideOf__TreeDiff(value: unknown, where: string, problem$: Array<string>): _Side_TreeDiff_ {
+  const record = recordOf(value, where, problem$)
+  return {
+    snippet: stringOf(record["snippet"], `${where}.snippet`, problem$),
+    tree: nodeOf(record["tree"], `${where}.tree`, problem$)
+  }
+}
+
+// the diffs' shape: each a kind the diff target has, but the respaces, and
+// the runs and places its kind has
+function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string>): Array<_Diff_TreeDiff_> {
+  return arrayOf(value, where, problem$).flatMap((each, index): Array<_Diff_TreeDiff_> => {
+    const at = `${where}[${index}]`
+    const record = recordOf(each, at, problem$)
+    const run = (field: string) => runOf(record[field], `${at}.${field}`, problem$)
+    const place = (field: string) => placeOf(record[field], `${at}.${field}`, problem$)
+    const map = (from: Record<string, unknown>, where_Map: string): _Map_TreeDiff_ => ({
+      run_original: runOf(from["run_original"], `${where_Map}.run_original`, problem$),
+      run_proposal: runOf(from["run_proposal"], `${where_Map}.run_proposal`, problem$)
+    })
+    const runs = (field: string, least: 1 | 2) => {
+      const run$ = arrayOf(record[field], `${at}.${field}`, problem$).map((one, index_Run) => runOf(one, `${at}.${field}[${index_Run}]`, problem$))
+      if (run$.length < least) problem$.push(`${at}.${field}: fewer than ${least}`)
+      return run$
+    }
+    const kind = record["kind"]
+    if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]
+    if (kind === "SWAP") {
+      const pair$ = arrayOf(record["pair_swap"], `${at}.pair_swap`, problem$)
+      if (pair$.length !== 2) problem$.push(`${at}.pair_swap: not two maps`)
+      const [first, second] = pair$.map((one, index_Map) => map(recordOf(one, `${at}.pair_swap[${index_Map}]`, problem$), `${at}.pair_swap[${index_Map}]`))
+      return first === undefined || second === undefined ? [] : [{ kind, pair_swap: [first, second] }]
+    }
+    if (kind === "COPY") {
+      const [first, second, ...rest] = runs("run$_proposal", 2)
+      return first === undefined || second === undefined ? [] : [{ kind, run_original: run("run_original"), run$_proposal: [first, second, ...rest] }]
+    }
+    if (kind === "INSERT") return [{ kind, place_original: place("place_original"), run_proposal: run("run_proposal") }]
+    if (kind === "REMOVE") return [{ kind, run_original: run("run_original"), place_proposal: place("place_proposal") }]
+    if (kind === "WRAP") {
+      const [first, ...rest] = runs("run$_core__proposal", 1)
+      return first === undefined ? [] : [{ kind, ...map(record, at), run$_core__proposal: [first, ...rest] }]
+    }
+    if (kind === "UNWRAP") {
+      const [first, ...rest] = runs("run$_core__original", 1)
+      return first === undefined ? [] : [{ kind, ...map(record, at), run$_core__original: [first, ...rest] }]
+    }
+    if (kind === "REWRAP") {
+      const [first_Original, ...rest_Original] = runs("run$_core__original", 1)
+      const [first_Proposal, ...rest_Proposal] = runs("run$_core__proposal", 1)
+      return first_Original === undefined || first_Proposal === undefined ? [] : [{ kind, ...map(record, at), run$_core__original: [first_Original, ...rest_Original], run$_core__proposal: [first_Proposal, ...rest_Proposal] }]
+    }
+    problem$.push(`${at}.kind: ${JSON.stringify(kind)} is none of ${KIND$__TreeDiff.join(", ")}`)
+    return []
+  })
+}
+
+// a run's shape: its node's path, and its parts, the first and the one after
+// the last, the first before the one after the last
+function runOf(value: unknown, where: string, problem$: Array<string>): _Run_TreeDiff_ {
+  const record = recordOf(value, where, problem$)
+  const part = arrayOf(record["part"], `${where}.part`, problem$)
+  const [first, after] = part
+  if (part.length !== 2 || !Number.isInteger(first) || !Number.isInteger(after) || (first as number) < 0 || (first as number) >= (after as number)) problem$.push(`${where}.part: ${JSON.stringify(record["part"])} isn't [first, after last], whole numbers, first before after last`)
+  return { node: pathOf(record["node"], `${where}.node`, problem$), part: [Number(first), Number(after)] }
+}
+
+// a place's shape: its node's path, and the index of the part it's before
+function placeOf(value: unknown, where: string, problem$: Array<string>): _Place_TreeDiff_ {
+  const record = recordOf(value, where, problem$)
+  const before = record["before"]
+  if (!Number.isInteger(before) || (before as number) < 0) problem$.push(`${where}.before: ${JSON.stringify(before)} isn't a part's index`)
+  return { node: pathOf(record["node"], `${where}.node`, problem$), before: Number(before) }
+}
+
+function pathOf(value: unknown, where: string, problem$: Array<string>): _Path_TreeDiff_ {
+  const step$ = arrayOf(value, where, problem$)
+  step$.forEach((step, index) => {
+    if (!Number.isInteger(step) || (step as number) < 0) problem$.push(`${where}[${index}]: ${JSON.stringify(step)} isn't a part's index`)
+  })
+  return step$.map(Number)
+}
+
+// a tree diff where it lies: each side's tree placed and held to its
+// language's description; each diff's runs and places found in their trees,
+// a core inside its whole; each part and place a diff takes marked; and the
+// diffs as a snippet diff has them
+function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
+  const problem$: Array<string> = []
+  const side = {
+    ORIGINAL: placedOf__Side(drawn.language, drawn.original, "original", problem$),
+    PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, "proposal", problem$)
+  }
+  const diff$_target: Array<_Diff_Case_> = []
+  drawn.diff$.forEach((diff, index) => {
+    const where = `diff$[${index}]`
+    const found: Array<boolean> = []
+    // a run found on its side: its stretch of text, its parts marked
+    const run = (which: _Which_Side_, each: _Run_TreeDiff_, field: string, role: _Mark_Part_["role"]): _Overlay_Diff_ => {
+      const stretch = stretchOf(side[which], each)
+      if (stretch === undefined) {
+        problem$.push(`${where}.${field}: no node at [${each.node.join(", ")}] of the ${which.toLowerCase()}'s tree with parts ${each.part[0]} to ${each.part[1] - 1}`)
+        found.push(false)
+        return { pointStart: 0, expectedText: "" }
+      }
+      for (let at = each.part[0]; at < each.part[1]; at++) added(side[which].mark$, `${stretch.node.index}:${at}`, { diff: index, kind: diff.kind, role })
+      return { pointStart: stretch.from, expectedText: [...side[which].snippet].slice(stretch.from, stretch.to).join("") }
+    }
+    // a place found on its side: its point, or the start of its line where
+    // the run it stands for on the other side is whole lines; marked
+    const place = (which: _Which_Side_, each: _Place_TreeDiff_, field: string, other: { which: _Which_Side_, run: _Run_TreeDiff_ }): _Notch_Diff_ => {
+      const node = nodeAt(side[which].root, each.node)
+      if (node === undefined || each.before > node.part$.length) {
+        problem$.push(`${where}.${field}: no place before part ${each.before} of a node at [${each.node.join(", ")}] of the ${which.toLowerCase()}'s tree`)
+        found.push(false)
+        return { kind: "POINT", point: 0 }
+      }
+      added(side[which].place$, `${node.index}:${each.before}`, { diff: index, kind: diff.kind })
+      const next = node.part$[each.before]
+      const point = next === undefined ? node.pointEnd : startOf(next)
+      const stretch = stretchOf(side[other.which], other.run)
+      const line = stretch !== undefined && isWholeLines([...side[other.which].snippet], stretch.from, stretch.to)
+        ? lineStartOf([...side[which].snippet], point, next === undefined ? "AFTER" : "BEFORE")
+        : undefined
+      return line === undefined ? { kind: "POINT", point } : { kind: "BOUNDARY", point: line }
+    }
+    // a wrap's core inside its whole, on its side
+    const inside = (which: _Which_Side_, whole: _Run_TreeDiff_, core$: Array<_Run_TreeDiff_>, field: string) => {
+      const outer = stretchOf(side[which], whole)
+      core$.forEach((core, at) => {
+        const inner = stretchOf(side[which], core)
+        if (outer !== undefined && inner !== undefined && (inner.from < outer.from || inner.to > outer.to)) problem$.push(`${where}.${field}[${at}]: not inside the whole it's the core of`)
+      })
+    }
+    const map = (each: _Map_TreeDiff_, prefix: string) => ({
+      overlay_original: run("ORIGINAL", each.run_original, `${prefix}run_original`, "WHOLE"),
+      overlay_proposal: run("PROPOSAL", each.run_proposal, `${prefix}run_proposal`, "WHOLE")
+    })
+    const PROJECT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => _Diff_Case_ } = {
+      REPLACE: (each) => ({ kind: "REPLACE", ...map(each, "") }),
+      MOVE: (each) => ({ kind: "MOVE", ...map(each, "") }),
+      SWAP: (each) => ({ kind: "SWAP", pair_swap: [map(each.pair_swap[0], "pair_swap[0]."), map(each.pair_swap[1], "pair_swap[1].")] }),
+      COPY: (each) => {
+        const [first, second, ...rest] = each.run$_proposal.map((one, at) => run("PROPOSAL", one, `run$_proposal[${at}]`, "WHOLE"))
+        return { kind: "COPY", overlay_original: run("ORIGINAL", each.run_original, "run_original", "WHOLE"), overlay$_proposal: [first!, second!, ...rest] }
+      },
+      INSERT: (each) => ({ kind: "INSERT", notch_original: place("ORIGINAL", each.place_original, "place_original", { which: "PROPOSAL", run: each.run_proposal }), overlay_proposal: run("PROPOSAL", each.run_proposal, "run_proposal", "WHOLE") }),
+      REMOVE: (each) => ({ kind: "REMOVE", overlay_original: run("ORIGINAL", each.run_original, "run_original", "WHOLE"), notch_proposal: place("PROPOSAL", each.place_proposal, "place_proposal", { which: "ORIGINAL", run: each.run_original }) }),
+      WRAP: (each) => {
+        inside("PROPOSAL", each.run_proposal, each.run$_core__proposal, "run$_core__proposal")
+        const [first, ...rest] = each.run$_core__proposal.map((one, at) => run("PROPOSAL", one, `run$_core__proposal[${at}]`, "CORE"))
+        return { kind: "WRAP", ...map(each, ""), overlay$_core__proposal: [first!, ...rest] }
+      },
+      UNWRAP: (each) => {
+        inside("ORIGINAL", each.run_original, each.run$_core__original, "run$_core__original")
+        const [first, ...rest] = each.run$_core__original.map((one, at) => run("ORIGINAL", one, `run$_core__original[${at}]`, "CORE"))
+        return { kind: "UNWRAP", ...map(each, ""), overlay$_core__original: [first!, ...rest] }
+      },
+      REWRAP: (each) => {
+        inside("ORIGINAL", each.run_original, each.run$_core__original, "run$_core__original")
+        inside("PROPOSAL", each.run_proposal, each.run$_core__proposal, "run$_core__proposal")
+        const [first_Original, ...rest_Original] = each.run$_core__original.map((one, at) => run("ORIGINAL", one, `run$_core__original[${at}]`, "CORE"))
+        const [first_Proposal, ...rest_Proposal] = each.run$_core__proposal.map((one, at) => run("PROPOSAL", one, `run$_core__proposal[${at}]`, "CORE"))
+        return { kind: "REWRAP", ...map(each, ""), overlay$_core__original: [first_Original!, ...rest_Original], overlay$_core__proposal: [first_Proposal!, ...rest_Proposal] }
+      }
+    }
+    const projected = (PROJECT[diff.kind] as (each: _Diff_TreeDiff_) => _Diff_Case_)(diff)
+    if (!found.includes(false)) diff$_target.push(projected)
+  })
+  return {
+    side: { ORIGINAL: side.ORIGINAL, PROPOSAL: side.PROPOSAL },
+    snippetDiff: { snippet_original: drawn.original.snippet, snippet_proposal: drawn.proposal.snippet, diff$_target },
+    problem$
+  }
+}
+
+// a side's tree placed and checked, its problems said as its side's, no
+// part or place marked yet
+function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, name: string, problem$: Array<string>): _Placed_Side_ {
+  const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, template$: [] })
+  problem$.push(...placed.problem$.map((problem) => `${name}: ${problem}`))
+  return { snippet: side.snippet, root: placed.placed, mark$: new Map(), place$: new Map() }
+}
+
+// the node at a path: each step a part holding a node
+function nodeAt(root: _Placed_Node_, path: _Path_TreeDiff_): _Placed_Node_ | undefined {
+  let node: _Placed_Node_ | undefined = root
+  for (const step of path) {
+    const part: _Placed_Node_["part$"][number] | undefined = node?.part$[step]
+    node = part !== undefined && (part.kind === "SLOT" || part.kind === "SHARED") ? part.node : undefined
+  }
+  return node
+}
+
+// a run's node, and the stretch of text from its first part's start to its
+// last part's end
+function stretchOf(placed: _Placed_Side_, run: _Run_TreeDiff_): { node: _Placed_Node_, from: number, to: number } | undefined {
+  const node = nodeAt(placed.root, run.node)
+  const first = node?.part$[run.part[0]], last = node?.part$[run.part[1] - 1]
+  if (node === undefined || first === undefined || last === undefined) return undefined
+  return { node, from: startOf(first), to: endOf(last) }
+}
+
+function startOf(part: _Placed_Node_["part$"][number]): number {
+  return part.kind === "SLOT" || part.kind === "SHARED" ? part.node.pointStart : part.token.pointStart
+}
+
+function endOf(part: _Placed_Node_["part$"][number]): number {
+  return part.kind === "SLOT" || part.kind === "SHARED" ? part.node.pointEnd : part.token.pointEnd
+}
+
+// whether a stretch of text is whole lines: nothing but whitespace between
+// its line's start and its first point, or its last and its line's end
+function isWholeLines(point$: Array<string>, from: number, to: number): boolean {
+  const before = point$.slice(0, from).join(""), after = point$.slice(to).join("")
+  return /(^|\n)[^\S\n]*$/u.test(before) && /^[^\S\n]*(\n|$)/u.test(after)
+}
+
+// the start of the line a point is on, where only whitespace is before it on
+// its line, for a place before a part; or of the line after it, where only
+// whitespace is after it on its line, for a place after a node's last part,
+// the snippet's end where there's no line after it; none where the point is
+// mid-line
+function lineStartOf(point$: Array<string>, point: number, side: "BEFORE" | "AFTER"): number | undefined {
+  if (side === "BEFORE") {
+    let at = point
+    while (at > 0 && /[^\S\n]/u.test(point$[at - 1]!)) at--
+    return at === 0 || point$[at - 1] === "\n" ? at : undefined
+  }
+  let at = point
+  while (at < point$.length && /[^\S\n]/u.test(point$[at]!)) at++
+  if (at === point$.length) return at
+  return point$[at] === "\n" ? at + 1 : undefined
+}
+
+function added<__Mark__>(mark$: Map<string, Array<__Mark__>>, key: string, mark: __Mark__) {
+  mark$.set(key, [...(mark$.get(key) ?? []), mark])
+}

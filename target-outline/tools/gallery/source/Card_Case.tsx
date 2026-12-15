@@ -3,6 +3,7 @@ import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
+import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
 import type { _Case_Target_ } from "../../shared/source/drawn.ts"
 import "./styles/Card_Case.css"
 
@@ -34,7 +35,9 @@ function Card_Case({
     ? <Diff_Card loaded={case_Target.loaded} href={href} />
     : case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED"
       ? <Tree_Card loaded={case_Target.loaded} href={href} />
-      : null
+      : case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED"
+        ? <TreeDiff_Card loaded={case_Target.loaded} href={href} />
+        : null
 }
 
 function Diff_Card({
@@ -86,6 +89,29 @@ function Tree_Card({
       </div>
       <div class="snippets-card">
         <Tree_View drawn={{ ...case_Tree, template$: [] }} outline="FOLDED" />
+      </div>
+    </article>
+  )
+}
+
+function TreeDiff_Card({
+  loaded,
+  href
+}: {
+  loaded: Extract<Extract<_Case_Target_, { kind: "TREE_DIFF" }>["loaded"], { kind: "PARSED" }>
+  href: string
+}) {
+  const case_TreeDiff = loaded.case_TreeDiff
+  return (
+    <article class={loaded.problem$.length > 0 ? "container-card isBroken-card" : "container-card"}>
+      <a class="title-card" href={href}>{case_TreeDiff.title}</a>
+      <p class="description-card">{case_TreeDiff.description}</p>
+      <div class="labels-card">
+        <span class="label">{case_TreeDiff.language}</span>
+        {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
+      </div>
+      <div class="snippets-card">
+        <TreeDiff_View drawn={case_TreeDiff} outline="FOLDED" />
       </div>
     </article>
   )
