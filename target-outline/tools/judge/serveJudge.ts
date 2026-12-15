@@ -49,7 +49,7 @@ serveTool({
       answer: (request, [id_Target = "", id_Round = "", id_Frame = ""]) => written(async () => {
         const target = targetOf(id_Target)
         if (target === undefined) return refused([`no target ${id_Target}`])
-        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round), target.kind)
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted: its verdicts are locked`])
         const checked = verdictOf({ round: loaded.round, id: id_Frame, value: await request.json() })
@@ -68,7 +68,7 @@ serveTool({
       answer: (_request, [id_Target = "", id_Round = ""]) => written(async () => {
         const target = targetOf(id_Target)
         if (target === undefined) return refused([`no target ${id_Target}`])
-        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round), target.kind)
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         if (loaded.stage === "SUBMITTED") return refused([`round ${id_Round} is submitted already`])
         const unjudged$ = loaded.round.frame$.filter((frame) => loaded.verdicts.verdict$[frame.id] === undefined).map((frame) => frame.id)
@@ -83,7 +83,7 @@ serveTool({
       answer: (request, [id_Target = "", id_Round = "", id_Item = ""]) => written(async () => {
         const target = targetOf(id_Target)
         if (target === undefined) return refused([`no target ${id_Target}`])
-        const loaded = loadRound_Judge(await roundFileOf(target, id_Round))
+        const loaded = loadRound_Judge(await roundFileOf(target, id_Round), target.kind)
         if (loaded.kind === "UNPARSED") return refused([`round ${id_Round} doesn't parse`, ...loaded.problem$])
         const checked = resolutionOf({ reconcile: loaded.reconcile, id: id_Item, value: await request.json() })
         if (checked.kind === "REFUSED") return refused(checked.problem$)

@@ -2,15 +2,26 @@ import type {
   _Case_SemanticDiff_,
   _Diff_Case_
 } from "../../../diff/Case_SemanticDiff.ts"
+import type {
+  _Case_Tree_,
+  _Language_Case_,
+  _Node_Tree_
+} from "../../../languages/Case_Tree.ts"
+import type { _Variant_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Kind_Target_ } from "../../shared/source/targets.ts"
 
 export {
   type _Round_Judge_,
   type _Stage_Round_,
   type _Frame_Round_,
+  type _DIFF_Frame_,
+  type _TREE_Frame_,
   type _Origin_Frame_,
   type _NEW_Origin_,
   type _SETTLED_Origin_,
   type _Sketch_Frame_,
+  type _DIFF_Sketch_,
+  type _TREE_Sketch_,
   type _Verdicts_Round_,
   type _Verdict_Frame_,
   type _SKETCHED_Verdict_,
@@ -40,28 +51,51 @@ type _Stage_Round_ =
   | "JUDGING"
   | "SUBMITTED"
 
-// a frame: a case to judge, and one or more sketches of the boxes it might
-// get. Only the case and the sketches are shown while judging; where the
+// a frame: a case to judge, and one or more sketches of how it might be
+// drawn. Only the case and the sketches are shown while judging; where the
 // frame comes from, and its author's rule, prediction and notes, are the
-// author's own, never shown in the judge
-interface _Frame_Round_ extends
-  Pick<
-    _Case_SemanticDiff_,
-    | "title"
-    | "description"
-    | "language"
-    | "snippet_original"
-    | "snippet_proposal"
-  > {
+// author's own, never shown in the judge. Its kind is its target's, not
+// written in round.json: a diff's frame holds two snippets, each sketch the
+// diffs between them; a tree's, a snippet, each sketch the tree it's read as
+type _Frame_Round_ =
+  | _DIFF_Frame_
+  | _TREE_Frame_
+
+interface _Base_Frame_<__Kind__ extends _Kind_Target_> {
+  kind: __Kind__
   id: string
   origin: _Origin_Frame_
-  sketch$: [
-    _Sketch_Frame_,
-    ...Array<_Sketch_Frame_>
-  ]
+  title: string
+  description: string
+  language: _Language_Case_
   rule: string
   prediction: string
   note$: Array<string>
+}
+
+interface _DIFF_Frame_ extends
+  _Base_Frame_<"DIFF">,
+  Pick<
+    _Case_SemanticDiff_,
+    | "snippet_original"
+    | "snippet_proposal"
+  > {
+  sketch$: [
+    _DIFF_Sketch_,
+    ...Array<_DIFF_Sketch_>
+  ]
+}
+
+interface _TREE_Frame_ extends
+  _Base_Frame_<"TREE">,
+  Pick<
+    _Case_Tree_,
+    | "snippet"
+  > {
+  sketch$: [
+    _TREE_Sketch_,
+    ...Array<_TREE_Sketch_>
+  ]
 }
 
 type _Origin_Frame_ =
@@ -82,9 +116,22 @@ interface _NEW_Origin_ extends
 interface _SETTLED_Origin_ extends
   _Base_Origin_<"SETTLED"> {}
 
-interface _Sketch_Frame_ {
+type _Sketch_Frame_ =
+  | _DIFF_Sketch_
+  | _TREE_Sketch_
+
+interface _DIFF_Sketch_ {
   label: string
   diff$_target: Array<_Diff_Case_>
+}
+
+// a tree sketch: its tree, and the templates it proposes, each of a variant
+// its tree has, drawn and held to in place of its language's; picked, they
+// go into its language's description, none where it proposes none
+interface _TREE_Sketch_ {
+  label: string
+  tree: _Node_Tree_
+  template$: Array<_Variant_Description_>
 }
 
 // rounds/<n>/verdicts.json, the judge's: each judged

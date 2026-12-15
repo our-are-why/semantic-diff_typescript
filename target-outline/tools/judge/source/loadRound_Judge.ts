@@ -1,12 +1,19 @@
+import { loadCase_SemanticDiff } from "../../shared/source/loadCase_SemanticDiff.ts"
 import {
-  loadCase_SemanticDiff,
-  type _Drawn_Snippet_
-} from "../../shared/source/loadCase_SemanticDiff.ts"
+  nodeOf,
+  placedOf,
+  template$Of,
+  LANGUAGE$
+} from "../../shared/source/loadCase_Tree.ts"
+import type { _Drawn_ } from "../../shared/source/drawn.ts"
+import type { _Kind_Target_ } from "../../shared/source/targets.ts"
+import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
 import type {
   _Round_Judge_,
   _Stage_Round_,
   _Frame_Round_,
-  _Sketch_Frame_,
+  _DIFF_Frame_,
+  _TREE_Frame_,
   _Verdicts_Round_,
   _Verdict_Frame_,
   _Mark_Verdict_,
@@ -22,7 +29,7 @@ export {
   loadRound_Judge,
   verdictOf,
   resolutionOf,
-  caseOf__Sketch,
+  drawn$Of__Frame,
   MARK$,
   CHOICE$,
   type _File_Round_,
@@ -80,10 +87,11 @@ interface _PARSED_Loaded_ {
   problem$: Array<string>
 }
 
-function loadRound_Judge(file: _File_Round_): _Loaded_Round_ {
+// a round of a target's, its frames read as the target's kind
+function loadRound_Judge(file: _File_Round_, kind: _Kind_Target_): _Loaded_Round_ {
   const problem$: Array<string> = []
   const placement$: Array<string> = []
-  const round = roundOf(jsonOf(file.text_round, "round.json", problem$), problem$, placement$)
+  const round = roundOf(jsonOf(file.text_round, "round.json", problem$), kind, problem$, placement$)
   const verdicts = verdictsOf(jsonOf(file.text_verdicts, "verdicts.json", problem$), round, problem$)
   const reconcile = reconcileOf(jsonOf(file.text_reconcile, "reconcile.json", problem$), problem$)
   const resolutions = resolutionsOf(jsonOf(file.text_resolutions, "resolutions.json", problem$), reconcile, problem$)
@@ -91,13 +99,17 @@ function loadRound_Judge(file: _File_Round_): _Loaded_Round_ {
   return { kind: "PARSED", id: file.id, stage: file.stage, round, verdicts, reconcile, resolutions, problem$: placement$ }
 }
 
-// what a sketch is drawn from: the frame's snippets and the sketch's diffs
-function caseOf__Sketch(frame: _Frame_Round_, sketch: _Sketch_Frame_): _Drawn_Snippet_ {
-  return {
-    snippet_original: frame.snippet_original,
-    snippet_proposal: frame.snippet_proposal,
-    diff$_target: sketch.diff$_target
+// each of a frame's sketches, by its label, and what it's drawn from: the
+// frame's snippets and the sketch's diffs, or the frame's snippet and the
+// sketch's tree and the templates it proposes
+function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _Drawn_ }> {
+  if (frame.kind === "DIFF") {
+    return frame.sketch$.map((sketch) => ({
+      label: sketch.label,
+      drawn: { kind: "DIFF", diff: { snippet_original: frame.snippet_original, snippet_proposal: frame.snippet_proposal, diff$_target: sketch.diff$_target } }
+    }))
   }
+  return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE", tree: { language: frame.language, snippet: frame.snippet, tree: sketch.tree, template$: sketch.template$ } } }))
 }
 
 function jsonOf(text: string, where: string, problem$: Array<string>): unknown {
@@ -109,9 +121,9 @@ function jsonOf(text: string, where: string, problem$: Array<string>): unknown {
   }
 }
 
-function roundOf(value: unknown, problem$: Array<string>, placement$: Array<string>): _Round_Judge_ {
+function roundOf(value: unknown, kind: _Kind_Target_, problem$: Array<string>, placement$: Array<string>): _Round_Judge_ {
   const record = recordOf(value, "round.json", problem$)
-  const frame$ = arrayOf(record["frame$"], "frame$", problem$).map((frame, index) => frameOf(frame, `frame$[${index}]`, problem$, placement$))
+  const frame$ = arrayOf(record["frame$"], "frame$", problem$).map((frame, index) => frameOf(frame, `frame$[${index}]`, kind, problem$, placement$))
   const id$ = frame$.map((frame) => frame.id)
   id$.forEach((id, index) => {
     if (id$.indexOf(id) !== index) problem$.push(`frame$[${index}].id: ${JSON.stringify(id)} is another frame's too`)
@@ -123,58 +135,75 @@ function roundOf(value: unknown, problem$: Array<string>, placement$: Array<stri
   }
 }
 
-function frameOf(value: unknown, where: string, problem$: Array<string>, placement$: Array<string>): _Frame_Round_ {
+// a frame: what every frame holds, then its snippets and sketches as its
+// kind has them; a sketch read as a case of its kind is, so its shape and
+// where it falls in the snippets are checked as a case's are
+function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: Array<string>, placement$: Array<string>): _Frame_Round_ {
   const record = recordOf(value, where, problem$)
   const id = stringOf(record["id"], `${where}.id`, problem$)
   const origin = recordOf(record["origin"], `${where}.origin`, problem$)
   const kind_Origin = origin["kind"]
   if (kind_Origin !== "NEW" && kind_Origin !== "SETTLED") problem$.push(`${where}.origin.kind: ${JSON.stringify(kind_Origin)} is neither NEW nor SETTLED`)
-  const sketch$ = arrayOf(record["sketch$"], `${where}.sketch$`, problem$)
-  if (sketch$.length === 0) problem$.push(`${where}.sketch$: empty, not one sketch`)
-  const frame: _Frame_Round_ = {
+  const language = record["language"]
+  if (!LANGUAGE$.includes(language as _Language_Case_)) problem$.push(`${where}.language: ${JSON.stringify(language)} is none of ${LANGUAGE$.join(", ")}`)
+  const base = {
     id,
-    origin: { kind: kind_Origin === "SETTLED" ? "SETTLED" : "NEW", id_case: stringOf(origin["id_case"], `${where}.origin.id_case`, problem$) },
+    origin: { kind: kind_Origin === "SETTLED" ? "SETTLED" as const : "NEW" as const, id_case: stringOf(origin["id_case"], `${where}.origin.id_case`, problem$) },
     title: stringOf(record["title"], `${where}.title`, problem$),
     description: stringOf(record["description"], `${where}.description`, problem$),
-    language: record["language"] as _Frame_Round_["language"],
-    snippet_original: stringOf(record["snippet_original"], `${where}.snippet_original`, problem$),
-    snippet_proposal: stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$),
-    sketch$: [{ label: "", diff$_target: [] }],
+    language: language as _Language_Case_,
     rule: stringOf(record["rule"], `${where}.rule`, problem$),
     prediction: stringOf(record["prediction"], `${where}.prediction`, problem$),
     note$: arrayOf(record["note$"], `${where}.note$`, problem$).map((note, index) => stringOf(note, `${where}.note$[${index}]`, problem$))
   }
+  const sketch$ = arrayOf(record["sketch$"], `${where}.sketch$`, problem$)
+  if (sketch$.length === 0) problem$.push(`${where}.sketch$: empty, not one sketch`)
   const label$: Array<string> = []
-  const parsed$ = sketch$.map((sketch, index) => {
+  const labelled$ = sketch$.map((sketch, index) => {
     const where_Sketch = `${where}.sketch$[${index}]`
     const recordSketch = recordOf(sketch, where_Sketch, problem$)
     const label = stringOf(recordSketch["label"], `${where_Sketch}.label`, problem$)
     if (label === "") problem$.push(`${where_Sketch}.label: empty`)
     if (label$.includes(label)) problem$.push(`${where_Sketch}.label: ${JSON.stringify(label)} is another sketch's too`)
     label$.push(label)
-    // the sketch read as a case, so its diffs are checked as a case's are:
-    // their shape, and where their overlays fall in the snippets
+    return { label, where: where_Sketch, record: recordSketch }
+  })
+  if (kind === "TREE") {
+    const snippet = stringOf(record["snippet"], `${where}.snippet`, problem$)
+    const tree$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
+      const tree = nodeOf(recordSketch["tree"], `${where_Sketch}.tree`, problem$)
+      const template$ = template$Of(recordSketch["template$"], `${where_Sketch}.template$`, problem$)
+      placement$.push(...placedOf({ language: language as _Language_Case_, snippet, tree, template$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, tree, template$ }
+    })
+    const [first, ...rest] = tree$
+    const frame: _TREE_Frame_ = { kind: "TREE", ...base, snippet, sketch$: first === undefined ? [{ label: "", tree: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, template$: [] }] : [first, ...rest] }
+    return frame
+  }
+  const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)
+  const snippet_proposal = stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$)
+  const diff$ = labelled$.map(({ label, record: recordSketch }) => {
     const loaded = loadCase_SemanticDiff({
       id: `${id}/${label}`,
       text: JSON.stringify({
-        title: frame.title,
-        description: frame.description,
-        language: record["language"],
-        snippet_original: frame.snippet_original,
-        snippet_proposal: frame.snippet_proposal,
+        title: base.title,
+        description: base.description,
+        language,
+        snippet_original,
+        snippet_proposal,
         diff$_target: recordSketch["diff$_target"],
         note$: []
       })
     })
     if (loaded.kind === "UNPARSED") {
-      problem$.push(...loaded.problem$.map((problem) => `${where_Sketch} (${label}): ${problem}`))
+      problem$.push(...loaded.problem$.map((problem) => `${where}.sketch$ (${label}): ${problem}`))
       return { label, diff$_target: [] }
     }
     placement$.push(...loaded.problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
     return { label, diff$_target: loaded.case_SemanticDiff.diff$_target }
   })
-  const [first, ...rest] = parsed$
-  if (first !== undefined) frame.sketch$ = [first, ...rest]
+  const [first, ...rest] = diff$
+  const frame: _DIFF_Frame_ = { kind: "DIFF", ...base, snippet_original, snippet_proposal, sketch$: first === undefined ? [{ label: "", diff$_target: [] }] : [first, ...rest] }
   return frame
 }
 

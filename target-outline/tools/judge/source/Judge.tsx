@@ -1,8 +1,8 @@
 import { useEffect, useState } from "preact/hooks"
 import {
-  loadCase_SemanticDiff,
-  type _Loaded_Case_
-} from "../../shared/source/loadCase_SemanticDiff.ts"
+  loadCase_Target,
+  type _Case_Target_
+} from "../../shared/source/drawn.ts"
 import {
   loadRound_Judge,
   type _File_Round_,
@@ -13,7 +13,7 @@ import type {
   _Verdict_Frame_,
   _Resolution_Item_
 } from "./Round_Judge.ts"
-import { Home_Judge } from "./Home_Judge.tsx"
+import { Home_Judge, Target_Judge } from "./Home_Judge.tsx"
 import { Frame_Judge } from "./Frame_Judge.tsx"
 import { Reconcile_Judge } from "./Reconcile_Judge.tsx"
 import {
@@ -32,7 +32,7 @@ export {
 interface _Loaded_Target_ {
   target: _Target_
   round$: Array<_Loaded_Round_>
-  case$: Array<_Loaded_Case_>
+  case$: Array<_Case_Target_>
 }
 
 type _State_Judge_ =
@@ -59,7 +59,11 @@ function Judge() {
         kind: "LOADED",
         target$: TARGET$.map((target) => {
           const files = data.target$.find((each) => each.id === target.id)
-          return { target, round$: (files?.round$ ?? []).map(loadRound_Judge), case$: (files?.case$ ?? []).map(loadCase_SemanticDiff) }
+          return {
+            target,
+            round$: (files?.round$ ?? []).map((file) => loadRound_Judge(file, target.kind)),
+            case$: (files?.case$ ?? []).map((file) => loadCase_Target(target.kind, file))
+          }
         })
       }))
       .catch((error) => setState({ kind: "FAILED", message: String(error) }))
@@ -135,14 +139,17 @@ function Judge() {
     setSave({ kind: "SAVED" })
   }
 
-  const home = <Home_Judge target$={state.target$} save={save} submitRound={submitRound} />
+  const home = <Home_Judge target$={state.target$} />
   if (route.kind === "HOME") return home
   const loaded = state.target$.find((each) => each.target.id === route.target)
-  const round = loaded?.round$.find((each) => each.id === route.round)
-  if (loaded === undefined || round === undefined || round.kind === "UNPARSED") return home
+  if (loaded === undefined) return home
   const target = loaded.target
+  const page = <Target_Judge loaded={loaded} save={save} submitRound={(round) => submitRound(target, round)} />
+  if (route.kind === "TARGET") return page
+  const round = loaded.round$.find((each) => each.id === route.round)
+  if (round === undefined || round.kind === "UNPARSED") return page
   if (route.kind === "RECONCILE") {
-    return <Reconcile_Judge round={round} round$={loaded.round$} case$={loaded.case$} save={save} saveResolution={(id, resolution) => saveResolution(target, round, id, resolution)} />
+    return <Reconcile_Judge target={target} round={round} round$={loaded.round$} case$={loaded.case$} save={save} saveResolution={(id, resolution) => saveResolution(target, round, id, resolution)} />
   }
   const frame = round.round.frame$.find((each) => each.id === route.frame)
   if (frame === undefined) return <main class="container-judge"><p class="status-judge">Finding the frame…</p></main>
@@ -151,14 +158,16 @@ function Judge() {
 
 type _Route_Judge_ =
   | { kind: "HOME" }
+  | { kind: "TARGET", target: string }
   | { kind: "FRAME", target: string, round: string, frame: string }
   | { kind: "RECONCILE", target: string, round: string }
 
-// #, the targets and their rounds; #<target>/<round>, its first frame not
-// judged yet; #<target>/<round>/<frame>; #<target>/<round>/reconcile
+// #, the targets; #<target>, its rounds; #<target>/<round>, its first frame
+// not judged yet; #<target>/<round>/<frame>; #<target>/<round>/reconcile
 function routeOf__Hash(): _Route_Judge_ {
   const [target = "", round = "", part = ""] = decodeURIComponent(window.location.hash.slice(1)).split("/")
-  if (target === "" || round === "") return { kind: "HOME" }
+  if (target === "") return { kind: "HOME" }
+  if (round === "") return { kind: "TARGET", target }
   if (part === "reconcile") return { kind: "RECONCILE", target, round }
   return { kind: "FRAME", target, round, frame: part }
 }

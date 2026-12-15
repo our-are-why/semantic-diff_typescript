@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "preact/hooks"
-import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
-import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
-import type { _Hover_View_ } from "../../shared/source/kinds.ts"
+import { Drawn_View } from "../../shared/source/Drawn_View.tsx"
+import type { _Drawn_ } from "../../shared/source/drawn.ts"
 import {
-  caseOf__Sketch,
+  drawn$Of__Frame,
   MARK$,
   type _PARSED_Loaded_
 } from "./loadRound_Judge.ts"
 import type {
   _Frame_Round_,
-  _Sketch_Frame_,
   _Verdict_Frame_,
   _Mark_Verdict_
 } from "./Round_Judge.ts"
@@ -73,6 +71,7 @@ function Frame_Judge({
   const after = frame$[index + 1]
   const judged_count = frame$.filter((each) => round.verdicts.verdict$[each.id] !== undefined).length
   const isLocked = round.stage === "SUBMITTED"
+  const drawn$ = drawn$Of__Frame(frame)
 
   const mark = (mark_next: _Mark_Verdict_) => {
     if (isLocked) return
@@ -122,7 +121,7 @@ function Frame_Judge({
   return (
     <main class="container-judge">
       <nav class="top-frame" aria-label="Frames">
-        <a class="back-frame" href="#">← {round.round.title}</a>
+        <a class="back-frame" href={`#${encodeURIComponent(target.id)}`}>← {target.title}, {round.round.title}</a>
         <div class="progress-frame">
           <span class="position-frame">{index + 1} of {frame$.length}</span>
           <ol class="dots-frame" style={{ "--dotGap": frame$.length > 80 ? "0px" : frame$.length > 40 ? "1px" : frame$.length > 20 ? "3px" : "6px" }}>
@@ -159,9 +158,9 @@ function Frame_Judge({
         <div class="labels-frame"><span class="label">{frame.language}</span></div>
       </header>
       <div class="sketches-frame">
-        {frame.sketch$.length === 1
-          ? <Sketch_Frame frame={frame} sketch={frame.sketch$[0]} />
-          : frame.sketch$.map((sketch) => (
+        {drawn$.length === 1
+          ? <Sketch_Frame drawn={drawn$[0]!.drawn} />
+          : drawn$.map((sketch) => (
             <section class={pick.kind === "PICKED" && pick.label === sketch.label ? "sketch-frame isPicked-sketch" : "sketch-frame"} aria-label={`Sketch ${sketch.label}`}>
               <label class="pickRow-frame">
                 <input
@@ -174,7 +173,7 @@ function Frame_Judge({
                 <span class="sketchName-frame">Sketch {sketch.label}</span>
                 <kbd class="key-frame">{sketch.label.toLowerCase()}</kbd>
               </label>
-              <Sketch_Frame frame={frame} sketch={sketch} />
+              <Sketch_Frame drawn={sketch.drawn} />
             </section>
           ))}
       </div>
@@ -213,24 +212,20 @@ function Frame_Judge({
       </section>
       <nav class="bottom-frame" aria-label="Frame before and after">
         {before !== undefined ? <a href={hrefOf(before.id)}>← frame {index}</a> : <span />}
-        {after !== undefined ? <a href={hrefOf(after.id)}>frame {index + 2} →</a> : <a href="#">rounds</a>}
+        {after !== undefined ? <a href={hrefOf(after.id)}>frame {index + 2} →</a> : <a href={`#${encodeURIComponent(target.id)}`}>rounds</a>}
       </nav>
     </main>
   )
 }
 
 function Sketch_Frame({
-  frame,
-  sketch
+  drawn
 }: {
-  frame: _Frame_Round_
-  sketch: _Sketch_Frame_
+  drawn: _Drawn_
 }) {
-  const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
   return (
     <div class="drawn-frame">
-      <Pair_Snippet case_SemanticDiff={caseOf__Sketch(frame, sketch)} hover={hover} setHover={setHover} />
-      <Diffs_View diff$={sketch.diff$_target} hover={hover} setHover={setHover} />
+      <Drawn_View drawn={drawn} />
     </div>
   )
 }

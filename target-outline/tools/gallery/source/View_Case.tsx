@@ -1,19 +1,23 @@
 import { useState } from "preact/hooks"
-import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
 import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
+import { Tree_View } from "../../shared/source/Tree_View.tsx"
+import type { _Case_Target_ } from "../../shared/source/drawn.ts"
 import "./styles/View_Case.css"
 
 export { View_Case }
 
+// a settled case on a page of its own: a diff's, its snippets and its diffs;
+// a tree's, its snippet and its outline; its notes, and its JSON
 function View_Case({
-  loaded
+  case_Target
 }: {
-  loaded: _Loaded_Case_
+  case_Target: _Case_Target_
 }) {
   const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
   const back = <a class="back-view" href="#">← all cases</a>
+  const loaded = case_Target.loaded
 
   if (loaded.kind === "UNPARSED") {
     return (
@@ -26,7 +30,29 @@ function View_Case({
     )
   }
 
-  const case_SemanticDiff = loaded.case_SemanticDiff
+  if (case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED") {
+    const tree = case_Target.loaded
+    return (
+      <main class="container-view">
+        {back}
+        <h1 class="title-view">{tree.case_Tree.title}</h1>
+        <p class="description-view">{tree.case_Tree.description}</p>
+        <div class="labels-view">
+          <span class="label">{tree.case_Tree.language}</span>
+          <span class="label id-label">{tree.id}</span>
+        </div>
+        <Problems_View problem$={tree.problem$} />
+        <section class="section-view" aria-label="Tree">
+          <Tree_View drawn={{ ...tree.case_Tree, template$: [] }} />
+        </section>
+        <Notes_View note$={tree.case_Tree.note$} />
+        <Raw_View text={tree.text} />
+      </main>
+    )
+  }
+  if (case_Target.kind !== "DIFF" || case_Target.loaded.kind !== "PARSED") return null
+  const diff = case_Target.loaded
+  const case_SemanticDiff = diff.case_SemanticDiff
 
   return (
     <main class="container-view">
@@ -35,27 +61,34 @@ function View_Case({
       <p class="description-view">{case_SemanticDiff.description}</p>
       <div class="labels-view">
         <span class="label">{case_SemanticDiff.language}</span>
-        {kind$Of__Loaded(loaded).map((kind) => <span class="label kind-label" data-kind={kind}>{kind}</span>)}
-        <span class="label id-label">{loaded.id}</span>
+        {kind$Of__Loaded(diff).map((kind) => <span class="label kind-label" data-kind={kind}>{kind}</span>)}
+        <span class="label id-label">{diff.id}</span>
       </div>
-      <Problems_View problem$={loaded.problem$} />
+      <Problems_View problem$={diff.problem$} />
       <Pair_Snippet case_SemanticDiff={case_SemanticDiff} hover={hover} setHover={setHover} />
       <section class="section-view" aria-label="Diffs">
         <h2 class="sectionTitle-view">Diffs</h2>
         <Diffs_View diff$={case_SemanticDiff.diff$_target} hover={hover} setHover={setHover} />
       </section>
-      {case_SemanticDiff.note$.length > 0
-        ? (
-          <section class="section-view" aria-label="Notes">
-            <h2 class="sectionTitle-view">Notes</h2>
-            <ul class="notes-view">
-              {case_SemanticDiff.note$.map((note) => <li class="note-view">{note}</li>)}
-            </ul>
-          </section>
-        )
-        : null}
-      <Raw_View text={loaded.text} />
+      <Notes_View note$={case_SemanticDiff.note$} />
+      <Raw_View text={diff.text} />
     </main>
+  )
+}
+
+function Notes_View({
+  note$
+}: {
+  note$: Array<string>
+}) {
+  if (note$.length === 0) return null
+  return (
+    <section class="section-view" aria-label="Notes">
+      <h2 class="sectionTitle-view">Notes</h2>
+      <ul class="notes-view">
+        {note$.map((note) => <li class="note-view">{note}</li>)}
+      </ul>
+    </section>
   )
 }
 

@@ -8,7 +8,11 @@ cases, each judged by the user, in this tool, before anything's built.
 - A round is `rounds/<n>/round.json` in its target's folder, such as
   `target-outline/diff/`, its author's, judged in the judge, `bun run
   judge`. Each frame is a case: a small real file, TypeScript or JavaScript
-  in phase 1, Markdown from phase 2, what changed said in a line.
+  in phase 1, Markdown from phase 2, what changed said in a line. In a
+  language's target, a frame is a snippet, each sketch a tree it might be
+  read as, with the templates it proposes for its variants, drawn as its
+  description in place of the language's; the sketch picked, judged yay,
+  its templates go into the language's description.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by
@@ -119,5 +123,6 @@ In `target-outline/tools/`, serving every target listed in
 - **shared/**: the case parser, the snippets and their boxes, the look, the
   server both start from.
 
-A diff case's format is `target-outline/diff/Case_SemanticDiff.ts`. One-off
-pages and screenshots are the agent's own, kept out of git.
+A diff case's format is `target-outline/diff/Case_SemanticDiff.ts`; a tree
+case's, `target-outline/languages/Case_Tree.ts`. One-off pages and
+screenshots are the agent's own, kept out of git.

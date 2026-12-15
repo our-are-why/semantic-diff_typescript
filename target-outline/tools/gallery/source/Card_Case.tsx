@@ -1,20 +1,24 @@
 import { useState } from "preact/hooks"
-import type { _Loaded_Case_ } from "../../shared/source/loadCase_SemanticDiff.ts"
 import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
+import { Tree_View } from "../../shared/source/Tree_View.tsx"
+import type { _Case_Target_ } from "../../shared/source/drawn.ts"
 import "./styles/Card_Case.css"
 
 export { Card_Case }
 
+// a settled case on a card: its title, its labels, and its drawing, a diff's
+// two snippets with its diffs folded under them, or a tree's snippet with
+// its outline folded under it
 function Card_Case({
-  loaded,
+  case_Target,
   href
 }: {
-  loaded: _Loaded_Case_
+  case_Target: _Case_Target_
   href: string
 }) {
-  const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
+  const loaded = case_Target.loaded
   if (loaded.kind === "UNPARSED") {
     return (
       <article class="container-card isBroken-card">
@@ -26,6 +30,21 @@ function Card_Case({
       </article>
     )
   }
+  return case_Target.kind === "DIFF" && case_Target.loaded.kind === "PARSED"
+    ? <Diff_Card loaded={case_Target.loaded} href={href} />
+    : case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED"
+      ? <Tree_Card loaded={case_Target.loaded} href={href} />
+      : null
+}
+
+function Diff_Card({
+  loaded,
+  href
+}: {
+  loaded: Extract<Extract<_Case_Target_, { kind: "DIFF" }>["loaded"], { kind: "PARSED" }>
+  href: string
+}) {
+  const [hover, setHover] = useState<_Hover_View_>({ kind: "NONE" })
   const case_SemanticDiff = loaded.case_SemanticDiff
   return (
     <article class={loaded.problem$.length > 0 ? "container-card isBroken-card" : "container-card"}>
@@ -45,6 +64,29 @@ function Card_Case({
         </summary>
         <Diffs_View diff$={case_SemanticDiff.diff$_target} hover={hover} setHover={setHover} />
       </details>
+    </article>
+  )
+}
+
+function Tree_Card({
+  loaded,
+  href
+}: {
+  loaded: Extract<Extract<_Case_Target_, { kind: "TREE" }>["loaded"], { kind: "PARSED" }>
+  href: string
+}) {
+  const case_Tree = loaded.case_Tree
+  return (
+    <article class={loaded.problem$.length > 0 ? "container-card isBroken-card" : "container-card"}>
+      <a class="title-card" href={href}>{case_Tree.title}</a>
+      <p class="description-card">{case_Tree.description}</p>
+      <div class="labels-card">
+        <span class="label">{case_Tree.language}</span>
+        {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
+      </div>
+      <div class="snippets-card">
+        <Tree_View drawn={{ ...case_Tree, template$: [] }} outline="FOLDED" />
+      </div>
     </article>
   )
 }

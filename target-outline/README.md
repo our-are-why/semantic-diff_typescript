@@ -11,6 +11,17 @@ Each target is a folder of its own, judged and shown by the same tools:
   - `cases/`: the settled cases, each a file named by a random slug.
   - `rounds/`: the rounds being judged, working files, ignored by git.
   - `issues/`: what's to come, each with its repro.
+- `languages/`: each language's snippets, and the tree each is read as.
+  The tree's shape is one for every language, so diffs can be made from it
+  whatever the language.
+  - `Case_Tree.ts`: the format of a tree case, every language's.
+  - `Variant_Tree.ts`: the format of a language's description, each of its
+    variants a template its nodes are held to; `templates.ts`, helpers for
+    writing one.
+  - `typescript/`, `markdown/`, `text/`: TypeScript's and JavaScript's,
+    Markdown's, plain text's, each its description, `Variants_<language>.ts`,
+    and its own `cases/` and `rounds/` as the diff target has them, and
+    `issues/` once it has any.
 - `tools/`: the gallery and the judge, and the code they share. The targets
   they serve are listed in `tools/shared/source/targets.ts`.
 

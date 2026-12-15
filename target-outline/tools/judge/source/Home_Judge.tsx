@@ -7,27 +7,55 @@ import type { _Save_Judge_, _Loaded_Target_ } from "./Judge.tsx"
 import type { _Target_ } from "../../shared/source/targets.ts"
 import "./styles/Home_Judge.css"
 
-export { Home_Judge }
+export {
+  Home_Judge,
+  Target_Judge
+}
 
-// every target, and each of its rounds: how much of it's judged, and, once
-// its author has gone through it, how much of what disagrees is settled
+// every target, each a link to its own page, with how many of its rounds
+// there are and how many are still being judged
 function Home_Judge({
-  target$,
-  save,
-  submitRound
+  target$
 }: {
   target$: Array<_Loaded_Target_>
-  save: _Save_Judge_
-  submitRound: (target: _Target_, round: _PARSED_Loaded_) => Promise<void>
 }) {
   return (
     <main class="container-judge">
-      {target$.map(({ target, round$ }) => (
-        <section class="target-home" aria-label={target.title}>
-          <h1 class="targetTitle-home">{target.title}</h1>
-          <Rounds_Home target={target} round$={round$} save={save} submitRound={(round) => submitRound(target, round)} />
-        </section>
-      ))}
+      <ol class="targets-home">
+        {target$.map(({ target, round$ }) => {
+          const judging_count = round$.filter((round) => round.kind === "PARSED" && round.stage === "JUDGING").length
+          return (
+            <li>
+              <a class="target-home" href={`#${encodeURIComponent(target.id)}`}>
+                <span class="targetTitle-home">{target.title}</span>
+                <span class="targetCount-home">
+                  {round$.length === 0 ? "no rounds yet" : `${round$.length} ${round$.length === 1 ? "round" : "rounds"}${judging_count > 0 ? `, ${judging_count} being judged` : ""}`}
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+    </main>
+  )
+}
+
+// a target's own page: each of its rounds, how much of it's judged, and,
+// once its author has gone through it, how much of what disagrees is settled
+function Target_Judge({
+  loaded,
+  save,
+  submitRound
+}: {
+  loaded: _Loaded_Target_
+  save: _Save_Judge_
+  submitRound: (round: _PARSED_Loaded_) => Promise<void>
+}) {
+  return (
+    <main class="container-judge">
+      <nav class="top-home"><a class="back-home" href="#">← targets</a></nav>
+      <h1 class="pageTitle-home">{loaded.target.title}</h1>
+      <Rounds_Home target={loaded.target} round$={loaded.round$} save={save} submitRound={submitRound} />
     </main>
   )
 }

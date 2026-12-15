@@ -9,9 +9,11 @@ export {
   type _Kind_Target_
 }
 
-// a diff: two snippets and the boxes of what changed between them
+// a diff: two snippets and the boxes of what changed between them; a tree:
+// a snippet and the tree it's read as
 type _Kind_Target_ =
   | "DIFF"
+  | "TREE"
 
 interface _Target_ {
   // its name in the judge's and the gallery's addresses
@@ -23,7 +25,10 @@ interface _Target_ {
 }
 
 const TARGET$: Array<_Target_> = [
-  { id: "diff", kind: "DIFF", title: "Diffs", path: "diff" }
+  { id: "diff", kind: "DIFF", title: "Diffs", path: "diff" },
+  { id: "typescript", kind: "TREE", title: "TypeScript trees", path: "languages/typescript" },
+  { id: "markdown", kind: "TREE", title: "Markdown trees", path: "languages/markdown" },
+  { id: "text", kind: "TREE", title: "Plain text trees", path: "languages/text" }
 ]
 
 function targetOf(id: string): _Target_ | undefined {

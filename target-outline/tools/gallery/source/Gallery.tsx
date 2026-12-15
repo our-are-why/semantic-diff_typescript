@@ -1,11 +1,12 @@
 import { useEffect, useState } from "preact/hooks"
-import {
-  loadCase_SemanticDiff,
-  type _Kind_Diff_,
-  type _Loaded_Case_
-} from "../../shared/source/loadCase_SemanticDiff.ts"
-import type { _Language_Case_ } from "../../../diff/Case_SemanticDiff.ts"
+import type { _Kind_Diff_ } from "../../shared/source/loadCase_SemanticDiff.ts"
+import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
 import { KIND$, kind$Of__Loaded } from "../../shared/source/kinds.ts"
+import {
+  loadCase_Target,
+  aboutOf,
+  type _Case_Target_
+} from "../../shared/source/drawn.ts"
 import { Card_Case } from "./Card_Case.tsx"
 import { Filters_Gallery } from "./Filters_Gallery.tsx"
 import { View_Case } from "./View_Case.tsx"
@@ -20,7 +21,7 @@ export {
 // a settled case, read, and the target it's in
 interface _Shown_Case_ {
   target: _Target_
-  loaded: _Loaded_Case_
+  case_Target: _Case_Target_
 }
 
 const CASE_COUNT__PAGE = 10
@@ -44,7 +45,7 @@ function Gallery() {
       .then((response) => response.json() as Promise<{ target$: Array<{ id: string, case$: Array<{ id: string, text: string }> }> }>)
       .then((data) => setState({
         kind: "LOADED",
-        shown$: TARGET$.flatMap((target) => ordered((data.target$.find((each) => each.id === target.id)?.case$ ?? []).map(loadCase_SemanticDiff)).map((loaded) => ({ target, loaded })))
+        shown$: TARGET$.flatMap((target) => ordered((data.target$.find((each) => each.id === target.id)?.case$ ?? []).map((file) => loadCase_Target(target.kind, file))).map((case_Target) => ({ target, case_Target })))
       }))
       .catch((error) => setState({ kind: "FAILED", message: String(error) }))
   }, [])
@@ -62,7 +63,7 @@ function Gallery() {
   if (state.kind === "FAILED") return <main class="container-gallery"><p class="status-gallery">The cases didn't load: {state.message}</p></main>
 
   const one = state.shown$.find((shown) => hrefOf__Shown(shown) === `#${id_shown}`)
-  if (one !== undefined) return <View_Case loaded={one.loaded} />
+  if (one !== undefined) return <View_Case case_Target={one.case_Target} />
 
   const shown$ = state.shown$.filter((shown) => matches({ shown, query, target$_selected, kind$_selected, language$_selected }))
   const page_count = Math.max(1, Math.ceil(shown$.length / CASE_COUNT__PAGE))
@@ -105,7 +106,7 @@ function Gallery() {
         }}
       />
       <section class="cards-gallery" aria-label="Cases">
-        {state.shown$.length === 0 ? <p class="status-gallery">No settled cases yet.</p> : shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((shown) => <Card_Case key={hrefOf__Shown(shown)} loaded={shown.loaded} href={hrefOf__Shown(shown)} />)}
+        {state.shown$.length === 0 ? <p class="status-gallery">No settled cases yet.</p> : shown$.length === 0 ? <p class="status-gallery">No case matches.</p> : onPage$.map((shown) => <Card_Case key={hrefOf__Shown(shown)} case_Target={shown.case_Target} href={hrefOf__Shown(shown)} />)}
       </section>
       {page_count > 1
         ? (
@@ -126,12 +127,19 @@ function orderOf__Kind(kind: _Kind_Diff_ | undefined): number {
   return kind === undefined ? KIND$.length : KIND$.indexOf(kind)
 }
 
-// the cases that don't parse first, then by their first kind, in the kinds'
-// order, then by title
-function ordered(loaded$: Array<_Loaded_Case_>): Array<_Loaded_Case_> {
-  const keyOf = (loaded: _Loaded_Case_): [number, string] =>
-    loaded.kind === "UNPARSED" ? [-1, loaded.id] : [orderOf__Kind(kind$Of__Loaded(loaded)[0]), loaded.case_SemanticDiff.title]
-  return [...loaded$].sort((a, b) => {
+// a case's diffs' kinds, each once, in the kinds' order; a tree's case has none
+function diffKind$Of(case_Target: _Case_Target_): Array<_Kind_Diff_> {
+  return case_Target.kind === "DIFF" ? kind$Of__Loaded(case_Target.loaded) : []
+}
+
+// the cases that don't parse first, then by their first diff's kind, in the
+// kinds' order, then by title
+function ordered(case$: Array<_Case_Target_>): Array<_Case_Target_> {
+  const keyOf = (case_Target: _Case_Target_): [number, string] => {
+    const about = aboutOf(case_Target)
+    return about === undefined ? [-1, case_Target.loaded.id] : [case_Target.kind === "DIFF" ? orderOf__Kind(diffKind$Of(case_Target)[0]) : 0, about.title]
+  }
+  return [...case$].sort((a, b) => {
     const [kindA, titleA] = keyOf(a)
     const [kindB, titleB] = keyOf(b)
     return kindA - kindB || titleA.localeCompare(titleB)
@@ -144,7 +152,7 @@ function idOf__Hash(): string {
 }
 
 function hrefOf__Shown(shown: _Shown_Case_): string {
-  return `#${shown.target.id}/${shown.loaded.id}`
+  return `#${shown.target.id}/${shown.case_Target.loaded.id}`
 }
 
 function toggled<__Item__>(item$: Array<__Item__>, item: __Item__): Array<__Item__> {
@@ -152,7 +160,8 @@ function toggled<__Item__>(item$: Array<__Item__>, item: __Item__): Array<__Item
 }
 
 // a case that didn't parse is always shown, its problems with it, whatever's
-// searched for or selected: a filter never hides a broken case
+// searched for or selected: a filter never hides a broken case. A tree's
+// case has no diffs, so picking a diff's kind leaves it out
 function matches({
   shown,
   query,
@@ -166,22 +175,20 @@ function matches({
   kind$_selected: Array<_Kind_Diff_>
   language$_selected: Array<_Language_Case_>
 }): boolean {
-  const loaded = shown.loaded
-  if (loaded.kind === "UNPARSED") return true
+  const about = aboutOf(shown.case_Target)
+  if (about === undefined) return true
   if (target$_selected.length > 0 && !target$_selected.includes(shown.target.id)) return false
-  const case_SemanticDiff = loaded.case_SemanticDiff
-  const kind$ = kind$Of__Loaded(loaded)
+  const kind$ = diffKind$Of(shown.case_Target)
   if (kind$_selected.length > 0 && !kind$_selected.some((kind) => kind$.includes(kind))) return false
-  if (language$_selected.length > 0 && !language$_selected.includes(case_SemanticDiff.language)) return false
+  if (language$_selected.length > 0 && !language$_selected.includes(about.language)) return false
   const haystack = [
-    loaded.id,
-    case_SemanticDiff.title,
-    case_SemanticDiff.description,
-    case_SemanticDiff.language,
-    case_SemanticDiff.snippet_original,
-    case_SemanticDiff.snippet_proposal,
-    ...case_SemanticDiff.note$,
-    ...kind$
+    shown.case_Target.loaded.id,
+    shown.target.title,
+    about.title,
+    about.description,
+    about.language,
+    ...about.note$,
+    ...about.search$
   ].join("\n").toLowerCase()
   return query.toLowerCase().split(/\s+/).filter((word) => word !== "").every((word) => haystack.includes(word))
 }

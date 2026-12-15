@@ -7,7 +7,6 @@ import {
   overlay$Of__Diff,
   notch$Of__Diff,
   type _Drawn_Snippet_,
-  type _Kind_Diff_,
   type _Role_Overlay_,
   type _Side_Overlay_
 } from "./loadCase_SemanticDiff.ts"
@@ -15,16 +14,20 @@ import type { _Hover_View_ } from "./kinds.ts"
 import "./styles/Snippet_View.css"
 
 export {
-  Pair_Snippet
+  Pair_Snippet,
+  Snippet_View,
+  type _Placed_Snippet_,
+  type _Notched_Snippet_
 }
 
-// an overlay on this side, with the diff it's from: its index among the
-// case's diffs, which part of the diff it is, as the parser places it, and
-// its kind
+// a box on this side, with what it's from: for a diff's overlay, its index
+// among the case's diffs, which part of the diff it is, as the parser places
+// it, and its kind; for a tree's node, its index in the tree, and a kind
+// saying how it's drawn
 interface _Placed_Snippet_ {
   index: number
   part: number
-  kind: _Kind_Diff_
+  kind: string
   role: _Role_Overlay_
   overlay: _Overlay_Diff_
 }
@@ -32,7 +35,7 @@ interface _Placed_Snippet_ {
 // a notch on this side, with the diff it's from: its index and its kind
 interface _Notched_Snippet_ {
   index: number
-  kind: _Kind_Diff_
+  kind: string
   notch: _Notch_Diff_
 }
 

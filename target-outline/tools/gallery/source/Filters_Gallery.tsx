@@ -1,9 +1,7 @@
 import { useEffect, useRef } from "preact/hooks"
-import {
-  LANGUAGE$,
-  type _Kind_Diff_
-} from "../../shared/source/loadCase_SemanticDiff.ts"
-import type { _Language_Case_ } from "../../../diff/Case_SemanticDiff.ts"
+import type { _Kind_Diff_ } from "../../shared/source/loadCase_SemanticDiff.ts"
+import { LANGUAGE$ } from "../../shared/source/loadCase_Tree.ts"
+import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
 import { KIND$ } from "../../shared/source/kinds.ts"
 import { TARGET$ } from "../../shared/source/targets.ts"
 import "./styles/Filters_Gallery.css"
