@@ -1,0 +1,114 @@
+{
+  "title": "A destructured property",
+  "description": "const { retries } = config;",
+  "language": "JAVASCRIPT",
+  "snippet": "const { retries } = config;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "ObjectBindingPattern",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      6,
+                      7
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "elements",
+                    "node": {
+                      "variant": "BindingElement",
+                      "part$": [
+                        {
+                          "kind": "SHARED",
+                          "label$": [
+                            "propertyName",
+                            "name"
+                          ],
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  8,
+                                  15
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      16,
+                      17
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                18,
+                19
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "IdentifierReference",
+                "part$": [
+                  {
+                    "kind": "REFERENCE",
+                    "span": [
+                      20,
+                      26
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                26,
+                27
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

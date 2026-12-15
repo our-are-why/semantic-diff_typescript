@@ -1,0 +1,134 @@
+{
+  "title": "A comment directly above a declaration",
+  "description": "// Retries twice. on the line just above const retries = 2;",
+  "language": "TYPESCRIPT",
+  "snippet": "// Retries twice.\nconst retries = 2;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "leadingTrivia",
+              "node": {
+                "variant": "SingleLineCommentTrivia",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      0,
+                      2
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            3,
+                            10
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            11,
+                            16
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      16,
+                      17
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                18,
+                23
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      24,
+                      31
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                32,
+                33
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "NumericLiteral",
+                "part$": [
+                  {
+                    "kind": "LITERAL",
+                    "span": [
+                      34,
+                      35
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                35,
+                36
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

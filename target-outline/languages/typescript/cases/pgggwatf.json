@@ -1,0 +1,178 @@
+{
+  "title": "A decorated method",
+  "description": "@cached on a class's load() method",
+  "language": "TYPESCRIPT",
+  "snippet": "class Store {\n  @cached\n  load() {}\n}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ClassDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      11
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "ClassBody",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      12,
+                      13
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "MethodDeclaration",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "decorators",
+                          "node": {
+                            "variant": "Decorator",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  16,
+                                  17
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "expression",
+                                "node": {
+                                  "variant": "IdentifierReference",
+                                  "part$": [
+                                    {
+                                      "kind": "REFERENCE",
+                                      "span": [
+                                        17,
+                                        23
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  26,
+                                  30
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "parameters",
+                          "node": {
+                            "variant": "ParameterList",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  30,
+                                  31
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  31,
+                                  32
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "body",
+                          "node": {
+                            "variant": "Block",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  33,
+                                  34
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  34,
+                                  35
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      36,
+                      37
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

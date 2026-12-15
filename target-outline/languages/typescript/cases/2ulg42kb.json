@@ -1,0 +1,154 @@
+{
+  "title": "A decorated class, exported",
+  "description": "@Injectable() over export class Store {}",
+  "language": "TYPESCRIPT",
+  "snippet": "@Injectable()\nexport class Store {}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ClassDeclaration",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "decorators",
+              "node": {
+                "variant": "Decorator",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      0,
+                      1
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "expression",
+                    "node": {
+                      "variant": "CallExpression",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "callee",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  1,
+                                  11
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "arguments",
+                          "node": {
+                            "variant": "ArgumentList",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  11,
+                                  12
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  12,
+                                  13
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "moduleAccess",
+              "node": {
+                "variant": "ExportKeyword",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      20
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                21,
+                26
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      27,
+                      32
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "ClassBody",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      33,
+                      34
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      34,
+                      35
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}
