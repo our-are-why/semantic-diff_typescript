@@ -1,0 +1,111 @@
+{
+  "title": "An assignment",
+  "description": "total = price + tax;",
+  "language": "JAVASCRIPT",
+  "snippet": "total = price + tax;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ExpressionStatement",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "expression",
+              "node": {
+                "variant": "AssignmentExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "target",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            0,
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      6,
+                      7
+                    ],
+                    "freedom": "CHOSEN"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "value",
+                    "node": {
+                      "variant": "BinaryExpression",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "left",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  8,
+                                  13
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            14,
+                            15
+                          ],
+                          "freedom": "CHOSEN"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "right",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  16,
+                                  19
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                19,
+                20
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,159 @@
+{
+  "title": "A template literal",
+  "description": "const message = `Saved ${count} files`;",
+  "language": "JAVASCRIPT",
+  "snippet": "const message = `Saved ${count} files`;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                14,
+                15
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "TemplateExpression",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      16,
+                      17
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            17,
+                            22
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "interpolations",
+                    "node": {
+                      "variant": "Interpolation",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            23,
+                            25
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "expression",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  25,
+                                  30
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            30,
+                            31
+                          ],
+                          "freedom": "FIXED"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            32,
+                            37
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      37,
+                      38
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                38,
+                39
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

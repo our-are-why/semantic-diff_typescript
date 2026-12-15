@@ -1,0 +1,161 @@
+{
+  "title": "Optional chaining",
+  "description": "const city = user?.address?.city;",
+  "language": "TYPESCRIPT",
+  "snippet": "const city = user?.address?.city;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                11,
+                12
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "AccessExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "object",
+                    "node": {
+                      "variant": "AccessExpression",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "object",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  13,
+                                  17
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "member",
+                          "node": {
+                            "variant": "PropertyAccess",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  17,
+                                  19
+                                ],
+                                "freedom": "CHOSEN"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "name",
+                                "node": {
+                                  "variant": "IdentifierName",
+                                  "part$": [
+                                    {
+                                      "kind": "NAME",
+                                      "span": [
+                                        19,
+                                        26
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "member",
+                    "node": {
+                      "variant": "PropertyAccess",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            26,
+                            28
+                          ],
+                          "freedom": "CHOSEN"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  28,
+                                  32
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                32,
+                33
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

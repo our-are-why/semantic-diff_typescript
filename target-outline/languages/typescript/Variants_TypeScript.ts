@@ -56,10 +56,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AccessExpression", template: [slot("object"), slot("member")] },
     // its dot chosen, . or ?., as const or let: ?. short-circuits as && does, in its token
     { variant: "PropertyAccess", template: [syntax(".", "?."), slot("name")] },
-    { variant: "ElementAccess", template: [syntax("["), slot("index"), syntax("]")] },
+    // ?. there or not before its bracket, nothing for it to be chosen against
+    { variant: "ElementAccess", template: [zeroOrOne(syntax("?.")), syntax("["), slot("index"), syntax("]")] },
     { variant: "ArrowFunction", template: [zeroOrOne(slot("execution")), slot("parameters"), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
-    { variant: "CallExpression", template: [slot("callee"), slot("arguments")] },
+    // ?. there or not between callee and arguments, the call made only where what's called isn't nullish
+    { variant: "CallExpression", template: [slot("callee"), zeroOrOne(syntax("?.")), slot("arguments")] },
+    { variant: "NewExpression", template: [syntax("new"), slot("expression"), zeroOrOne(slot("arguments"))] },
+    { variant: "PrefixUnaryExpression", template: [syntax("!", "-", "+", "~", "++", "--"), slot("operand")] },
+    // storing: its target written, its value read; the assigning token chosen, = or one with its arithmetic folded in
+    { variant: "AssignmentExpression", template: [slot("target"), syntax("=", "+=", "-=", "*=", "/=", "%=", "**=", "&&=", "||=", "??="), slot("value")] },
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
     { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
     { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },

@@ -1,0 +1,78 @@
+{
+  "title": "A compound assignment",
+  "description": "count += 1;",
+  "language": "TYPESCRIPT",
+  "snippet": "count += 1;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ExpressionStatement",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "expression",
+              "node": {
+                "variant": "AssignmentExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "target",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            0,
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      6,
+                      8
+                    ],
+                    "freedom": "CHOSEN"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "value",
+                    "node": {
+                      "variant": "NumericLiteral",
+                      "part$": [
+                        {
+                          "kind": "LITERAL",
+                          "span": [
+                            9,
+                            10
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                10,
+                11
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}
