@@ -26,8 +26,9 @@ Each target is a folder of its own, judged and shown by the same tools:
   and the diffs between the two trees, of the diff target's kinds, each
   over runs of a node's parts and places between them instead of stretches
   of text. Shared by every language, as the trees are.
-  - `Case_TreeDiff.ts`: the format of a tree diff case.
-  - `cases/` and `rounds/`, as the other targets have them.
+  - `Case_TreeDiff.ts`: the format of a tree diff case;
+    `Issue__Case_TreeDiff.ts`, of an issue.
+  - `cases/`, `rounds/` and `issues/`, as the diff target has them.
 - `tools/`: the gallery and the judge, and the code they share. The targets
   they serve are listed in `tools/shared/source/targets.ts`.
 
