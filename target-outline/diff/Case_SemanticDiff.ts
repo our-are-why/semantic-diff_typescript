@@ -1,3 +1,5 @@
+import type { _Language_Case_ } from "../languages/Case_Tree.ts"
+
 export {
   type _Case_SemanticDiff_,
   type _Language_Case_,
@@ -29,10 +31,6 @@ interface _Case_SemanticDiff_ {
   diff$_target: Array<_Diff_Case_>
   note$: Array<string>
 }
-
-type _Language_Case_ =
-  | "JAVASCRIPT"
-  | "TYPESCRIPT"
 
 type _Diff_Case_ =
   _VerifyUniqueKind_<[

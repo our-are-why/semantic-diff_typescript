@@ -1,0 +1,68 @@
+// TypeScript's and JavaScript's variants, as far as the tree cases have
+// needed them, each its template
+import type { _Description_Language_ } from "../Variant_Tree.ts"
+import { syntax, says, slot, shared, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
+
+export { DESCRIPTION__TYPESCRIPT }
+
+// a list's items between its brackets, a comma between each two and one
+// after the last allowed
+const listed = (open: string, label: string, close: string) => [
+  syntax(open),
+  zeroOrOne(group(slot(label), zeroOrMore(group(syntax(","), slot(label))), zeroOrOne(syntax(",")))),
+  syntax(close)
+] as const
+
+const PUNCTUATION = [".", ",", "!", "?", ":", ";", "-", "'", "\"", "(", ")"] as const
+
+// a word or a mark, each mark fixed, its own element, as the cases settled have it
+const marks = () => syntaxEach(...PUNCTUATION)
+
+const prose = (label: string) => choice(slot(label), ...marks())
+
+const OPERATOR = ["+", "-", "*", "/", "%", "**", "&&", "||", "??", "==", "===", "!=", "!==", "<", ">", "<=", ">="] as const
+
+const TYPE_KEYWORD = ["number", "string", "boolean", "void", "unknown", "any", "never", "object", "bigint", "symbol", "undefined", "null"] as const
+
+const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
+  language$: ["TYPESCRIPT", "JAVASCRIPT"],
+  variant$: [
+    { variant: "SourceFile", template: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
+    { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
+    { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
+    { variant: "AccessModifier", template: [syntax("public", "private", "protected")] },
+    { variant: "AsteriskToken", template: [syntax("*")] },
+    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("moduleAccess")), syntax("class"), slot("name"), slot("body")] },
+    { variant: "ClassBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
+    { variant: "Decorator", template: [syntax("@"), slot("expression")] },
+    { variant: "ExportKeyword", template: [syntax("export")] },
+    { variant: "AsyncKeyword", template: [syntax("async")] },
+    { variant: "ParameterList", template: [...listed("(", "items", ")")] },
+    { variant: "Parameter", template: [slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("default")))] },
+    { variant: "KeywordType", template: [syntax(...TYPE_KEYWORD)] },
+    { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
+    { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
+    { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
+    { variant: "ElseBlock", template: [syntax("else"), slot("body")] },
+    { variant: "CallExpression", template: [slot("callee"), slot("arguments")] },
+    { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
+    { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
+    { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },
+    // in full, or shorthand, one node shared by name and value: a form, not another variant
+    { variant: "PropertyAssignment", template: [choice(group(slot("name"), syntax(":"), slot("value")), shared("name", "value"))] },
+    { variant: "ObjectBindingPattern", template: [...listed("{", "elements", "}")] },
+    // in full, or shorthand, one node shared by propertyName and name, as a property's is
+    { variant: "BindingElement", template: [choice(group(slot("propertyName"), syntax(":"), slot("name")), shared("propertyName", "name")), zeroOrOne(group(syntax("="), slot("default")))] },
+    { variant: "TemplateExpression", template: [syntax("`"), zeroOrMore(choice(slot("words"), slot("interpolations"), ...marks())), syntax("`")] },
+    { variant: "Interpolation", template: [syntax("${"), slot("expression"), syntax("}")] },
+    { variant: "SingleLineCommentTrivia", template: [syntax("//"), zeroOrMore(prose("words"))] },
+    { variant: "SingleLineComment", template: [syntax("//"), zeroOrMore(prose("words"))] },
+    { variant: "BindingIdentifier", template: [says("NAME")] },
+    { variant: "IdentifierReference", template: [says("REFERENCE")] },
+    { variant: "IdentifierName", template: [says("NAME")] },
+    { variant: "NumericLiteral", template: [says("LITERAL")] },
+    { variant: "Word", template: [says("WORD")] }
+  ]
+}

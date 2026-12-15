@@ -1,0 +1,61 @@
+// Helpers for writing a language's description: each element of a template,
+// once unless a count says otherwise
+import type {
+  _Element_Template_,
+  _Says_Element_
+} from "./Variant_Tree.ts"
+
+export {
+  syntax,
+  says,
+  slot,
+  shared,
+  group,
+  choice,
+  syntaxEach,
+  zeroOrOne,
+  zeroOrMore,
+  oneOrMore
+}
+
+function syntax(text: string, ...more: Array<string>): _Element_Template_ {
+  return { kind: "SYNTAX", text$: [text, ...more], count: "ONE" }
+}
+
+function says(kind: _Says_Element_, ...more: Array<_Says_Element_>): _Element_Template_ {
+  return { kind: "SAYS", says$: [kind, ...more], count: "ONE" }
+}
+
+function slot(label: string): _Element_Template_ {
+  return { kind: "SLOT", label, count: "ONE" }
+}
+
+// slots one node shares, filling each at once
+function shared(first: string, second: string, ...more: Array<string>): _Element_Template_ {
+  return { kind: "SHARED", label$: [first, second, ...more], count: "ONE" }
+}
+
+function group(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _Element_Template_ {
+  return { kind: "GROUP", element$: [first, second, ...more], count: "ONE" }
+}
+
+function choice(...option$: [_Element_Template_, _Element_Template_, ...Array<_Element_Template_>]): _Element_Template_ {
+  return { kind: "CHOICE", option$, count: "ONE" }
+}
+
+// several syntax texts, each fixed, its own element, for a choice among them
+function syntaxEach(first: string, second: string, ...more: Array<string>): [_Element_Template_, _Element_Template_, ...Array<_Element_Template_>] {
+  return [syntax(first), syntax(second), ...more.map((text) => syntax(text))]
+}
+
+function zeroOrOne(element: _Element_Template_): _Element_Template_ {
+  return { ...element, count: "ZERO_OR_ONE" }
+}
+
+function zeroOrMore(element: _Element_Template_): _Element_Template_ {
+  return { ...element, count: "ZERO_OR_MORE" }
+}
+
+function oneOrMore(element: _Element_Template_): _Element_Template_ {
+  return { ...element, count: "ONE_OR_MORE" }
+}
