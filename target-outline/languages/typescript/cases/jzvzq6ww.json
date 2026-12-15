@@ -1,0 +1,178 @@
+{
+  "title": "A method called on a call's result",
+  "description": "load(id).then(render);",
+  "language": "JAVASCRIPT",
+  "snippet": "load(id).then(render);\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ExpressionStatement",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "expression",
+              "node": {
+                "variant": "AccessExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "object",
+                    "node": {
+                      "variant": "CallExpression",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "callee",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  0,
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "arguments",
+                          "node": {
+                            "variant": "ArgumentList",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  4,
+                                  5
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "items",
+                                "node": {
+                                  "variant": "IdentifierReference",
+                                  "part$": [
+                                    {
+                                      "kind": "REFERENCE",
+                                      "span": [
+                                        5,
+                                        7
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  7,
+                                  8
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "member",
+                    "node": {
+                      "variant": "MethodCall",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            8,
+                            9
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  9,
+                                  13
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "arguments",
+                          "node": {
+                            "variant": "ArgumentList",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  13,
+                                  14
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "items",
+                                "node": {
+                                  "variant": "IdentifierReference",
+                                  "part$": [
+                                    {
+                                      "kind": "REFERENCE",
+                                      "span": [
+                                        14,
+                                        20
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  20,
+                                  21
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                21,
+                22
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

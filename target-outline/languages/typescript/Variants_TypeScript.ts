@@ -20,6 +20,9 @@ const marks = () => syntaxEach(...PUNCTUATION)
 
 const prose = (label: string) => choice(slot(label), ...marks())
 
+// a string's marks: prose's, but its quotes, which open and close it
+const STRING_MARKS = [".", ",", "!", "?", ":", ";", "-", "(", ")"] as const
+
 const OPERATOR = ["+", "-", "*", "/", "%", "**", "&&", "||", "??", "==", "===", "!=", "!==", "<", ">", "<=", ">="] as const
 
 const TYPE_KEYWORD = ["number", "string", "boolean", "void", "unknown", "any", "never", "object", "bigint", "symbol", "undefined", "null"] as const
@@ -29,6 +32,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   variant$: [
     { variant: "SourceFile", template: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
     { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
     { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
@@ -45,7 +49,13 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
     { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
     { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
+    { variant: "ElseIfBlock", template: [syntax("else"), syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseBlock", template: [syntax("else"), slot("body")] },
+    // a chain nested to the left, each level its object and one member, the member a unit: .name(args) a MethodCall,
+    // .name a PropertyAccess; a plain call a CallExpression
+    { variant: "AccessExpression", template: [slot("object"), slot("member")] },
+    { variant: "MethodCall", template: [syntax("."), slot("name"), slot("arguments")] },
+    { variant: "PropertyAccess", template: [syntax("."), slot("name")] },
     { variant: "CallExpression", template: [slot("callee"), slot("arguments")] },
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
     { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
@@ -62,6 +72,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "BindingIdentifier", template: [says("NAME")] },
     { variant: "IdentifierReference", template: [says("REFERENCE")] },
     { variant: "IdentifierName", template: [says("NAME")] },
+    // its text prose, as a comment's: its words Word nodes, its marks fixed; its quotes chosen
+    { variant: "StringLiteral", template: [syntax("\"", "'"), zeroOrMore(choice(slot("words"), ...syntaxEach(...STRING_MARKS))), syntax("\"", "'")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
     { variant: "Word", template: [says("WORD")] }
   ]
