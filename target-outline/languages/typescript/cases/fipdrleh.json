@@ -1,0 +1,178 @@
+{
+  "title": "A type of two strings",
+  "description": "type Mode = \"light\" | \"dark\";",
+  "language": "TYPESCRIPT",
+  "snippet": "type Mode = \"light\" | \"dark\";\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "TypeAliasDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                4
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      5,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                10,
+                11
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "type",
+              "node": {
+                "variant": "UnionType",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "types",
+                    "node": {
+                      "variant": "LiteralType",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "literal",
+                          "node": {
+                            "variant": "StringLiteral",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  12,
+                                  13
+                                ],
+                                "freedom": "CHOSEN"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        13,
+                                        18
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  18,
+                                  19
+                                ],
+                                "freedom": "CHOSEN"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      20,
+                      21
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "types",
+                    "node": {
+                      "variant": "LiteralType",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "literal",
+                          "node": {
+                            "variant": "StringLiteral",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  22,
+                                  23
+                                ],
+                                "freedom": "CHOSEN"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        23,
+                                        27
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  27,
+                                  28
+                                ],
+                                "freedom": "CHOSEN"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                28,
+                29
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

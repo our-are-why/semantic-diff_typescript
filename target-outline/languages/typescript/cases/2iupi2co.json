@@ -1,0 +1,111 @@
+{
+  "title": "A value taken as a type",
+  "description": "const id = value as string;",
+  "language": "TYPESCRIPT",
+  "snippet": "const id = value as string;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                9,
+                10
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "AsExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "expression",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            11,
+                            16
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      17,
+                      19
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "type",
+                    "node": {
+                      "variant": "KeywordType",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            20,
+                            26
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                26,
+                27
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

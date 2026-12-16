@@ -44,6 +44,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ThrowStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("throw"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ForOfStatement", template: [syntax("for"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
+    { variant: "WhileStatement", template: [syntax("while"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
+    { variant: "TypeAliasDeclaration", template: [zeroOrOne(slot("moduleAccess")), syntax("type"), slot("name"), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     // its return type after its parameters, as a parameter's type after its name
     { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -69,6 +71,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a type by its name, a reference, as a name used is; its type arguments optional
     { variant: "TypeReference", template: [slot("name"), zeroOrOne(slot("typeArguments"))] },
     { variant: "TypeArgumentList", template: [...listed("<", "items", ">")] },
+    // a value used as a type, the compiler's wrapper, as TypeReference holds its name
+    { variant: "LiteralType", template: [slot("literal")] },
     { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
     { variant: "KeywordType", template: [syntax(...TYPE_KEYWORD)] },
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
@@ -86,6 +90,13 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ArrowFunction", template: [zeroOrOne(slot("execution")), slot("parameters"), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
     // ?. there or not between callee and arguments, the call made only where what's called isn't nullish
+    { variant: "ConditionalExpression", template: [slot("condition"), syntax("?"), slot("whenTrue"), syntax(":"), slot("whenFalse")] },
+    // ... in an array or a call; in an object, SpreadAssignment, the compiler's, as PropertyAssignment
+    { variant: "SpreadElement", template: [syntax("..."), slot("expression")] },
+    { variant: "SpreadAssignment", template: [syntax("..."), slot("expression")] },
+    { variant: "ThisExpression", template: [syntax("this")] },
+    { variant: "PostfixUnaryExpression", template: [slot("operand"), syntax("++", "--")] },
+    { variant: "AsExpression", template: [slot("expression"), syntax("as"), slot("type")] },
     { variant: "ParenthesizedExpression", template: [syntax("("), slot("expression"), syntax(")")] },
     { variant: "CallExpression", template: [slot("callee"), zeroOrOne(syntax("?.")), slot("arguments")] },
     { variant: "NewExpression", template: [syntax("new"), slot("expression"), zeroOrOne(slot("arguments"))] },
