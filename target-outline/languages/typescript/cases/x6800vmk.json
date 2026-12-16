@@ -1,0 +1,179 @@
+{
+  "title": "A union type",
+  "description": "function find(id: string | number) {}",
+  "language": "TYPESCRIPT",
+  "snippet": "function find(id: string | number) {}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "FunctionDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                8
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      9,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "parameters",
+              "node": {
+                "variant": "ParameterList",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      13,
+                      14
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "items",
+                    "node": {
+                      "variant": "Parameter",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  14,
+                                  16
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            16,
+                            17
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "UnionType",
+                            "part$": [
+                              {
+                                "kind": "SLOT",
+                                "label": "types",
+                                "node": {
+                                  "variant": "KeywordType",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        18,
+                                        24
+                                      ],
+                                      "freedom": "CHOSEN"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  25,
+                                  26
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "types",
+                                "node": {
+                                  "variant": "KeywordType",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        27,
+                                        33
+                                      ],
+                                      "freedom": "CHOSEN"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      33,
+                      34
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "Block",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      35,
+                      36
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      36,
+                      37
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

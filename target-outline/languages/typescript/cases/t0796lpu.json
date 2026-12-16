@@ -1,0 +1,186 @@
+{
+  "title": "An interface",
+  "description": "interface Job { id: string; done: boolean; }",
+  "language": "TYPESCRIPT",
+  "snippet": "interface Job {\n  id: string;\n  done: boolean;\n}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "InterfaceDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                9
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "InterfaceBody",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      15
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "PropertySignature",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  18,
+                                  20
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            20,
+                            21
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "KeywordType",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  22,
+                                  28
+                                ],
+                                "freedom": "CHOSEN"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            28,
+                            29
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "PropertySignature",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  32,
+                                  36
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            36,
+                            37
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "KeywordType",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  38,
+                                  45
+                                ],
+                                "freedom": "CHOSEN"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            45,
+                            46
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      47,
+                      48
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,150 @@
+{
+  "title": "Names destructured from a module",
+  "description": "const { readFile, writeFile } = fs;",
+  "language": "JAVASCRIPT",
+  "snippet": "const { readFile, writeFile } = fs;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "ObjectBindingPattern",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      6,
+                      7
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "elements",
+                    "node": {
+                      "variant": "BindingElement",
+                      "part$": [
+                        {
+                          "kind": "SHARED",
+                          "label$": [
+                            "propertyName",
+                            "name"
+                          ],
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  8,
+                                  16
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      16,
+                      17
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "elements",
+                    "node": {
+                      "variant": "BindingElement",
+                      "part$": [
+                        {
+                          "kind": "SHARED",
+                          "label$": [
+                            "propertyName",
+                            "name"
+                          ],
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  18,
+                                  27
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      28,
+                      29
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                30,
+                31
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "IdentifierReference",
+                "part$": [
+                  {
+                    "kind": "REFERENCE",
+                    "span": [
+                      32,
+                      34
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                34,
+                35
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

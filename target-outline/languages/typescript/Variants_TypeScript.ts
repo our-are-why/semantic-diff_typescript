@@ -31,16 +31,28 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   language$: ["TYPESCRIPT", "JAVASCRIPT"],
   variant$: [
     { variant: "SourceFile", template: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
-    { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // the default import's slot waits on round 21's maybe
+    { variant: "ImportDeclaration", template: [syntax("import"), slot("imports"), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
+    { variant: "NamedImports", template: [...listed("{", "items", "}")] },
+    // ESTree's labels: the module's export imported, the name declared local; one name both, as a destructured one
+    { variant: "ImportSpecifier", template: [choice(group(slot("imported"), syntax("as"), slot("local")), shared("imported", "local"))] },
     { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "ThrowStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("throw"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "ForOfStatement", template: [syntax("for"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     // its return type after its parameters, as a parameter's type after its name
     { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
-    { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
+    { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AccessModifier", template: [syntax("public", "private", "protected")] },
     { variant: "AsteriskToken", template: [syntax("*")] },
     { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("moduleAccess")), syntax("class"), slot("name"), slot("body")] },
+    { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";"))] },
+    { variant: "InterfaceDeclaration", template: [zeroOrOne(slot("moduleAccess")), syntax("interface"), slot("name"), slot("body")] },
+    // ours, as ClassBody: the compiler holds the members on the declaration
+    { variant: "InterfaceBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
+    { variant: "PropertySignature", template: [slot("name"), zeroOrOne(syntax("?")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
     { variant: "ClassBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     { variant: "Decorator", template: [syntax("@"), slot("expression")] },
     { variant: "ExportKeyword", template: [syntax("export")] },
@@ -50,6 +62,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a type by its name, a reference, as a name used is; its type arguments optional
     { variant: "TypeReference", template: [slot("name"), zeroOrOne(slot("typeArguments"))] },
     { variant: "TypeArgumentList", template: [...listed("<", "items", ">")] },
+    { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
     { variant: "KeywordType", template: [syntax(...TYPE_KEYWORD)] },
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
     { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
@@ -66,6 +79,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ArrowFunction", template: [zeroOrOne(slot("execution")), slot("parameters"), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
     // ?. there or not between callee and arguments, the call made only where what's called isn't nullish
+    { variant: "ParenthesizedExpression", template: [syntax("("), slot("expression"), syntax(")")] },
     { variant: "CallExpression", template: [slot("callee"), zeroOrOne(syntax("?.")), slot("arguments")] },
     { variant: "NewExpression", template: [syntax("new"), slot("expression"), zeroOrOne(slot("arguments"))] },
     { variant: "PrefixUnaryExpression", template: [syntax("!", "-", "+", "~", "++", "--"), slot("operand")] },
