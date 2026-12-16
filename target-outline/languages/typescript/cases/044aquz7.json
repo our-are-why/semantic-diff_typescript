@@ -1,0 +1,120 @@
+{
+  "title": "Nothing returned, said so",
+  "description": "function flush(): void {}",
+  "language": "TYPESCRIPT",
+  "snippet": "function flush(): void {}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "FunctionDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                8
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      9,
+                      14
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "parameters",
+              "node": {
+                "variant": "ParameterList",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      15
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      15,
+                      16
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                16,
+                17
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "returnType",
+              "node": {
+                "variant": "KeywordType",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      18,
+                      22
+                    ],
+                    "freedom": "CHOSEN"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "Block",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      23,
+                      24
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      24,
+                      25
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

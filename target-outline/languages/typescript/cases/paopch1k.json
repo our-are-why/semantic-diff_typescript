@@ -1,0 +1,176 @@
+{
+  "title": "An array of strings",
+  "description": "const names = [\"draft\", \"final\"];",
+  "language": "JAVASCRIPT",
+  "snippet": "const names = [\"draft\", \"final\"];\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "VariableDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "CHOSEN"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      11
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                12,
+                13
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "ArrayLiteralExpression",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      15
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "elements",
+                    "node": {
+                      "variant": "StringLiteral",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            15,
+                            16
+                          ],
+                          "freedom": "CHOSEN"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  16,
+                                  21
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            21,
+                            22
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      22,
+                      23
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "elements",
+                    "node": {
+                      "variant": "StringLiteral",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            24,
+                            25
+                          ],
+                          "freedom": "CHOSEN"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  25,
+                                  30
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            30,
+                            31
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      31,
+                      32
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                32,
+                33
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

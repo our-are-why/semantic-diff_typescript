@@ -34,7 +34,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
-    { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
+    // its return type after its parameters, as a parameter's type after its name
+    { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
     { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), slot("body")] },
     { variant: "AccessModifier", template: [syntax("public", "private", "protected")] },
     { variant: "AsteriskToken", template: [syntax("*")] },
@@ -45,6 +47,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AsyncKeyword", template: [syntax("async")] },
     { variant: "ParameterList", template: [...listed("(", "items", ")")] },
     { variant: "Parameter", template: [slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("default")))] },
+    // a type by its name, a reference, as a name used is; its type arguments optional
+    { variant: "TypeReference", template: [slot("name"), zeroOrOne(slot("typeArguments"))] },
+    { variant: "TypeArgumentList", template: [...listed("<", "items", ">")] },
     { variant: "KeywordType", template: [syntax(...TYPE_KEYWORD)] },
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
     { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
@@ -68,6 +73,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AssignmentExpression", template: [slot("target"), syntax("=", "+=", "-=", "*=", "/=", "%=", "**=", "&&=", "||=", "??="), slot("value")] },
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
     { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
+    { variant: "ArrayLiteralExpression", template: [...listed("[", "elements", "]")] },
     { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },
     // in full, or shorthand, one node shared by name and value: a form, not another variant
     { variant: "PropertyAssignment", template: [choice(group(slot("name"), syntax(":"), slot("value")), shared("name", "value"))] },
@@ -83,6 +89,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "IdentifierName", template: [says("NAME")] },
     // its text prose, as a comment's: its words Word nodes, its marks fixed; its quotes chosen
     { variant: "StringLiteral", template: [syntax("\"", "'"), zeroOrMore(choice(slot("words"), ...syntaxEach(...STRING_MARKS))), syntax("\"", "'")] },
+    // two values only, a chosen token, as const or let
+    { variant: "BooleanLiteral", template: [syntax("true", "false")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
     { variant: "Word", template: [says("WORD")] }
   ]
