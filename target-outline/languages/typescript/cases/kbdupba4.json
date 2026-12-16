@@ -103,7 +103,7 @@
                     "kind": "SLOT",
                     "label": "properties",
                     "node": {
-                      "variant": "PropertyAssignment",
+                      "variant": "ShorthandPropertyAssignment",
                       "part$": [
                         {
                           "kind": "SHARED",

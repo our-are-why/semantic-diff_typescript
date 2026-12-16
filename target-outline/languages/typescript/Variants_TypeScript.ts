@@ -107,11 +107,13 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
     { variant: "ArrayLiteralExpression", template: [...listed("[", "elements", "]")] },
     { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },
-    // in full, or shorthand, one node shared by name and value: a form, not another variant
-    { variant: "PropertyAssignment", template: [choice(group(slot("name"), syntax(":"), slot("value")), shared("name", "value"))] },
+    { variant: "PropertyAssignment", template: [slot("name"), syntax(":"), slot("value")] },
+    // a shorthand its own variant, its one node shared by name and value: made or undone, a replace of the property
+    { variant: "ShorthandPropertyAssignment", template: [shared("name", "value")] },
     { variant: "ObjectBindingPattern", template: [...listed("{", "elements", "}")] },
-    // in full, or shorthand, one node shared by propertyName and name, as a property's is
-    { variant: "BindingElement", template: [choice(group(slot("propertyName"), syntax(":"), slot("name")), shared("propertyName", "name")), zeroOrOne(group(syntax("="), slot("default")))] },
+    { variant: "BindingElement", template: [slot("propertyName"), syntax(":"), slot("name"), zeroOrOne(group(syntax("="), slot("default")))] },
+    // ours, to match ShorthandPropertyAssignment: one node shared by propertyName and name
+    { variant: "ShorthandBindingElement", template: [shared("propertyName", "name"), zeroOrOne(group(syntax("="), slot("default")))] },
     { variant: "TemplateExpression", template: [syntax("`"), zeroOrMore(choice(slot("words"), slot("interpolations"), ...marks())), syntax("`")] },
     { variant: "Interpolation", template: [syntax("${"), slot("expression"), syntax("}")] },
     { variant: "SingleLineCommentTrivia", template: [syntax("//"), zeroOrMore(prose("words"))] },

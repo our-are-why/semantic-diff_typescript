@@ -38,7 +38,7 @@
                     "kind": "SLOT",
                     "label": "elements",
                     "node": {
-                      "variant": "BindingElement",
+                      "variant": "ShorthandBindingElement",
                       "part$": [
                         {
                           "kind": "SHARED",
