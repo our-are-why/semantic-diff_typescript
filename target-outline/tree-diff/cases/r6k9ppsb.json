@@ -1,0 +1,789 @@
+{
+  "title": "Two calls trading places",
+  "description": "app.listen(port); and app.use(router); swapped",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "function setup(app) {\n  app.listen(port);\n  app.use(router);\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "FunctionDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  8
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        9,
+                        14
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "parameters",
+                "node": {
+                  "variant": "ParameterList",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "items",
+                      "node": {
+                        "variant": "Parameter",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "name",
+                            "node": {
+                              "variant": "BindingIdentifier",
+                              "part$": [
+                                {
+                                  "kind": "NAME",
+                                  "span": [
+                                    15,
+                                    18
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        18,
+                        19
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "body",
+                "node": {
+                  "variant": "Block",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        20,
+                        21
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "statements",
+                      "node": {
+                        "variant": "ExpressionStatement",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "expression",
+                            "node": {
+                              "variant": "CallExpression",
+                              "part$": [
+                                {
+                                  "kind": "SLOT",
+                                  "label": "callee",
+                                  "node": {
+                                    "variant": "AccessExpression",
+                                    "part$": [
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "object",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                24,
+                                                27
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "member",
+                                        "node": {
+                                          "variant": "PropertyAccess",
+                                          "part$": [
+                                            {
+                                              "kind": "SYNTAX",
+                                              "span": [
+                                                27,
+                                                28
+                                              ],
+                                              "freedom": "CHOSEN"
+                                            },
+                                            {
+                                              "kind": "SLOT",
+                                              "label": "name",
+                                              "node": {
+                                                "variant": "IdentifierName",
+                                                "part$": [
+                                                  {
+                                                    "kind": "NAME",
+                                                    "span": [
+                                                      28,
+                                                      34
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "arguments",
+                                  "node": {
+                                    "variant": "ArgumentList",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          34,
+                                          35
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "items",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                35,
+                                                39
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          39,
+                                          40
+                                        ],
+                                        "freedom": "FIXED"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              40,
+                              41
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "statements",
+                      "node": {
+                        "variant": "ExpressionStatement",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "expression",
+                            "node": {
+                              "variant": "CallExpression",
+                              "part$": [
+                                {
+                                  "kind": "SLOT",
+                                  "label": "callee",
+                                  "node": {
+                                    "variant": "AccessExpression",
+                                    "part$": [
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "object",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                44,
+                                                47
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "member",
+                                        "node": {
+                                          "variant": "PropertyAccess",
+                                          "part$": [
+                                            {
+                                              "kind": "SYNTAX",
+                                              "span": [
+                                                47,
+                                                48
+                                              ],
+                                              "freedom": "CHOSEN"
+                                            },
+                                            {
+                                              "kind": "SLOT",
+                                              "label": "name",
+                                              "node": {
+                                                "variant": "IdentifierName",
+                                                "part$": [
+                                                  {
+                                                    "kind": "NAME",
+                                                    "span": [
+                                                      48,
+                                                      51
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "arguments",
+                                  "node": {
+                                    "variant": "ArgumentList",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          51,
+                                          52
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "items",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                52,
+                                                58
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          58,
+                                          59
+                                        ],
+                                        "freedom": "FIXED"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              59,
+                              60
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        61,
+                        62
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "function setup(app) {\n  app.use(router);\n  app.listen(port);\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "FunctionDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  8
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        9,
+                        14
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "parameters",
+                "node": {
+                  "variant": "ParameterList",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "items",
+                      "node": {
+                        "variant": "Parameter",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "name",
+                            "node": {
+                              "variant": "BindingIdentifier",
+                              "part$": [
+                                {
+                                  "kind": "NAME",
+                                  "span": [
+                                    15,
+                                    18
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        18,
+                        19
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "body",
+                "node": {
+                  "variant": "Block",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        20,
+                        21
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "statements",
+                      "node": {
+                        "variant": "ExpressionStatement",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "expression",
+                            "node": {
+                              "variant": "CallExpression",
+                              "part$": [
+                                {
+                                  "kind": "SLOT",
+                                  "label": "callee",
+                                  "node": {
+                                    "variant": "AccessExpression",
+                                    "part$": [
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "object",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                24,
+                                                27
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "member",
+                                        "node": {
+                                          "variant": "PropertyAccess",
+                                          "part$": [
+                                            {
+                                              "kind": "SYNTAX",
+                                              "span": [
+                                                27,
+                                                28
+                                              ],
+                                              "freedom": "CHOSEN"
+                                            },
+                                            {
+                                              "kind": "SLOT",
+                                              "label": "name",
+                                              "node": {
+                                                "variant": "IdentifierName",
+                                                "part$": [
+                                                  {
+                                                    "kind": "NAME",
+                                                    "span": [
+                                                      28,
+                                                      31
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "arguments",
+                                  "node": {
+                                    "variant": "ArgumentList",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          31,
+                                          32
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "items",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                32,
+                                                38
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          38,
+                                          39
+                                        ],
+                                        "freedom": "FIXED"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              39,
+                              40
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "statements",
+                      "node": {
+                        "variant": "ExpressionStatement",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "expression",
+                            "node": {
+                              "variant": "CallExpression",
+                              "part$": [
+                                {
+                                  "kind": "SLOT",
+                                  "label": "callee",
+                                  "node": {
+                                    "variant": "AccessExpression",
+                                    "part$": [
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "object",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                43,
+                                                46
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "member",
+                                        "node": {
+                                          "variant": "PropertyAccess",
+                                          "part$": [
+                                            {
+                                              "kind": "SYNTAX",
+                                              "span": [
+                                                46,
+                                                47
+                                              ],
+                                              "freedom": "CHOSEN"
+                                            },
+                                            {
+                                              "kind": "SLOT",
+                                              "label": "name",
+                                              "node": {
+                                                "variant": "IdentifierName",
+                                                "part$": [
+                                                  {
+                                                    "kind": "NAME",
+                                                    "span": [
+                                                      47,
+                                                      53
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "arguments",
+                                  "node": {
+                                    "variant": "ArgumentList",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          53,
+                                          54
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "SLOT",
+                                        "label": "items",
+                                        "node": {
+                                          "variant": "IdentifierReference",
+                                          "part$": [
+                                            {
+                                              "kind": "REFERENCE",
+                                              "span": [
+                                                54,
+                                                58
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          58,
+                                          59
+                                        ],
+                                        "freedom": "FIXED"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              59,
+                              60
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        61,
+                        62
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "SWAP",
+      "pair_swap": [
+        {
+          "run_original": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              1,
+              2
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "run_original": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              2,
+              3
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}

@@ -1,0 +1,350 @@
+{
+  "title": "Quote marks changed",
+  "description": "'Save' written \"Save\"",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "const label = 'Save';\nexport default label;\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "StringLiteral",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "CHOSEN"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "words",
+                      "node": {
+                        "variant": "Word",
+                        "part$": [
+                          {
+                            "kind": "WORD",
+                            "span": [
+                              15,
+                              19
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        19,
+                        20
+                      ],
+                      "freedom": "CHOSEN"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  20,
+                  21
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExportAssignment",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  22,
+                  28
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  29,
+                  36
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "IdentifierReference",
+                  "part$": [
+                    {
+                      "kind": "REFERENCE",
+                      "span": [
+                        37,
+                        42
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  42,
+                  43
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "const label = \"Save\";\nexport default label;\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "StringLiteral",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "CHOSEN"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "words",
+                      "node": {
+                        "variant": "Word",
+                        "part$": [
+                          {
+                            "kind": "WORD",
+                            "span": [
+                              15,
+                              19
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        19,
+                        20
+                      ],
+                      "freedom": "CHOSEN"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  20,
+                  21
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExportAssignment",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  22,
+                  28
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  29,
+                  36
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "IdentifierReference",
+                  "part$": [
+                    {
+                      "kind": "REFERENCE",
+                      "span": [
+                        37,
+                        42
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  42,
+                  43
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "REPLACE",
+      "run_original": {
+        "node": [
+          0,
+          3
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "REPLACE",
+      "run_original": {
+        "node": [
+          0,
+          3
+        ],
+        "part": [
+          2,
+          3
+        ]
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3
+        ],
+        "part": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "note$": [
+    "Each quote a StringLiteral's chosen token, its text changed, replaced, as const to let and . to ?.; the diff target's quote changes drawn as rewraps, an issue there."
+  ]
+}

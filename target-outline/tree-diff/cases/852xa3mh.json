@@ -1,0 +1,417 @@
+{
+  "title": "A conditional's branches swapped",
+  "description": "done ? \"Saved\" : \"Saving\" written done ? \"Saving\" : \"Saved\"",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "const label = done ? \"Saved\" : \"Saving\";\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "ConditionalExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "condition",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              14,
+                              18
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        19,
+                        20
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "whenTrue",
+                      "node": {
+                        "variant": "StringLiteral",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              21,
+                              22
+                            ],
+                            "freedom": "CHOSEN"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    22,
+                                    27
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              27,
+                              28
+                            ],
+                            "freedom": "CHOSEN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        29,
+                        30
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "whenFalse",
+                      "node": {
+                        "variant": "StringLiteral",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              31,
+                              32
+                            ],
+                            "freedom": "CHOSEN"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    32,
+                                    38
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              38,
+                              39
+                            ],
+                            "freedom": "CHOSEN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  39,
+                  40
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "const label = done ? \"Saving\" : \"Saved\";\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "VariableDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "CHOSEN"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "ConditionalExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "condition",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              14,
+                              18
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        19,
+                        20
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "whenTrue",
+                      "node": {
+                        "variant": "StringLiteral",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              21,
+                              22
+                            ],
+                            "freedom": "CHOSEN"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    22,
+                                    28
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              28,
+                              29
+                            ],
+                            "freedom": "CHOSEN"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        30,
+                        31
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "whenFalse",
+                      "node": {
+                        "variant": "StringLiteral",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              32,
+                              33
+                            ],
+                            "freedom": "CHOSEN"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    33,
+                                    38
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              38,
+                              39
+                            ],
+                            "freedom": "CHOSEN"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  39,
+                  40
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "SWAP",
+      "pair_swap": [
+        {
+          "run_original": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              2,
+              3
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "run_original": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              4,
+              5
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              3
+            ],
+            "part": [
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
