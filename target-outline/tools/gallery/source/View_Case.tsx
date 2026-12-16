@@ -64,7 +64,7 @@ function View_Case({
         </div>
         <Problems_View problem$={treeDiff.problem$} />
         <section class="section-view" aria-label="Tree diff">
-          <TreeDiff_View drawn={treeDiff.case_TreeDiff} />
+          <TreeDiff_View drawn={{ ...treeDiff.case_TreeDiff, template$: [] }} />
         </section>
         <Notes_View note$={treeDiff.case_TreeDiff.note$} />
         <Raw_View text={treeDiff.text} />

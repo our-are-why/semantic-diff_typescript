@@ -111,7 +111,7 @@ function TreeDiff_Card({
         {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
       </div>
       <div class="snippets-card">
-        <TreeDiff_View drawn={case_TreeDiff} outline="FOLDED" />
+        <TreeDiff_View drawn={{ ...case_TreeDiff, template$: [] }} outline="FOLDED" />
       </div>
     </article>
   )

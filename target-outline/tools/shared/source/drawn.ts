@@ -82,7 +82,7 @@ function aboutOf(case_Target: _Case_Target_): _About_Case_ | undefined {
 function drawnOf__Case(case_Target: _Case_Target_): _Drawn_ | undefined {
   if (case_Target.kind === "DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "DIFF", diff: case_Target.loaded.case_SemanticDiff }
   if (case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED") return { kind: "TREE", tree: { ...case_Target.loaded.case_Tree, template$: [] } }
-  if (case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "TREE_DIFF", treeDiff: case_Target.loaded.case_TreeDiff }
+  if (case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "TREE_DIFF", treeDiff: { ...case_Target.loaded.case_TreeDiff, template$: [] } }
   return undefined
 }
 
@@ -94,7 +94,7 @@ function isSame__Drawn(a: _Drawn_, b: _Drawn_): boolean {
     ? JSON.stringify([drawn.diff.snippet_original, drawn.diff.snippet_proposal, drawn.diff.diff$_target])
     : drawn.kind === "TREE"
       ? JSON.stringify([drawn.tree.snippet, drawn.tree.tree, drawn.tree.template$])
-      : JSON.stringify([drawn.treeDiff.original, drawn.treeDiff.proposal, drawn.treeDiff.diff$])
+      : JSON.stringify([drawn.treeDiff.original, drawn.treeDiff.proposal, drawn.treeDiff.template$, drawn.treeDiff.diff$])
   return a.kind === b.kind && keyOf(a) === keyOf(b)
 }
 

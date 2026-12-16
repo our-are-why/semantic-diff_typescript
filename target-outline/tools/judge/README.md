@@ -13,8 +13,9 @@ cases, each judged by the user, in this tool, before anything's built.
   read as, with the templates it proposes for its variants, drawn as its
   description in place of the language's; the sketch picked, judged yay,
   its templates go into the language's description. In the tree diff
-  target, a frame is two snippets and their trees, each sketch the diffs
-  between the trees.
+  target, a frame is two snippets, each sketch the tree each is read as, the
+  templates it proposes and the diffs between the trees; where the sketches
+  share their trees, only the diffs are in question.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by

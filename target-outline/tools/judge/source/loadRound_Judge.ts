@@ -6,7 +6,6 @@ import {
   LANGUAGE$
 } from "../../shared/source/loadCase_Tree.ts"
 import {
-  sideOf__TreeDiff,
   diff$Of__TreeDiff,
   placedOf__TreeDiff
 } from "../../shared/source/loadCase_TreeDiff.ts"
@@ -111,7 +110,7 @@ function loadRound_Judge(file: _File_Round_, kind: _Kind_Target_): _Loaded_Round
 // the sketch's diffs
 function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _Drawn_ }> {
   if (frame.kind === "TREE_DIFF") {
-    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE_DIFF", treeDiff: { language: frame.language, original: frame.original, proposal: frame.proposal, diff$: sketch.diff$ } } }))
+    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE_DIFF", treeDiff: { language: frame.language, original: { snippet: frame.snippet_original, tree: sketch.tree_original }, proposal: { snippet: frame.snippet_proposal, tree: sketch.tree_proposal }, template$: sketch.template$, diff$: sketch.diff$ } } }))
   }
   if (frame.kind === "DIFF") {
     return frame.sketch$.map((sketch) => ({
@@ -179,15 +178,20 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     return { label, where: where_Sketch, record: recordSketch }
   })
   if (kind === "TREE_DIFF") {
-    const original = sideOf__TreeDiff(record["original"], `${where}.original`, problem$)
-    const proposal = sideOf__TreeDiff(record["proposal"], `${where}.proposal`, problem$)
+    const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)
+    const snippet_proposal = stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$)
     const diffed$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
+      const tree_original = nodeOf(recordSketch["tree_original"], `${where_Sketch}.tree_original`, problem$)
+      const tree_proposal = nodeOf(recordSketch["tree_proposal"], `${where_Sketch}.tree_proposal`, problem$)
+      const template$ = template$Of(recordSketch["template$"], `${where_Sketch}.template$`, problem$)
       const diff$ = diff$Of__TreeDiff(recordSketch["diff$"], `${where_Sketch}.diff$`, problem$)
-      placement$.push(...placedOf__TreeDiff({ language: language as _Language_Case_, original, proposal, diff$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
-      return { label, diff$ }
+      placement$.push(...placedOf__TreeDiff({ language: language as _Language_Case_, original: { snippet: snippet_original, tree: tree_original }, proposal: { snippet: snippet_proposal, tree: tree_proposal }, template$, diff$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, tree_original, tree_proposal, template$, diff$ }
     })
     const [first, ...rest] = diffed$
-    const frame: _TREE_DIFF_Frame_ = { kind: "TREE_DIFF", ...base, original, proposal, sketch$: first === undefined ? [{ label: "", diff$: [] }] : [first, ...rest] }
+    const frame: _TREE_DIFF_Frame_ = { kind: "TREE_DIFF", ...base, snippet_original, snippet_proposal, sketch$: first === undefined
+      ? [{ label: "", tree_original: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, tree_proposal: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, template$: [], diff$: [] }]
+      : [first, ...rest] }
     return frame
   }
   if (kind === "TREE") {

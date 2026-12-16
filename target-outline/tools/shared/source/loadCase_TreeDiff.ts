@@ -14,6 +14,7 @@ import type {
   _Notch_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
+import type { _Variant_Description_ } from "../../../languages/Variant_Tree.ts"
 import {
   nodeOf,
   placedOf,
@@ -45,8 +46,12 @@ type _Loaded_TreeDiff_ =
   | { kind: "UNPARSED", id: string, text: string, problem$: Array<string> }
   | { kind: "PARSED", id: string, text: string, problem$: Array<string>, case_TreeDiff: _Case_TreeDiff_ }
 
-// what a tree diff is drawn from: a case, or a sketch of one
-type _Drawn_TreeDiff_ = Pick<_Case_TreeDiff_, "language" | "original" | "proposal" | "diff$">
+// what a tree diff is drawn from: a case, or a sketch of one; and the
+// templates it brings of its own, a sketch's of variants it proposes, held to
+// and drawn in place of its language's, a case none
+type _Drawn_TreeDiff_ = Pick<_Case_TreeDiff_, "language" | "original" | "proposal" | "diff$"> & {
+  template$: Array<_Variant_Description_>
+}
 
 type _Which_Side_ =
   | "ORIGINAL"
@@ -133,7 +138,7 @@ function loadCase_TreeDiff({
     note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
   }
   if (problem$.length > 0) return { kind: "UNPARSED", id, text, problem$ }
-  return { kind: "PARSED", id, text, problem$: placedOf__TreeDiff(case_TreeDiff).problem$, case_TreeDiff }
+  return { kind: "PARSED", id, text, problem$: placedOf__TreeDiff({ ...case_TreeDiff, template$: [] }).problem$, case_TreeDiff }
 }
 
 // a side's shape: its snippet, and its tree, as a tree case's
@@ -227,8 +232,8 @@ function pathOf(value: unknown, where: string, problem$: Array<string>): _Path_T
 function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
   const problem$: Array<string> = []
   const side = {
-    ORIGINAL: placedOf__Side(drawn.language, drawn.original, "original", problem$),
-    PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, "proposal", problem$)
+    ORIGINAL: placedOf__Side(drawn.language, drawn.original, drawn.template$, "original", problem$),
+    PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, drawn.template$, "proposal", problem$)
   }
   const diff$_target: Array<_Diff_Case_> = []
   drawn.diff$.forEach((diff, index) => {
@@ -315,8 +320,8 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
 
 // a side's tree placed and checked, its problems said as its side's, no
 // part or place marked yet
-function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, name: string, problem$: Array<string>): _Placed_Side_ {
-  const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, template$: [] })
+function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, template$: Array<_Variant_Description_>, name: string, problem$: Array<string>): _Placed_Side_ {
+  const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, template$ })
   problem$.push(...placed.problem$.map((problem) => `${name}: ${problem}`))
   return { snippet: side.snippet, root: placed.placed, mark$: new Map(), place$: new Map() }
 }

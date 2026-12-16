@@ -63,8 +63,9 @@ type _Stage_Round_ =
 // author's own, never shown in the judge. Its kind is its target's, not
 // written in round.json: a diff's frame holds two snippets, each sketch the
 // diffs between them; a tree's, a snippet, each sketch the tree it's read as;
-// a tree diff's, two snippets and their trees, each sketch the diffs between
-// the trees
+// a tree diff's, two snippets, each sketch their trees, the templates it
+// proposes and the diffs between the trees; sketches sharing their trees ask
+// only of the diffs
 type _Frame_Round_ =
   | _DIFF_Frame_
   | _TREE_Frame_
@@ -126,12 +127,9 @@ interface _SETTLED_Origin_ extends
   _Base_Origin_<"SETTLED"> {}
 
 interface _TREE_DIFF_Frame_ extends
-  _Base_Frame_<"TREE_DIFF">,
-  Pick<
-    _Case_TreeDiff_,
-    | "original"
-    | "proposal"
-  > {
+  _Base_Frame_<"TREE_DIFF"> {
+  snippet_original: string
+  snippet_proposal: string
   sketch$: [
     _TREE_DIFF_Sketch_,
     ...Array<_TREE_DIFF_Sketch_>
@@ -157,9 +155,14 @@ interface _TREE_Sketch_ {
   template$: Array<_Variant_Description_>
 }
 
-// a tree diff sketch: the diffs between the two trees
+// a tree diff sketch: the tree each snippet is read as, the templates it
+// proposes for their variants, drawn and held to in place of the language's,
+// and the diffs between the two trees
 interface _TREE_DIFF_Sketch_ {
   label: string
+  tree_original: _Node_Tree_
+  tree_proposal: _Node_Tree_
+  template$: Array<_Variant_Description_>
   diff$: Array<_Diff_TreeDiff_>
 }
 
