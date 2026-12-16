@@ -1,0 +1,248 @@
+{
+  "title": "An assignment shortened",
+  "description": "count = count + 1; written count += 1;",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "count = count + 1;\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "AssignmentExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "target",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              0,
+                              5
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        6,
+                        7
+                      ],
+                      "freedom": "CHOSEN"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "value",
+                      "node": {
+                        "variant": "BinaryExpression",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "left",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    8,
+                                    13
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              14,
+                              15
+                            ],
+                            "freedom": "CHOSEN"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "right",
+                            "node": {
+                              "variant": "NumericLiteral",
+                              "part$": [
+                                {
+                                  "kind": "LITERAL",
+                                  "span": [
+                                    16,
+                                    17
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  17,
+                  18
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "count += 1;\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "AssignmentExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "target",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              0,
+                              5
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        6,
+                        8
+                      ],
+                      "freedom": "CHOSEN"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "value",
+                      "node": {
+                        "variant": "NumericLiteral",
+                        "part$": [
+                          {
+                            "kind": "LITERAL",
+                            "span": [
+                              9,
+                              10
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  10,
+                  11
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "REPLACE",
+      "run_original": {
+        "node": [
+          0,
+          0
+        ],
+        "part": [
+          1,
+          2
+        ]
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          0
+        ],
+        "part": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "kind": "UNWRAP",
+      "run_original": {
+        "node": [
+          0,
+          0
+        ],
+        "part": [
+          2,
+          3
+        ]
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          0
+        ],
+        "part": [
+          2,
+          3
+        ]
+      },
+      "run$_core__original": [
+        {
+          "node": [
+            0,
+            0,
+            2
+          ],
+          "part": [
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "note$": []
+}
