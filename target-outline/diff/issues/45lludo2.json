@@ -1,0 +1,69 @@
+{
+  "title": "Quote marks changed: a rewrap, or each quote replaced",
+  "description": "'Save' written \"Save\"",
+  "language": "JAVASCRIPT",
+  "snippet_original": "const label = 'Save';\nexport default label;\n",
+  "snippet_proposal": "const label = \"Save\";\nexport default label;\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": "REWRAP",
+          "overlay_original": {
+            "pointStart": 14,
+            "expectedText": "'Save'"
+          },
+          "overlay_proposal": {
+            "pointStart": 14,
+            "expectedText": "\"Save\""
+          },
+          "overlay$_core__original": [
+            {
+              "pointStart": 15,
+              "expectedText": "Save"
+            }
+          ],
+          "overlay$_core__proposal": [
+            {
+              "pointStart": 15,
+              "expectedText": "Save"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": "REPLACE",
+          "overlay_original": {
+            "pointStart": 14,
+            "expectedText": "'"
+          },
+          "overlay_proposal": {
+            "pointStart": 14,
+            "expectedText": "\""
+          }
+        },
+        {
+          "kind": "REPLACE",
+          "overlay_original": {
+            "pointStart": 19,
+            "expectedText": "'"
+          },
+          "overlay_proposal": {
+            "pointStart": 19,
+            "expectedText": "\""
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "Settled here as A, a rewrap round the string's text, in v4g3chgz and, beside a respace, in ksirzkek, d0swdqva, 9lzuk3tb and a68yokkx.",
+    "The tree diff settled the same change as B, bf8oe2kj: each quote a StringLiteral's chosen token, its text changed, replaced, as const to let and . to ?. are; the user, weighing the two: \"i guess B yay then\".",
+    "Until decided, these cases draw one way as snippet diffs and another through the trees."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "A call put in a chain: an insert, or a wrap",
+  "description": "The items are sorted between the filter and the map.",
+  "language": "JAVASCRIPT",
+  "snippet_original": "function names(items) {\n  return items.filter(isActive).map(toName);\n}\n",
+  "snippet_proposal": "function names(items) {\n  return items.filter(isActive).sort(byDate).map(toName);\n}\n",
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$_target": [
+        {
+          "kind": "INSERT",
+          "overlay_proposal": {
+            "pointStart": 55,
+            "expectedText": ".sort(byDate)"
+          },
+          "notch_original": {
+            "kind": "POINT",
+            "point": 55
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$_target": [
+        {
+          "kind": "WRAP",
+          "overlay_original": {
+            "pointStart": 33,
+            "expectedText": "items.filter(isActive)"
+          },
+          "overlay_proposal": {
+            "pointStart": 33,
+            "expectedText": "items.filter(isActive).sort(byDate)"
+          },
+          "overlay$_core__proposal": [
+            {
+              "pointStart": 33,
+              "expectedText": "items.filter(isActive)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "Settled here as A, sazh4t1a, \".sort(byDate)\" one insert.",
+    "The tree diff settled the same change as B, athvnqzm: with access and call composing, items.filter(isActive) wrapped by the new step, as round 9 settled a step put in a chain, 2bjv0u8k; wraps AST-driven, one-sided too.",
+    "Until decided, this case draws one way as a snippet diff and another through the trees."
+  ]
+}
