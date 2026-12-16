@@ -1,0 +1,111 @@
+{
+  "title": "A default import",
+  "description": "import express from \"express\";",
+  "language": "JAVASCRIPT",
+  "snippet": "import express from \"express\";\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ImportDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                6
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "default",
+              "node": {
+                "variant": "ImportDefaultSpecifier",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "local",
+                    "node": {
+                      "variant": "BindingIdentifier",
+                      "part$": [
+                        {
+                          "kind": "NAME",
+                          "span": [
+                            7,
+                            14
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                15,
+                19
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "module",
+              "node": {
+                "variant": "StringLiteral",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      20,
+                      21
+                    ],
+                    "freedom": "CHOSEN"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            21,
+                            28
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      28,
+                      29
+                    ],
+                    "freedom": "CHOSEN"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                29,
+                30
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,127 @@
+{
+  "title": "A namespace import",
+  "description": "import * as fs from \"fs\";",
+  "language": "TYPESCRIPT",
+  "snippet": "import * as fs from \"fs\";\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ImportDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                6
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "imports",
+              "node": {
+                "variant": "NamespaceImport",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      7,
+                      8
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      9,
+                      11
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "local",
+                    "node": {
+                      "variant": "BindingIdentifier",
+                      "part$": [
+                        {
+                          "kind": "NAME",
+                          "span": [
+                            12,
+                            14
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                15,
+                19
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "module",
+              "node": {
+                "variant": "StringLiteral",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      20,
+                      21
+                    ],
+                    "freedom": "CHOSEN"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "words",
+                    "node": {
+                      "variant": "Word",
+                      "part$": [
+                        {
+                          "kind": "WORD",
+                          "span": [
+                            21,
+                            23
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      23,
+                      24
+                    ],
+                    "freedom": "CHOSEN"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                24,
+                25
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

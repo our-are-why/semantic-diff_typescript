@@ -32,8 +32,12 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   variant$: [
     { variant: "SourceFile", template: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
     { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
-    // the default import's slot waits on round 21's maybe
-    { variant: "ImportDeclaration", template: [syntax("import"), slot("imports"), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
+    // a default import, then named or namespace imports after a comma, or those alone
+    { variant: "ImportDeclaration", template: [syntax("import"), choice(group(slot("default"), zeroOrOne(group(syntax(","), slot("imports")))), slot("imports")), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
+    // the default's name in a specifier, as every other imported name, ESTree's
+    { variant: "ImportDefaultSpecifier", template: [slot("local")] },
+    // the whole module as one name, in the imports slot where named imports would be
+    { variant: "NamespaceImport", template: [syntax("*"), syntax("as"), slot("local")] },
     { variant: "NamedImports", template: [...listed("{", "items", "}")] },
     // ESTree's labels: the module's export imported, the name declared local; one name both, as a destructured one
     { variant: "ImportSpecifier", template: [choice(group(slot("imported"), syntax("as"), slot("local")), shared("imported", "local"))] },
@@ -44,7 +48,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // its return type after its parameters, as a parameter's type after its name
     { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
-    { variant: "MethodDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    // a class's method, Babel's: decorators and access words, which an object's may not hold
+    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    // an object's method, Babel's: no decorators, no access words, which only a class's may hold
+    { variant: "ObjectMethod", template: [zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AccessModifier", template: [syntax("public", "private", "protected")] },
     { variant: "AsteriskToken", template: [syntax("*")] },
     { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("moduleAccess")), syntax("class"), slot("name"), slot("body")] },

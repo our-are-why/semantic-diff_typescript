@@ -54,7 +54,7 @@
                     "kind": "SLOT",
                     "label": "members",
                     "node": {
-                      "variant": "MethodDeclaration",
+                      "variant": "ClassMethod",
                       "part$": [
                         {
                           "kind": "SLOT",
