@@ -1,0 +1,19 @@
+{
+  "title": "A declared name",
+  "description": "total, the name const total declares",
+  "language": "TYPESCRIPT",
+  "snippet": "const total: number = 0;\n",
+  "node": {
+    "variant": "BindingIdentifier",
+    "part$": [
+      {
+        "kind": "NAME",
+        "span": [
+          6,
+          11
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

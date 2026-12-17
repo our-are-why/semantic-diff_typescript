@@ -1,0 +1,20 @@
+{
+  "title": "true",
+  "description": "true, the value ready starts as",
+  "language": "TYPESCRIPT",
+  "snippet": "let ready = true;\n",
+  "node": {
+    "variant": "TrueLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          12,
+          16
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

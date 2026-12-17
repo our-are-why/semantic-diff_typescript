@@ -78,7 +78,7 @@
                     "kind": "SLOT",
                     "label": "type",
                     "node": {
-                      "variant": "KeywordType",
+                      "variant": "StringKeyword",
                       "part$": [
                         {
                           "kind": "SYNTAX",
@@ -86,7 +86,7 @@
                             20,
                             26
                           ],
-                          "freedom": "CHOSEN"
+                          "freedom": "FIXED"
                         }
                       ]
                     }

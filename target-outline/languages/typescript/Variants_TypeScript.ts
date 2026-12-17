@@ -1,6 +1,6 @@
 // TypeScript's and JavaScript's variants, as far as the tree cases have
 // needed them, each its template
-import type { _Description_Language_ } from "../Variant_Tree.ts"
+import type { _Description_Language_, _Variant_Description_ } from "../Variant_Tree.ts"
 import { syntax, says, slot, shared, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
 
 export { DESCRIPTION__TYPESCRIPT }
@@ -25,7 +25,8 @@ const STRING_MARKS = [".", ",", "!", "?", ":", ";", "-", "(", ")"] as const
 
 const OPERATOR = ["+", "-", "*", "/", "%", "**", "&&", "||", "??", "==", "===", "!=", "!==", "<", ">", "<=", ">="] as const
 
-const TYPE_KEYWORD = ["number", "string", "boolean", "void", "unknown", "any", "never", "object", "bigint", "symbol", "undefined", "null"] as const
+// each keyword type, its word and its variant, the compiler's name for it
+const KEYWORD_TYPE = [["number", "NumberKeyword"], ["string", "StringKeyword"], ["boolean", "BooleanKeyword"], ["void", "VoidKeyword"], ["unknown", "UnknownKeyword"], ["any", "AnyKeyword"], ["never", "NeverKeyword"], ["object", "ObjectKeyword"], ["bigint", "BigIntKeyword"], ["symbol", "SymbolKeyword"], ["undefined", "UndefinedKeyword"], ["null", "NullKeyword"]] as const
 
 const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   language$: ["TYPESCRIPT", "JAVASCRIPT"],
@@ -74,7 +75,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a value used as a type, the compiler's wrapper, as TypeReference holds its name
     { variant: "LiteralType", template: [slot("literal")] },
     { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
-    { variant: "KeywordType", template: [syntax(...TYPE_KEYWORD)] },
+    // a keyword type a variant each, its word fixed, under the base KeywordType
+    ...KEYWORD_TYPE.map(([text, variant]): _Variant_Description_ => ({ variant, template: [syntax(text)] })),
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
     { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
     { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
@@ -123,11 +125,20 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "IdentifierName", template: [says("NAME")] },
     // its text prose, as a comment's: its words Word nodes, its marks fixed; its quotes chosen
     { variant: "StringLiteral", template: [syntax("\"", "'"), zeroOrMore(choice(slot("words"), ...syntaxEach(...STRING_MARKS))), syntax("\"", "'")] },
-    // two values only, a chosen token, as const or let
-    { variant: "BooleanLiteral", template: [syntax("true", "false")] },
+    // true and false a variant each, the compiler's, under the base BooleanLiteral: the language's own words, the
+    // meaning changed
+    { variant: "TrueLiteral", template: [syntax("true")] },
+    { variant: "FalseLiteral", template: [syntax("false")] },
+    // null written as a value, ESTree's and Babel's; in a type, NullKeyword
+    { variant: "NullLiteral", template: [syntax("null")] },
+    // ours: undefined read as a literal, as null is, though the language has it a global's name
+    { variant: "UndefinedLiteral", template: [syntax("undefined")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
     { variant: "Word", template: [says("WORD")] }
   ],
-  base$: [],
+  base$: [
+    { base: "BooleanLiteral", member$: ["TrueLiteral", "FalseLiteral"], label$: [], axis$: [] },
+    { base: "KeywordType", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] }
+  ],
   axis$: []
 }

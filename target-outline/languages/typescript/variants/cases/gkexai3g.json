@@ -1,0 +1,20 @@
+{
+  "title": "A keyword type",
+  "description": "number, the type of radius",
+  "language": "TYPESCRIPT",
+  "snippet": "function area(radius: number): number {\n  return radius * radius;\n}\n",
+  "node": {
+    "variant": "NumberKeyword",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          22,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,19 @@
+{
+  "title": "A used name",
+  "description": "price, used in what double returns",
+  "language": "JAVASCRIPT",
+  "snippet": "function double(price) {\n  return price * 2;\n}\n",
+  "node": {
+    "variant": "IdentifierReference",
+    "part$": [
+      {
+        "kind": "REFERENCE",
+        "span": [
+          34,
+          39
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,19 @@
+{
+  "title": "A property's name",
+  "description": "name, the property read of user",
+  "language": "TYPESCRIPT",
+  "snippet": "const label = user.name;\n",
+  "node": {
+    "variant": "IdentifierName",
+    "part$": [
+      {
+        "kind": "NAME",
+        "span": [
+          19,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

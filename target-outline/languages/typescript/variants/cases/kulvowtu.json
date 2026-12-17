@@ -1,0 +1,20 @@
+{
+  "title": "this",
+  "description": "this, what start returns",
+  "language": "JAVASCRIPT",
+  "snippet": "class Counter {\n  start() {\n    return this;\n  }\n}\n",
+  "node": {
+    "variant": "ThisExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          39,
+          43
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,19 @@
+{
+  "title": "A number",
+  "description": "1_000_000, the value LIMIT is given",
+  "language": "JAVASCRIPT",
+  "snippet": "const LIMIT = 1_000_000;\n",
+  "node": {
+    "variant": "NumericLiteral",
+    "part$": [
+      {
+        "kind": "LITERAL",
+        "span": [
+          14,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

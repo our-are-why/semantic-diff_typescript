@@ -1,0 +1,20 @@
+{
+  "title": "null",
+  "description": "null, the value user starts as, not its type",
+  "language": "TYPESCRIPT",
+  "snippet": "let user: User | null = null;\n",
+  "node": {
+    "variant": "NullLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          24,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

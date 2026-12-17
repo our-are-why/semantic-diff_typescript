@@ -152,12 +152,13 @@ describe("a base", () => {
 
 describe("a sketch's proposal", () => {
   test("stands in place of its language's entries of the same names, beside the rest", () => {
-    const proposed = entries({ variant$: [{ variant: "BooleanLiteral", template: [syntax("true")] }], axis$: [ACCESS], base$: [{ base: "Literal", member$: ["BooleanLiteral"], label$: [], axis$: [] }] })
-    const described = describedOf({ language: "TYPESCRIPT", proposed })
-    expect(described?.variant$.filter((each) => each.variant === "BooleanLiteral")).toEqual([proposed.variant$[0]!])
-    expect(described?.variant$.length).toBe(descriptionOf("TYPESCRIPT")?.variant$.length)
-    expect(described?.base$).toEqual(proposed.base$)
-    expect(described?.axis$).toEqual(proposed.axis$)
+    const proposed = entries({ variant$: [{ variant: "NumericLiteral", template: [says("LITERAL")] }], axis$: [ACCESS], base$: [{ base: "Literal", member$: ["NumericLiteral"], label$: [], axis$: [] }] })
+    const described = describedOf({ language: "TYPESCRIPT", proposed })!
+    const language = descriptionOf("TYPESCRIPT")!
+    expect(described.variant$.filter((each) => each.variant === "NumericLiteral")).toEqual([proposed.variant$[0]!])
+    expect(described.variant$.length).toBe(language.variant$.length)
+    expect(described.base$).toEqual([...language.base$, ...proposed.base$])
+    expect(described.axis$).toEqual([...language.axis$, ...proposed.axis$])
   })
 })
 

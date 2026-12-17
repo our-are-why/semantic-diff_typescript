@@ -48,7 +48,7 @@
               "kind": "SLOT",
               "label": "value",
               "node": {
-                "variant": "BooleanLiteral",
+                "variant": "TrueLiteral",
                 "part$": [
                   {
                     "kind": "SYNTAX",
@@ -56,7 +56,7 @@
                       14,
                       18
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   }
                 ]
               }

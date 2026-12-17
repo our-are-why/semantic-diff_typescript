@@ -121,7 +121,7 @@
                                         "kind": "SLOT",
                                         "label": "items",
                                         "node": {
-                                          "variant": "KeywordType",
+                                          "variant": "StringKeyword",
                                           "part$": [
                                             {
                                               "kind": "SYNTAX",
@@ -129,7 +129,7 @@
                                                 29,
                                                 35
                                               ],
-                                              "freedom": "CHOSEN"
+                                              "freedom": "FIXED"
                                             }
                                           ]
                                         }
@@ -210,7 +210,7 @@
                             "kind": "SLOT",
                             "label": "items",
                             "node": {
-                              "variant": "KeywordType",
+                              "variant": "StringKeyword",
                               "part$": [
                                 {
                                   "kind": "SYNTAX",
@@ -218,7 +218,7 @@
                                     45,
                                     51
                                   ],
-                                  "freedom": "CHOSEN"
+                                  "freedom": "FIXED"
                                 }
                               ]
                             }
@@ -578,7 +578,7 @@
                                         "kind": "SLOT",
                                         "label": "items",
                                         "node": {
-                                          "variant": "KeywordType",
+                                          "variant": "StringKeyword",
                                           "part$": [
                                             {
                                               "kind": "SYNTAX",
@@ -586,7 +586,7 @@
                                                 29,
                                                 35
                                               ],
-                                              "freedom": "CHOSEN"
+                                              "freedom": "FIXED"
                                             }
                                           ]
                                         }
@@ -667,7 +667,7 @@
                             "kind": "SLOT",
                             "label": "items",
                             "node": {
-                              "variant": "KeywordType",
+                              "variant": "StringKeyword",
                               "part$": [
                                 {
                                   "kind": "SYNTAX",
@@ -675,7 +675,7 @@
                                     45,
                                     51
                                   ],
-                                  "freedom": "CHOSEN"
+                                  "freedom": "FIXED"
                                 }
                               ]
                             }

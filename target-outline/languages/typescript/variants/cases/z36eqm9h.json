@@ -1,0 +1,20 @@
+{
+  "title": "undefined",
+  "description": "undefined, what find returns",
+  "language": "JAVASCRIPT",
+  "snippet": "function find(id) {\n  return undefined;\n}\n",
+  "node": {
+    "variant": "UndefinedLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          29,
+          38
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

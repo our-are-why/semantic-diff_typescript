@@ -149,7 +149,7 @@
                 "kind": "SLOT",
                 "label": "returnType",
                 "node": {
-                  "variant": "KeywordType",
+                  "variant": "NumberKeyword",
                   "part$": [
                     {
                       "kind": "SYNTAX",
@@ -157,7 +157,7 @@
                         42,
                         48
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -456,7 +456,7 @@
                 "kind": "SLOT",
                 "label": "returnType",
                 "node": {
-                  "variant": "KeywordType",
+                  "variant": "NumberKeyword",
                   "part$": [
                     {
                       "kind": "SYNTAX",
@@ -464,7 +464,7 @@
                         42,
                         48
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     }
                   ]
                 }

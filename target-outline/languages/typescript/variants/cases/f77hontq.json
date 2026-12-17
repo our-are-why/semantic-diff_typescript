@@ -1,0 +1,20 @@
+{
+  "title": "false",
+  "description": "false, what isEmpty returns",
+  "language": "JAVASCRIPT",
+  "snippet": "function isEmpty(list) {\n  return false;\n}\n",
+  "node": {
+    "variant": "FalseLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          34,
+          39
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
