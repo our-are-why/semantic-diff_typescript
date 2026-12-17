@@ -16,7 +16,18 @@ cases, each judged by the user, in this tool, before anything's built.
   yay, what it proposes goes into the language's description. In the tree
   diff target, a frame is two snippets, each sketch the tree each is read
   as, what it proposes and the diffs between the trees; where the sketches
-  share their trees, only the diffs are in question.
+  share their trees, only the diffs are in question. In a language's
+  variants target, such as `target-outline/languages/typescript/variants/`,
+  a frame is a snippet and one node in it, each sketch that node's reading:
+  its variant, its parts, each a token or a child by the variant it is and
+  the text it covers, the child's own parts another frame's, and what it
+  proposes of the
+  language's description; drawn as its triangle, each element of the
+  template over the part that fills it and the text that part covers. Its
+  sketch picked, judged yay, what it proposes goes into the language's
+  description and the triangle into the variants target's `cases/`. The
+  variant rounds build a language's description from its primitives up, its
+  trees and tree diffs then drawn again from it.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by
@@ -128,5 +139,6 @@ In `target-outline/tools/`, serving every target listed in
   server both start from.
 
 A diff case's format is `target-outline/diff/Case_SemanticDiff.ts`; a tree
-case's, `target-outline/languages/Case_Tree.ts`. One-off pages and
+case's, `target-outline/languages/Case_Tree.ts`; a variant case's,
+`target-outline/languages/Case_Variant.ts`. One-off pages and
 screenshots are the agent's own, kept out of git.

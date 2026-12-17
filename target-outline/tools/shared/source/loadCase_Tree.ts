@@ -33,6 +33,7 @@ export {
   fieldOf__Place,
   baseChainOf,
   entryProblem$Of,
+  label$Of,
   NOTHING_PROPOSED,
   recordOf,
   stringOf,
@@ -376,19 +377,21 @@ function descriptionOf(language: _Language_Case_): _Description_Language_ | unde
 }
 
 // the description a drawing's held to: its language's, each entry it
-// brings in place of its language's of that name, or beside them
+// brings in place of its language's of that name, or beside them. Variants
+// and bases share their names, a base's members naming either: a variant
+// brought in place of a base of its name, a base in place of a variant's,
+// as BinaryExpression made a base over each operator's variant. Axes have
+// names of their own
 function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Description_Language_ | undefined {
   const description = descriptionOf(drawn.language)
   if (description === undefined) return undefined
-  const replaced = <__Entry__>(own: Array<__Entry__>, brought: Array<__Entry__>, nameOf: (entry: __Entry__) => string) => {
-    const name$ = new Set(brought.map(nameOf))
-    return [...own.filter((entry) => !name$.has(nameOf(entry))), ...brought]
-  }
+  const kind$ = new Set([...drawn.proposed.variant$.map((each) => each.variant), ...drawn.proposed.base$.map((each) => each.base)])
+  const axis$ = new Set(drawn.proposed.axis$.map((each) => each.axis))
   return {
     language$: description.language$,
-    variant$: replaced(description.variant$, drawn.proposed.variant$, (each) => each.variant),
-    base$: replaced(description.base$, drawn.proposed.base$, (each) => each.base),
-    axis$: replaced(description.axis$, drawn.proposed.axis$, (each) => each.axis)
+    variant$: [...description.variant$.filter((each) => !kind$.has(each.variant)), ...drawn.proposed.variant$],
+    base$: [...description.base$.filter((each) => !kind$.has(each.base)), ...drawn.proposed.base$],
+    axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$]
   }
 }
 

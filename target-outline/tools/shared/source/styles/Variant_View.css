@@ -1,0 +1,83 @@
+/* a variant case: its snippet, the node's head, the triangle's three rows,
+   a column for each element of the template's reading, and the entries
+   under them; no colour but the node's outline, colour being for diffs */
+.container-variant {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 1.25);
+  min-width: 0;
+}
+
+/* a child in the snippet: dashed, grey, round the text it covers */
+.box-snippet[data-kind="TREE_CHILD"] {
+  --kindInk: #b4b4b4;
+  --kindTint: transparent;
+  padding: 0;
+  border: 1px dashed var(--kindInk);
+  border-radius: 2px;
+}
+
+.box-snippet[data-kind="TREE_CHILD"].isHovered-box {
+  background-color: transparent;
+  color: inherit;
+  border-color: #5c5c5c;
+}
+
+.scroll-variant {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+/* the triangle: three rows, a column an element, each column's cells
+   aligned, the row's name first */
+.triangle-variant {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: row;
+  border: 1px solid var(--hairlineGrey);
+  border-radius: var(--borderRadius);
+  font-size: 13px;
+  width: max-content;
+}
+
+.row-variant {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-style: italic;
+  color: #a0a0a0;
+  border-top: 1px solid var(--hairlineGrey);
+}
+
+.row-variant:first-child {
+  border-top: 0;
+}
+
+.cell-variant {
+  padding: 5px 10px;
+  border-top: 1px solid var(--hairlineGrey);
+  border-left: 1px solid var(--hairlineGrey);
+  white-space: pre;
+}
+
+.isDescription-cell {
+  border-top: 0;
+  color: #6a6a6a;
+}
+
+.isNode-cell {
+  font-size: 12px;
+  color: var(--textSoftBlack);
+}
+
+.isSnippet-cell {
+  font-weight: 700;
+}
+
+.isAbsent-cell {
+  color: #b0b0b0;
+  font-weight: 400;
+}
+
+.isHovered-cell {
+  background-color: var(--textBackgroundGrey);
+}

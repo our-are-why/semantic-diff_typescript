@@ -161,6 +161,19 @@ describe("a sketch's proposal", () => {
   })
 })
 
+describe("a sketch's base", () => {
+  test("stands in place of its language's variant of the same name, as an operator's family over the variants", () => {
+    const proposed = entries({
+      variant$: [{ variant: "PlusExpression", template: [slot("left"), syntax("+"), slot("right")] }, { variant: "MinusExpression", template: [slot("left"), syntax("-"), slot("right")] }],
+      base$: [{ base: "BinaryExpression", member$: ["AdditiveExpression"], label$: ["left", "right"], axis$: [] }, { base: "AdditiveExpression", member$: ["PlusExpression", "MinusExpression"], label$: [], axis$: [] }]
+    })
+    const described = describedOf({ language: "TYPESCRIPT", proposed })!
+    expect(described.variant$.some((each) => each.variant === "BinaryExpression")).toBe(false)
+    expect(entryProblem$Of(described)).toEqual([])
+    expect(baseChainOf(described, "PlusExpression")).toEqual(["AdditiveExpression", "BinaryExpression"])
+  })
+})
+
 describe("what's settled", () => {
   test("every language's own description holds together", () => {
     for (const language of ["TYPESCRIPT", "MARKDOWN", "TEXT"] as const) expect(entryProblem$Of(descriptionOf(language)!)).toEqual([])

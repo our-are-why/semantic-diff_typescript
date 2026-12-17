@@ -4,6 +4,7 @@ import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
+import { Variant_View } from "../../shared/source/Variant_View.tsx"
 import type { _Case_Target_ } from "../../shared/source/drawn.ts"
 import { NOTHING_PROPOSED } from "../../shared/source/loadCase_Tree.ts"
 import "./styles/View_Case.css"
@@ -69,6 +70,26 @@ function View_Case({
         </section>
         <Notes_View note$={treeDiff.case_TreeDiff.note$} />
         <Raw_View text={treeDiff.text} />
+      </main>
+    )
+  }
+  if (case_Target.kind === "VARIANT" && case_Target.loaded.kind === "PARSED") {
+    const variant = case_Target.loaded
+    return (
+      <main class="container-view">
+        {back}
+        <h1 class="title-view">{variant.case_Variant.title}</h1>
+        <p class="description-view">{variant.case_Variant.description}</p>
+        <div class="labels-view">
+          <span class="label">{variant.case_Variant.language}</span>
+          <span class="label id-label">{variant.id}</span>
+        </div>
+        <Problems_View problem$={variant.problem$} />
+        <section class="section-view" aria-label="Variant">
+          <Variant_View drawn={{ ...variant.case_Variant, proposed: NOTHING_PROPOSED }} />
+        </section>
+        <Notes_View note$={variant.case_Variant.note$} />
+        <Raw_View text={variant.text} />
       </main>
     )
   }

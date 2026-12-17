@@ -13,12 +13,12 @@ import {
   type _Drawn_Tree_,
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
-import { notationOf } from "./template.ts"
+import { notationOf, axis$Of__Template } from "./template.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
 import type { _Hover_View_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
 
-export { Tree_View }
+export { Tree_View, baseLineOf }
 
 // a tree drawn over its snippet: each token outlined in the snippet, its
 // outline as dark as its text is free; and under it every node a box, the
@@ -152,7 +152,7 @@ function Description_View({
   const base$ = description === undefined ? [] : [...new Set(variant$.flatMap((variant) => baseChainOf(description, variant)))].flatMap((name) => description.base$.filter((each) => each.base === name))
   const axisName$ = new Set([
     ...node$.flatMap((node) => node.part$.flatMap((part) => part.kind === "ATTRIBUTE" ? [part.axis] : [])),
-    ...variant$.flatMap((variant) => templateOf(description, variant)?.flatMap((element) => element.kind === "ATTRIBUTE" ? [element.axis] : []) ?? []),
+    ...variant$.flatMap((variant) => [...axis$Of__Template(templateOf(description, variant) ?? [])]),
     ...base$.flatMap((base) => base.axis$)
   ])
   const axis$ = description === undefined ? [] : [...axisName$].flatMap((name) => description.axis$.filter((each) => each.axis === name))

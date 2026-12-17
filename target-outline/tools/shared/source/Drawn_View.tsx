@@ -3,6 +3,7 @@ import { Pair_Snippet } from "./Snippet_View.tsx"
 import { Diffs_View } from "./Diffs_View.tsx"
 import { Tree_View } from "./Tree_View.tsx"
 import { TreeDiff_View } from "./TreeDiff_View.tsx"
+import { Variant_View } from "./Variant_View.tsx"
 import type { _Hover_View_ } from "./kinds.ts"
 import type { _Drawn_ } from "./drawn.ts"
 
@@ -10,7 +11,8 @@ export { Drawn_View }
 
 // a drawing, whatever its kind: a diff's two snippets, their boxes, and its
 // diffs listed under them; a tree's snippet, its leaves, and its outline;
-// or a tree diff's diffs, on its snippets and on its two trees
+// a tree diff's diffs, on its snippets and on its two trees; or a
+// variant's triangle, its snippet, its node and its description
 function Drawn_View({
   drawn
 }: {
@@ -18,6 +20,7 @@ function Drawn_View({
 }) {
   if (drawn.kind === "TREE") return <Tree_View drawn={drawn.tree} />
   if (drawn.kind === "TREE_DIFF") return <TreeDiff_View drawn={drawn.treeDiff} />
+  if (drawn.kind === "VARIANT") return <Variant_View drawn={drawn.variant} />
   return <Diff_View drawn={drawn} />
 }
 

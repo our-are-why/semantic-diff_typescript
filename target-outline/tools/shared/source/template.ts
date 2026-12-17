@@ -9,11 +9,14 @@ import type {
 
 export {
   readingCountOf,
+  cell$Of,
   notationOf,
+  notationOf__Element,
   syntaxTextOf,
   label$Of__Template,
   axis$Of__Template,
-  type _Part_Fitted_
+  type _Part_Fitted_,
+  type _Cell_Reading_
 }
 
 // a part as a template reads it: a syntax token by its text, a token said by
@@ -39,6 +42,71 @@ type _Ends_Reading_ = Map<number, number>
 
 function added(ends: _Ends_Reading_, at: number, count: number) {
   ends.set(at, (ends.get(at) ?? 0) + count)
+}
+
+// a cell of a reading: an element of one part, a token's, a slot's or an
+// attribute's, and the part it reads; or an element read no times, none or
+// more allowed, by the whole of it as the template writes it
+type _Cell_Reading_ =
+  | { kind: "PART", element: _Element_Template_, part: number }
+  | { kind: "ABSENT", element: _Element_Template_ }
+
+// the readings tried before giving up on one: a template whose options
+// don't part ways reads many ways, and only one reading is drawn
+const READING_LIMIT = 64
+
+// the one reading of the parts against the template, its cells in the
+// template's order: each element of one part with the part it reads, a
+// group's elements each, a choice's option taken, an element read no times
+// a cell of its own; none where the parts read no way or more than one
+function cell$Of(template: ReadonlyArray<_Element_Template_>, part$: ReadonlyArray<_Part_Fitted_>): Array<_Cell_Reading_> | undefined {
+  const reading$ = cellsOf__Sequence(template, part$, 0).filter((reading) => reading.end === part$.length)
+  return reading$.length === 1 ? reading$[0]!.cell$ : undefined
+}
+
+// the readings of a run of elements from a part, each where it ends and its
+// cells
+type _Cells_Reading_ = { end: number, cell$: Array<_Cell_Reading_> }
+
+function cellsOf__Sequence(element$: ReadonlyArray<_Element_Template_>, part$: ReadonlyArray<_Part_Fitted_>, start: number): Array<_Cells_Reading_> {
+  let reading$: Array<_Cells_Reading_> = [{ end: start, cell$: [] }]
+  for (const element of element$) {
+    reading$ = reading$.flatMap((reading) => cellsOf__Counted(element, part$, reading.end).map((more) => ({ end: more.end, cell$: [...reading.cell$, ...more.cell$] }))).slice(0, READING_LIMIT)
+  }
+  return reading$
+}
+
+// an element as often as its count allows, each time again reading a part
+// at least, as readingCountOf counts them; read no times, a cell saying so
+function cellsOf__Counted(element: _Element_Template_, part$: ReadonlyArray<_Part_Fitted_>, start: number): Array<_Cells_Reading_> {
+  const none: Array<_Cells_Reading_> = [{ end: start, cell$: [{ kind: "ABSENT", element }] }]
+  const once = (at: number) => cellsOf__Once(element, part$, at).filter((reading) => reading.end > at)
+  const again = (from: Array<_Cells_Reading_>): Array<_Cells_Reading_> => {
+    const total = [...from]
+    let frontier = from
+    while (frontier.length > 0 && total.length < READING_LIMIT) {
+      frontier = frontier.flatMap((reading) => once(reading.end).map((more) => ({ end: more.end, cell$: [...reading.cell$, ...more.cell$] })))
+      total.push(...frontier)
+    }
+    return total.slice(0, READING_LIMIT)
+  }
+  const COUNTED: Record<_Count_Element_, () => Array<_Cells_Reading_>> = {
+    ONE: () => cellsOf__Once(element, part$, start),
+    ZERO_OR_ONE: () => [...none, ...once(start)],
+    ZERO_OR_MORE: () => [...none, ...again(once(start))],
+    ONE_OR_MORE: () => again(once(start))
+  }
+  return COUNTED[element.count]()
+}
+
+// an element read once: a group its run, a choice each option's readings,
+// a token, a slot or an attribute the one part that fits it, a cell of its
+// own
+function cellsOf__Once(element: _Element_Template_, part$: ReadonlyArray<_Part_Fitted_>, at: number): Array<_Cells_Reading_> {
+  if (element.kind === "GROUP") return cellsOf__Sequence(element.element$, part$, at)
+  if (element.kind === "CHOICE") return element.option$.flatMap((option) => cellsOf__Counted(option, part$, at)).slice(0, READING_LIMIT)
+  const part = part$[at]
+  return part !== undefined && fitsOf(element, part) ? [{ end: at + 1, cell$: [{ kind: "PART", element, part: at }] }] : []
 }
 
 // reading a run of elements from a part

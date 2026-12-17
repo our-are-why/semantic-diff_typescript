@@ -10,6 +10,10 @@ import {
   diff$Of__TreeDiff,
   placedOf__TreeDiff
 } from "../../shared/source/loadCase_TreeDiff.ts"
+import {
+  nodeOf__Variant,
+  placedOf__Variant
+} from "../../shared/source/loadCase_Variant.ts"
 import type { _Drawn_ } from "../../shared/source/drawn.ts"
 import type { _Kind_Target_ } from "../../shared/source/targets.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
@@ -20,6 +24,7 @@ import type {
   _DIFF_Frame_,
   _TREE_Frame_,
   _TREE_DIFF_Frame_,
+  _VARIANT_Frame_,
   _Verdicts_Round_,
   _Verdict_Frame_,
   _Mark_Verdict_,
@@ -113,6 +118,9 @@ function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _D
   if (frame.kind === "TREE_DIFF") {
     return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE_DIFF", treeDiff: { language: frame.language, original: { snippet: frame.snippet_original, tree: sketch.tree_original }, proposal: { snippet: frame.snippet_proposal, tree: sketch.tree_proposal }, proposed: sketch.proposed, diff$: sketch.diff$ } } }))
   }
+  if (frame.kind === "VARIANT") {
+    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "VARIANT", variant: { language: frame.language, snippet: frame.snippet, node: sketch.node, proposed: sketch.proposed } } }))
+  }
   if (frame.kind === "DIFF") {
     return frame.sketch$.map((sketch) => ({
       label: sketch.label,
@@ -205,6 +213,18 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     })
     const [first, ...rest] = tree$
     const frame: _TREE_Frame_ = { kind: "TREE", ...base, snippet, sketch$: first === undefined ? [{ label: "", tree: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, proposed: NOTHING_PROPOSED }] : [first, ...rest] }
+    return frame
+  }
+  if (kind === "VARIANT") {
+    const snippet = stringOf(record["snippet"], `${where}.snippet`, problem$)
+    const read$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
+      const node = nodeOf__Variant(recordSketch["node"], `${where_Sketch}.node`, problem$)
+      const proposed = proposedOf(recordSketch["proposed"], `${where_Sketch}.proposed`, problem$)
+      placement$.push(...placedOf__Variant({ language: language as _Language_Case_, snippet, node, proposed }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, node, proposed }
+    })
+    const [first, ...rest] = read$
+    const frame: _VARIANT_Frame_ = { kind: "VARIANT", ...base, snippet, sketch$: first === undefined ? [{ label: "", node: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, proposed: NOTHING_PROPOSED }] : [first, ...rest] }
     return frame
   }
   const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)

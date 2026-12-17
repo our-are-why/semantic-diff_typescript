@@ -4,6 +4,7 @@ import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
+import { Variant_View } from "../../shared/source/Variant_View.tsx"
 import type { _Case_Target_ } from "../../shared/source/drawn.ts"
 import { NOTHING_PROPOSED } from "../../shared/source/loadCase_Tree.ts"
 import "./styles/Card_Case.css"
@@ -38,7 +39,9 @@ function Card_Case({
       ? <Tree_Card loaded={case_Target.loaded} href={href} />
       : case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED"
         ? <TreeDiff_Card loaded={case_Target.loaded} href={href} />
-        : null
+        : case_Target.kind === "VARIANT" && case_Target.loaded.kind === "PARSED"
+          ? <Variant_Card loaded={case_Target.loaded} href={href} />
+          : null
 }
 
 function Diff_Card({
@@ -90,6 +93,30 @@ function Tree_Card({
       </div>
       <div class="snippets-card">
         <Tree_View drawn={{ ...case_Tree, proposed: NOTHING_PROPOSED }} outline="FOLDED" />
+      </div>
+    </article>
+  )
+}
+
+function Variant_Card({
+  loaded,
+  href
+}: {
+  loaded: Extract<Extract<_Case_Target_, { kind: "VARIANT" }>["loaded"], { kind: "PARSED" }>
+  href: string
+}) {
+  const case_Variant = loaded.case_Variant
+  return (
+    <article class={loaded.problem$.length > 0 ? "container-card isBroken-card" : "container-card"}>
+      <a class="title-card" href={href}>{case_Variant.title}</a>
+      <p class="description-card">{case_Variant.description}</p>
+      <div class="labels-card">
+        <span class="label">{case_Variant.language}</span>
+        <span class="label">{case_Variant.node.variant}</span>
+        {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
+      </div>
+      <div class="snippets-card">
+        <Variant_View drawn={{ ...case_Variant, proposed: NOTHING_PROPOSED }} />
       </div>
     </article>
   )

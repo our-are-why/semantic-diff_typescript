@@ -8,6 +8,7 @@ import type {
   _Node_Tree_
 } from "../../../languages/Case_Tree.ts"
 import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Node_Variant_ } from "../../../languages/Case_Variant.ts"
 import type {
   _Case_TreeDiff_,
   _Diff_TreeDiff_
@@ -21,6 +22,7 @@ export {
   type _DIFF_Frame_,
   type _TREE_Frame_,
   type _TREE_DIFF_Frame_,
+  type _VARIANT_Frame_,
   type _Origin_Frame_,
   type _NEW_Origin_,
   type _SETTLED_Origin_,
@@ -28,6 +30,7 @@ export {
   type _DIFF_Sketch_,
   type _TREE_Sketch_,
   type _TREE_DIFF_Sketch_,
+  type _VARIANT_Sketch_,
   type _Verdicts_Round_,
   type _Verdict_Frame_,
   type _SKETCHED_Verdict_,
@@ -65,11 +68,13 @@ type _Stage_Round_ =
 // diffs between them; a tree's, a snippet, each sketch the tree it's read as;
 // a tree diff's, two snippets, each sketch their trees, the templates it
 // proposes and the diffs between the trees; sketches sharing their trees ask
-// only of the diffs
+// only of the diffs; a variant's, a snippet, each sketch one node read in it
+// and what it proposes of the description it's read against
 type _Frame_Round_ =
   | _DIFF_Frame_
   | _TREE_Frame_
   | _TREE_DIFF_Frame_
+  | _VARIANT_Frame_
 
 interface _Base_Frame_<__Kind__ extends _Kind_Target_> {
   kind: __Kind__
@@ -108,6 +113,15 @@ interface _TREE_Frame_ extends
   ]
 }
 
+interface _VARIANT_Frame_ extends
+  _Base_Frame_<"VARIANT"> {
+  snippet: string
+  sketch$: [
+    _VARIANT_Sketch_,
+    ...Array<_VARIANT_Sketch_>
+  ]
+}
+
 type _Origin_Frame_ =
   | _NEW_Origin_
   | _SETTLED_Origin_
@@ -140,6 +154,7 @@ type _Sketch_Frame_ =
   | _DIFF_Sketch_
   | _TREE_Sketch_
   | _TREE_DIFF_Sketch_
+  | _VARIANT_Sketch_
 
 interface _DIFF_Sketch_ {
   label: string
@@ -166,6 +181,17 @@ interface _TREE_DIFF_Sketch_ {
   tree_proposal: _Node_Tree_
   proposed: _Entries_Description_
   diff$: Array<_Diff_TreeDiff_>
+}
+
+// a variant sketch: one node read in the frame's snippet, its parts each a
+// token or a child by the text it covers, and what it proposes of the
+// language's description, its variant's template, the bases it's under and
+// the axes of its attributes; picked, they go into the language's
+// description, the triangle into its cases
+interface _VARIANT_Sketch_ {
+  label: string
+  node: _Node_Variant_
+  proposed: _Entries_Description_
 }
 
 // rounds/<n>/verdicts.json, the judge's: each judged
