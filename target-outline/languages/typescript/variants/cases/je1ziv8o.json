@@ -1,0 +1,38 @@
+{
+  "title": "A fallback",
+  "description": "input ?? \"guest\", input unless it's null or undefined",
+  "language": "TYPESCRIPT",
+  "snippet": "const name = input ?? \"guest\";\n",
+  "node": {
+    "variant": "QuestionQuestionExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "left",
+        "variant": "IdentifierReference",
+        "span": [
+          13,
+          18
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "right",
+        "variant": "StringLiteral",
+        "span": [
+          22,
+          29
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

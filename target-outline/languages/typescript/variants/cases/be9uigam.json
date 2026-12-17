@@ -1,0 +1,29 @@
+{
+  "title": "A negation",
+  "description": "!ready, the condition start waits on",
+  "language": "JAVASCRIPT",
+  "snippet": "if (!ready) {\n  start();\n}\n",
+  "node": {
+    "variant": "PrefixExclamationExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "operand",
+        "variant": "IdentifierReference",
+        "span": [
+          5,
+          10
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,38 @@
+{
+  "title": "A multiplication",
+  "description": "width * height, the area",
+  "language": "TYPESCRIPT",
+  "snippet": "const area: number = width * height;\n",
+  "node": {
+    "variant": "AsteriskExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "left",
+        "variant": "IdentifierReference",
+        "span": [
+          21,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "right",
+        "variant": "IdentifierReference",
+        "span": [
+          29,
+          35
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

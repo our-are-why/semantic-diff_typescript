@@ -38,7 +38,7 @@
                     "kind": "SLOT",
                     "label": "condition",
                     "node": {
-                      "variant": "PrefixUnaryExpression",
+                      "variant": "PrefixExclamationExpression",
                       "part$": [
                         {
                           "kind": "SYNTAX",
@@ -46,7 +46,7 @@
                             4,
                             5
                           ],
-                          "freedom": "CHOSEN"
+                          "freedom": "FIXED"
                         },
                         {
                           "kind": "SLOT",

@@ -1,0 +1,29 @@
+{
+  "title": "typeof",
+  "description": "typeof value, compared with \"string\"",
+  "language": "TYPESCRIPT",
+  "snippet": "if (typeof value === \"string\") {\n  print(value);\n}\n",
+  "node": {
+    "variant": "TypeOfExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          4,
+          10
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "operand",
+        "variant": "IdentifierReference",
+        "span": [
+          11,
+          16
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

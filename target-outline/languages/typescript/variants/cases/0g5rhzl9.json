@@ -1,0 +1,38 @@
+{
+  "title": "A strict equality",
+  "description": "count === 0, the condition reset waits on",
+  "language": "TYPESCRIPT",
+  "snippet": "if (count === 0) {\n  reset();\n}\n",
+  "node": {
+    "variant": "EqualsEqualsEqualsExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "left",
+        "variant": "IdentifierReference",
+        "span": [
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          10,
+          13
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "right",
+        "variant": "NumericLiteral",
+        "span": [
+          14,
+          15
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

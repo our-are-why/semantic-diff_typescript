@@ -32,7 +32,7 @@
               "kind": "SLOT",
               "label": "condition",
               "node": {
-                "variant": "BinaryExpression",
+                "variant": "GreaterThanExpression",
                 "part$": [
                   {
                     "kind": "SLOT",
@@ -98,7 +98,7 @@
                       20,
                       21
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   },
                   {
                     "kind": "SLOT",

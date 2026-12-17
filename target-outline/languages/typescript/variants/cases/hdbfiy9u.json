@@ -1,0 +1,38 @@
+{
+  "title": "A comparison",
+  "description": "age >= 18, what canVote returns",
+  "language": "JAVASCRIPT",
+  "snippet": "function canVote(age) {\n  return age >= 18;\n}\n",
+  "node": {
+    "variant": "GreaterThanEqualsExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "left",
+        "variant": "IdentifierReference",
+        "span": [
+          33,
+          36
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          37,
+          39
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "right",
+        "variant": "NumericLiteral",
+        "span": [
+          40,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,19 @@
+{
+  "title": "undefined, a parameter's",
+  "description": "the second undefined, what first returns, its parameter",
+  "language": "JAVASCRIPT",
+  "snippet": "function first(undefined) {\n  return undefined;\n}\n",
+  "node": {
+    "variant": "IdentifierReference",
+    "part$": [
+      {
+        "kind": "REFERENCE",
+        "span": [
+          37,
+          46
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

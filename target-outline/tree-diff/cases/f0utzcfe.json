@@ -47,7 +47,7 @@
                       "kind": "SLOT",
                       "label": "value",
                       "node": {
-                        "variant": "BinaryExpression",
+                        "variant": "PlusExpression",
                         "part$": [
                           {
                             "kind": "SLOT",
@@ -71,7 +71,7 @@
                               14,
                               15
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",

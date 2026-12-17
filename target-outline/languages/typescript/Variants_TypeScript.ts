@@ -23,7 +23,25 @@ const prose = (label: string) => choice(slot(label), ...marks())
 // a string's marks: prose's, but its quotes, which open and close it
 const STRING_MARKS = [".", ",", "!", "?", ":", ";", "-", "(", ")"] as const
 
-const OPERATOR = ["+", "-", "*", "/", "%", "**", "&&", "||", "??", "==", "===", "!=", "!==", "<", ">", "<=", ">="] as const
+// the binary operators, each family the specification's, by its section, and its operators, each its text and its
+// variant, named by its token as the compiler names it
+const BINARY = [
+  ["ExponentiationExpression", [["**", "AsteriskAsteriskExpression"]]],
+  ["MultiplicativeExpression", [["*", "AsteriskExpression"], ["/", "SlashExpression"], ["%", "PercentExpression"]]],
+  ["AdditiveExpression", [["+", "PlusExpression"], ["-", "MinusExpression"]]],
+  ["ShiftExpression", [["<<", "LessThanLessThanExpression"], [">>", "GreaterThanGreaterThanExpression"], [">>>", "GreaterThanGreaterThanGreaterThanExpression"]]],
+  ["RelationalExpression", [["<", "LessThanExpression"], [">", "GreaterThanExpression"], ["<=", "LessThanEqualsExpression"], [">=", "GreaterThanEqualsExpression"], ["instanceof", "InstanceOfExpression"], ["in", "InExpression"]]],
+  ["EqualityExpression", [["==", "EqualsEqualsExpression"], ["!=", "ExclamationEqualsExpression"], ["===", "EqualsEqualsEqualsExpression"], ["!==", "ExclamationEqualsEqualsExpression"]]],
+  ["BitwiseExpression", [["&", "AmpersandExpression"], ["^", "CaretExpression"], ["|", "BarExpression"]]],
+  ["LogicalExpression", [["&&", "AmpersandAmpersandExpression"], ["||", "BarBarExpression"], ["??", "QuestionQuestionExpression"]]]
+] as const
+
+// the unary operators, each its text and its variant, a keyword's the compiler's, a mark's by where it's written and
+// its token
+const UNARY = [["delete", "DeleteExpression"], ["void", "VoidExpression"], ["typeof", "TypeOfExpression"], ["+", "PrefixPlusExpression"], ["-", "PrefixMinusExpression"], ["~", "PrefixTildeExpression"], ["!", "PrefixExclamationExpression"]] as const
+
+// a base's members, one or more
+const members = (name$: ReadonlyArray<string>): [string, ...Array<string>] => [name$[0]!, ...name$.slice(1)]
 
 // each keyword type, its word and its variant, the compiler's name for it
 const KEYWORD_TYPE = [["number", "NumberKeyword"], ["string", "StringKeyword"], ["boolean", "BooleanKeyword"], ["void", "VoidKeyword"], ["unknown", "UnknownKeyword"], ["any", "AnyKeyword"], ["never", "NeverKeyword"], ["object", "ObjectKeyword"], ["bigint", "BigIntKeyword"], ["symbol", "SymbolKeyword"], ["undefined", "UndefinedKeyword"], ["null", "NullKeyword"]] as const
@@ -102,11 +120,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ParenthesizedExpression", template: [syntax("("), slot("expression"), syntax(")")] },
     { variant: "CallExpression", template: [slot("callee"), zeroOrOne(syntax("?.")), slot("arguments")] },
     { variant: "NewExpression", template: [syntax("new"), slot("expression"), zeroOrOne(slot("arguments"))] },
-    { variant: "PrefixUnaryExpression", template: [syntax("!", "-", "+", "~", "++", "--"), slot("operand")] },
+    // each unary operator a variant, under the base UnaryExpression, sharing operand
+    ...UNARY.map(([text, variant]): _Variant_Description_ => ({ variant, template: [syntax(text), slot("operand")] })),
+    // ++ and -- before the operand, as settled, its token chosen, update to be judged again
+    { variant: "PrefixUnaryExpression", template: [syntax("++", "--"), slot("operand")] },
     // storing: its target written, its value read; the assigning token chosen, = or one with its arithmetic folded in
     { variant: "AssignmentExpression", template: [slot("target"), syntax("=", "+=", "-=", "*=", "/=", "%=", "**=", "&&=", "||=", "??="), slot("value")] },
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
-    { variant: "BinaryExpression", template: [slot("left"), syntax(...OPERATOR), slot("right")] },
+    // each binary operator a variant, its token fixed, under its family, on the base BinaryExpression, sharing left and
+    // right
+    ...BINARY.flatMap(([, operator$]) => operator$.map(([text, variant]): _Variant_Description_ => ({ variant, template: [slot("left"), syntax(text), slot("right")] }))),
     { variant: "ArrayLiteralExpression", template: [...listed("[", "elements", "]")] },
     { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },
     { variant: "PropertyAssignment", template: [slot("name"), syntax(":"), slot("value")] },
@@ -131,14 +154,15 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "FalseLiteral", template: [syntax("false")] },
     // null written as a value, ESTree's and Babel's; in a type, NullKeyword
     { variant: "NullLiteral", template: [syntax("null")] },
-    // ours: undefined read as a literal, as null is, though the language has it a global's name
-    { variant: "UndefinedLiteral", template: [syntax("undefined")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
     { variant: "Word", template: [says("WORD")] }
   ],
   base$: [
     { base: "BooleanLiteral", member$: ["TrueLiteral", "FalseLiteral"], label$: [], axis$: [] },
-    { base: "KeywordType", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] }
+    { base: "KeywordType", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] },
+    { base: "BinaryExpression", member$: members(BINARY.map(([family]) => family)), label$: ["left", "right"], axis$: [] },
+    ...BINARY.map(([family, operator$]) => ({ base: family, member$: members(operator$.map(([, variant]) => variant)), label$: [], axis$: [] })),
+    { base: "UnaryExpression", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] }
   ],
   axis$: []
 }

@@ -49,13 +49,13 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "BinaryExpression",
+                  "variant": "PlusExpression",
                   "part$": [
                     {
                       "kind": "SLOT",
                       "label": "left",
                       "node": {
-                        "variant": "BinaryExpression",
+                        "variant": "AsteriskExpression",
                         "part$": [
                           {
                             "kind": "SLOT",
@@ -79,7 +79,7 @@
                               19,
                               20
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -106,7 +106,7 @@
                         28,
                         29
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -188,7 +188,7 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "BinaryExpression",
+                  "variant": "PlusExpression",
                   "part$": [
                     {
                       "kind": "SLOT",
@@ -212,13 +212,13 @@
                         20,
                         21
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
                       "label": "right",
                       "node": {
-                        "variant": "BinaryExpression",
+                        "variant": "AsteriskExpression",
                         "part$": [
                           {
                             "kind": "SLOT",
@@ -242,7 +242,7 @@
                               28,
                               29
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",

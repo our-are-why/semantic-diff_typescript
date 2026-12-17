@@ -197,7 +197,7 @@
                       "kind": "SLOT",
                       "label": "condition",
                       "node": {
-                        "variant": "BinaryExpression",
+                        "variant": "AmpersandAmpersandExpression",
                         "part$": [
                           {
                             "kind": "SLOT",
@@ -221,13 +221,13 @@
                               10,
                               12
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
                             "label": "right",
                             "node": {
-                              "variant": "PrefixUnaryExpression",
+                              "variant": "PrefixExclamationExpression",
                               "part$": [
                                 {
                                   "kind": "SYNTAX",
@@ -235,7 +235,7 @@
                                     13,
                                     14
                                   ],
-                                  "freedom": "CHOSEN"
+                                  "freedom": "FIXED"
                                 },
                                 {
                                   "kind": "SLOT",

@@ -4,11 +4,10 @@
   "language": "JAVASCRIPT",
   "snippet": "function find(id) {\n  return undefined;\n}\n",
   "node": {
-    "variant": "UndefinedLiteral",
+    "variant": "IdentifierReference",
     "part$": [
       {
-        "kind": "SYNTAX",
-        "freedom": "FIXED",
+        "kind": "REFERENCE",
         "span": [
           29,
           38

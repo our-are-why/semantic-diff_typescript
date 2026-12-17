@@ -1,0 +1,38 @@
+{
+  "title": "An addition",
+  "description": "price + tax, the total",
+  "language": "JAVASCRIPT",
+  "snippet": "const total = price + tax;\n",
+  "node": {
+    "variant": "PlusExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "left",
+        "variant": "IdentifierReference",
+        "span": [
+          14,
+          19
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          20,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "right",
+        "variant": "IdentifierReference",
+        "span": [
+          22,
+          25
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
