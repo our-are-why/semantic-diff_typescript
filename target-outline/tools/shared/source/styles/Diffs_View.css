@@ -40,3 +40,17 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* a diff's kind, and under it what its look says of it, a variant changed
+   or the variant change it drove, in the look's colour */
+.kind-diffs {
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+  flex: none;
+}
+
+.look-diffs {
+  font-size: 12px;
+  color: var(--kindInk);
+}

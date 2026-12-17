@@ -36,6 +36,13 @@
   background-color: var(--kindTint);
 }
 
+/* a variant change: its box dashed, nothing behind it */
+.side-treeDiff .box-node[data-kind="VARIANT_CHANGE"] {
+  border-width: 1.5px;
+  border-style: dashed;
+  background-color: #fff;
+}
+
 .side-treeDiff .box-node.isHovered-node {
   box-shadow: inset 0 0 0 1.5px var(--kindInk);
 }

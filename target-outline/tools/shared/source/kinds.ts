@@ -8,7 +8,9 @@ export {
   KIND$,
   kind$Of__Loaded,
   shownText,
-  type _Hover_View_
+  drawnKindOf,
+  type _Hover_View_,
+  type _Look_Diff_
 }
 
 // a case's kinds, each once, in the kinds' order
@@ -21,6 +23,22 @@ function kind$Of__Loaded(loaded: _Loaded_Case_): Array<_Kind_Diff_> {
 // text as JSON writes it, its spacing and line ends seen
 function shownText(text: string): string {
   return JSON.stringify(text)
+}
+
+// how a diff is drawn: as its kind, a change of its own; as a variant
+// change, a rewrap round one node on each side whose variants differ under
+// a base they share, its whole dashed and its cores, being the same, not
+// drawn; or as what drove a variant change, a diff inside its whole and
+// outside its cores, by the variant change's index, in its colour
+type _Look_Diff_ =
+  | { kind: "OWN" }
+  | { kind: "VARIANT_CHANGE" }
+  | { kind: "DRIVER", of: number }
+
+// the kind a diff's boxes are drawn as: a variant change's, what drove
+// one's, or its own kind
+function drawnKindOf(look: _Look_Diff_ | undefined, kind: string): string {
+  return look?.kind === "VARIANT_CHANGE" ? "VARIANT_CHANGE" : look?.kind === "DRIVER" ? "VARIANT_DRIVER" : kind
 }
 
 // what's pointed at: nothing; a whole diff, from the list of diffs; or one

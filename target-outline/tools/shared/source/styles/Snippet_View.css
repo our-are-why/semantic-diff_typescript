@@ -55,6 +55,13 @@
   -webkit-box-decoration-break: clone;
 }
 
+/* a variant change: its whole dashed, nothing behind it, what's inside it
+   the same unless a diff of its own says otherwise */
+.box-snippet[data-kind="VARIANT_CHANGE"] {
+  border-style: dashed;
+  background-color: transparent;
+}
+
 .isHovered-box {
   background-color: var(--kindInk);
   color: #fff;

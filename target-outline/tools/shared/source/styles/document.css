@@ -55,6 +55,8 @@
   --insertTint: #e2f2e3;
   --removeInk: #a3271f;
   --removeTint: #fae3e1;
+  --variantInk: #9b2f6e;
+  --variantTint: #f8e4ef;
 }
 
 [data-kind="REPLACE"], [data-kind="RESPACE"], [data-kind="RESPACE_INSERT"], [data-kind="RESPACE_REMOVE"], [data-kind="WRAP"], [data-kind="UNWRAP"], [data-kind="REWRAP"] {
@@ -75,6 +77,14 @@
 [data-kind="REMOVE"] {
   --kindInk: var(--removeInk);
   --kindTint: var(--removeTint);
+}
+
+/* a variant change and what drove it: a colour of their own, apart from
+   every kind's, so what drove a variant change is told from a change of its
+   own of the same kind */
+[data-kind="VARIANT_CHANGE"], [data-kind="VARIANT_DRIVER"] {
+  --kindInk: var(--variantInk);
+  --kindTint: var(--variantTint);
 }
 
 body {

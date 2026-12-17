@@ -19,6 +19,8 @@ import {
   nodeOf,
   placedOf,
   holdsNode,
+  describedOf,
+  baseChainOf,
   NOTHING_PROPOSED,
   recordOf,
   stringOf,
@@ -27,12 +29,14 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import type { _Drawn_Snippet_ } from "./loadCase_SemanticDiff.ts"
+import type { _Look_Diff_ } from "./kinds.ts"
 
 export {
   loadCase_TreeDiff,
   sideOf__TreeDiff,
   diff$Of__TreeDiff,
   placedOf__TreeDiff,
+  look$Of__TreeDiff,
   SIDE$,
   KIND$__TreeDiff,
   type _Loaded_TreeDiff_,
@@ -104,10 +108,13 @@ interface _Placed_Side_ {
 // has them, each run the stretch of text from its first part to its last,
 // each place a point, or, where the run it stands for is whole lines, the
 // start of its line, as a snippet diff notches a line put in or taken out;
-// and its problems
+// how each diff is drawn, by its index among the tree diff's diffs, and by
+// its index among the snippet diff's; and its problems
 interface _Placed_TreeDiff_ {
   side: Record<_Which_Side_, _Placed_Side_>
   snippetDiff: _Drawn_Snippet_
+  look$: Array<_Look_Diff_>
+  look$__Snippet: Array<_Look_Diff_>
   problem$: Array<string>
 }
 
@@ -239,6 +246,7 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
     PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, drawn.proposed, "proposal", problem$)
   }
   const diff$_target: Array<_Diff_Case_> = []
+  const projected$: Array<number> = []
   drawn.diff$.forEach((diff, index) => {
     const where = `diff$[${index}]`
     const found: Array<boolean> = []
@@ -312,13 +320,95 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
       }
     }
     const projected = (PROJECT[diff.kind] as (each: _Diff_TreeDiff_) => _Diff_Case_)(diff)
-    if (!found.includes(false)) diff$_target.push(projected)
+    if (found.includes(false)) return
+    diff$_target.push(projected)
+    projected$.push(index)
+  })
+  const look$ = look$Of__TreeDiff(drawn.diff$, side, describedOf(drawn))
+  const look$__Snippet = projected$.map((index): _Look_Diff_ => {
+    const look = look$[index]!
+    if (look.kind !== "DRIVER") return look
+    const of = projected$.indexOf(look.of)
+    return of === -1 ? { kind: "OWN" } : { kind: "DRIVER", of }
   })
   return {
     side: { ORIGINAL: side.ORIGINAL, PROPOSAL: side.PROPOSAL },
     snippetDiff: { snippet_original: drawn.original.snippet, snippet_proposal: drawn.proposal.snippet, diff$_target },
+    look$,
+    look$__Snippet,
     problem$
   }
+}
+
+// where a diff lies on a side: the node, by its path, and a run of its
+// parts or a place among them
+interface _Spot_Diff_ {
+  which: _Which_Side_
+  node: _Path_TreeDiff_
+  at: { kind: "RUN", part: [number, number] } | { kind: "PLACE", before: number }
+}
+
+// how each diff is drawn. A rewrap round one node on each side, the two of
+// variants that differ under a base they share, is a variant change. A diff
+// with a run or a place inside a variant change's whole and outside every
+// core of it, on its side, drove it, the innermost such where they nest; a
+// variant change is drawn as one whatever else it's inside. Any other diff
+// is a change of its own
+function look$Of__TreeDiff(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>, description: _Entries_Description_ | undefined): Array<_Look_Diff_> {
+  const change$ = diff$.flatMap((diff, index) => {
+    if (diff.kind !== "REWRAP" || description === undefined) return []
+    const pathOf = (run: _Run_TreeDiff_) => run.part[1] - run.part[0] === 1 ? [...run.node, run.part[0]] : undefined
+    const path = { ORIGINAL: pathOf(diff.run_original), PROPOSAL: pathOf(diff.run_proposal) }
+    const original = path.ORIGINAL === undefined ? undefined : nodeAt(side.ORIGINAL.root, path.ORIGINAL)
+    const proposal = path.PROPOSAL === undefined ? undefined : nodeAt(side.PROPOSAL.root, path.PROPOSAL)
+    if (original === undefined || proposal === undefined || original.variant === proposal.variant) return []
+    const above = new Set(baseChainOf(description, original.variant))
+    if (!baseChainOf(description, proposal.variant).some((base) => above.has(base))) return []
+    return [{ index, whole: { ORIGINAL: path.ORIGINAL!, PROPOSAL: path.PROPOSAL! }, core: { ORIGINAL: diff.run$_core__original, PROPOSAL: diff.run$_core__proposal } }]
+  })
+  return diff$.map((diff, index): _Look_Diff_ => {
+    if (change$.some((change) => change.index === index)) return { kind: "VARIANT_CHANGE" }
+    const holding$ = change$.filter((change) => spot$Of(diff).some((spot) => isUnder(spot.node, change.whole[spot.which]) && !change.core[spot.which].some((core) => isInCore(spot, core))))
+    const innermost = holding$.sort((a, b) => b.whole.ORIGINAL.length - a.whole.ORIGINAL.length)[0]
+    return innermost === undefined ? { kind: "OWN" } : { kind: "DRIVER", of: innermost.index }
+  })
+}
+
+// each run and place a diff has, on its side, a wrap's cores apart
+function spot$Of(diff: _Diff_TreeDiff_): Array<_Spot_Diff_> {
+  const run = (which: _Which_Side_, each: _Run_TreeDiff_): _Spot_Diff_ => ({ which, node: each.node, at: { kind: "RUN", part: each.part } })
+  const place = (which: _Which_Side_, each: _Place_TreeDiff_): _Spot_Diff_ => ({ which, node: each.node, at: { kind: "PLACE", before: each.before } })
+  const map = (each: _Map_TreeDiff_) => [run("ORIGINAL", each.run_original), run("PROPOSAL", each.run_proposal)]
+  const SPOT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => Array<_Spot_Diff_> } = {
+    REPLACE: map,
+    MOVE: map,
+    SWAP: (each) => [...map(each.pair_swap[0]), ...map(each.pair_swap[1])],
+    COPY: (each) => [run("ORIGINAL", each.run_original), ...each.run$_proposal.map((one) => run("PROPOSAL", one))],
+    INSERT: (each) => [place("ORIGINAL", each.place_original), run("PROPOSAL", each.run_proposal)],
+    REMOVE: (each) => [run("ORIGINAL", each.run_original), place("PROPOSAL", each.place_proposal)],
+    WRAP: map,
+    UNWRAP: map,
+    REWRAP: map
+  }
+  return (SPOT[diff.kind] as (each: _Diff_TreeDiff_) => Array<_Spot_Diff_>)(diff)
+}
+
+// whether a node is the one at a path or under it
+function isUnder(node: _Path_TreeDiff_, path: _Path_TreeDiff_): boolean {
+  return node.length >= path.length && path.every((step, at) => node[at] === step)
+}
+
+// whether a spot lies inside a core: under one of its parts, or, on its
+// node, a run within its parts or a place between two of them
+function isInCore(spot: _Spot_Diff_, core: _Run_TreeDiff_): boolean {
+  if (!isUnder(spot.node, core.node)) return false
+  if (spot.node.length > core.node.length) {
+    const step = spot.node[core.node.length]!
+    return step >= core.part[0] && step < core.part[1]
+  }
+  return spot.at.kind === "RUN"
+    ? spot.at.part[0] >= core.part[0] && spot.at.part[1] <= core.part[1]
+    : spot.at.before > core.part[0] && spot.at.before < core.part[1]
 }
 
 // a side's tree placed and checked, its problems said as its side's, no

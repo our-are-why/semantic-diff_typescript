@@ -73,10 +73,16 @@ out, a slot only one member has. The base says which cores are the shared
 structure, so nothing is left unsaid and nothing the whole node holds is
 boxed as changed.
 
-**The drawing.** A node's box shows its base beside its variant. A rewrap
-within a base can be drawn compactly, only the parts that differ marked,
-since everything in the shared slots is the same on both sides. What the
-data says, that the declaration changed kind, stays visible.
+**The drawing.** A node's box shows its base beside its variant. A variant
+change, a rewrap round one node each side of two variants under a base
+they share, is drawn dashed round its whole, in the snippets and in the
+trees, its cores not drawn, being the same. A diff inside its whole and
+outside its cores drove it: drawn solid in the variant change's colour,
+magenta, said to drive it. A diff inside a core is a change of its own,
+in its kind's colour, as an unrelated replace's amber. Where variant
+changes nest, a driver drives the innermost one whose wrapper holds it.
+The data needs nothing new for this: each diff's role is read from where
+it lies.
 
 ## Chosen tokens
 
@@ -317,8 +323,8 @@ left for essences alone, few enough to write by hand.
 3. The drawing shows a node's base and its attributes, and draws a rewrap
    within a base compactly.
 
-Built: 1 and 2, and 3 but the compact rewrap, which waits for a round to
-show what it's to be.
+Built: 1, 2 and 3, the variant change drawn as the user chose from three
+sketched ways: dashed whole, solid driver.
 4. Rounds, each sketch with its own trees and diffs: `async` and `*` first,
    a function and a method; then `var`, `let` and `const`; then `.` and
    `?.`; then `true` and `false` and the keyword types; then modifiers and

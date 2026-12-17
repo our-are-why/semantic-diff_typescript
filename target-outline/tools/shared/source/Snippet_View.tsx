@@ -10,7 +10,7 @@ import {
   type _Role_Overlay_,
   type _Side_Overlay_
 } from "./loadCase_SemanticDiff.ts"
-import type { _Hover_View_ } from "./kinds.ts"
+import { drawnKindOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import "./styles/Snippet_View.css"
 
 export {
@@ -47,13 +47,16 @@ interface _Box_Snippet_ {
 }
 
 // a case's two snippets, the original over the proposal, each with its
-// overlays drawn; pointing at a box lights its counterpart
+// overlays drawn, each diff as its look has it, its own kind where it has
+// none; pointing at a box lights its counterpart
 function Pair_Snippet({
   case_SemanticDiff,
+  look$ = [],
   hover,
   setHover
 }: {
   case_SemanticDiff: _Drawn_Snippet_
+  look$?: Array<_Look_Diff_>
   hover: _Hover_View_
   setHover: (hover: _Hover_View_) => void
 }) {
@@ -61,42 +64,49 @@ function Pair_Snippet({
     <div class="pair-snippet">
       <section class="pane-snippet" aria-label="Original">
         <h2 class="paneTitle-snippet">Original</h2>
-        <Snippet_View text={case_SemanticDiff.snippet_original} placed$={placed$Of({ case_SemanticDiff, side: "ORIGINAL" })} notched$={notched$Of({ case_SemanticDiff, side: "ORIGINAL" })} hover={hover} setHover={setHover} />
+        <Snippet_View text={case_SemanticDiff.snippet_original} placed$={placed$Of({ case_SemanticDiff, look$, side: "ORIGINAL" })} notched$={notched$Of({ case_SemanticDiff, look$, side: "ORIGINAL" })} hover={hover} setHover={setHover} />
       </section>
       <section class="pane-snippet" aria-label="Proposal">
         <h2 class="paneTitle-snippet">Proposal</h2>
-        <Snippet_View text={case_SemanticDiff.snippet_proposal} placed$={placed$Of({ case_SemanticDiff, side: "PROPOSAL" })} notched$={notched$Of({ case_SemanticDiff, side: "PROPOSAL" })} hover={hover} setHover={setHover} />
+        <Snippet_View text={case_SemanticDiff.snippet_proposal} placed$={placed$Of({ case_SemanticDiff, look$, side: "PROPOSAL" })} notched$={notched$Of({ case_SemanticDiff, look$, side: "PROPOSAL" })} hover={hover} setHover={setHover} />
       </section>
     </div>
   )
 }
 
-// the overlays on one side, each with its diff's index and kind, and its
-// part
+// the overlays on one side, each with its diff's index and the kind it's
+// drawn as, and its part; a variant change's cores not, being the same
 function placed$Of({
   case_SemanticDiff,
+  look$,
   side
 }: {
   case_SemanticDiff: _Drawn_Snippet_
+  look$: Array<_Look_Diff_>
   side: _Side_Overlay_
 }): Array<_Placed_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
     overlay$Of__Diff(diff).flatMap((placed) =>
-      placed.side === side ? [{ index, part: placed.part, kind: diff.kind, role: placed.role, overlay: placed.overlay }] : []
+      placed.side === side && !(placed.role === "CORE" && look$[index]?.kind === "VARIANT_CHANGE")
+        ? [{ index, part: placed.part, kind: drawnKindOf(look$[index], diff.kind), role: placed.role, overlay: placed.overlay }]
+        : []
     )
   )
 }
 
-// the notches on one side, each with its diff's index and kind
+// the notches on one side, each with its diff's index and the kind it's
+// drawn as
 function notched$Of({
   case_SemanticDiff,
+  look$,
   side
 }: {
   case_SemanticDiff: _Drawn_Snippet_
+  look$: Array<_Look_Diff_>
   side: _Side_Overlay_
 }): Array<_Notched_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
-    notch$Of__Diff(diff).flatMap((placed) => placed.side === side ? [{ index, kind: diff.kind, notch: placed.notch }] : [])
+    notch$Of__Diff(diff).flatMap((placed) => placed.side === side ? [{ index, kind: drawnKindOf(look$[index], diff.kind), notch: placed.notch }] : [])
   )
 }
 
