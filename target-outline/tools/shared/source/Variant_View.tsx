@@ -24,9 +24,10 @@ export { Variant_View }
 // order, three rows down it: the element as the description writes it,
 // what fills it in the AST, a child's variant, an attribute's option, a
 // token itself, and the text of the snippet it covers, an element read no
-// times a dash in the two rows under it; and
-// under them the entries it's read against, its template, its bases and the
-// axes of its attributes. Pointing at a column outlines its part in the
+// times a dash in the two rows under it; and under them the entries it's
+// read against, its template, its bases and the axes of its attributes, and
+// the templates of the variants its children are, as the AST's row names
+// them. Pointing at a column outlines its part in the
 // snippet, and at a part in the snippet, lights its column
 function Variant_View({
   drawn
@@ -44,6 +45,9 @@ function Variant_View({
   const variant = description?.variant$.find((each) => each.variant === placed.variant)
   const base$ = description === undefined ? [] : baseChainOf(description, placed.variant)
   const axis$ = variant === undefined || description === undefined ? [] : [...axis$Of__Template(variant.template)].flatMap((name) => description.axis$.filter((each) => each.axis === name))
+  const child$ = [...new Set(placed.part$.flatMap(({ part }) => part.kind === "SLOT" || part.kind === "SHARED" ? [part.variant] : part.kind === "ATTRIBUTE" ? [part.option] : []))]
+    .filter((name) => name !== placed.variant)
+    .map((name) => ({ name, template: description?.variant$.find((each) => each.variant === name)?.template }))
   const column$: Array<{ cell: _Cell_Reading_ | undefined, part: _Placed_Part_ | undefined, at: number | undefined }> = placed.cell$ === undefined
     ? placed.part$.map((part, at) => ({ cell: undefined, part, at }))
     : placed.cell$.map((cell) => cell.kind === "PART" ? { cell, part: placed.part$[cell.part], at: cell.part } : { cell, part: undefined, at: undefined })
@@ -85,6 +89,15 @@ function Variant_View({
             {axis$.map((axis) => [
               <dt class="templateVariant-tree">@{axis.axis}</dt>,
               <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}</dd>
+            ])}
+          </dl>
+        ]}
+        {child$.length === 0 ? null : [
+          <h3 class="descriptionTitle-tree descriptionPart-tree">children</h3>,
+          <dl class="templates-tree">
+            {child$.map((child) => [
+              <dt class="templateVariant-tree">{child.name}</dt>,
+              <dd class="template-tree">{child.template === undefined ? "not described" : notationOf(child.template)}</dd>
             ])}
           </dl>
         ]}

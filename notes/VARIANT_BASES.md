@@ -313,6 +313,64 @@ and with its bases what it shares; a slot what it's made of; an attribute
 what's said of it. Attributes don't multiply the variants: a product is
 left for essences alone, few enough to write by hand.
 
+## Slots name what fills them
+
+Every place a template leaves a choice names what may be chosen there, but
+one. A chosen syntax token lists its texts, `("\"" | "'")`; a token the node
+says, its kind, `‹name›`; an attribute, its axis's options. A slot is only
+a label: any node at all may fill it, a `ReturnStatement` in a
+`PlusExpression`'s `left`, and nothing says otherwise. So a slot, too, names
+what fills it.
+
+- **A fill:** one name or more, each a variant or a base. A child fits its
+  slot when its variant is one named, or is under a base named.
+- **Written** after the label, `left:Expression`, a list in parentheses,
+  `target:(IdentifierReference | AccessExpression | ObjectBindingPattern)`,
+  the count after both, `expression:Expression?`.
+- **Every slot has one.** No slot takes anything: where a slot can hold
+  nodes of different chains, its fill lists them.
+- **A shared slot** has one fill, its node filling every label at once.
+- **An attribute's fill is its axis,** as now: the axis lists its options,
+  each a variant, and says what's meant unwritten.
+
+```
+PlusExpression        left:Expression  "+"  right:Expression
+ReturnStatement       "return"  expression:Expression?  ";"?
+FunctionDeclaration   "function"  name:BindingIdentifier  parameters:ParameterList  body:Block
+TypeReference         name:IdentifierReference  typeArguments:TypeArgumentList?
+```
+
+### What it needs
+
+Fills name broad bases, so the description gains them: `Expression`,
+`Statement`, `Declaration`, `Type`, `Pattern`, `ClassElement`, and the like,
+each settled by a round. The operator families sit under `Expression`, the
+literals and identifiers used beside them; the keyword types under `Type`.
+The bases stay a tree, each variant one chain. A variant that fills slots
+of different kinds, `IdentifierReference` an expression and a type's name,
+is named by each slot's fill that takes it, not given a second base.
+
+### What it changes
+
+- **The check:** each child's variant fits its slot's fill, in every tree,
+  tree diff and variant case.
+- **The triangle:** the description's row says what may fill each slot,
+  `left:Expression`; the AST's row, what does, `IdentifierReference`; a
+  variant case's child, its variant recorded, is held to it.
+- **The drawing:** a tree's description panel writes each slot's fill, and
+  the bases a fill names.
+- **The rounds:** a frame's sketches may differ by a fill alone, one slot
+  taking an `Expression`, another only an `IdentifierReference`.
+
+### Bringing it in
+
+The settled cases already say what fills each slot. Read from them, each
+slot's children, gathered by the bases they share, are a first fill to
+propose, never settled until a round settles it. The fills come in with the
+variant rounds, bottom up: `Expression` and the operators' slots once the
+operators settle; `Statement` with the statements; `Declaration` and
+`Pattern` with the declarations; `Type` with the types.
+
 ## Order of work
 
 1. The description gains bases, a base's name, members and shared slots,
@@ -325,11 +383,15 @@ left for essences alone, few enough to write by hand.
 
 Built: 1, 2 and 3, the variant change drawn as the user chose from three
 sketched ways: dashed whole, solid driver.
-4. Rounds, each sketch with its own trees and diffs: `async` and `*` first,
-   a function and a method; then `var`, `let` and `const`; then `.` and
-   `?.`; then `true` and `false` and the keyword types; then modifiers and
-   operators.
-5. Each split settled, its settled cases redrawn.
+4. Variant rounds, each frame one node and its triangle, bottom up:
+   leaves, operators, access and calls, statements, declarations, types.
+   Settled so far: the leaves, `true` and `false`, `null`, `undefined`,
+   the keyword types.
+5. Each settled, its settled trees and tree diffs redrawn.
+6. Fills: a slot's fill in the description, its notation, and the check
+   holding each child to it; then the broad bases and each slot's fill
+   judged in the variant rounds, from first fills read off the settled
+   cases.
 
 ## Agreed in discussion
 
@@ -380,6 +442,12 @@ otherwise.
 
 ## Open questions
 
+- Which broad bases, and where each variant sits under them: `Expression`,
+  `Statement`, `Declaration`, `Type`, `Pattern`, `ClassElement`, and
+  whether a declaration is a statement, as the specification has it in a
+  block, or of its own.
+- Whether a fill may name a token's kind as well as nodes, a slot holding
+  either; none needed so far.
 - Where the line falls between a keyword that is an essence, the
   declaration's variant, and one that is an attribute; and whether `export`
   is an attribute or wraps; see Keywords that combine.
