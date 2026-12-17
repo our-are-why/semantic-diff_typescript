@@ -1,20 +1,28 @@
 // A language's description of its variants, written once for the language,
 // in terms every language shares: each variant's template, the parts its
-// nodes are made of, in order, each as often as its count says. A tree's
-// nodes refer to it, each by its variant, each slot part by its label;
-// nothing in a node repeats it. A tree is checked against its language's
-// description, each node's parts against its variant's template.
+// nodes are made of, in order, each as often as its count says; the bases
+// grouping its variants, each naming what its members share; and the axes
+// of its attributes, each the variants that may say something of a node. A
+// tree's nodes refer to it, each by its variant, each slot part by its
+// label, each attribute part by its axis; nothing in a node repeats it. A
+// tree is checked against its language's description, each node's parts
+// against its variant's template.
 
 import type { _Language_Case_ } from "./Case_Tree.ts"
 
 export {
   type _Description_Language_,
+  type _Entries_Description_,
   type _Variant_Description_,
+  type _Base_Description_,
+  type _Axis_Description_,
+  type _Meant_Unwritten_,
   type _Element_Template_,
   type _SYNTAX_Element_,
   type _SAYS_Element_,
   type _SLOT_Element_,
   type _SHARED_Element_,
+  type _ATTRIBUTE_Element_,
   type _GROUP_Element_,
   type _CHOICE_Element_,
   type _Says_Element_,
@@ -22,13 +30,22 @@ export {
 }
 
 // the languages it describes, TypeScript's and JavaScript's one together;
-// and its variants
-interface _Description_Language_ {
+// and its entries
+interface _Description_Language_ extends
+  _Entries_Description_ {
   language$: [
     _Language_Case_,
     ...Array<_Language_Case_>
   ]
+}
+
+// a description's entries, its variants, its bases and its axes: a
+// language's whole, or what a sketch proposes of one, each entry drawn and
+// held to in place of the language's of its name
+interface _Entries_Description_ {
   variant$: Array<_Variant_Description_>
+  base$: Array<_Base_Description_>
+  axis$: Array<_Axis_Description_>
 }
 
 // a variant: its name in its language, and its template, its elements in
@@ -41,14 +58,48 @@ interface _Variant_Description_ {
   ]
 }
 
+// a base: a grouping no node is of, by its name; its members, each a
+// variant or a base, none a member of two bases, so the bases are a tree;
+// the labels of the slots its members share, each a slot every variant
+// under it has; and the axes its members take, each an attribute every
+// variant under it may hold. A base in between may add none of either,
+// grouping its members by what they are
+interface _Base_Description_ {
+  base: string
+  member$: [
+    string,
+    ...Array<string>
+  ]
+  label$: Array<string>
+  axis$: Array<string>
+}
+
+// an axis of attributes, by its name: its options, each a variant, the one
+// an attribute's node is; and what's meant where none is written
+interface _Axis_Description_ {
+  axis: string
+  option$: [
+    string,
+    ...Array<string>
+  ]
+  unwritten: _Meant_Unwritten_
+}
+
+// what an axis means where none of its options is written: none of them,
+// static unwritten not static; or one, an access word unwritten public
+type _Meant_Unwritten_ =
+  | { kind: "NO_OPTION" }
+  | { kind: "OPTION", option: string }
+
 // an element of a template: a syntax token, a token the node says, a slot,
-// slots one node shares, a group of elements, or a choice of elements; each as often as its count
-// says
+// slots one node shares, an attribute, a group of elements, or a choice of
+// elements; each as often as its count says
 type _Element_Template_ =
   | _SYNTAX_Element_
   | _SAYS_Element_
   | _SLOT_Element_
   | _SHARED_Element_
+  | _ATTRIBUTE_Element_
   | _GROUP_Element_
   | _CHOICE_Element_
 
@@ -93,6 +144,14 @@ interface _SHARED_Element_ {
     string,
     ...Array<string>
   ]
+  count: _Count_Element_
+}
+
+// an attribute, by its axis: a node saying something of this one, one of
+// the axis's options
+interface _ATTRIBUTE_Element_ {
+  kind: "ATTRIBUTE"
+  axis: string
   count: _Count_Element_
 }
 

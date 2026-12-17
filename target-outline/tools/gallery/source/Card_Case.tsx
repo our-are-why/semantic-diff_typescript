@@ -5,6 +5,7 @@ import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
 import type { _Case_Target_ } from "../../shared/source/drawn.ts"
+import { NOTHING_PROPOSED } from "../../shared/source/loadCase_Tree.ts"
 import "./styles/Card_Case.css"
 
 export { Card_Case }
@@ -88,7 +89,7 @@ function Tree_Card({
         {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
       </div>
       <div class="snippets-card">
-        <Tree_View drawn={{ ...case_Tree, template$: [] }} outline="FOLDED" />
+        <Tree_View drawn={{ ...case_Tree, proposed: NOTHING_PROPOSED }} outline="FOLDED" />
       </div>
     </article>
   )
@@ -111,7 +112,7 @@ function TreeDiff_Card({
         {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
       </div>
       <div class="snippets-card">
-        <TreeDiff_View drawn={{ ...case_TreeDiff, template$: [] }} outline="FOLDED" />
+        <TreeDiff_View drawn={{ ...case_TreeDiff, proposed: NOTHING_PROPOSED }} outline="FOLDED" />
       </div>
     </article>
   )

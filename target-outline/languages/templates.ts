@@ -10,6 +10,7 @@ export {
   says,
   slot,
   shared,
+  attribute,
   group,
   choice,
   syntaxEach,
@@ -33,6 +34,11 @@ function slot(label: string): _Element_Template_ {
 // slots one node shares, filling each at once
 function shared(first: string, second: string, ...more: Array<string>): _Element_Template_ {
   return { kind: "SHARED", label$: [first, second, ...more], count: "ONE" }
+}
+
+// an attribute, by its axis
+function attribute(axis: string): _Element_Template_ {
+  return { kind: "ATTRIBUTE", axis, count: "ONE" }
 }
 
 function group(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _Element_Template_ {

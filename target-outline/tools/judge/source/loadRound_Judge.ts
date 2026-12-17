@@ -2,7 +2,8 @@ import { loadCase_SemanticDiff } from "../../shared/source/loadCase_SemanticDiff
 import {
   nodeOf,
   placedOf,
-  template$Of,
+  proposedOf,
+  NOTHING_PROPOSED,
   LANGUAGE$
 } from "../../shared/source/loadCase_Tree.ts"
 import {
@@ -106,11 +107,11 @@ function loadRound_Judge(file: _File_Round_, kind: _Kind_Target_): _Loaded_Round
 
 // each of a frame's sketches, by its label, and what it's drawn from: the
 // frame's snippets and the sketch's diffs, or the frame's snippet and the
-// sketch's tree and the templates it proposes; or the frame's two sides and
-// the sketch's diffs
+// sketch's tree and what it proposes; or the frame's two sides, the
+// sketch's trees, what it proposes and its diffs
 function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _Drawn_ }> {
   if (frame.kind === "TREE_DIFF") {
-    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE_DIFF", treeDiff: { language: frame.language, original: { snippet: frame.snippet_original, tree: sketch.tree_original }, proposal: { snippet: frame.snippet_proposal, tree: sketch.tree_proposal }, template$: sketch.template$, diff$: sketch.diff$ } } }))
+    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE_DIFF", treeDiff: { language: frame.language, original: { snippet: frame.snippet_original, tree: sketch.tree_original }, proposal: { snippet: frame.snippet_proposal, tree: sketch.tree_proposal }, proposed: sketch.proposed, diff$: sketch.diff$ } } }))
   }
   if (frame.kind === "DIFF") {
     return frame.sketch$.map((sketch) => ({
@@ -118,7 +119,7 @@ function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _D
       drawn: { kind: "DIFF", diff: { snippet_original: frame.snippet_original, snippet_proposal: frame.snippet_proposal, diff$_target: sketch.diff$_target } }
     }))
   }
-  return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE", tree: { language: frame.language, snippet: frame.snippet, tree: sketch.tree, template$: sketch.template$ } } }))
+  return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "TREE", tree: { language: frame.language, snippet: frame.snippet, tree: sketch.tree, proposed: sketch.proposed } } }))
 }
 
 function jsonOf(text: string, where: string, problem$: Array<string>): unknown {
@@ -183,14 +184,14 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     const diffed$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
       const tree_original = nodeOf(recordSketch["tree_original"], `${where_Sketch}.tree_original`, problem$)
       const tree_proposal = nodeOf(recordSketch["tree_proposal"], `${where_Sketch}.tree_proposal`, problem$)
-      const template$ = template$Of(recordSketch["template$"], `${where_Sketch}.template$`, problem$)
+      const proposed = proposedOf(recordSketch["proposed"], `${where_Sketch}.proposed`, problem$)
       const diff$ = diff$Of__TreeDiff(recordSketch["diff$"], `${where_Sketch}.diff$`, problem$)
-      placement$.push(...placedOf__TreeDiff({ language: language as _Language_Case_, original: { snippet: snippet_original, tree: tree_original }, proposal: { snippet: snippet_proposal, tree: tree_proposal }, template$, diff$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
-      return { label, tree_original, tree_proposal, template$, diff$ }
+      placement$.push(...placedOf__TreeDiff({ language: language as _Language_Case_, original: { snippet: snippet_original, tree: tree_original }, proposal: { snippet: snippet_proposal, tree: tree_proposal }, proposed, diff$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, tree_original, tree_proposal, proposed, diff$ }
     })
     const [first, ...rest] = diffed$
     const frame: _TREE_DIFF_Frame_ = { kind: "TREE_DIFF", ...base, snippet_original, snippet_proposal, sketch$: first === undefined
-      ? [{ label: "", tree_original: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, tree_proposal: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, template$: [], diff$: [] }]
+      ? [{ label: "", tree_original: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, tree_proposal: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, proposed: NOTHING_PROPOSED, diff$: [] }]
       : [first, ...rest] }
     return frame
   }
@@ -198,12 +199,12 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     const snippet = stringOf(record["snippet"], `${where}.snippet`, problem$)
     const tree$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
       const tree = nodeOf(recordSketch["tree"], `${where_Sketch}.tree`, problem$)
-      const template$ = template$Of(recordSketch["template$"], `${where_Sketch}.template$`, problem$)
-      placement$.push(...placedOf({ language: language as _Language_Case_, snippet, tree, template$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
-      return { label, tree, template$ }
+      const proposed = proposedOf(recordSketch["proposed"], `${where_Sketch}.proposed`, problem$)
+      placement$.push(...placedOf({ language: language as _Language_Case_, snippet, tree, proposed }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, tree, proposed }
     })
     const [first, ...rest] = tree$
-    const frame: _TREE_Frame_ = { kind: "TREE", ...base, snippet, sketch$: first === undefined ? [{ label: "", tree: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, template$: [] }] : [first, ...rest] }
+    const frame: _TREE_Frame_ = { kind: "TREE", ...base, snippet, sketch$: first === undefined ? [{ label: "", tree: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, proposed: NOTHING_PROPOSED }] : [first, ...rest] }
     return frame
   }
   const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)

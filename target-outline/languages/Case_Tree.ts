@@ -17,6 +17,7 @@ export {
   type _WORD_Part_,
   type _SLOT_Part_,
   type _SHARED_Part_,
+  type _ATTRIBUTE_Part_,
   type _Span_Token_
 }
 
@@ -51,7 +52,8 @@ interface _Node_Tree_ {
 
 // a part: a token its variant is written with, its syntax; a token of what
 // the node itself says, a name it declares, a name it uses, a value written
-// out, a word of prose; or a node in a slot, or shared by slots
+// out, a word of prose; a node in a slot, or shared by slots, a part of the
+// thing; or a node saying something of it, an attribute
 type _Part_Node_ =
   | _SYNTAX_Part_
   | _NAME_Part_
@@ -60,6 +62,7 @@ type _Part_Node_ =
   | _WORD_Part_
   | _SLOT_Part_
   | _SHARED_Part_
+  | _ATTRIBUTE_Part_
 
 // a token of its variant's syntax, if, (, ;, a call's comma, and how free its
 // text is: fixed, the one text its place allows; chosen, one of the few its
@@ -119,6 +122,15 @@ interface _SHARED_Part_ {
     string,
     ...Array<string>
   ]
+  node: _Node_Tree_
+}
+
+// a node saying something of its parent, by its axis, private, static, its
+// variant one of the axis's options, as its language describes them: where
+// a slot holds a part of the thing, an attribute holds what's said of it
+interface _ATTRIBUTE_Part_ {
+  kind: "ATTRIBUTE"
+  axis: string
   node: _Node_Tree_
 }
 

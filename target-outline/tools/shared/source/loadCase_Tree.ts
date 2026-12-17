@@ -8,12 +8,16 @@ import type {
 } from "../../../languages/Case_Tree.ts"
 import type {
   _Description_Language_,
+  _Entries_Description_,
   _Variant_Description_,
+  _Base_Description_,
+  _Axis_Description_,
+  _Meant_Unwritten_,
   _Element_Template_,
   _Count_Element_,
   _Says_Element_
 } from "../../../languages/Variant_Tree.ts"
-import { readingCountOf, notationOf, syntaxTextOf, type _Part_Fitted_ } from "./template.ts"
+import { readingCountOf, notationOf, syntaxTextOf, label$Of__Template, axis$Of__Template, type _Part_Fitted_ } from "./template.ts"
 import { DESCRIPTION__TYPESCRIPT } from "../../../languages/typescript/Variants_TypeScript.ts"
 import { DESCRIPTION__MARKDOWN } from "../../../languages/markdown/Variants_Markdown.ts"
 import { DESCRIPTION__TEXT } from "../../../languages/text/Variants_Text.ts"
@@ -23,10 +27,13 @@ export {
   descriptionOf,
   describedOf,
   nodeOf,
-  template$Of,
+  proposedOf,
   placedOf,
   holdsNode,
-  labelLineOf,
+  fieldOf__Place,
+  baseChainOf,
+  entryProblem$Of,
+  NOTHING_PROPOSED,
   recordOf,
   stringOf,
   arrayOf,
@@ -41,11 +48,19 @@ type _Loaded_Tree_ =
   | { kind: "UNPARSED", id: string, text: string, problem$: Array<string> }
   | { kind: "PARSED", id: string, text: string, problem$: Array<string>, case_Tree: _Case_Tree_ }
 
-// what a tree is drawn from: a case, or a sketch of one; and the templates
-// it brings of its own, a sketch's of a variant it proposes, held to and
-// drawn in place of its language's, a case none
+// what a tree is drawn from: a case, or a sketch of one; and the entries
+// of a description it brings of its own, a sketch's templates, bases and
+// axes it proposes, held to and drawn in place of its language's of their
+// names, a case none
 type _Drawn_Tree_ = Pick<_Case_Tree_, "language" | "snippet" | "tree"> & {
-  template$: Array<_Variant_Description_>
+  proposed: _Entries_Description_
+}
+
+// what a case brings of its own: nothing, held to its language's description
+const NOTHING_PROPOSED: _Entries_Description_ = {
+  variant$: [],
+  base$: [],
+  axis$: []
 }
 
 // every language's description of its variants
@@ -67,19 +82,21 @@ interface _Placed_Token_ {
 
 // a node where it lies: its place in the tree, counted in order, parents
 // before children, and its depth; the slot it fills in its parent, by its
-// label, or the slots it shares, by theirs, the root none; its variant; its
-// parts in order, a token of its syntax or its text, or a node in a slot or
-// shared by slots; and its span, from its first part to its last, and the
-// text there
+// label, the slots it shares, by theirs, or the attribute it is, by its
+// axis, the root none; its variant; its parts in order, a token of its
+// syntax or its text, or a node in a slot, shared by slots or an
+// attribute; and its span, from its first part to its last, and the text
+// there
 interface _Placed_Node_ {
   index: number
   depth: number
-  place: { kind: "ROOT" } | { kind: "SLOT", label: string } | { kind: "SHARED", label$: ReadonlyArray<string> }
+  place: { kind: "ROOT" } | { kind: "SLOT", label: string } | { kind: "SHARED", label$: ReadonlyArray<string> } | { kind: "ATTRIBUTE", axis: string }
   variant: string
   part$: Array<
     | { kind: _Kind_Token_, token: _Placed_Token_ }
     | { kind: "SLOT", label: string, node: _Placed_Node_ }
     | { kind: "SHARED", label$: ReadonlyArray<string>, node: _Placed_Node_ }
+    | { kind: "ATTRIBUTE", axis: string, node: _Placed_Node_ }
   >
   pointStart: number
   pointEnd: number
@@ -99,16 +116,20 @@ const FREEDOM$__SYNTAX: Array<_SYNTAX_Part_["freedom"]> = [
 ]
 
 // the kinds of token: a syntax token, and what a node itself says
-type _Kind_Token_ = Exclude<_Part_Node_["kind"], "SLOT" | "SHARED">
+type _Kind_Token_ = Exclude<_Part_Node_["kind"], "SLOT" | "SHARED" | "ATTRIBUTE">
 
-// a part holding a node: a slot's, or slots' shared
-function holdsNode<__Part__ extends { kind: string }>(part: __Part__): part is Extract<__Part__, { kind: "SLOT" | "SHARED" }> {
-  return part.kind === "SLOT" || part.kind === "SHARED"
+// a part holding a node: a slot's, slots' shared, or an attribute's
+function holdsNode<__Part__ extends { kind: string }>(part: __Part__): part is Extract<__Part__, { kind: "SLOT" | "SHARED" | "ATTRIBUTE" }> {
+  return part.kind === "SLOT" || part.kind === "SHARED" || part.kind === "ATTRIBUTE"
 }
 
-// the label a node's place has, or its labels joined, the root none
-function labelLineOf(place: _Placed_Node_["place"], join: string): string {
-  return place.kind === "SLOT" ? place.label : place.kind === "SHARED" ? place.label$.join(join) : ""
+// what a node's place shows: the label of the slot it fills, or the labels
+// joined of the slots it shares; the axis of the attribute it is; the root
+// nothing
+function fieldOf__Place(place: _Placed_Node_["place"], join: string): { kind: "NONE" } | { kind: "FIELD", name: "label" | "attribute", text: string } {
+  if (place.kind === "ROOT") return { kind: "NONE" }
+  if (place.kind === "ATTRIBUTE") return { kind: "FIELD", name: "attribute", text: place.axis }
+  return { kind: "FIELD", name: "label", text: place.kind === "SLOT" ? place.label : place.label$.join(join) }
 }
 
 const KIND$__SAYS: Array<Exclude<_Kind_Token_, "SYNTAX">> = [
@@ -147,14 +168,15 @@ function loadCase_Tree({
     note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
   }
   if (problem$.length > 0) return { kind: "UNPARSED", id, text, problem$ }
-  return { kind: "PARSED", id, text, problem$: placedOf({ ...case_Tree, template$: [] }).problem$, case_Tree }
+  return { kind: "PARSED", id, text, problem$: placedOf({ ...case_Tree, proposed: NOTHING_PROPOSED }).problem$, case_Tree }
 }
 
 // a node's shape: its variant a name; its parts, one or more, each a token
 // of its syntax, fixed or chosen, or a name, a reference, a literal or a
 // word, each a span of two whole numbers, its first before the one after its
 // last; or a node in a slot, its label a name; or a node shared by slots,
-// its labels two or more, each a name, none twice
+// its labels two or more, each a name, none twice; or an attribute's node,
+// its axis a name
 function nodeOf(value: unknown, where: string, problem$: Array<string>): _Node_Tree_ {
   const record = recordOf(value, where, problem$)
   const variant = stringOf(record["variant"], `${where}.variant`, problem$)
@@ -171,7 +193,10 @@ function nodeOf(value: unknown, where: string, problem$: Array<string>): _Node_T
     if (kind === "SHARED") {
       return { kind: "SHARED", label$: label$Of(recordPart["label$"], `${where_Part}.label$`, problem$), node: nodeOf(recordPart["node"], `${where_Part}.node`, problem$) }
     }
-    if (kind !== "SYNTAX" && !KIND$__SAYS.includes(kind as Exclude<_Kind_Token_, "SYNTAX">)) problem$.push(`${where_Part}.kind: ${JSON.stringify(kind)} is none of SYNTAX, ${KIND$__SAYS.join(", ")}, SLOT, SHARED`)
+    if (kind === "ATTRIBUTE") {
+      return { kind: "ATTRIBUTE", axis: nameOf(recordPart["axis"], `${where_Part}.axis`, problem$), node: nodeOf(recordPart["node"], `${where_Part}.node`, problem$) }
+    }
+    if (kind !== "SYNTAX" && !KIND$__SAYS.includes(kind as Exclude<_Kind_Token_, "SYNTAX">)) problem$.push(`${where_Part}.kind: ${JSON.stringify(kind)} is none of SYNTAX, ${KIND$__SAYS.join(", ")}, SLOT, SHARED, ATTRIBUTE`)
     const span = arrayOf(recordPart["span"], `${where_Part}.span`, problem$)
     const [start, end] = span
     if (span.length !== 2 || !Number.isInteger(start) || !Number.isInteger(end) || (start as number) < 0 || (start as number) >= (end as number)) problem$.push(`${where_Part}.span: ${JSON.stringify(recordPart["span"])} isn't [first, after last], whole numbers, first before after last`)
@@ -207,6 +232,7 @@ function placedOf(drawn: _Drawn_Tree_): { placed: _Placed_Node_, problem$: Array
       const where_Part = `${where}.part$[${at}]`
       if (part.kind === "SLOT") return { kind: "SLOT", label: part.label, node: place(part.node, depth + 1, { kind: "SLOT", label: part.label }, `${where_Part}.node`) }
       if (part.kind === "SHARED") return { kind: "SHARED", label$: part.label$, node: place(part.node, depth + 1, { kind: "SHARED", label$: part.label$ }, `${where_Part}.node`) }
+      if (part.kind === "ATTRIBUTE") return { kind: "ATTRIBUTE", axis: part.axis, node: place(part.node, depth + 1, { kind: "ATTRIBUTE", axis: part.axis }, `${where_Part}.node`) }
       const [pointStart, pointEnd] = part.span
       const text = point$.slice(pointStart, pointEnd).join("")
       if (pointEnd > point$.length) problem$.push(`${where_Part}: [${pointStart}, ${pointEnd}] runs past the snippet's end, ${point$.length}`)
@@ -234,28 +260,29 @@ function placedOf(drawn: _Drawn_Tree_): { placed: _Placed_Node_, problem$: Array
   return { placed, problem$ }
 }
 
-// a tree held to its language's description, with the templates it brings
-// in place of its language's: each node's variant one it describes; each
-// node's parts reading against its variant's template one way, no more,
-// each part as the template reads it, a syntax token by its text; and each
-// syntax token's
-// freedom what the template says, chosen where its element allows several
-// texts, fixed where one
+// a tree held to its language's description, with the entries it brings
+// in place of its language's: the description's entries held together; each
+// node's variant one it describes; each node's parts reading against its
+// variant's template one way, no more, each part as the template reads it,
+// a syntax token by its text; each attribute's node one of its axis's
+// options; and each syntax token's freedom what the template says, chosen
+// where its element allows several texts, fixed where one
 function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
   const description = describedOf(drawn)
   if (description === undefined) return [`no description of ${drawn.language}'s variants`]
   const point$ = [...drawn.snippet]
-  const problem$: Array<string> = []
+  const problem$: Array<string> = entryProblem$Of(description)
   const check = (node: _Node_Tree_, where: string) => {
     const variant = description.variant$.find((each) => each.variant === node.variant)
     if (variant === undefined) problem$.push(`${where}: variant ${JSON.stringify(node.variant)} isn't one ${drawn.language}'s description has`)
     const fitted$ = node.part$.map((part): _Part_Fitted_ => part.kind === "SLOT" ? { kind: "SLOT", label: part.label }
       : part.kind === "SHARED" ? { kind: "SHARED", label$: part.label$ }
+      : part.kind === "ATTRIBUTE" ? { kind: "ATTRIBUTE", axis: part.axis }
       : part.kind === "SYNTAX" ? { kind: "SYNTAX", text: point$.slice(part.span[0], part.span[1]).join("") }
         : { kind: part.kind })
     const reading = variant === undefined ? 1 : readingCountOf(variant.template, fitted$)
     if (variant !== undefined && reading !== 1) {
-      const read = fitted$.map((part) => part.kind === "SYNTAX" ? JSON.stringify(part.text) : part.kind === "SLOT" ? part.label : part.kind === "SHARED" ? part.label$.join("&") : `‹${part.kind.toLowerCase()}›`).join("  ")
+      const read = fitted$.map((part) => part.kind === "SYNTAX" ? JSON.stringify(part.text) : part.kind === "SLOT" ? part.label : part.kind === "SHARED" ? part.label$.join("&") : part.kind === "ATTRIBUTE" ? `@${part.axis}` : `‹${part.kind.toLowerCase()}›`).join("  ")
       problem$.push(reading === 0
         ? `${where}: ${node.variant}'s parts, ${read}, don't fit its template, ${notationOf(variant.template)}`
         : `${where}: ${node.variant}'s parts, ${read}, read ${reading} ways against its template, ${notationOf(variant.template)}: its options don't part ways there`)
@@ -270,6 +297,12 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
       })
     }
     node.part$.forEach((part, at) => {
+      if (part.kind !== "ATTRIBUTE") return
+      const axis = description.axis$.find((each) => each.axis === part.axis)
+      if (axis === undefined) problem$.push(`${where}.part$[${at}]: attribute @${part.axis}, an axis ${drawn.language}'s description hasn't`)
+      else if (!axis.option$.includes(part.node.variant)) problem$.push(`${where}.part$[${at}]: attribute @${part.axis}'s node ${part.node.variant}, none of its options, ${axis.option$.join(", ")}`)
+    })
+    node.part$.forEach((part, at) => {
       if (holdsNode(part)) check(part.node, `${where}.part$[${at}].node`)
     })
   }
@@ -277,18 +310,86 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
   return problem$
 }
 
+// a description's entries held together: no two of a kind of one name, no
+// base named as a variant is; each base's members described, a variant or a
+// base, none a member of two bases, none of the bases above it, so the bases
+// are a tree; every variant under a base with each slot it shares and each
+// axis it takes; each axis's options described variants, none twice, what
+// it means unwritten one of them or none; and each attribute a template has
+// of an axis described
+function entryProblem$Of(description: _Entries_Description_): Array<string> {
+  const problem$: Array<string> = []
+  const twice = (name$: Array<string>, what: string) => name$.forEach((name, index) => {
+    if (name$.indexOf(name) !== index) problem$.push(`${what} ${name}: described twice`)
+  })
+  const variant$ = description.variant$.map((each) => each.variant)
+  twice(variant$, "variant")
+  twice(description.base$.map((each) => each.base), "base")
+  twice(description.axis$.map((each) => each.axis), "axis")
+  description.base$.forEach((base) => {
+    if (variant$.includes(base.base)) problem$.push(`base ${base.base}: a variant's name too`)
+    base.member$.forEach((member) => {
+      if (!variant$.includes(member) && !description.base$.some((each) => each.base === member)) problem$.push(`base ${base.base}: member ${member}, neither a variant nor a base described`)
+      const other = description.base$.find((each) => each !== base && each.member$.includes(member))
+      if (other !== undefined) problem$.push(`base ${base.base}: member ${member}, a member of ${other.base} too`)
+    })
+    if (baseChainOf(description, base.base).includes(base.base)) problem$.push(`base ${base.base}: among the bases above it`)
+  })
+  description.variant$.forEach((variant) => {
+    const label$ = label$Of__Template(variant.template), axis$ = axis$Of__Template(variant.template)
+    baseChainOf(description, variant.variant).forEach((name) => {
+      const base = description.base$.find((each) => each.base === name)
+      base?.label$.filter((label) => !label$.has(label)).forEach((label) => problem$.push(`variant ${variant.variant}: no slot ${label}, which its base ${name} shares`))
+      base?.axis$.filter((axis) => !axis$.has(axis)).forEach((axis) => problem$.push(`variant ${variant.variant}: no attribute @${axis}, which its base ${name} takes`))
+    })
+    axis$.forEach((axis) => {
+      if (!description.axis$.some((each) => each.axis === axis)) problem$.push(`variant ${variant.variant}: attribute @${axis}, an axis not described`)
+    })
+  })
+  description.axis$.forEach((axis) => {
+    axis.option$.forEach((option, index) => {
+      if (!variant$.includes(option)) problem$.push(`axis @${axis.axis}: option ${option}, a variant not described`)
+      if (axis.option$.indexOf(option) !== index) problem$.push(`axis @${axis.axis}: option ${option} twice`)
+    })
+    if (axis.unwritten.kind === "OPTION" && !axis.option$.includes(axis.unwritten.option)) problem$.push(`axis @${axis.axis}: unwritten, ${axis.unwritten.option}, none of its options`)
+  })
+  return problem$
+}
+
+// the bases a variant or a base is under, its own first, then each one's
+// own, out to the widest; ending where a base comes round again, the bases
+// not being a tree there
+function baseChainOf(description: _Entries_Description_, name: string): Array<string> {
+  const chain: Array<string> = []
+  let member = name
+  for (;;) {
+    const base = description.base$.find((each) => each.member$.includes(member))
+    if (base === undefined || chain.includes(base.base)) return base === undefined ? chain : [...chain, base.base]
+    chain.push(base.base)
+    member = base.base
+  }
+}
+
 // a language's description of its variants
 function descriptionOf(language: _Language_Case_): _Description_Language_ | undefined {
   return DESCRIPTION$.find((each) => each.language$.includes(language))
 }
 
-// the description a drawing's held to: its language's, each template it
-// brings in place of its language's of that variant, or beside them
-function describedOf(drawn: _Drawn_Tree_): _Description_Language_ | undefined {
+// the description a drawing's held to: its language's, each entry it
+// brings in place of its language's of that name, or beside them
+function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Description_Language_ | undefined {
   const description = descriptionOf(drawn.language)
   if (description === undefined) return undefined
-  const brought = new Set(drawn.template$.map((each) => each.variant))
-  return { language$: description.language$, variant$: [...description.variant$.filter((each) => !brought.has(each.variant)), ...drawn.template$] }
+  const replaced = <__Entry__>(own: Array<__Entry__>, brought: Array<__Entry__>, nameOf: (entry: __Entry__) => string) => {
+    const name$ = new Set(brought.map(nameOf))
+    return [...own.filter((entry) => !name$.has(nameOf(entry))), ...brought]
+  }
+  return {
+    language$: description.language$,
+    variant$: replaced(description.variant$, drawn.proposed.variant$, (each) => each.variant),
+    base$: replaced(description.base$, drawn.proposed.base$, (each) => each.base),
+    axis$: replaced(description.axis$, drawn.proposed.axis$, (each) => each.axis)
+  }
 }
 
 const COUNT$: Array<_Count_Element_> = [
@@ -297,6 +398,46 @@ const COUNT$: Array<_Count_Element_> = [
   "ZERO_OR_MORE",
   "ONE_OR_MORE"
 ]
+
+// what a sketch proposes of its language's description: its templates,
+// bases and axes
+function proposedOf(value: unknown, where: string, problem$: Array<string>): _Entries_Description_ {
+  const record = recordOf(value, where, problem$)
+  return {
+    variant$: template$Of(record["variant$"], `${where}.variant$`, problem$),
+    base$: arrayOf(record["base$"], `${where}.base$`, problem$).map((each, index) => baseOf(each, `${where}.base$[${index}]`, problem$)),
+    axis$: arrayOf(record["axis$"], `${where}.axis$`, problem$).map((each, index) => axisOf(each, `${where}.axis$[${index}]`, problem$))
+  }
+}
+
+// a base: its name; its members, one or more, each a name; the labels of
+// the slots it shares and the axes it takes, each a name
+function baseOf(value: unknown, where: string, problem$: Array<string>): _Base_Description_ {
+  const record = recordOf(value, where, problem$)
+  const names = (field: string) => arrayOf(record[field], `${where}.${field}`, problem$).map((each, index) => nameOf(each, `${where}.${field}[${index}]`, problem$))
+  const [first, ...rest] = names("member$")
+  if (first === undefined) problem$.push(`${where}.member$: empty, not one member`)
+  return { base: nameOf(record["base"], `${where}.base`, problem$), member$: [first ?? "", ...rest], label$: names("label$"), axis$: names("axis$") }
+}
+
+// an axis: its name; its options, one or more, each a variant's name; and
+// what it means unwritten, none of its options or one
+function axisOf(value: unknown, where: string, problem$: Array<string>): _Axis_Description_ {
+  const record = recordOf(value, where, problem$)
+  const [first, ...rest] = arrayOf(record["option$"], `${where}.option$`, problem$).map((each, index) => nameOf(each, `${where}.option$[${index}]`, problem$))
+  if (first === undefined) problem$.push(`${where}.option$: empty, not one option`)
+  const unwritten = recordOf(record["unwritten"], `${where}.unwritten`, problem$)
+  const meant: _Meant_Unwritten_ = unwritten["kind"] === "OPTION" ? { kind: "OPTION", option: nameOf(unwritten["option"], `${where}.unwritten.option`, problem$) } : { kind: "NO_OPTION" }
+  if (unwritten["kind"] !== "OPTION" && unwritten["kind"] !== "NO_OPTION") problem$.push(`${where}.unwritten.kind: ${JSON.stringify(unwritten["kind"])} is neither NO_OPTION nor OPTION`)
+  return { axis: nameOf(record["axis"], `${where}.axis`, problem$), option$: [first ?? "", ...rest], unwritten: meant }
+}
+
+// a name: a string, not empty
+function nameOf(value: unknown, where: string, problem$: Array<string>): string {
+  const name = stringOf(value, where, problem$)
+  if (typeof value === "string" && name.trim() === "") problem$.push(`${where}: empty`)
+  return name
+}
 
 // a sketch's templates: each a variant, a name, none twice, and its
 // template, one element or more
@@ -345,9 +486,10 @@ function elementOf(value: unknown, where: string, problem$: Array<string>): _Ele
     return { kind, label, count }
   }
   if (kind === "SHARED") return { kind, label$: label$Of(record["label$"], `${where}.label$`, problem$), count }
+  if (kind === "ATTRIBUTE") return { kind, axis: nameOf(record["axis"], `${where}.axis`, problem$), count }
   if (kind === "GROUP") return { kind, element$: element$Of(record["element$"], `${where}.element$`, 2, problem$), count }
   if (kind === "CHOICE") return { kind, option$: element$Of(record["option$"], `${where}.option$`, 2, problem$), count }
-  problem$.push(`${where}.kind: ${JSON.stringify(kind)} is none of SYNTAX, SAYS, SLOT, SHARED, GROUP, CHOICE`)
+  problem$.push(`${where}.kind: ${JSON.stringify(kind)} is none of SYNTAX, SAYS, SLOT, SHARED, ATTRIBUTE, GROUP, CHOICE`)
   return { kind: "SYNTAX", text$: [""], count: "ONE" }
 }
 

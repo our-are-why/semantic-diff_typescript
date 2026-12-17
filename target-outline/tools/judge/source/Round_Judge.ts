@@ -7,7 +7,7 @@ import type {
   _Language_Case_,
   _Node_Tree_
 } from "../../../languages/Case_Tree.ts"
-import type { _Variant_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
 import type {
   _Case_TreeDiff_,
   _Diff_TreeDiff_
@@ -146,23 +146,25 @@ interface _DIFF_Sketch_ {
   diff$_target: Array<_Diff_Case_>
 }
 
-// a tree sketch: its tree, and the templates it proposes, each of a variant
-// its tree has, drawn and held to in place of its language's; picked, they
-// go into its language's description, none where it proposes none
+// a tree sketch: its tree, and what it proposes of its language's
+// description, templates of variants its tree has, bases grouping them and
+// axes of its attributes, drawn and held to in place of its language's of
+// their names; picked, they go into its language's description, none where
+// it proposes none
 interface _TREE_Sketch_ {
   label: string
   tree: _Node_Tree_
-  template$: Array<_Variant_Description_>
+  proposed: _Entries_Description_
 }
 
-// a tree diff sketch: the tree each snippet is read as, the templates it
-// proposes for their variants, drawn and held to in place of the language's,
-// and the diffs between the two trees
+// a tree diff sketch: the tree each snippet is read as, what it proposes of
+// the language's description for them, drawn and held to in place of the
+// language's, and the diffs between the two trees
 interface _TREE_DIFF_Sketch_ {
   label: string
   tree_original: _Node_Tree_
   tree_proposal: _Node_Tree_
-  template$: Array<_Variant_Description_>
+  proposed: _Entries_Description_
   diff$: Array<_Diff_TreeDiff_>
 }
 

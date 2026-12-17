@@ -1,6 +1,6 @@
 // A variant's template, read: how many ways a node's parts read against it,
-// and the template written as a line of grammar notation, for the drawing and
-// for problems.
+// the slots and attributes it has, and the template written as a line of
+// grammar notation, for the drawing and for problems.
 
 import type {
   _Element_Template_,
@@ -11,16 +11,20 @@ export {
   readingCountOf,
   notationOf,
   syntaxTextOf,
+  label$Of__Template,
+  axis$Of__Template,
   type _Part_Fitted_
 }
 
 // a part as a template reads it: a syntax token by its text, a token said by
-// its kind, a slot by its label, slots shared by theirs
+// its kind, a slot by its label, slots shared by theirs, an attribute by its
+// axis
 type _Part_Fitted_ =
   | { kind: "SYNTAX", text: string }
   | { kind: "NAME" | "REFERENCE" | "LITERAL" | "WORD" }
   | { kind: "SLOT", label: string }
   | { kind: "SHARED", label$: ReadonlyArray<string> }
+  | { kind: "ATTRIBUTE", axis: string }
 
 // how many ways the parts read against the template, the whole of them,
 // each element as often as its count allows: none, they don't fit; one, as
@@ -77,7 +81,7 @@ function readingsOf__Counted(element: _Element_Template_, part$: ReadonlyArray<_
 }
 
 // reading an element once: a group its run, a choice each option's readings
-// together, a token or a slot the one part that fits it
+// together, a token, a slot or an attribute the one part that fits it
 function readingsOf__Once(element: _Element_Template_, part$: ReadonlyArray<_Part_Fitted_>, at: number): _Ends_Reading_ {
   if (element.kind === "GROUP") return readingsOf__Sequence(element.element$, part$, at)
   if (element.kind === "CHOICE") {
@@ -87,12 +91,36 @@ function readingsOf__Once(element: _Element_Template_, part$: ReadonlyArray<_Par
   }
   const part = part$[at]
   if (part === undefined) return new Map()
-  const fits =
-    element.kind === "SYNTAX" ? part.kind === "SYNTAX" && element.text$.includes(part.text)
-      : element.kind === "SAYS" ? (element.says$ as ReadonlyArray<string>).includes(part.kind)
-        : element.kind === "SLOT" ? part.kind === "SLOT" && part.label === element.label
-          : part.kind === "SHARED" && part.label$.length === element.label$.length && part.label$.every((label, index) => label === element.label$[index])
-  return fits ? new Map([[at + 1, 1]]) : new Map()
+  return fitsOf(element, part) ? new Map([[at + 1, 1]]) : new Map()
+}
+
+// whether a part is what an element of one part asks for: a syntax token of
+// one of its texts, a token said of one of its kinds, a slot of its label,
+// slots shared of its labels, an attribute of its axis
+function fitsOf(element: Exclude<_Element_Template_, { kind: "GROUP" | "CHOICE" }>, part: _Part_Fitted_): boolean {
+  const FITS: { [__Kind__ in typeof element["kind"]]: (each: Extract<_Element_Template_, { kind: __Kind__ }>) => boolean } = {
+    SYNTAX: (each) => part.kind === "SYNTAX" && each.text$.includes(part.text),
+    SAYS: (each) => (each.says$ as ReadonlyArray<string>).includes(part.kind),
+    SLOT: (each) => part.kind === "SLOT" && part.label === each.label,
+    SHARED: (each) => part.kind === "SHARED" && part.label$.length === each.label$.length && part.label$.every((label, index) => label === each.label$[index]),
+    ATTRIBUTE: (each) => part.kind === "ATTRIBUTE" && part.axis === each.axis
+  }
+  return (FITS[element.kind] as (each: typeof element) => boolean)(element)
+}
+
+// every element a template has, inside its groups and choices too
+function element$Of__Template(template: ReadonlyArray<_Element_Template_>): Array<_Element_Template_> {
+  return template.flatMap((element) => [element, ...element$Of__Template(element.kind === "GROUP" ? element.element$ : element.kind === "CHOICE" ? element.option$ : [])])
+}
+
+// every slot label a template has, a shared slot's each
+function label$Of__Template(template: ReadonlyArray<_Element_Template_>): Set<string> {
+  return new Set(element$Of__Template(template).flatMap((element) => element.kind === "SLOT" ? [element.label] : element.kind === "SHARED" ? element.label$ : []))
+}
+
+// every axis a template has an attribute of
+function axis$Of__Template(template: ReadonlyArray<_Element_Template_>): Set<string> {
+  return new Set(element$Of__Template(template).flatMap((element) => element.kind === "ATTRIBUTE" ? [element.axis] : []))
 }
 
 // every syntax text a template has, each with whether it's chosen, one of
@@ -117,7 +145,8 @@ const MARK_COUNT: Record<_Count_Element_, string> = {
 
 // a template in grammar notation: syntax quoted, a choice of texts in
 // parentheses; a token said in angle brackets, its kinds; a slot its label,
-// slots one node shares their labels joined by &;
+// slots one node shares their labels joined by &; an attribute its axis
+// after an @;
 // a group in parentheses; a choice its options between bars; each count's
 // mark after it, ? none or once, * none or more, + once or more
 function notationOf(template: ReadonlyArray<_Element_Template_>): string {
@@ -130,6 +159,7 @@ function notationOf__Element(element: _Element_Template_): string {
     SAYS: (each) => `‹${each.says$.map((kind) => kind.toLowerCase()).join("|")}›`,
     SLOT: (each) => each.label,
     SHARED: (each) => each.label$.join("&"),
+    ATTRIBUTE: (each) => `@${each.axis}`,
     GROUP: (each) => `( ${each.element$.map(notationOf__Element).join("  ")} )`,
     CHOICE: (each) => `( ${each.option$.map(notationOf__Element).join(" | ")} )`
   }

@@ -13,5 +13,7 @@ const DESCRIPTION__MARKDOWN: _Description_Language_ = {
     { variant: "listItem", template: [syntax("-", "*", "+"), oneOrMore(slot("content"))] },
     { variant: "paragraph", template: [oneOrMore(choice(slot("words"), ...syntaxEach(".", ",", "!", "?", ":", ";")))] },
     { variant: "Word", template: [says("WORD")] }
-  ]
+  ],
+  base$: [],
+  axis$: []
 }

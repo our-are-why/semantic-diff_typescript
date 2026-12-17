@@ -14,10 +14,12 @@ import type {
   _Notch_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
-import type { _Variant_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
 import {
   nodeOf,
   placedOf,
+  holdsNode,
+  NOTHING_PROPOSED,
   recordOf,
   stringOf,
   arrayOf,
@@ -47,10 +49,11 @@ type _Loaded_TreeDiff_ =
   | { kind: "PARSED", id: string, text: string, problem$: Array<string>, case_TreeDiff: _Case_TreeDiff_ }
 
 // what a tree diff is drawn from: a case, or a sketch of one; and the
-// templates it brings of its own, a sketch's of variants it proposes, held to
-// and drawn in place of its language's, a case none
+// entries of a description it brings of its own, a sketch's templates, bases
+// and axes it proposes, held to and drawn in place of its language's, a case
+// none
 type _Drawn_TreeDiff_ = Pick<_Case_TreeDiff_, "language" | "original" | "proposal" | "diff$"> & {
-  template$: Array<_Variant_Description_>
+  proposed: _Entries_Description_
 }
 
 type _Which_Side_ =
@@ -138,7 +141,7 @@ function loadCase_TreeDiff({
     note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
   }
   if (problem$.length > 0) return { kind: "UNPARSED", id, text, problem$ }
-  return { kind: "PARSED", id, text, problem$: placedOf__TreeDiff({ ...case_TreeDiff, template$: [] }).problem$, case_TreeDiff }
+  return { kind: "PARSED", id, text, problem$: placedOf__TreeDiff({ ...case_TreeDiff, proposed: NOTHING_PROPOSED }).problem$, case_TreeDiff }
 }
 
 // a side's shape: its snippet, and its tree, as a tree case's
@@ -232,8 +235,8 @@ function pathOf(value: unknown, where: string, problem$: Array<string>): _Path_T
 function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
   const problem$: Array<string> = []
   const side = {
-    ORIGINAL: placedOf__Side(drawn.language, drawn.original, drawn.template$, "original", problem$),
-    PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, drawn.template$, "proposal", problem$)
+    ORIGINAL: placedOf__Side(drawn.language, drawn.original, drawn.proposed, "original", problem$),
+    PROPOSAL: placedOf__Side(drawn.language, drawn.proposal, drawn.proposed, "proposal", problem$)
   }
   const diff$_target: Array<_Diff_Case_> = []
   drawn.diff$.forEach((diff, index) => {
@@ -320,8 +323,8 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
 
 // a side's tree placed and checked, its problems said as its side's, no
 // part or place marked yet
-function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, template$: Array<_Variant_Description_>, name: string, problem$: Array<string>): _Placed_Side_ {
-  const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, template$ })
+function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, proposed: _Entries_Description_, name: string, problem$: Array<string>): _Placed_Side_ {
+  const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, proposed })
   problem$.push(...placed.problem$.map((problem) => `${name}: ${problem}`))
   return { snippet: side.snippet, root: placed.placed, mark$: new Map(), place$: new Map() }
 }
@@ -331,7 +334,7 @@ function nodeAt(root: _Placed_Node_, path: _Path_TreeDiff_): _Placed_Node_ | und
   let node: _Placed_Node_ | undefined = root
   for (const step of path) {
     const part: _Placed_Node_["part$"][number] | undefined = node?.part$[step]
-    node = part !== undefined && (part.kind === "SLOT" || part.kind === "SHARED") ? part.node : undefined
+    node = part !== undefined && holdsNode(part) ? part.node : undefined
   }
   return node
 }
@@ -346,11 +349,11 @@ function stretchOf(placed: _Placed_Side_, run: _Run_TreeDiff_): { node: _Placed_
 }
 
 function startOf(part: _Placed_Node_["part$"][number]): number {
-  return part.kind === "SLOT" || part.kind === "SHARED" ? part.node.pointStart : part.token.pointStart
+  return holdsNode(part) ? part.node.pointStart : part.token.pointStart
 }
 
 function endOf(part: _Placed_Node_["part$"][number]): number {
-  return part.kind === "SLOT" || part.kind === "SHARED" ? part.node.pointEnd : part.token.pointEnd
+  return holdsNode(part) ? part.node.pointEnd : part.token.pointEnd
 }
 
 // whether a stretch of text is whole lines: nothing but whitespace between

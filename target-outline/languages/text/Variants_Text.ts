@@ -14,5 +14,7 @@ const DESCRIPTION__TEXT: _Description_Language_ = {
     { variant: "Sentence", template: [oneOrMore(choice(slot("words"), ...syntaxEach(...MARK)))] },
     { variant: "Quotation", template: [syntax("\"", "“"), zeroOrMore(choice(slot("words"), ...syntaxEach(...MARK))), syntax("\"", "”")] },
     { variant: "Word", template: [says("WORD")] }
-  ]
+  ],
+  base$: [],
+  axis$: []
 }

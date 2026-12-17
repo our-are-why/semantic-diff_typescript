@@ -5,6 +5,7 @@ import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
 import type { _Case_Target_ } from "../../shared/source/drawn.ts"
+import { NOTHING_PROPOSED } from "../../shared/source/loadCase_Tree.ts"
 import "./styles/View_Case.css"
 
 export { View_Case }
@@ -44,7 +45,7 @@ function View_Case({
         </div>
         <Problems_View problem$={tree.problem$} />
         <section class="section-view" aria-label="Tree">
-          <Tree_View drawn={{ ...tree.case_Tree, template$: [] }} />
+          <Tree_View drawn={{ ...tree.case_Tree, proposed: NOTHING_PROPOSED }} />
         </section>
         <Notes_View note$={tree.case_Tree.note$} />
         <Raw_View text={tree.text} />
@@ -64,7 +65,7 @@ function View_Case({
         </div>
         <Problems_View problem$={treeDiff.problem$} />
         <section class="section-view" aria-label="Tree diff">
-          <TreeDiff_View drawn={{ ...treeDiff.case_TreeDiff, template$: [] }} />
+          <TreeDiff_View drawn={{ ...treeDiff.case_TreeDiff, proposed: NOTHING_PROPOSED }} />
         </section>
         <Notes_View note$={treeDiff.case_TreeDiff.note$} />
         <Raw_View text={treeDiff.text} />

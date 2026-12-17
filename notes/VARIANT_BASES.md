@@ -312,9 +312,13 @@ left for essences alone, few enough to write by hand.
 1. The description gains bases, a base's name, members and shared slots,
    and attributes, a part of their own, each an axis and its options; a
    sketch may propose either, as it proposes templates.
-2. The check holds each member's template to its base's shared slots.
-3. The drawing shows a node's base, and draws a rewrap within a base
-   compactly.
+2. The check holds each member's template to its base's shared slots and
+   axes, and each attribute's node to its axis's options.
+3. The drawing shows a node's base and its attributes, and draws a rewrap
+   within a base compactly.
+
+Built: 1 and 2, and 3 but the compact rewrap, which waits for a round to
+show what it's to be.
 4. Rounds, each sketch with its own trees and diffs: `async` and `*` first,
    a function and a method; then `var`, `let` and `const`; then `.` and
    `?.`; then `true` and `false` and the keyword types; then modifiers and

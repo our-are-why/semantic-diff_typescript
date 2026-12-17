@@ -10,11 +10,12 @@ cases, each judged by the user, in this tool, before anything's built.
   judge`. Each frame is a case: a small real file, TypeScript or JavaScript
   in phase 1, Markdown from phase 2, what changed said in a line. In a
   language's target, a frame is a snippet, each sketch a tree it might be
-  read as, with the templates it proposes for its variants, drawn as its
-  description in place of the language's; the sketch picked, judged yay,
-  its templates go into the language's description. In the tree diff
-  target, a frame is two snippets, each sketch the tree each is read as, the
-  templates it proposes and the diffs between the trees; where the sketches
+  read as, with what it proposes of the language's description, templates
+  for its variants, bases grouping them and axes of their attributes, drawn
+  as its description in place of the language's; the sketch picked, judged
+  yay, what it proposes goes into the language's description. In the tree
+  diff target, a frame is two snippets, each sketch the tree each is read
+  as, what it proposes and the diffs between the trees; where the sketches
   share their trees, only the diffs are in question.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and

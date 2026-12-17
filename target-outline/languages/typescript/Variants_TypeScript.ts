@@ -127,5 +127,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "BooleanLiteral", template: [syntax("true", "false")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
     { variant: "Word", template: [says("WORD")] }
-  ]
+  ],
+  base$: [],
+  axis$: []
 }

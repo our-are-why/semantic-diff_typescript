@@ -11,6 +11,8 @@ import {
 } from "./loadCase_SemanticDiff.ts"
 import {
   loadCase_Tree,
+  holdsNode,
+  NOTHING_PROPOSED,
   type _Drawn_Tree_,
   type _Loaded_Tree_
 } from "./loadCase_Tree.ts"
@@ -81,24 +83,24 @@ function aboutOf(case_Target: _Case_Target_): _About_Case_ | undefined {
 
 function drawnOf__Case(case_Target: _Case_Target_): _Drawn_ | undefined {
   if (case_Target.kind === "DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "DIFF", diff: case_Target.loaded.case_SemanticDiff }
-  if (case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED") return { kind: "TREE", tree: { ...case_Target.loaded.case_Tree, template$: [] } }
-  if (case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "TREE_DIFF", treeDiff: { ...case_Target.loaded.case_TreeDiff, template$: [] } }
+  if (case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED") return { kind: "TREE", tree: { ...case_Target.loaded.case_Tree, proposed: NOTHING_PROPOSED } }
+  if (case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "TREE_DIFF", treeDiff: { ...case_Target.loaded.case_TreeDiff, proposed: NOTHING_PROPOSED } }
   return undefined
 }
 
 // two drawings the same: the same snippets and the same diffs; the same
-// snippet, the same tree and the same templates of its own; or the same two
+// snippet, the same tree and the same entries of its own; or the same two
 // sides and the same diffs
 function isSame__Drawn(a: _Drawn_, b: _Drawn_): boolean {
   const keyOf = (drawn: _Drawn_) => drawn.kind === "DIFF"
     ? JSON.stringify([drawn.diff.snippet_original, drawn.diff.snippet_proposal, drawn.diff.diff$_target])
     : drawn.kind === "TREE"
-      ? JSON.stringify([drawn.tree.snippet, drawn.tree.tree, drawn.tree.template$])
-      : JSON.stringify([drawn.treeDiff.original, drawn.treeDiff.proposal, drawn.treeDiff.template$, drawn.treeDiff.diff$])
+      ? JSON.stringify([drawn.tree.snippet, drawn.tree.tree, drawn.tree.proposed])
+      : JSON.stringify([drawn.treeDiff.original, drawn.treeDiff.proposal, drawn.treeDiff.proposed, drawn.treeDiff.diff$])
   return a.kind === b.kind && keyOf(a) === keyOf(b)
 }
 
 // every variant in a tree, to be searched by
 function variant$Of(node: _Drawn_Tree_["tree"]): Array<string> {
-  return [node.variant, ...node.part$.flatMap((part) => part.kind === "SLOT" || part.kind === "SHARED" ? variant$Of(part.node) : [])]
+  return [node.variant, ...node.part$.flatMap((part) => holdsNode(part) ? variant$Of(part.node) : [])]
 }

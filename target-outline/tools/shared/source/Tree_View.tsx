@@ -8,7 +8,8 @@ import {
   placedOf,
   describedOf,
   holdsNode,
-  labelLineOf,
+  fieldOf__Place,
+  baseChainOf,
   type _Drawn_Tree_,
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
@@ -21,11 +22,14 @@ export { Tree_View }
 
 // a tree drawn over its snippet: each token outlined in the snippet, its
 // outline as dark as its text is free; and under it every node a box, the
-// same rows in every box: the label of the slot it fills, the root none; its
-// variant; and its parts, in the order they're written, a token a chip, its
-// text and its kind, a syntax token its freedom too, a node in a slot a box
-// of its own between them. Under the tree, apart, its language's description
-// of each variant the tree has, a template the sketch brings in its place, once each, in the order they first come:
+// same rows in every box: the label of the slot it fills, or the axis of the
+// attribute it is, the root neither; its variant; the bases it's under, if
+// any; and its parts, in the order they're written, a token a chip, its text
+// and its kind, a syntax token its freedom too, a node in a slot or an
+// attribute a box of its own between them, told apart by its field. Under
+// the tree, apart, its language's description of each variant the tree has,
+// of the bases they're under and of the axes of their attributes, an entry
+// the sketch brings in its place, once each, in the order they first come:
 // only the tree in the boxes. Pointing at a box outlines its node's span in
 // the snippet, lights its variant's line in the description, and writes the
 // node's own parts under its template, the same way, to be read against it. Its boxes
@@ -50,9 +54,9 @@ function Tree_View({
   const boxes = (
     <>
       <div class="skeleton-tree" onMouseLeave={() => setHover({ kind: "NONE" })}>
-        <Node_Box node={root} hover={hover} setHover={setHover} />
+        <Node_Box node={root} description={description} hover={hover} setHover={setHover} />
       </div>
-      <Description_View variant$={[...new Set(node$.map((node) => node.variant))]} description={description} hovered={hovered} />
+      <Description_View node$={node$} description={description} hovered={hovered} />
     </>
   )
   return (
@@ -70,18 +74,23 @@ function Tree_View({
   )
 }
 
-// one node: a line of its label, or labels, and its variant, and its parts
-// under it, the whole width of the box, a node among them a box of its own;
-// so each level nests only by its box's edge
+// one node: a line of its label, or labels, or its axis, its variant and the
+// bases it's under, and its parts under it, the whole width of the box, a
+// node among them a box of its own; so each level nests only by its box's
+// edge
 function Node_Box({
   node,
+  description,
   hover,
   setHover
 }: {
   node: _Placed_Node_
+  description: _Description_Language_ | undefined
   hover: _Hover_View_
   setHover: (hover: _Hover_View_) => void
 }) {
+  const field = fieldOf__Place(node.place, " & ")
+  const base$ = description === undefined ? [] : baseChainOf(description, node.variant)
   return (
     <div
       class={hover.kind !== "NONE" && hover.index === node.index ? "box-node isHovered-node" : "box-node"}
@@ -91,12 +100,13 @@ function Node_Box({
       }}
     >
       <div class="head-node">
-        {node.place.kind === "ROOT" ? null : <Field_Box name="label"><span class="label-node">{labelLineOf(node.place, " & ")}</span></Field_Box>}
+        {field.kind === "NONE" ? null : <Field_Box name={field.name}><span class="label-node">{field.text}</span></Field_Box>}
         <Field_Box name="variant"><span class="variant-node">{node.variant}</span></Field_Box>
+        {base$.length === 0 ? null : <Field_Box name="base"><span class="base-node">{base$.join(" on ")}</span></Field_Box>}
       </div>
       <div class="parts-node">
         {node.part$.map((part) => holdsNode(part)
-          ? <div class="child-node"><Node_Box node={part.node} hover={hover} setHover={setHover} /></div>
+          ? <div class="child-node"><Node_Box node={part.node} description={description} hover={hover} setHover={setHover} /></div>
           : (
             <span class="token-node" data-kind={part.kind} data-freedom={part.token.freedom}>
               <span class="tokenText-node">{part.token.text}</span> {part.kind === "SYNTAX" ? `syntax, ${part.token.freedom.toLowerCase()}` : part.kind.toLowerCase()}
@@ -125,16 +135,27 @@ function Field_Box({
 
 // the description of the variants a tree has, each its template in grammar
 // notation, or that the description hasn't it; the variant pointed at lit,
-// the node pointed at's parts written under its template
+// the node pointed at's parts written under its template; then the bases
+// they're under, each its members, the slots it shares and the axes it
+// takes, and the axes of their attributes, each its options and what it
+// means unwritten, if any
 function Description_View({
-  variant$,
+  node$,
   description,
   hovered
 }: {
-  variant$: Array<string>
+  node$: Array<_Placed_Node_>
   description: _Description_Language_ | undefined
   hovered: _Placed_Node_ | undefined
 }) {
+  const variant$ = [...new Set(node$.map((node) => node.variant))]
+  const base$ = description === undefined ? [] : [...new Set(variant$.flatMap((variant) => baseChainOf(description, variant)))].flatMap((name) => description.base$.filter((each) => each.base === name))
+  const axisName$ = new Set([
+    ...node$.flatMap((node) => node.part$.flatMap((part) => part.kind === "ATTRIBUTE" ? [part.axis] : [])),
+    ...variant$.flatMap((variant) => templateOf(description, variant)?.flatMap((element) => element.kind === "ATTRIBUTE" ? [element.axis] : []) ?? []),
+    ...base$.flatMap((base) => base.axis$)
+  ])
+  const axis$ = description === undefined ? [] : [...axisName$].flatMap((name) => description.axis$.filter((each) => each.axis === name))
   return (
     <section class="description-tree" aria-label="Description">
       <h3 class="descriptionTitle-tree">description</h3>
@@ -147,14 +168,49 @@ function Description_View({
             : [])
         ])}
       </dl>
+      {base$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">bases</h3>,
+        <dl class="templates-tree">
+          {base$.map((base) => [
+            <dt class="templateVariant-tree">{base.base}</dt>,
+            <dd class="template-tree">{baseLineOf(description, base)}</dd>
+          ])}
+        </dl>
+      ]}
+      {axis$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">axes</h3>,
+        <dl class="templates-tree">
+          {axis$.map((axis) => [
+            <dt class="templateVariant-tree">@{axis.axis}</dt>,
+            <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}</dd>
+          ])}
+        </dl>
+      ]}
     </section>
   )
 }
 
+// a base's line: its members; the slots it shares and the axes it takes, if
+// any; the base it's on, if any
+function baseLineOf(description: _Description_Language_ | undefined, base: _Description_Language_["base$"][number]): string {
+  const above = description === undefined ? [] : baseChainOf(description, base.base)
+  return [
+    `members ${base.member$.join(", ")}`,
+    ...(base.label$.length === 0 ? [] : [`shares ${base.label$.join(", ")}`]),
+    ...(base.axis$.length === 0 ? [] : [`takes ${base.axis$.map((axis) => `@${axis}`).join(", ")}`]),
+    ...(above.length === 0 ? [] : [`on ${above.join(" on ")}`])
+  ].join(", ")
+}
+
 // a node's parts written as a template's elements are: syntax quoted, a
-// token said by its kind, a slot by its label
+// token said by its kind, a slot by its label, an attribute by its axis
 function partsLineOf(node: _Placed_Node_): string {
-  return node.part$.map((part) => part.kind === "SLOT" ? part.label : part.kind === "SHARED" ? part.label$.join("&") : part.kind === "SYNTAX" ? JSON.stringify(part.token.text) : `‹${part.kind.toLowerCase()}›`).join("  ")
+  return node.part$.map((part) => part.kind === "SLOT" ? part.label : part.kind === "SHARED" ? part.label$.join("&") : part.kind === "ATTRIBUTE" ? `@${part.axis}` : part.kind === "SYNTAX" ? JSON.stringify(part.token.text) : `‹${part.kind.toLowerCase()}›`).join("  ")
+}
+
+// a variant's template, if its language's description has it
+function templateOf(description: _Description_Language_ | undefined, variant: string): _Description_Language_["variant$"][number]["template"] | undefined {
+  return description?.variant$.find((each) => each.variant === variant)?.template
 }
 
 // a variant's template in grammar notation, or that its language's
