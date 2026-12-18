@@ -1,0 +1,54 @@
+{
+  "title": "A destructuring",
+  "description": "{ name, age }, taken out of user",
+  "language": "JAVASCRIPT",
+  "snippet": "const { name, age } = user;\n",
+  "node": {
+    "variant": "ObjectBindingPattern",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          6,
+          7
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "elements",
+        "variant": "ShorthandBindingElement",
+        "span": [
+          8,
+          12
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          12,
+          13
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "elements",
+        "variant": "ShorthandBindingElement",
+        "span": [
+          14,
+          17
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          18,
+          19
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

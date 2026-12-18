@@ -39,7 +39,7 @@
                       "kind": "SLOT",
                       "label": "items",
                       "node": {
-                        "variant": "ImportSpecifier",
+                        "variant": "ShorthandImportSpecifier",
                         "part$": [
                           {
                             "kind": "SHARED",
@@ -216,7 +216,7 @@
                       "kind": "SLOT",
                       "label": "items",
                       "node": {
-                        "variant": "ImportSpecifier",
+                        "variant": "ShorthandImportSpecifier",
                         "part$": [
                           {
                             "kind": "SHARED",

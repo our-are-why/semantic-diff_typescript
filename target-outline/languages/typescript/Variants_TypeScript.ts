@@ -70,8 +70,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // the whole module as one name, in the imports slot where named imports would be
     { variant: "NamespaceImport", template: [syntax("*"), syntax("as"), slot("local")] },
     { variant: "NamedImports", template: [...listed("{", "items", "}")] },
-    // ESTree's labels: the module's export imported, the name declared local; one name both, as a destructured one
-    { variant: "ImportSpecifier", template: [choice(group(slot("imported"), syntax("as"), slot("local")), shared("imported", "local"))] },
+    // ESTree's labels: the module's export imported, the name declared local; one name both its own variant, as a
+    // shorthand property's and a destructured name's are
+    { variant: "ImportSpecifier", template: [slot("imported"), syntax("as"), slot("local")] },
+    { variant: "ShorthandImportSpecifier", template: [shared("imported", "local")] },
     // leaving with nothing, or with a value, a variant each, under Return
     { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ReturnExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
@@ -117,7 +119,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ProtectedKeyword", template: [syntax("protected")] },
     { variant: "StaticKeyword", template: [syntax("static")] },
     { variant: "ReadonlyKeyword", template: [syntax("readonly")] },
+    // a class, and an abstract one, only for extending, abstract an essence, under ClassDefinition
     { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), slot("body")] },
+    { variant: "AbstractClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("abstract"), syntax("class"), slot("name"), slot("body")] },
     { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";"))] },
     { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), slot("body")] },
     // ours, as ClassBody: the compiler holds the members on the declaration
@@ -249,7 +253,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "ClassMethodDefinition", member$: ["ClassMethod", "AsyncClassMethod", "GeneratorClassMethod", "AsyncGeneratorClassMethod"], label$: ["parameters", "body"], axis$: [] },
     { base: "AccessorDeclaration", member$: ["GetAccessorDeclaration", "SetAccessorDeclaration"], label$: ["parameters", "body"], axis$: [] },
     { base: "ObjectMethodDefinition", member$: ["ObjectMethod", "AsyncObjectMethod", "GeneratorObjectMethod", "AsyncGeneratorObjectMethod"], label$: ["name", "parameters", "body"], axis$: [] },
-    { base: "ArrowDefinition", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] }
+    { base: "ArrowDefinition", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] },
+    { base: "ClassDefinition", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [

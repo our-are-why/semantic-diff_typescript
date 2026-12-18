@@ -1,0 +1,37 @@
+{
+  "title": "A namespace import",
+  "description": "* as path, the whole module as one name",
+  "language": "JAVASCRIPT",
+  "snippet": "import * as path from \"path\";\n",
+  "node": {
+    "variant": "NamespaceImport",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          8
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          9,
+          11
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "local",
+        "variant": "BindingIdentifier",
+        "span": [
+          12,
+          16
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

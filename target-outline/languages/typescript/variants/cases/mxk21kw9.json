@@ -1,0 +1,55 @@
+{
+  "title": "An abstract class",
+  "description": "export abstract class Shape, only for extending",
+  "language": "TYPESCRIPT",
+  "snippet": "export abstract class Shape {\n  abstract area(): number;\n}\n",
+  "node": {
+    "variant": "AbstractClassDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          15
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          16,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          22,
+          27
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "ClassBody",
+        "span": [
+          28,
+          58
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

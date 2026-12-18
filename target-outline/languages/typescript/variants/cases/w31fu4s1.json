@@ -1,0 +1,21 @@
+{
+  "title": "A default import",
+  "description": "React, the module's default",
+  "language": "JAVASCRIPT",
+  "snippet": "import React from \"react\";\n",
+  "node": {
+    "variant": "ImportDefaultSpecifier",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "local",
+        "variant": "BindingIdentifier",
+        "span": [
+          7,
+          12
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

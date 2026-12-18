@@ -1,0 +1,24 @@
+{
+  "title": "An imported name",
+  "description": "readFile, imported and declared under its own name",
+  "language": "TYPESCRIPT",
+  "snippet": "import { readFile } from \"fs\";\n",
+  "node": {
+    "variant": "ShorthandImportSpecifier",
+    "part$": [
+      {
+        "kind": "SHARED",
+        "label$": [
+          "imported",
+          "local"
+        ],
+        "variant": "BindingIdentifier",
+        "span": [
+          9,
+          17
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

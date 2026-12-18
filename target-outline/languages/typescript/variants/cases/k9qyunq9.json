@@ -1,0 +1,29 @@
+{
+  "title": "A spread",
+  "description": "...items, each item laid out in the array",
+  "language": "TYPESCRIPT",
+  "snippet": "const all = [...items, last];\n",
+  "node": {
+    "variant": "SpreadElement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          13,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          16,
+          21
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,54 @@
+{
+  "title": "An import",
+  "description": "import { readFile } from \"fs\"",
+  "language": "TYPESCRIPT",
+  "snippet": "import { readFile } from \"fs\";\n",
+  "node": {
+    "variant": "ImportDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "imports",
+        "variant": "NamedImports",
+        "span": [
+          7,
+          19
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          20,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "module",
+        "variant": "StringLiteral",
+        "span": [
+          25,
+          29
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          29,
+          30
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

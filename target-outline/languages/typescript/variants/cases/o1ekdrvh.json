@@ -1,0 +1,30 @@
+{
+  "title": "A type with arguments",
+  "description": "Promise<User>, what load gives back",
+  "language": "TYPESCRIPT",
+  "snippet": "function load(): Promise<User> {\n  return fetchUser();\n}\n",
+  "node": {
+    "variant": "TypeReference",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierReference",
+        "span": [
+          17,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeArguments",
+        "variant": "TypeArgumentList",
+        "span": [
+          24,
+          30
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
