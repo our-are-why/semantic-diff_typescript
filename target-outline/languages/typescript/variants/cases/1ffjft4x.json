@@ -1,0 +1,37 @@
+{
+  "title": "A labelled break",
+  "description": "break outer;, leaving both loops",
+  "language": "TYPESCRIPT",
+  "snippet": "outer: for (const row of grid) {\n  for (const cell of row) {\n    if (cell === target) break outer;\n  }\n}\n",
+  "node": {
+    "variant": "LabelledBreakStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          86,
+          91
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "label",
+        "variant": "LabelIdentifier",
+        "span": [
+          92,
+          97
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          97,
+          98
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

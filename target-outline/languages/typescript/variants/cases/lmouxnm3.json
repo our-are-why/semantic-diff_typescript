@@ -1,0 +1,61 @@
+{
+  "title": "A for loop with nothing in it",
+  "description": "for (;;), no initializer, no condition, read as true, no incrementor: a loop until a break or a return",
+  "language": "JAVASCRIPT",
+  "snippet": "for (;;) {\n  poll();\n}\n",
+  "node": {
+    "variant": "ForStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          5,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          6,
+          7
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          9,
+          22
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

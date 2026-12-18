@@ -1,0 +1,88 @@
+{
+  "title": "A for loop",
+  "description": "for i from 0 while i < count, draw(i), each part written",
+  "language": "TYPESCRIPT",
+  "snippet": "for (let i = 0; i < count; i++) {\n  draw(i);\n}\n",
+  "node": {
+    "variant": "ForStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          4,
+          5
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "initializer",
+        "variant": "VariableDeclaration",
+        "span": [
+          5,
+          14
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "condition",
+        "variant": "LessThanExpression",
+        "span": [
+          16,
+          25
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          25,
+          26
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "incrementor",
+        "variant": "PostfixPlusPlusExpression",
+        "span": [
+          27,
+          30
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          30,
+          31
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          32,
+          46
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

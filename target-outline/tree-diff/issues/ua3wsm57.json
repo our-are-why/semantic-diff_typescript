@@ -180,7 +180,7 @@
                       "kind": "SLOT",
                       "label": "statements",
                       "node": {
-                        "variant": "ReturnStatement",
+                        "variant": "ReturnExpressionStatement",
                         "part$": [
                           {
                             "kind": "SYNTAX",
@@ -230,7 +230,7 @@
                                                 67,
                                                 68
                                               ],
-                                              "freedom": "CHOSEN"
+                                              "freedom": "FIXED"
                                             },
                                             {
                                               "kind": "SLOT",
@@ -487,7 +487,7 @@
                       "kind": "SLOT",
                       "label": "statements",
                       "node": {
-                        "variant": "ReturnStatement",
+                        "variant": "ReturnExpressionStatement",
                         "part$": [
                           {
                             "kind": "SYNTAX",
@@ -537,7 +537,7 @@
                                                 67,
                                                 68
                                               ],
-                                              "freedom": "CHOSEN"
+                                              "freedom": "FIXED"
                                             },
                                             {
                                               "kind": "SLOT",

@@ -86,32 +86,41 @@
                   },
                   {
                     "kind": "SLOT",
-                    "label": "words",
+                    "label": "text",
                     "node": {
-                      "variant": "Word",
+                      "variant": "Prose",
                       "part$": [
                         {
-                          "kind": "WORD",
-                          "span": [
-                            12,
-                            16
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "kind": "SLOT",
-                    "label": "words",
-                    "node": {
-                      "variant": "Word",
-                      "part$": [
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  12,
+                                  16
+                                ]
+                              }
+                            ]
+                          }
+                        },
                         {
-                          "kind": "WORD",
-                          "span": [
-                            17,
-                            21
-                          ]
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  17,
+                                  21
+                                ]
+                              }
+                            ]
+                          }
                         }
                       ]
                     }

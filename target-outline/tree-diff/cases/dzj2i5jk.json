@@ -255,7 +255,7 @@
                       "kind": "SLOT",
                       "label": "statements",
                       "node": {
-                        "variant": "ReturnStatement",
+                        "variant": "ReturnExpressionStatement",
                         "part$": [
                           {
                             "kind": "SYNTAX",
@@ -712,7 +712,7 @@
                       "kind": "SLOT",
                       "label": "statements",
                       "node": {
-                        "variant": "ReturnStatement",
+                        "variant": "ReturnExpressionStatement",
                         "part$": [
                           {
                             "kind": "SYNTAX",

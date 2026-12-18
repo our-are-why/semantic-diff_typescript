@@ -1,0 +1,37 @@
+{
+  "title": "A string",
+  "description": "\"Saved, see you soon!\", what alert is given",
+  "language": "JAVASCRIPT",
+  "snippet": "alert(\"Saved, see you soon!\");\n",
+  "node": {
+    "variant": "StringLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          6,
+          7
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "text",
+        "variant": "Prose",
+        "span": [
+          7,
+          27
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

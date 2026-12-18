@@ -14,7 +14,7 @@
           "part$": [
             {
               "kind": "SLOT",
-              "label": "branches",
+              "label": "if",
               "node": {
                 "variant": "IfBlock",
                 "part$": [
@@ -155,7 +155,7 @@
             },
             {
               "kind": "SLOT",
-              "label": "branches",
+              "label": "else",
               "node": {
                 "variant": "ElseBlock",
                 "part$": [

@@ -1,0 +1,28 @@
+{
+  "title": "A bare return",
+  "description": "return;, leaving stop with nothing",
+  "language": "TYPESCRIPT",
+  "snippet": "function stop(job) {\n  if (job.done) {\n    return;\n  }\n  job.cancel();\n}\n",
+  "node": {
+    "variant": "ReturnStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          43,
+          49
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          49,
+          50
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

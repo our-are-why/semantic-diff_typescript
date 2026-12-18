@@ -20,9 +20,6 @@ const marks = () => syntaxEach(...PUNCTUATION)
 
 const prose = (label: string) => choice(slot(label), ...marks())
 
-// a string's marks: prose's, but its quotes, which open and close it
-const STRING_MARKS = [".", ",", "!", "?", ":", ";", "-", "(", ")"] as const
-
 // the binary operators, each family the specification's, by its section, and its operators, each its text and its
 // variant, named by its token as the compiler names it
 const BINARY = [
@@ -65,10 +62,22 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "NamedImports", template: [...listed("{", "items", "}")] },
     // ESTree's labels: the module's export imported, the name declared local; one name both, as a destructured one
     { variant: "ImportSpecifier", template: [choice(group(slot("imported"), syntax("as"), slot("local")), shared("imported", "local"))] },
-    { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // leaving with nothing, or with a value, a variant each, under Return
+    { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "ReturnExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ThrowStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("throw"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ForOfStatement", template: [syntax("for"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
     { variant: "WhileStatement", template: [syntax("while"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
+    // its three parts each optional, the condition left out meaning true
+    { variant: "ForStatement", template: [syntax("for"), syntax("("), zeroOrOne(slot("initializer")), syntax(";"), zeroOrOne(slot("condition")), syntax(";"), zeroOrOne(slot("incrementor")), syntax(")"), slot("body")] },
+    // leaving, or going on to the next turn of, the nearest loop, or the statement a label names, a variant each,
+    // under Break and Continue
+    { variant: "BreakStatement", template: [syntax("break"), zeroOrOne(syntax(";"))] },
+    { variant: "LabelledBreakStatement", template: [syntax("break"), slot("label"), zeroOrOne(syntax(";"))] },
+    { variant: "ContinueStatement", template: [syntax("continue"), zeroOrOne(syntax(";"))] },
+    { variant: "LabelledContinueStatement", template: [syntax("continue"), slot("label"), zeroOrOne(syntax(";"))] },
+    // a label used, the specification's, its names apart from variables'
+    { variant: "LabelIdentifier", template: [says("REFERENCE")] },
     { variant: "TypeAliasDeclaration", template: [zeroOrOne(slot("moduleAccess")), syntax("type"), slot("name"), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     // its return type after its parameters, as a parameter's type after its name
@@ -101,7 +110,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a keyword type a variant each, its word fixed, under the base KeywordType
     ...KEYWORD_TYPE.map(([text, variant]): _Variant_Description_ => ({ variant, template: [syntax(text)] })),
     { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
-    { variant: "ConditionalBlock", template: [oneOrMore(slot("branches"))] },
+    // its branches by role: one if, else ifs, an else at most, last
+    { variant: "ConditionalBlock", template: [slot("if"), zeroOrMore(slot("elseIf")), zeroOrOne(slot("else"))] },
     { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseIfBlock", template: [syntax("else"), syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseBlock", template: [syntax("else"), slot("body")] },
@@ -155,13 +165,17 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ShorthandBindingElement", template: [shared("propertyName", "name"), zeroOrOne(group(syntax("="), slot("default")))] },
     { variant: "TemplateExpression", template: [syntax("`"), zeroOrMore(choice(slot("words"), slot("interpolations"), ...marks())), syntax("`")] },
     { variant: "Interpolation", template: [syntax("${"), slot("expression"), syntax("}")] },
-    { variant: "SingleLineCommentTrivia", template: [syntax("//"), zeroOrMore(prose("words"))] },
-    { variant: "SingleLineComment", template: [syntax("//"), zeroOrMore(prose("words"))] },
+    // // and one prose child, as a string's
+    { variant: "SingleLineCommentTrivia", template: [syntax("//"), zeroOrOne(slot("text"))] },
+    { variant: "SingleLineComment", template: [syntax("//"), zeroOrOne(slot("text"))] },
     { variant: "BindingIdentifier", template: [says("NAME")] },
     { variant: "IdentifierReference", template: [says("REFERENCE")] },
     { variant: "IdentifierName", template: [says("NAME")] },
-    // its text prose, as a comment's: its words Word nodes, its marks fixed; its quotes chosen
-    { variant: "StringLiteral", template: [syntax("\"", "'"), zeroOrMore(choice(slot("words"), ...syntaxEach(...STRING_MARKS))), syntax("\"", "'")] },
+    // its quotes matched, " at both ends or ' at both, a choice of two forms, the quote not changing the meaning,
+    // round one prose child, Prose, what's in it the prose description's to read
+    { variant: "StringLiteral", template: [choice(group(syntax("\""), zeroOrOne(slot("text")), syntax("\"")), group(syntax("'"), zeroOrOne(slot("text")), syntax("'")))] },
+    // prose in code, a string's or a comment's: its words and marks, as nlcst's shape is judged in the prose rounds
+    { variant: "Prose", template: [zeroOrMore(prose("words"))] },
     // true and false a variant each, the compiler's, under the base BooleanLiteral: the language's own words, the
     // meaning changed
     { variant: "TrueLiteral", template: [syntax("true")] },
@@ -186,7 +200,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "Member", member$: ["PropertyMember", "ElementMember"], label$: [], axis$: [] },
     { base: "PropertyMember", member$: ["PropertyAccess", "OptionalPropertyAccess"], label$: ["name"], axis$: [] },
     { base: "ElementMember", member$: ["ElementAccess", "OptionalElementAccess"], label$: ["index"], axis$: [] },
-    { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] }
+    { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] },
+    { base: "Return", member$: ["ReturnStatement", "ReturnExpressionStatement"], label$: [], axis$: [] },
+    { base: "Break", member$: ["BreakStatement", "LabelledBreakStatement"], label$: [], axis$: [] },
+    { base: "Continue", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] }
   ],
   axis$: [],
   token$: []

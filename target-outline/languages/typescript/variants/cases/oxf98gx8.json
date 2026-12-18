@@ -1,0 +1,28 @@
+{
+  "title": "A break",
+  "description": "break;, leaving the nearest loop",
+  "language": "JAVASCRIPT",
+  "snippet": "while (true) {\n  break;\n}\n",
+  "node": {
+    "variant": "BreakStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          22
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          22,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

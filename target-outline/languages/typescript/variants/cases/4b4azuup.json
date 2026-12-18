@@ -1,0 +1,39 @@
+{
+  "title": "An if, an else if and an else",
+  "description": "if n > 0 up(), else if n < 0 down(), else stay()",
+  "language": "TYPESCRIPT",
+  "snippet": "if (n > 0) {\n  up();\n} else if (n < 0) {\n  down();\n} else {\n  stay();\n}\n",
+  "node": {
+    "variant": "ConditionalBlock",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "if",
+        "variant": "IfBlock",
+        "span": [
+          0,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "elseIf",
+        "variant": "ElseIfBlock",
+        "span": [
+          23,
+          52
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "else",
+        "variant": "ElseBlock",
+        "span": [
+          53,
+          71
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -126,20 +126,29 @@
                       32,
                       33
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   },
                   {
                     "kind": "SLOT",
-                    "label": "words",
+                    "label": "text",
                     "node": {
-                      "variant": "Word",
+                      "variant": "Prose",
                       "part$": [
                         {
-                          "kind": "WORD",
-                          "span": [
-                            33,
-                            40
-                          ]
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  33,
+                                  40
+                                ]
+                              }
+                            ]
+                          }
                         }
                       ]
                     }
@@ -150,7 +159,7 @@
                       40,
                       41
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   }
                 ]
               }

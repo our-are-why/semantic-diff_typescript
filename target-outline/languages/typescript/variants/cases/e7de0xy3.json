@@ -1,0 +1,30 @@
+{
+  "title": "An if with an else",
+  "description": "if ready, start(), else wait(), the whole of it",
+  "language": "JAVASCRIPT",
+  "snippet": "if (ready) {\n  start();\n} else {\n  wait();\n}\n",
+  "node": {
+    "variant": "ConditionalBlock",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "if",
+        "variant": "IfBlock",
+        "span": [
+          0,
+          25
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "else",
+        "variant": "ElseBlock",
+        "span": [
+          26,
+          44
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

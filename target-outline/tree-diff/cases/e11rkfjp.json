@@ -29,43 +29,52 @@
                     },
                     {
                       "kind": "SLOT",
-                      "label": "words",
+                      "label": "text",
                       "node": {
-                        "variant": "Word",
+                        "variant": "Prose",
                         "part$": [
                           {
-                            "kind": "WORD",
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    3,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    11,
+                                    16
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
                             "span": [
-                              3,
-                              10
-                            ]
+                              16,
+                              17
+                            ],
+                            "freedom": "FIXED"
                           }
                         ]
                       }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "words",
-                      "node": {
-                        "variant": "Word",
-                        "part$": [
-                          {
-                            "kind": "WORD",
-                            "span": [
-                              11,
-                              16
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        16,
-                        17
-                      ],
-                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -159,43 +168,52 @@
                     },
                     {
                       "kind": "SLOT",
-                      "label": "words",
+                      "label": "text",
                       "node": {
-                        "variant": "Word",
+                        "variant": "Prose",
                         "part$": [
                           {
-                            "kind": "WORD",
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    3,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "words",
+                            "node": {
+                              "variant": "Word",
+                              "part$": [
+                                {
+                                  "kind": "WORD",
+                                  "span": [
+                                    11,
+                                    16
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
                             "span": [
-                              3,
-                              10
-                            ]
+                              16,
+                              17
+                            ],
+                            "freedom": "FIXED"
                           }
                         ]
                       }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "words",
-                      "node": {
-                        "variant": "Word",
-                        "part$": [
-                          {
-                            "kind": "WORD",
-                            "span": [
-                              11,
-                              16
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        16,
-                        17
-                      ],
-                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -268,21 +286,23 @@
       "run_original": {
         "node": [
           0,
-          0
+          0,
+          1
         ],
         "part": [
-          3,
-          4
+          2,
+          3
         ]
       },
       "run_proposal": {
         "node": [
           0,
-          0
+          0,
+          1
         ],
         "part": [
-          3,
-          4
+          2,
+          3
         ]
       }
     }

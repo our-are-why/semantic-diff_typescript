@@ -1,0 +1,28 @@
+{
+  "title": "A continue",
+  "description": "continue;, on to the next job",
+  "language": "JAVASCRIPT",
+  "snippet": "for (const job of jobs) {\n  if (job.done) continue;\n  run(job);\n}\n",
+  "node": {
+    "variant": "ContinueStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          42,
+          50
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          50,
+          51
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

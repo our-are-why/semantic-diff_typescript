@@ -1,0 +1,29 @@
+{
+  "title": "A comment",
+  "description": "// Give up after this., a comment on its own",
+  "language": "TYPESCRIPT",
+  "snippet": "retry(job);\n\n// Give up after this.\n",
+  "node": {
+    "variant": "SingleLineComment",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          13,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "text",
+        "variant": "Prose",
+        "span": [
+          16,
+          35
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

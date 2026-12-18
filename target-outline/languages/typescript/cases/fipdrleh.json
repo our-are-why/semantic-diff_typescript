@@ -68,20 +68,29 @@
                                   12,
                                   13
                                 ],
-                                "freedom": "CHOSEN"
+                                "freedom": "FIXED"
                               },
                               {
                                 "kind": "SLOT",
-                                "label": "words",
+                                "label": "text",
                                 "node": {
-                                  "variant": "Word",
+                                  "variant": "Prose",
                                   "part$": [
                                     {
-                                      "kind": "WORD",
-                                      "span": [
-                                        13,
-                                        18
-                                      ]
+                                      "kind": "SLOT",
+                                      "label": "words",
+                                      "node": {
+                                        "variant": "Word",
+                                        "part$": [
+                                          {
+                                            "kind": "WORD",
+                                            "span": [
+                                              13,
+                                              18
+                                            ]
+                                          }
+                                        ]
+                                      }
                                     }
                                   ]
                                 }
@@ -92,7 +101,7 @@
                                   18,
                                   19
                                 ],
-                                "freedom": "CHOSEN"
+                                "freedom": "FIXED"
                               }
                             ]
                           }
@@ -126,20 +135,29 @@
                                   22,
                                   23
                                 ],
-                                "freedom": "CHOSEN"
+                                "freedom": "FIXED"
                               },
                               {
                                 "kind": "SLOT",
-                                "label": "words",
+                                "label": "text",
                                 "node": {
-                                  "variant": "Word",
+                                  "variant": "Prose",
                                   "part$": [
                                     {
-                                      "kind": "WORD",
-                                      "span": [
-                                        23,
-                                        27
-                                      ]
+                                      "kind": "SLOT",
+                                      "label": "words",
+                                      "node": {
+                                        "variant": "Word",
+                                        "part$": [
+                                          {
+                                            "kind": "WORD",
+                                            "span": [
+                                              23,
+                                              27
+                                            ]
+                                          }
+                                        ]
+                                      }
                                     }
                                   ]
                                 }
@@ -150,7 +168,7 @@
                                   27,
                                   28
                                 ],
-                                "freedom": "CHOSEN"
+                                "freedom": "FIXED"
                               }
                             ]
                           }
