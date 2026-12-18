@@ -1,0 +1,30 @@
+{
+  "title": "A property read",
+  "description": "user.name, what nameOf returns",
+  "language": "JAVASCRIPT",
+  "snippet": "function nameOf(user) {\n  return user.name;\n}\n",
+  "node": {
+    "variant": "AccessExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "object",
+        "variant": "IdentifierReference",
+        "span": [
+          33,
+          37
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "member",
+        "variant": "PropertyAccess",
+        "span": [
+          37,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

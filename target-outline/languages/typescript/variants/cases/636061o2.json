@@ -1,0 +1,54 @@
+{
+  "title": "An if branch",
+  "description": "if (ready) { start(); }, the first branch",
+  "language": "TYPESCRIPT",
+  "snippet": "if (ready) {\n  start();\n} else {\n  wait();\n}\n",
+  "node": {
+    "variant": "IfBlock",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "condition",
+        "variant": "IdentifierReference",
+        "span": [
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          9,
+          10
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          11,
+          25
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

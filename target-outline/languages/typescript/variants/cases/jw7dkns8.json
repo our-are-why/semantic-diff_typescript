@@ -1,0 +1,29 @@
+{
+  "title": "A statement of an expression",
+  "description": "save(user);, what finish does",
+  "language": "JAVASCRIPT",
+  "snippet": "function finish(user) {\n  save(user);\n}\n",
+  "node": {
+    "variant": "ExpressionStatement",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "CallExpression",
+        "span": [
+          26,
+          36
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          37
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

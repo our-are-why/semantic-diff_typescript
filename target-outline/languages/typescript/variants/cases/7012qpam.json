@@ -1,0 +1,37 @@
+{
+  "title": "A block",
+  "description": "greet's body, its braces and what's in them",
+  "language": "JAVASCRIPT",
+  "snippet": "function greet(name) {\n  log(name);\n}\n",
+  "node": {
+    "variant": "Block",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          21,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "variant": "ExpressionStatement",
+        "span": [
+          25,
+          35
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          37
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

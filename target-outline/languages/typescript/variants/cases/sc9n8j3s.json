@@ -1,0 +1,54 @@
+{
+  "title": "A while loop",
+  "description": "while queue.length > 0, next()",
+  "language": "JAVASCRIPT",
+  "snippet": "while (queue.length > 0) {\n  next();\n}\n",
+  "node": {
+    "variant": "WhileStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          6,
+          7
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "condition",
+        "variant": "GreaterThanExpression",
+        "span": [
+          7,
+          23
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          23,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          25,
+          38
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
