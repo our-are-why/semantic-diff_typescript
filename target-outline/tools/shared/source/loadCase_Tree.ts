@@ -13,6 +13,7 @@ import type {
   _Base_Description_,
   _Axis_Description_,
   _Meant_Unwritten_,
+  _Token_Description_,
   _Element_Template_,
   _Count_Element_,
   _Says_Element_
@@ -33,6 +34,7 @@ export {
   fieldOf__Place,
   baseChainOf,
   entryProblem$Of,
+  tokenProblemOf,
   label$Of,
   NOTHING_PROPOSED,
   recordOf,
@@ -61,7 +63,8 @@ type _Drawn_Tree_ = Pick<_Case_Tree_, "language" | "snippet" | "tree"> & {
 const NOTHING_PROPOSED: _Entries_Description_ = {
   variant$: [],
   base$: [],
-  axis$: []
+  axis$: [],
+  token$: []
 }
 
 // every language's description of its variants
@@ -266,8 +269,9 @@ function placedOf(drawn: _Drawn_Tree_): { placed: _Placed_Node_, problem$: Array
 // node's variant one it describes; each node's parts reading against its
 // variant's template one way, no more, each part as the template reads it,
 // a syntax token by its text; each attribute's node one of its axis's
-// options; and each syntax token's freedom what the template says, chosen
-// where its element allows several texts, fixed where one
+// options; each token said its kind's rule, where it has one; and each
+// syntax token's freedom what the template says, chosen where its element
+// allows several texts, fixed where one
 function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
   const description = describedOf(drawn)
   if (description === undefined) return [`no description of ${drawn.language}'s variants`]
@@ -298,6 +302,11 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
       })
     }
     node.part$.forEach((part, at) => {
+      if (part.kind !== "NAME" && part.kind !== "REFERENCE" && part.kind !== "LITERAL" && part.kind !== "WORD") return
+      const problem = tokenProblemOf(description, part.kind, point$.slice(part.span[0], part.span[1]).join(""))
+      if (problem !== "") problem$.push(`${where}.part$[${at}]: ${problem}`)
+    })
+    node.part$.forEach((part, at) => {
       if (part.kind !== "ATTRIBUTE") return
       const axis = description.axis$.find((each) => each.axis === part.axis)
       if (axis === undefined) problem$.push(`${where}.part$[${at}]: attribute @${part.axis}, an axis ${drawn.language}'s description hasn't`)
@@ -316,8 +325,9 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
 // base, none a member of two bases, none of the bases above it, so the bases
 // are a tree; every variant under a base with each slot it shares and each
 // axis it takes; each axis's options described variants, none twice, what
-// it means unwritten one of them or none; and each attribute a template has
-// of an axis described
+// it means unwritten one of them or none; each attribute a template has of
+// an axis described; and each kind's token rule once, its pattern a regular
+// expression
 function entryProblem$Of(description: _Entries_Description_): Array<string> {
   const problem$: Array<string> = []
   const twice = (name$: Array<string>, what: string) => name$.forEach((name, index) => {
@@ -354,7 +364,31 @@ function entryProblem$Of(description: _Entries_Description_): Array<string> {
     })
     if (axis.unwritten.kind === "OPTION" && !axis.option$.includes(axis.unwritten.option)) problem$.push(`axis @${axis.axis}: unwritten, ${axis.unwritten.option}, none of its options`)
   })
+  twice(description.token$.map((each) => each.kind), "token rule of")
+  description.token$.forEach((token) => {
+    if (patternOf(token.pattern) === undefined) problem$.push(`token rule of ${token.kind}: ${JSON.stringify(token.pattern)} isn't a regular expression`)
+  })
   return problem$
+}
+
+// a token said held to its kind's rule: none where its kind has no rule,
+// or its text matches the rule's pattern whole
+function tokenProblemOf(description: _Entries_Description_, kind: _Token_Description_["kind"], text: string): string {
+  const token = description.token$.find((each) => each.kind === kind)
+  if (token === undefined) return ""
+  const pattern = patternOf(token.pattern)
+  if (pattern === undefined) return ""
+  return pattern.test(text) ? "" : `${JSON.stringify(text)}, a ${kind.toLowerCase()} not ${token.rule}`
+}
+
+// a token rule's pattern, matching a text whole, letters of any script; none
+// where it isn't a regular expression
+function patternOf(pattern: string): RegExp | undefined {
+  try {
+    return new RegExp(`^(?:${pattern})$`, "u")
+  } catch {
+    return undefined
+  }
 }
 
 // the bases a variant or a base is under, its own first, then each one's
@@ -381,7 +415,7 @@ function descriptionOf(language: _Language_Case_): _Description_Language_ | unde
 // and bases share their names, a base's members naming either: a variant
 // brought in place of a base of its name, a base in place of a variant's,
 // as BinaryExpression made a base over each operator's variant. Axes have
-// names of their own
+// names of their own; a token rule stands in place of its kind's
 function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Description_Language_ | undefined {
   const description = descriptionOf(drawn.language)
   if (description === undefined) return undefined
@@ -391,7 +425,8 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
     language$: description.language$,
     variant$: [...description.variant$.filter((each) => !kind$.has(each.variant)), ...drawn.proposed.variant$],
     base$: [...description.base$.filter((each) => !kind$.has(each.base)), ...drawn.proposed.base$],
-    axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$]
+    axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$],
+    token$: [...description.token$.filter((each) => !drawn.proposed.token$.some((brought) => brought.kind === each.kind)), ...drawn.proposed.token$]
   }
 }
 
@@ -403,14 +438,23 @@ const COUNT$: Array<_Count_Element_> = [
 ]
 
 // what a sketch proposes of its language's description: its templates,
-// bases and axes
+// bases, axes and token rules
 function proposedOf(value: unknown, where: string, problem$: Array<string>): _Entries_Description_ {
   const record = recordOf(value, where, problem$)
   return {
     variant$: template$Of(record["variant$"], `${where}.variant$`, problem$),
     base$: arrayOf(record["base$"], `${where}.base$`, problem$).map((each, index) => baseOf(each, `${where}.base$[${index}]`, problem$)),
-    axis$: arrayOf(record["axis$"], `${where}.axis$`, problem$).map((each, index) => axisOf(each, `${where}.axis$[${index}]`, problem$))
+    axis$: arrayOf(record["axis$"], `${where}.axis$`, problem$).map((each, index) => axisOf(each, `${where}.axis$[${index}]`, problem$)),
+    token$: arrayOf(record["token$"], `${where}.token$`, problem$).map((each, index) => tokenOf(each, `${where}.token$[${index}]`, problem$))
   }
+}
+
+// a token rule: its kind, one a node says; its rule in words; its pattern
+function tokenOf(value: unknown, where: string, problem$: Array<string>): _Token_Description_ {
+  const record = recordOf(value, where, problem$)
+  const kind = record["kind"]
+  if (!KIND$__SAYS.includes(kind as _Token_Description_["kind"])) problem$.push(`${where}.kind: ${JSON.stringify(kind)} is none of ${KIND$__SAYS.join(", ")}`)
+  return { kind: kind as _Token_Description_["kind"], rule: nameOf(record["rule"], `${where}.rule`, problem$), pattern: nameOf(record["pattern"], `${where}.pattern`, problem$) }
 }
 
 // a base: its name; its members, one or more, each a name; the labels of

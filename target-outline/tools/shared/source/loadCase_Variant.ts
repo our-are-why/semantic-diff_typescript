@@ -15,6 +15,7 @@ import type {
 import {
   describedOf,
   entryProblem$Of,
+  tokenProblemOf,
   label$Of,
   recordOf,
   stringOf,
@@ -156,7 +157,8 @@ function nodeOf__Variant(value: unknown, where: string, problem$: Array<string>)
 // entries held together; its variant one described; its parts reading
 // against its template one way, a child by its label or axis; each syntax
 // token's freedom what the template says; each attribute's option one of
-// its axis's; each child's variant one described
+// its axis's; each child's variant one described; each token said its
+// kind's rule, where it has one
 function placedOf__Variant(drawn: _Drawn_Variant_): { placed: _Placed_Variant_, problem$: Array<string> } {
   const point$ = [...drawn.snippet]
   const problem$: Array<string> = []
@@ -202,6 +204,11 @@ function placedOf__Variant(drawn: _Drawn_Variant_): { placed: _Placed_Variant_, 
       if (freedom !== undefined && freedom !== part.freedom) problem$.push(`node.part$[${at}]: ${JSON.stringify(text)} ${part.freedom.toLowerCase()}, where ${drawn.node.variant}'s template has it ${freedom.toLowerCase()}`)
     })
   }
+  part$.forEach(({ part, text }, at) => {
+    if (description === undefined || (part.kind !== "NAME" && part.kind !== "REFERENCE" && part.kind !== "LITERAL" && part.kind !== "WORD")) return
+    const problem = tokenProblemOf(description, part.kind, text)
+    if (problem !== "") problem$.push(`node.part$[${at}]: ${problem}`)
+  })
   part$.forEach(({ part }, at) => {
     if ((part.kind === "SLOT" || part.kind === "SHARED") && description !== undefined && !description.variant$.some((each) => each.variant === part.variant)) problem$.push(`node.part$[${at}]: child ${part.variant} isn't a variant ${drawn.language}'s description has`)
   })

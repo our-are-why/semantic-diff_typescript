@@ -371,6 +371,18 @@ variant rounds, bottom up: `Expression` and the operators' slots once the
 operators settle; `Statement` with the statements; `Declaration` and
 `Pattern` with the declarations; `Type` with the types.
 
+## Tokens name what they admit
+
+A token a node says is of a kind, a name, a reference, a literal or a word,
+and a kind was all a template said of it: what a word may hold, letters of
+any script, an apostrophe inside, a hyphen, went unsaid, decided by whoever
+read the text. A kind of token now has a rule in the description: the rule
+in words, for the drawing, and a pattern, a regular expression its whole
+text matches, for the check, `[\p{L}\p{N}]+` letters and digits of any
+script. A kind with no rule is open, any text without whitespace, as
+before. A sketch proposes a rule as it proposes a template; the variant
+rounds settle them, a word's first.
+
 ## Order of work
 
 1. The description gains bases, a base's name, members and shared slots,
@@ -448,6 +460,8 @@ otherwise.
   block, or of its own.
 - Whether a fill may name a token's kind as well as nodes, a slot holding
   either; none needed so far.
+- Each token kind's rule in each language: a word's first, then a name's,
+  Unicode's identifier letters, $ and _, and a literal's, the number forms.
 - Where the line falls between a keyword that is an essence, the
   declaration's variant, and one that is an attribute; and whether `export`
   is an attribute or wraps; see Keywords that combine.

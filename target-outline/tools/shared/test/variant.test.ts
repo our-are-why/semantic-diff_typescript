@@ -77,7 +77,8 @@ describe("a variant case", () => {
     const proposed: _Entries_Description_ = {
       variant$: [{ variant: "Member", template: [zeroOrOne(attribute("access")), says("NAME")] }, { variant: "PrivateKeyword", template: [syntax("private")] }],
       base$: [],
-      axis$: [{ axis: "access", option$: ["PrivateKeyword"], unwritten: { kind: "NO_OPTION" } }]
+      axis$: [{ axis: "access", option$: ["PrivateKeyword"], unwritten: { kind: "NO_OPTION" } }],
+      token$: []
     }
     const member = (option: string): _Node_Variant_ => ({ variant: "Member", part$: [{ kind: "ATTRIBUTE", axis: "access", option, span: [0, 7] }, { kind: "NAME", span: [8, 12] }] })
     const right = placedOf__Variant({ language: "TYPESCRIPT", snippet: "private load", node: member("PrivateKeyword"), proposed })
@@ -87,6 +88,32 @@ describe("a variant case", () => {
     const unread = placedOf__Variant({ language: "TYPESCRIPT", snippet: SNIPPET, node: { variant: "Sum", part$: [SUM.part$[0], SUM.part$[2]!] }, proposed: PROPOSED })
     expect(unread.problem$).toEqual(["point 14, \"+\", inside the node and in no part", "node: Sum's parts, left  right, don't fit its template, left  \"+\"  right"])
     expect(unread.placed.cell$).toBeUndefined()
+  })
+})
+
+describe("a token rule", () => {
+  // a word read in a comment, the rule proposed for words
+  const word = (snippet: string, text: string, rule: { rule: string, pattern: string }) => placedOf__Variant({
+    language: "TYPESCRIPT",
+    snippet,
+    node: { variant: "Word", part$: [{ kind: "WORD", span: [snippet.indexOf(text), snippet.indexOf(text) + [...text].length] }] },
+    proposed: { ...NOTHING_PROPOSED, token$: [{ kind: "WORD", ...rule }] }
+  }).problem$
+  const JOINED = { rule: "letters and digits of any script, joined inside by ' or -", pattern: "[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*" }
+  const LETTERS = { rule: "letters and digits of any script", pattern: "[\\p{L}\\p{N}]+" }
+
+  test("holds a token said to its kind's rule, any script among its letters", () => {
+    expect(word("// Don't retry.", "Don't", JOINED)).toEqual([])
+    expect(word("// Order a café.", "café", LETTERS)).toEqual([])
+    expect(word("// Don't retry.", "Don't", LETTERS)).toEqual(["node.part$[0]: \"Don't\", a word not letters and digits of any script"])
+  })
+
+  test("leaves a kind with no rule open", () => {
+    expect(placedOf__Variant({ language: "TYPESCRIPT", snippet: "// e-mail", node: { variant: "Word", part$: [{ kind: "WORD", span: [3, 9] }] }, proposed: NOTHING_PROPOSED }).problem$).toEqual([])
+  })
+
+  test("whose pattern isn't a regular expression is a problem", () => {
+    expect(word("// Retry", "Retry", { rule: "broken", pattern: "[a-" })).toEqual(["token rule of WORD: \"[a-\" isn't a regular expression"])
   })
 })
 

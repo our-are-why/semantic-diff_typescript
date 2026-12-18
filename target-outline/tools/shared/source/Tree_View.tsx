@@ -156,6 +156,7 @@ function Description_View({
     ...base$.flatMap((base) => base.axis$)
   ])
   const axis$ = description === undefined ? [] : [...axisName$].flatMap((name) => description.axis$.filter((each) => each.axis === name))
+  const token$ = description === undefined ? [] : description.token$.filter((token) => node$.some((node) => node.part$.some((part) => part.kind === token.kind)))
   return (
     <section class="description-tree" aria-label="Description">
       <h3 class="descriptionTitle-tree">description</h3>
@@ -183,6 +184,15 @@ function Description_View({
           {axis$.map((axis) => [
             <dt class="templateVariant-tree">@{axis.axis}</dt>,
             <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}</dd>
+          ])}
+        </dl>
+      ]}
+      {token$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">tokens</h3>,
+        <dl class="templates-tree">
+          {token$.map((token) => [
+            <dt class="templateVariant-tree">‹{token.kind.toLowerCase()}›</dt>,
+            <dd class="template-tree">{token.rule}</dd>
           ])}
         </dl>
       ]}

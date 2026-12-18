@@ -25,7 +25,8 @@ const PROPOSED: _Entries_Description_ = {
     { base: "Speech", member$: ["Say", "Yell"], label$: ["expression"], axis$: [] },
     { base: "Additive", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
   ],
-  axis$: []
+  axis$: [],
+  token$: []
 }
 
 const ref = (from: number): _Node_Tree_ => ({ variant: "Ref", part$: [{ kind: "REFERENCE", span: [from, from + 1] }] })

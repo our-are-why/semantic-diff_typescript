@@ -164,5 +164,6 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     ...BINARY.map(([family, operator$]) => ({ base: family, member$: members(operator$.map(([, variant]) => variant)), label$: [], axis$: [] })),
     { base: "UnaryExpression", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] }
   ],
-  axis$: []
+  axis$: [],
+  token$: []
 }

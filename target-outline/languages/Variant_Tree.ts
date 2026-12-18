@@ -17,6 +17,7 @@ export {
   type _Base_Description_,
   type _Axis_Description_,
   type _Meant_Unwritten_,
+  type _Token_Description_,
   type _Element_Template_,
   type _SYNTAX_Element_,
   type _SAYS_Element_,
@@ -39,13 +40,15 @@ interface _Description_Language_ extends
   ]
 }
 
-// a description's entries, its variants, its bases and its axes: a
-// language's whole, or what a sketch proposes of one, each entry drawn and
-// held to in place of the language's of its name
+// a description's entries, its variants, its bases, its axes and the rules
+// of the tokens its nodes say: a language's whole, or what a sketch
+// proposes of one, each entry drawn and held to in place of the language's
+// of its name, a token rule of its kind
 interface _Entries_Description_ {
   variant$: Array<_Variant_Description_>
   base$: Array<_Base_Description_>
   axis$: Array<_Axis_Description_>
+  token$: Array<_Token_Description_>
 }
 
 // a variant: its name in its language, and its template, its elements in
@@ -83,6 +86,16 @@ interface _Axis_Description_ {
     ...Array<string>
   ]
   unwritten: _Meant_Unwritten_
+}
+
+// what a kind of token said may be: its kind; its rule in words, for the
+// drawing; and its pattern, a regular expression the whole of its text
+// matches, letters of any script \p{L}, for the check. A kind with no rule
+// is open, any text without whitespace
+interface _Token_Description_ {
+  kind: _Says_Element_
+  rule: string
+  pattern: string
 }
 
 // what an axis means where none of its options is written: none of them,

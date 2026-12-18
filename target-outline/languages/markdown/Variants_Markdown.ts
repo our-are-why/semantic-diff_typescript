@@ -15,5 +15,6 @@ const DESCRIPTION__MARKDOWN: _Description_Language_ = {
     { variant: "Word", template: [says("WORD")] }
   ],
   base$: [],
-  axis$: []
+  axis$: [],
+  token$: []
 }
