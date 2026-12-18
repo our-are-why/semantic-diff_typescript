@@ -1,0 +1,64 @@
+{
+  "title": "A protected readonly field",
+  "description": "count, protected and readonly, 0",
+  "language": "TYPESCRIPT",
+  "snippet": "class Counter {\n  protected readonly count = 0;\n}\n",
+  "node": {
+    "variant": "PropertyDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "access",
+        "option": "ProtectedKeyword",
+        "span": [
+          18,
+          27
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "readonly",
+        "option": "ReadonlyKeyword",
+        "span": [
+          28,
+          36
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          37,
+          42
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          43,
+          44
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          45,
+          46
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          46,
+          47
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,38 @@
+{
+  "title": "An arrow",
+  "description": "(n) => n * 2, the value double is given",
+  "language": "JAVASCRIPT",
+  "snippet": "const double = (n) => n * 2;\n",
+  "node": {
+    "variant": "ArrowFunction",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          15,
+          18
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "AsteriskExpression",
+        "span": [
+          22,
+          27
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

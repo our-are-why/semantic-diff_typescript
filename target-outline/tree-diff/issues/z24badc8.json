@@ -1,0 +1,403 @@
+{
+  "title": "A method made async",
+  "description": "load() written async load(), a method made async, async methods now variants of their own",
+  "language": "TYPESCRIPT",
+  "original": {
+    "snippet": "class Store {\n  load() {}\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ClassDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "body",
+                "node": {
+                  "variant": "ClassBody",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        12,
+                        13
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "members",
+                      "node": {
+                        "variant": "ClassMethod",
+                        "part$": [
+                          {
+                            "kind": "SLOT",
+                            "label": "name",
+                            "node": {
+                              "variant": "IdentifierName",
+                              "part$": [
+                                {
+                                  "kind": "NAME",
+                                  "span": [
+                                    16,
+                                    20
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "parameters",
+                            "node": {
+                              "variant": "ParameterList",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    20,
+                                    21
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    21,
+                                    22
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "body",
+                            "node": {
+                              "variant": "Block",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    23,
+                                    24
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    24,
+                                    25
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        26,
+                        27
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "class Store {\n  async load() {}\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ClassDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SLOT",
+                "label": "body",
+                "node": {
+                  "variant": "ClassBody",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        12,
+                        13
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "members",
+                      "node": {
+                        "variant": "AsyncClassMethod",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              16,
+                              21
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "name",
+                            "node": {
+                              "variant": "IdentifierName",
+                              "part$": [
+                                {
+                                  "kind": "NAME",
+                                  "span": [
+                                    22,
+                                    26
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "parameters",
+                            "node": {
+                              "variant": "ParameterList",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    26,
+                                    27
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    27,
+                                    28
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "body",
+                            "node": {
+                              "variant": "Block",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    29,
+                                    30
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    30,
+                                    31
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        32,
+                        33
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "sketch$": [
+    {
+      "label": "A",
+      "diff$": [
+        {
+          "kind": "INSERT",
+          "place_original": {
+            "node": [
+              0,
+              2,
+              1
+            ],
+            "before": 0
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              2,
+              1
+            ],
+            "part": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "diff$": [
+        {
+          "kind": "REWRAP",
+          "run_original": {
+            "node": [
+              0,
+              2
+            ],
+            "part": [
+              1,
+              2
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              2
+            ],
+            "part": [
+              1,
+              2
+            ]
+          },
+          "run$_core__original": [
+            {
+              "node": [
+                0,
+                2,
+                1
+              ],
+              "part": [
+                0,
+                3
+              ]
+            }
+          ],
+          "run$_core__proposal": [
+            {
+              "node": [
+                0,
+                2,
+                1
+              ],
+              "part": [
+                1,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "INSERT",
+          "place_original": {
+            "node": [
+              0,
+              2,
+              1
+            ],
+            "before": 0
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              2,
+              1
+            ],
+            "part": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note$": [
+    "Settled as m5wly947, A, async put in, when a method's async filled an optional slot. Variants round 7 made AsyncClassMethod a variant of its own under ClassMethodDefinition, so the method changes variant, which A leaves unsaid; B is that variant change, a rewrap round its name, parameters and body, async put in what drove it. To be judged again in a tree diff round."
+  ]
+}

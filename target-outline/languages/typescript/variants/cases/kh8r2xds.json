@@ -1,0 +1,47 @@
+{
+  "title": "A setter",
+  "description": "set total(value), called when total is written",
+  "language": "JAVASCRIPT",
+  "snippet": "class Cart {\n  set total(value) {\n    this.sum = value;\n  }\n}\n",
+  "node": {
+    "variant": "SetAccessorDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          18
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          19,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          24,
+          31
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          32,
+          59
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

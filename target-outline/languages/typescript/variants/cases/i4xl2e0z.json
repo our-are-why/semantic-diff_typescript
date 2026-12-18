@@ -1,0 +1,48 @@
+{
+  "title": "A private method",
+  "description": "total(), private to Cart",
+  "language": "TYPESCRIPT",
+  "snippet": "class Cart {\n  private total() {\n    return 0;\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "access",
+        "option": "PrivateKeyword",
+        "span": [
+          15,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          23,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          28,
+          30
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          31,
+          50
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

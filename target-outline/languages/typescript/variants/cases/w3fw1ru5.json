@@ -1,0 +1,56 @@
+{
+  "title": "A parameter property",
+  "description": "private readonly id, a parameter of the constructor and a field of User",
+  "language": "TYPESCRIPT",
+  "snippet": "class User {\n  constructor(private readonly id: string) {}\n}\n",
+  "node": {
+    "variant": "ParameterProperty",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "access",
+        "option": "PrivateKeyword",
+        "span": [
+          27,
+          34
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "readonly",
+        "option": "ReadonlyKeyword",
+        "span": [
+          35,
+          43
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          44,
+          46
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          46,
+          47
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "StringKeyword",
+        "span": [
+          48,
+          54
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

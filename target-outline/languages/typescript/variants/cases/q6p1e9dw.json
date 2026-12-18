@@ -1,0 +1,39 @@
+{
+  "title": "A method",
+  "description": "total(), a method of Cart",
+  "language": "JAVASCRIPT",
+  "snippet": "class Cart {\n  total() {\n    return 0;\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          15,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          20,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          23,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

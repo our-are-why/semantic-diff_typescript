@@ -1,0 +1,47 @@
+{
+  "title": "An async method",
+  "description": "async load(), a method of Store",
+  "language": "JAVASCRIPT",
+  "snippet": "class Store {\n  async load() {\n    return this.items;\n  }\n}\n",
+  "node": {
+    "variant": "AsyncClassMethod",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          16,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          22,
+          26
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          26,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          29,
+          57
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,47 @@
+{
+  "title": "An object's async method",
+  "description": "async load(url), a method of api",
+  "language": "JAVASCRIPT",
+  "snippet": "const api = {\n  async load(url) {\n    return fetch(url);\n  }\n};\n",
+  "node": {
+    "variant": "AsyncObjectMethod",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          16,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          22,
+          26
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          26,
+          31
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          32,
+          60
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

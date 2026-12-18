@@ -1,0 +1,48 @@
+{
+  "title": "A static method",
+  "description": "create(), on the class Cart, not its instances",
+  "language": "TYPESCRIPT",
+  "snippet": "class Cart {\n  static create() {\n    return new Cart();\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "static",
+        "option": "StaticKeyword",
+        "span": [
+          15,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          22,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          28,
+          30
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          31,
+          59
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

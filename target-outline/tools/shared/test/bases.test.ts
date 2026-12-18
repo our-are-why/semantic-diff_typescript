@@ -65,10 +65,11 @@ describe("an attribute", () => {
   })
 
   test("of an axis the description hasn't is a problem, in the tree and in the template", () => {
-    const proposed = entries({ variant$: [MEMBER, PRIVATE] })
-    expect(placedOf({ language: "TYPESCRIPT", snippet: "private load", tree: privateLoad("PrivateModifier"), proposed }).problem$).toEqual([
-      "variant Member: attribute @access, an axis not described",
-      "tree.part$[0]: attribute @access, an axis TYPESCRIPT's description hasn't"
+    const VISIBLE: _Variant_Description_ = { variant: "Member", template: [zeroOrOne(attribute("visibility")), says("NAME")] }
+    const tree: _Node_Tree_ = { variant: "Member", part$: [{ kind: "ATTRIBUTE", axis: "visibility", node: { variant: "PrivateModifier", part$: [{ kind: "SYNTAX", span: [0, 7], freedom: "FIXED" }] } }, { kind: "NAME", span: [8, 12] }] }
+    expect(placedOf({ language: "TYPESCRIPT", snippet: "private load", tree, proposed: entries({ variant$: [VISIBLE, PRIVATE] }) }).problem$).toEqual([
+      "variant Member: attribute @visibility, an axis not described",
+      "tree.part$[0]: attribute @visibility, an axis TYPESCRIPT's description hasn't"
     ])
   })
 })
@@ -158,7 +159,7 @@ describe("a sketch's proposal", () => {
     expect(described.variant$.filter((each) => each.variant === "NumericLiteral")).toEqual([proposed.variant$[0]!])
     expect(described.variant$.length).toBe(language.variant$.length)
     expect(described.base$).toEqual([...language.base$, ...proposed.base$])
-    expect(described.axis$).toEqual([...language.axis$, ...proposed.axis$])
+    expect(described.axis$).toEqual([...language.axis$.filter((each) => !proposed.axis$.some((brought) => brought.axis === each.axis)), ...proposed.axis$])
   })
 })
 

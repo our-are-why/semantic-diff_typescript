@@ -1,0 +1,64 @@
+{
+  "title": "A getter",
+  "description": "get total(), read as a property, a number",
+  "language": "TYPESCRIPT",
+  "snippet": "class Cart {\n  get total(): number {\n    return this.sum;\n  }\n}\n",
+  "node": {
+    "variant": "GetAccessorDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          18
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          19,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          24,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          26,
+          27
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "NumberKeyword",
+        "span": [
+          28,
+          34
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          35,
+          61
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

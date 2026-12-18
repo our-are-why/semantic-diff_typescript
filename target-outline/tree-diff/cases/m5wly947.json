@@ -196,24 +196,15 @@
                       "kind": "SLOT",
                       "label": "members",
                       "node": {
-                        "variant": "ClassMethod",
+                        "variant": "AsyncClassMethod",
                         "part$": [
                           {
-                            "kind": "SLOT",
-                            "label": "execution",
-                            "node": {
-                              "variant": "AsyncKeyword",
-                              "part$": [
-                                {
-                                  "kind": "SYNTAX",
-                                  "span": [
-                                    16,
-                                    21
-                                  ],
-                                  "freedom": "FIXED"
-                                }
-                              ]
-                            }
+                            "kind": "SYNTAX",
+                            "span": [
+                              16,
+                              21
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
