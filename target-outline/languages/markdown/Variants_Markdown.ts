@@ -1,7 +1,7 @@
 // Markdown's variants, as far as the tree cases have needed them, named as
 // mdast names them, Word as plain text's; each its template
 import type { _Description_Language_ } from "../Variant_Tree.ts"
-import { syntax, says, slot, choice, syntaxEach, zeroOrMore, oneOrMore } from "../templates.ts"
+import { syntax, says, slot, choice, syntaxEach, zeroOrMore, oneOrMore, carried } from "../templates.ts"
 
 export { DESCRIPTION__MARKDOWN }
 
@@ -16,5 +16,6 @@ const DESCRIPTION__MARKDOWN: _Description_Language_ = {
   ],
   base$: [],
   axis$: [],
-  token$: []
+  token$: [],
+  standing$: ["root", "list", "listItem", "paragraph", "Word"].map(carried)
 }

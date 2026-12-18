@@ -180,6 +180,23 @@ describe("what's settled", () => {
     for (const language of ["TYPESCRIPT", "MARKDOWN", "TEXT"] as const) expect(entryProblem$Of(descriptionOf(language)!)).toEqual([])
   })
 
+  test("every entry of every language's description has a standing, once, and nothing else has one", () => {
+    for (const language of ["TYPESCRIPT", "MARKDOWN", "TEXT"] as const) {
+      const description = descriptionOf(language)!
+      const name$ = [...description.variant$.map((each) => each.variant), ...description.base$.map((each) => each.base), ...description.axis$.map((each) => each.axis)].sort()
+      expect({ language, name$: description.standing$.map((each) => each.name).sort() }).toEqual({ language, name$ })
+    }
+  })
+
+  test("an entry settled is settled by a variant case there is", async () => {
+    const slug$ = new Set((await Array.fromAsync(new Bun.Glob("target-outline/languages/*/variants/cases/*.json").scan(ROOT))).map((file) => file.split("/").pop()!.slice(0, -".json".length)))
+    for (const language of ["TYPESCRIPT", "MARKDOWN", "TEXT"] as const) {
+      for (const { name, standing } of descriptionOf(language)!.standing$) {
+        if (standing.kind === "SETTLED") expect({ name, missing: standing.by.filter((slug) => !slug$.has(slug)) }).toEqual({ name, missing: [] })
+      }
+    }
+  })
+
   test("every settled tree case fits its description", async () => {
     const file$ = await Array.fromAsync(new Bun.Glob("target-outline/languages/*/cases/*.json").scan(ROOT))
     expect(file$.length).toBeGreaterThan(0)

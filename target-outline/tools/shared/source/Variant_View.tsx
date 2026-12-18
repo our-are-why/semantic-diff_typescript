@@ -8,7 +8,7 @@ import {
   type _Drawn_Variant_,
   type _Placed_Part_
 } from "./loadCase_Variant.ts"
-import { baseChainOf } from "./loadCase_Tree.ts"
+import { baseChainOf, standingLineOf } from "./loadCase_Tree.ts"
 import { baseLineOf } from "./Tree_View.tsx"
 import { notationOf, notationOf__Element, axis$Of__Template, type _Cell_Reading_ } from "./template.ts"
 import type { _Hover_View_ } from "./kinds.ts"
@@ -73,14 +73,14 @@ function Variant_View({
         <h3 class="descriptionTitle-tree">description</h3>
         <dl class="templates-tree">
           <dt class="templateVariant-tree">{placed.variant}</dt>
-          <dd class="template-tree">{variant === undefined ? "not described" : notationOf(variant.template)}</dd>
+          <dd class="template-tree">{variant === undefined ? "not described" : notationOf(variant.template)}{description === undefined ? null : <span class="standing-tree"> {standingLineOf(description, drawn.proposed, placed.variant)}</span>}</dd>
         </dl>
         {base$.length === 0 || description === undefined ? null : [
           <h3 class="descriptionTitle-tree descriptionPart-tree">bases</h3>,
           <dl class="templates-tree">
             {base$.flatMap((name) => description.base$.filter((each) => each.base === name)).map((base) => [
               <dt class="templateVariant-tree">{base.base}</dt>,
-              <dd class="template-tree">{baseLineOf(description, base)}</dd>
+              <dd class="template-tree">{baseLineOf(description, base)}<span class="standing-tree"> {standingLineOf(description, drawn.proposed, base.base)}</span></dd>
             ])}
           </dl>
         ]}
@@ -89,7 +89,7 @@ function Variant_View({
           <dl class="templates-tree">
             {axis$.map((axis) => [
               <dt class="templateVariant-tree">@{axis.axis}</dt>,
-              <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}</dd>
+              <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}{description === undefined ? null : <span class="standing-tree"> {standingLineOf(description, drawn.proposed, axis.axis)}</span>}</dd>
             ])}
           </dl>
         ]}
@@ -107,7 +107,7 @@ function Variant_View({
           <dl class="templates-tree">
             {child$.map((child) => [
               <dt class="templateVariant-tree">{child.name}</dt>,
-              <dd class="template-tree">{child.template === undefined ? "not described" : notationOf(child.template)}</dd>
+              <dd class="template-tree">{child.template === undefined ? "not described" : notationOf(child.template)}{description === undefined ? null : <span class="standing-tree"> {standingLineOf(description, drawn.proposed, child.name)}</span>}</dd>
             ])}
           </dl>
         ]}

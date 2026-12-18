@@ -1,7 +1,7 @@
 // plain text's variants, as far as the tree cases have needed them; each its
 // template
 import type { _Description_Language_ } from "../Variant_Tree.ts"
-import { syntax, says, slot, choice, syntaxEach, zeroOrMore, oneOrMore } from "../templates.ts"
+import { syntax, says, slot, choice, syntaxEach, zeroOrMore, oneOrMore, carried } from "../templates.ts"
 
 export { DESCRIPTION__TEXT }
 
@@ -17,5 +17,6 @@ const DESCRIPTION__TEXT: _Description_Language_ = {
   ],
   base$: [],
   axis$: [],
-  token$: []
+  token$: [],
+  standing$: ["Paragraph", "Sentence", "Quotation", "Word"].map(carried)
 }

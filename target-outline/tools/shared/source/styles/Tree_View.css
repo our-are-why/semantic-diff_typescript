@@ -185,6 +185,13 @@
   color: #a0a0a0;
 }
 
+/* where an entry stands, after its template, in words: settled, carried
+   over, stale and why, or proposed here */
+.standing-tree {
+  font-style: italic;
+  color: #a0a0a0;
+}
+
 .descriptionPart-tree {
   margin-top: 10px;
 }

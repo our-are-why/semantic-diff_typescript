@@ -1,6 +1,7 @@
 // TypeScript's and JavaScript's variants, as far as the tree cases have
 // needed them, each its template
 import type { _Description_Language_, _Variant_Description_ } from "../Variant_Tree.ts"
+import { STANDING__TYPESCRIPT } from "./Standing_TypeScript.ts"
 import { syntax, says, slot, shared, attribute, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
 
 export { DESCRIPTION__TYPESCRIPT }
@@ -229,5 +230,6 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   axis$: [
     { axis: "export", option$: ["ExportKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
-  token$: []
+  token$: [],
+  standing$: STANDING__TYPESCRIPT
 }

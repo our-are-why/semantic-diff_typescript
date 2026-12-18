@@ -2,7 +2,8 @@
 // once unless a count says otherwise
 import type {
   _Element_Template_,
-  _Says_Element_
+  _Says_Element_,
+  _Standing_Description_
 } from "./Variant_Tree.ts"
 
 export {
@@ -16,7 +17,10 @@ export {
   syntaxEach,
   zeroOrOne,
   zeroOrMore,
-  oneOrMore
+  oneOrMore,
+  settled,
+  carried,
+  stale
 }
 
 function syntax(text: string, ...more: Array<string>): _Element_Template_ {
@@ -52,6 +56,20 @@ function choice(...option$: [_Element_Template_, _Element_Template_, ...Array<_E
 // several syntax texts, each fixed, its own element, for a choice among them
 function syntaxEach(first: string, second: string, ...more: Array<string>): [_Element_Template_, _Element_Template_, ...Array<_Element_Template_>] {
   return [syntax(first), syntax(second), ...more.map((text) => syntax(text))]
+}
+
+// where an entry stands: settled by these cases, carried over, or stale and
+// why
+function settled(name: string, first: string, ...more: Array<string>): _Standing_Description_ {
+  return { name, standing: { kind: "SETTLED", by: [first, ...more] } }
+}
+
+function carried(name: string): _Standing_Description_ {
+  return { name, standing: { kind: "CARRIED" } }
+}
+
+function stale(name: string, why: string): _Standing_Description_ {
+  return { name, standing: { kind: "STALE", why } }
 }
 
 function zeroOrOne(element: _Element_Template_): _Element_Template_ {

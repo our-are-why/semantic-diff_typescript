@@ -18,6 +18,8 @@ export {
   type _Axis_Description_,
   type _Meant_Unwritten_,
   type _Token_Description_,
+  type _Standing_Description_,
+  type _Standing_,
   type _Element_Template_,
   type _SYNTAX_Element_,
   type _SAYS_Element_,
@@ -31,14 +33,30 @@ export {
 }
 
 // the languages it describes, TypeScript's and JavaScript's one together;
-// and its entries
+// its entries; and where each of its variants, bases and axes stands
 interface _Description_Language_ extends
   _Entries_Description_ {
   language$: [
     _Language_Case_,
     ...Array<_Language_Case_>
   ]
+  standing$: Array<_Standing_Description_>
 }
+
+// where an entry of a language's description stands, by its name
+interface _Standing_Description_ {
+  name: string
+  standing: _Standing_
+}
+
+// settled in the variant rounds, by the cases whose frames settled it, as
+// the triangle judged or among the entries its sketch proposed; carried over
+// from the earlier tree rounds, not yet judged as a triangle; or stale,
+// something decided since contradicting it, and why
+type _Standing_ =
+  | { kind: "SETTLED", by: [string, ...Array<string>] }
+  | { kind: "CARRIED" }
+  | { kind: "STALE", why: string }
 
 // a description's entries, its variants, its bases, its axes and the rules
 // of the tokens its nodes say: a language's whole, or what a sketch

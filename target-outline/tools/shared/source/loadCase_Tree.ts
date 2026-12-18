@@ -35,6 +35,7 @@ export {
   baseChainOf,
   entryProblem$Of,
   tokenProblemOf,
+  standingLineOf,
   label$Of,
   NOTHING_PROPOSED,
   recordOf,
@@ -371,6 +372,16 @@ function entryProblem$Of(description: _Entries_Description_): Array<string> {
   return problem$
 }
 
+// where an entry a drawing shows stands, in words: proposed here, where the
+// drawing's sketch brings it; else its language's standing, settled, carried
+// over, or stale and why
+function standingLineOf(description: _Description_Language_, proposed: _Entries_Description_, name: string): string {
+  if ([...proposed.variant$.map((each) => each.variant), ...proposed.base$.map((each) => each.base), ...proposed.axis$.map((each) => each.axis)].includes(name)) return "proposed here"
+  const standing = description.standing$.find((each) => each.name === name)?.standing
+  if (standing === undefined) return "no standing"
+  return standing.kind === "SETTLED" ? "settled" : standing.kind === "CARRIED" ? "carried over" : `stale: ${standing.why}`
+}
+
 // a token said held to its kind's rule: none where its kind has no rule,
 // or its text matches the rule's pattern whole
 function tokenProblemOf(description: _Entries_Description_, kind: _Token_Description_["kind"], text: string): string {
@@ -423,6 +434,7 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
   const axis$ = new Set(drawn.proposed.axis$.map((each) => each.axis))
   return {
     language$: description.language$,
+    standing$: description.standing$,
     variant$: [...description.variant$.filter((each) => !kind$.has(each.variant)), ...drawn.proposed.variant$],
     base$: [...description.base$.filter((each) => !kind$.has(each.base)), ...drawn.proposed.base$],
     axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$],

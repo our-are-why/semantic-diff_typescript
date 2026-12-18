@@ -10,6 +10,7 @@ import {
   holdsNode,
   fieldOf__Place,
   baseChainOf,
+  standingLineOf,
   type _Drawn_Tree_,
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
@@ -56,7 +57,7 @@ function Tree_View({
       <div class="skeleton-tree" onMouseLeave={() => setHover({ kind: "NONE" })}>
         <Node_Box node={root} description={description} hover={hover} setHover={setHover} />
       </div>
-      <Description_View node$={node$} description={description} hovered={hovered} />
+      <Description_View node$={node$} description={description} proposed={drawn.proposed} hovered={hovered} />
     </>
   )
   return (
@@ -142,12 +143,15 @@ function Field_Box({
 function Description_View({
   node$,
   description,
+  proposed,
   hovered
 }: {
   node$: Array<_Placed_Node_>
   description: _Description_Language_ | undefined
+  proposed: _Drawn_Tree_["proposed"]
   hovered: _Placed_Node_ | undefined
 }) {
+  const standingOf = (name: string) => description === undefined ? null : <span class="standing-tree"> {standingLineOf(description, proposed, name)}</span>
   const variant$ = [...new Set(node$.map((node) => node.variant))]
   const base$ = description === undefined ? [] : [...new Set(variant$.flatMap((variant) => baseChainOf(description, variant)))].flatMap((name) => description.base$.filter((each) => each.base === name))
   const axisName$ = new Set([
@@ -163,7 +167,7 @@ function Description_View({
       <dl class="templates-tree">
         {variant$.map((variant) => [
           <dt class={variant === hovered?.variant ? "templateVariant-tree isHovered-template" : "templateVariant-tree"}>{variant}</dt>,
-          <dd class={variant === hovered?.variant ? "template-tree isHovered-template" : "template-tree"}>{templateLineOf(description, variant)}</dd>,
+          <dd class={variant === hovered?.variant ? "template-tree isHovered-template" : "template-tree"}>{templateLineOf(description, variant)}{standingOf(variant)}</dd>,
           ...(hovered !== undefined && variant === hovered.variant
             ? [<dt class="partsName-tree">this node</dt>, <dd class="parts-tree">{partsLineOf(hovered)}</dd>]
             : [])
@@ -174,7 +178,7 @@ function Description_View({
         <dl class="templates-tree">
           {base$.map((base) => [
             <dt class="templateVariant-tree">{base.base}</dt>,
-            <dd class="template-tree">{baseLineOf(description, base)}</dd>
+            <dd class="template-tree">{baseLineOf(description, base)}{standingOf(base.base)}</dd>
           ])}
         </dl>
       ]}
@@ -183,7 +187,7 @@ function Description_View({
         <dl class="templates-tree">
           {axis$.map((axis) => [
             <dt class="templateVariant-tree">@{axis.axis}</dt>,
-            <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}</dd>
+            <dd class="template-tree">{axis.option$.join(" | ")}, unwritten {axis.unwritten.kind === "OPTION" ? axis.unwritten.option : "none"}{standingOf(axis.axis)}</dd>
           ])}
         </dl>
       ]}
