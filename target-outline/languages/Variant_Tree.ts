@@ -13,6 +13,7 @@ import type { _Language_Case_ } from "./Case_Tree.ts"
 export {
   type _Description_Language_,
   type _Entries_Description_,
+  type _Proposal_Description_,
   type _Variant_Description_,
   type _Base_Description_,
   type _Axis_Description_,
@@ -67,6 +68,14 @@ interface _Entries_Description_ {
   base$: Array<_Base_Description_>
   axis$: Array<_Axis_Description_>
   token$: Array<_Token_Description_>
+}
+
+// what a sketch proposes of a language's description: entries of its own, and
+// the names of the language's variants, bases and axes it takes out, as a
+// merge of two variants takes out the one gone and the base that held both
+interface _Proposal_Description_ extends
+  _Entries_Description_ {
+  removed$: Array<string>
 }
 
 // a variant: its name in its language, and its template, its elements in

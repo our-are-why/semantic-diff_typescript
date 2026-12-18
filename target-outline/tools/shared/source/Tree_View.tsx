@@ -11,6 +11,7 @@ import {
   fieldOf__Place,
   baseChainOf,
   standingLineOf,
+  NOTHING_PROPOSED,
   type _Drawn_Tree_,
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
@@ -30,8 +31,9 @@ export { Tree_View, baseLineOf }
 // attribute a box of its own between them, told apart by its field. Under
 // the tree, apart, its language's description of each variant the tree has,
 // of the bases they're under and of the axes of their attributes, an entry
-// the sketch brings in its place, once each, in the order they first come:
-// only the tree in the boxes. Pointing at a box outlines its node's span in
+// the sketch brings in its place, once each, in the order they first come,
+// and the names of the entries it takes out, with where each stood: only the
+// tree in the boxes. Pointing at a box outlines its node's span in
 // the snippet, lights its variant's line in the description, and writes the
 // node's own parts under its template, the same way, to be read against it. Its boxes
 // and description shown, or folded under a line saying how many nodes there
@@ -197,6 +199,15 @@ function Description_View({
           {token$.map((token) => [
             <dt class="templateVariant-tree">‹{token.kind.toLowerCase()}›</dt>,
             <dd class="template-tree">{token.rule}</dd>
+          ])}
+        </dl>
+      ]}
+      {proposed.removed$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">taken out</h3>,
+        <dl class="templates-tree">
+          {proposed.removed$.map((name) => [
+            <dt class="templateVariant-tree">{name}</dt>,
+            <dd class="template-tree">taken out here{description === undefined ? null : <span class="standing-tree"> was {standingLineOf(description, NOTHING_PROPOSED, name)}</span>}</dd>
           ])}
         </dl>
       ]}

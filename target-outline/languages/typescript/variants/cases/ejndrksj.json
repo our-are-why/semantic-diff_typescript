@@ -1,0 +1,37 @@
+{
+  "title": "A return with a value",
+  "description": "return item, the item found, given back",
+  "language": "JAVASCRIPT",
+  "snippet": "function find(items, id) {\n  for (const item of items) {\n    if (item.id === id) return item;\n  }\n  return;\n}\n",
+  "node": {
+    "variant": "ReturnStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          81,
+          87
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          88,
+          92
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          92,
+          93
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

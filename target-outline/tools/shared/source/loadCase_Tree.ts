@@ -9,6 +9,7 @@ import type {
 import type {
   _Description_Language_,
   _Entries_Description_,
+  _Proposal_Description_,
   _Variant_Description_,
   _Base_Description_,
   _Axis_Description_,
@@ -34,6 +35,7 @@ export {
   fieldOf__Place,
   baseChainOf,
   entryProblem$Of,
+  removalProblem$Of,
   tokenProblemOf,
   standingLineOf,
   label$Of,
@@ -57,15 +59,16 @@ type _Loaded_Tree_ =
 // axes it proposes, held to and drawn in place of its language's of their
 // names, a case none
 type _Drawn_Tree_ = Pick<_Case_Tree_, "language" | "snippet" | "tree"> & {
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
 }
 
 // what a case brings of its own: nothing, held to its language's description
-const NOTHING_PROPOSED: _Entries_Description_ = {
+const NOTHING_PROPOSED: _Proposal_Description_ = {
   variant$: [],
   base$: [],
   axis$: [],
-  token$: []
+  token$: [],
+  removed$: []
 }
 
 // every language's description of its variants
@@ -277,7 +280,7 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
   const description = describedOf(drawn)
   if (description === undefined) return [`no description of ${drawn.language}'s variants`]
   const point$ = [...drawn.snippet]
-  const problem$: Array<string> = entryProblem$Of(description)
+  const problem$: Array<string> = [...removalProblem$Of(drawn), ...entryProblem$Of(description)]
   const check = (node: _Node_Tree_, where: string) => {
     const variant = description.variant$.find((each) => each.variant === node.variant)
     if (variant === undefined) problem$.push(`${where}: variant ${JSON.stringify(node.variant)} isn't one ${drawn.language}'s description has`)
@@ -375,7 +378,7 @@ function entryProblem$Of(description: _Entries_Description_): Array<string> {
 // where an entry a drawing shows stands, in words: proposed here, where the
 // drawing's sketch brings it; else its language's standing, settled, carried
 // over, or stale and why
-function standingLineOf(description: _Description_Language_, proposed: _Entries_Description_, name: string): string {
+function standingLineOf(description: _Description_Language_, proposed: _Proposal_Description_, name: string): string {
   if ([...proposed.variant$.map((each) => each.variant), ...proposed.base$.map((each) => each.base), ...proposed.axis$.map((each) => each.axis)].includes(name)) return "proposed here"
   const standing = description.standing$.find((each) => each.name === name)?.standing
   if (standing === undefined) return "no standing"
@@ -427,11 +430,19 @@ function descriptionOf(language: _Language_Case_): _Description_Language_ | unde
 // brought in place of a base of its name, a base in place of a variant's,
 // as BinaryExpression made a base over each operator's variant. Axes have
 // names of their own; a token rule stands in place of its kind's
+// each name a sketch takes out one its language's description has
+function removalProblem$Of(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): Array<string> {
+  const description = descriptionOf(drawn.language)
+  if (description === undefined) return []
+  const name$ = [...description.variant$.map((each) => each.variant), ...description.base$.map((each) => each.base), ...description.axis$.map((each) => each.axis)]
+  return drawn.proposed.removed$.filter((name) => !name$.includes(name)).map((name) => `taken out: ${name}, which ${drawn.language}'s description hasn't`)
+}
+
 function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Description_Language_ | undefined {
   const description = descriptionOf(drawn.language)
   if (description === undefined) return undefined
-  const kind$ = new Set([...drawn.proposed.variant$.map((each) => each.variant), ...drawn.proposed.base$.map((each) => each.base)])
-  const axis$ = new Set(drawn.proposed.axis$.map((each) => each.axis))
+  const kind$ = new Set([...drawn.proposed.variant$.map((each) => each.variant), ...drawn.proposed.base$.map((each) => each.base), ...drawn.proposed.removed$])
+  const axis$ = new Set([...drawn.proposed.axis$.map((each) => each.axis), ...drawn.proposed.removed$])
   return {
     language$: description.language$,
     standing$: description.standing$,
@@ -450,10 +461,18 @@ const COUNT$: Array<_Count_Element_> = [
 ]
 
 // what a sketch proposes of its language's description: its templates,
-// bases, axes and token rules
-function proposedOf(value: unknown, where: string, problem$: Array<string>): _Entries_Description_ {
+// bases, axes and token rules, and the names of entries it takes out, none
+// of them one it brings
+function proposedOf(value: unknown, where: string, problem$: Array<string>): _Proposal_Description_ {
   const record = recordOf(value, where, problem$)
+  const removed$ = arrayOf(record["removed$"], `${where}.removed$`, problem$).map((each, index) => nameOf(each, `${where}.removed$[${index}]`, problem$))
+  const brought$ = [...arrayOf(record["variant$"], "", []), ...arrayOf(record["base$"], "", []), ...arrayOf(record["axis$"], "", [])].map((each) => {
+    const entry = typeof each === "object" && each !== null ? each as Record<string, unknown> : {}
+    return entry["variant"] ?? entry["base"] ?? entry["axis"]
+  })
+  removed$.filter((name) => brought$.includes(name)).forEach((name) => problem$.push(`${where}.removed$: ${name} taken out and brought both`))
   return {
+    removed$,
     variant$: template$Of(record["variant$"], `${where}.variant$`, problem$),
     base$: arrayOf(record["base$"], `${where}.base$`, problem$).map((each, index) => baseOf(each, `${where}.base$[${index}]`, problem$)),
     axis$: arrayOf(record["axis$"], `${where}.axis$`, problem$).map((each, index) => axisOf(each, `${where}.axis$[${index}]`, problem$)),

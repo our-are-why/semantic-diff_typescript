@@ -1,0 +1,29 @@
+{
+  "title": "A comment on a statement",
+  "description": "// Retry once before giving up., about the retry under it, read in that statement's leading trivia",
+  "language": "TYPESCRIPT",
+  "snippet": "// Retry once before giving up.\nretry(job);\n",
+  "node": {
+    "variant": "SingleLineComment",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          2
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "text",
+        "variant": "Prose",
+        "span": [
+          3,
+          31
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

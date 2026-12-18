@@ -1,0 +1,54 @@
+{
+  "title": "A type parameter list",
+  "description": "<K, V>, entry's two type parameters",
+  "language": "TYPESCRIPT",
+  "snippet": "function entry<K, V>(key: K, value: V) {\n  return [key, value];\n}\n",
+  "node": {
+    "variant": "TypeParameterList",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "items",
+        "variant": "TypeParameter",
+        "span": [
+          15,
+          16
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          16,
+          17
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "items",
+        "variant": "TypeParameter",
+        "span": [
+          18,
+          19
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          20
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

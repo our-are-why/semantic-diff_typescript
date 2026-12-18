@@ -21,6 +21,7 @@ import type {
   _Round_Judge_,
   _Stage_Round_,
   _Frame_Round_,
+  _Argument_Frame_,
   _DIFF_Frame_,
   _TREE_Frame_,
   _TREE_DIFF_Frame_,
@@ -153,6 +154,23 @@ function roundOf(value: unknown, kind: _Kind_Target_, problem$: Array<string>, p
   }
 }
 
+// the author's case for a frame: none, or the sketch it argues for, why, one
+// point at least, and why not; the sketch checked one of the frame's where
+// the frame's read
+function argumentOf(value: unknown, where: string, problem$: Array<string>): _Argument_Frame_ {
+  const record = recordOf(value, where, problem$)
+  if (record["kind"] === "NONE") return { kind: "NONE" }
+  if (record["kind"] !== "MADE") problem$.push(`${where}.kind: ${JSON.stringify(record["kind"])} is neither NONE nor MADE`)
+  const for$ = arrayOf(record["for$"], `${where}.for$`, problem$).map((point, index) => stringOf(point, `${where}.for$[${index}]`, problem$))
+  if (for$.length === 0) problem$.push(`${where}.for$: empty, not one point`)
+  return {
+    kind: "MADE",
+    sketch: stringOf(record["sketch"], `${where}.sketch`, problem$),
+    for$,
+    against$: arrayOf(record["against$"], `${where}.against$`, problem$).map((point, index) => stringOf(point, `${where}.against$[${index}]`, problem$))
+  }
+}
+
 // a frame: what every frame holds, then its snippets and sketches as its
 // kind has them; a sketch read as a case of its kind is, so its shape and
 // where it falls in the snippets are checked as a case's are
@@ -170,6 +188,7 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     title: stringOf(record["title"], `${where}.title`, problem$),
     description: stringOf(record["description"], `${where}.description`, problem$),
     language: language as _Language_Case_,
+    argument: argumentOf(record["argument"], `${where}.argument`, problem$),
     rule: stringOf(record["rule"], `${where}.rule`, problem$),
     prediction: stringOf(record["prediction"], `${where}.prediction`, problem$),
     note$: arrayOf(record["note$"], `${where}.note$`, problem$).map((note, index) => stringOf(note, `${where}.note$[${index}]`, problem$))
@@ -186,6 +205,7 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     label$.push(label)
     return { label, where: where_Sketch, record: recordSketch }
   })
+  if (base.argument.kind === "MADE" && !label$.includes(base.argument.sketch)) problem$.push(`${where}.argument.sketch: ${JSON.stringify(base.argument.sketch)} is none of the frame's sketches, ${label$.join(", ")}`)
   if (kind === "TREE_DIFF") {
     const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)
     const snippet_proposal = stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$)

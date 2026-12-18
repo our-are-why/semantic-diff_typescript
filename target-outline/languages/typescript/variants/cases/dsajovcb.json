@@ -1,0 +1,47 @@
+{
+  "title": "A generic arrow",
+  "description": "<T>(value: T) => value, whatever it's given, given back",
+  "language": "TYPESCRIPT",
+  "snippet": "const identity = <T>(value: T) => value;\n",
+  "node": {
+    "variant": "ArrowFunction",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          17,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          20,
+          30
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          31,
+          33
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "IdentifierReference",
+        "span": [
+          34,
+          39
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

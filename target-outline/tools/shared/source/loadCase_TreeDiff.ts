@@ -14,7 +14,7 @@ import type {
   _Notch_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
-import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Entries_Description_, _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import {
   nodeOf,
   placedOf,
@@ -57,7 +57,7 @@ type _Loaded_TreeDiff_ =
 // and axes it proposes, held to and drawn in place of its language's, a case
 // none
 type _Drawn_TreeDiff_ = Pick<_Case_TreeDiff_, "language" | "original" | "proposal" | "diff$"> & {
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
 }
 
 type _Which_Side_ =
@@ -413,7 +413,7 @@ function isInCore(spot: _Spot_Diff_, core: _Run_TreeDiff_): boolean {
 
 // a side's tree placed and checked, its problems said as its side's, no
 // part or place marked yet
-function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, proposed: _Entries_Description_, name: string, problem$: Array<string>): _Placed_Side_ {
+function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, proposed: _Proposal_Description_, name: string, problem$: Array<string>): _Placed_Side_ {
   const placed = placedOf({ language, snippet: side.snippet, tree: side.tree, proposed })
   problem$.push(...placed.problem$.map((problem) => `${name}: ${problem}`))
   return { snippet: side.snippet, root: placed.placed, mark$: new Map(), place$: new Map() }

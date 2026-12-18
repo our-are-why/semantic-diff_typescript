@@ -16,7 +16,7 @@
               "kind": "SLOT",
               "label": "leadingTrivia",
               "node": {
-                "variant": "SingleLineCommentTrivia",
+                "variant": "SingleLineComment",
                 "part$": [
                   {
                     "kind": "SYNTAX",

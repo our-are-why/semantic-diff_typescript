@@ -1,0 +1,20 @@
+{
+  "title": "True",
+  "description": "true, the value done starts with",
+  "language": "JAVASCRIPT",
+  "snippet": "let done = true;\n",
+  "node": {
+    "variant": "TrueLiteral",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          11,
+          15
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

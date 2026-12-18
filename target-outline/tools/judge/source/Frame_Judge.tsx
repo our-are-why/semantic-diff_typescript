@@ -39,8 +39,9 @@ const WORD_MARK: Record<_Mark_Verdict_, string> = {
   IDK: "idk"
 }
 
-// one frame, judged blind: the case and its sketches, and nothing else, the
-// verdict saved as soon as it's given. y, k, n, m, i mark it; a sketch's
+// one frame, judged blind: the case, its sketches and, under them, its
+// author's case for one, why and why not, and nothing else, the verdict
+// saved as soon as it's given. y, k, n, m, i mark it; a sketch's
 // letter picks it; ← and → go to the frame before and after
 function Frame_Judge({
   target,
@@ -177,6 +178,16 @@ function Frame_Judge({
             </section>
           ))}
       </div>
+      {frame.argument.kind === "NONE" ? null : (
+        <section class="argument-frame" aria-label="The author's case">
+          <h2 class="argumentTitle-frame">{drawn$.length === 1 ? "The author's case" : `The author's case: sketch ${frame.argument.sketch}`}</h2>
+          <ul class="points-frame">{frame.argument.for$.map((point) => <li class="point-frame">{point}</li>)}</ul>
+          {frame.argument.against$.length === 0 ? null : [
+            <h3 class="againstTitle-frame">Why not</h3>,
+            <ul class="points-frame">{frame.argument.against$.map((point) => <li class="point-frame">{point}</li>)}</ul>
+          ]}
+        </section>
+      )}
       <section class="verdict-frame" aria-label="Verdict">
         <div class="marks-frame">
           {MARK$.map((mark_Each) => (

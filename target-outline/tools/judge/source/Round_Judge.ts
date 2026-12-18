@@ -7,7 +7,7 @@ import type {
   _Language_Case_,
   _Node_Tree_
 } from "../../../languages/Case_Tree.ts"
-import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Variant_ } from "../../../languages/Case_Variant.ts"
 import type {
   _Case_TreeDiff_,
@@ -19,6 +19,7 @@ export {
   type _Round_Judge_,
   type _Stage_Round_,
   type _Frame_Round_,
+  type _Argument_Frame_,
   type _DIFF_Frame_,
   type _TREE_Frame_,
   type _TREE_DIFF_Frame_,
@@ -61,9 +62,9 @@ type _Stage_Round_ =
   | "SUBMITTED"
 
 // a frame: a case to judge, and one or more sketches of how it might be
-// drawn. Only the case and the sketches are shown while judging; where the
-// frame comes from, and its author's rule, prediction and notes, are the
-// author's own, never shown in the judge. Its kind is its target's, not
+// drawn. The case, its sketches and its author's argument for one are shown
+// while judging; where the frame comes from, and its author's rule,
+// prediction and notes, are the author's own, never shown in the judge. Its kind is its target's, not
 // written in round.json: a diff's frame holds two snippets, each sketch the
 // diffs between them; a tree's, a snippet, each sketch the tree it's read as;
 // a tree diff's, two snippets, each sketch their trees, the templates it
@@ -83,10 +84,19 @@ interface _Base_Frame_<__Kind__ extends _Kind_Target_> {
   title: string
   description: string
   language: _Language_Case_
+  argument: _Argument_Frame_
   rule: string
   prediction: string
   note$: Array<string>
 }
+
+// the author's case for a frame, shown under its sketches: none, in a round
+// written before cases were made; or the sketch it argues for, one of the
+// frame's, why, a point each, one at least, and why not, a point each, where
+// the author's unsure or the other side's worth hearing, none where it isn't
+type _Argument_Frame_ =
+  | { kind: "NONE" }
+  | { kind: "MADE", sketch: string, for$: Array<string>, against$: Array<string> }
 
 interface _DIFF_Frame_ extends
   _Base_Frame_<"DIFF">,
@@ -169,7 +179,7 @@ interface _DIFF_Sketch_ {
 interface _TREE_Sketch_ {
   label: string
   tree: _Node_Tree_
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
 }
 
 // a tree diff sketch: the tree each snippet is read as, what it proposes of
@@ -179,7 +189,7 @@ interface _TREE_DIFF_Sketch_ {
   label: string
   tree_original: _Node_Tree_
   tree_proposal: _Node_Tree_
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
   diff$: Array<_Diff_TreeDiff_>
 }
 
@@ -191,7 +201,7 @@ interface _TREE_DIFF_Sketch_ {
 interface _VARIANT_Sketch_ {
   label: string
   node: _Node_Variant_
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
 }
 
 // rounds/<n>/verdicts.json, the judge's: each judged

@@ -4,7 +4,7 @@
   "language": "JAVASCRIPT",
   "snippet": "function total(items) {\n  return items.length;\n}\n",
   "node": {
-    "variant": "ReturnExpressionStatement",
+    "variant": "ReturnStatement",
     "part$": [
       {
         "kind": "SYNTAX",

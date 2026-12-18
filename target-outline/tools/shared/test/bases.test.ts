@@ -11,18 +11,20 @@ import {
   entryProblem$Of,
   loadCase_Tree,
   placedOf,
+  proposedOf,
+  removalProblem$Of,
   NOTHING_PROPOSED
 } from "../source/loadCase_Tree.ts"
 import { loadCase_TreeDiff } from "../source/loadCase_TreeDiff.ts"
 import { readingCountOf } from "../source/template.ts"
 import { attribute, says, slot, syntax, zeroOrOne } from "../../../languages/templates.ts"
-import type { _Entries_Description_, _Variant_Description_, _Axis_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Proposal_Description_, _Variant_Description_, _Axis_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Tree_ } from "../../../languages/Case_Tree.ts"
 
 const ROOT = `${import.meta.dir}/../../../../`
 
-// a description's entries, none but those given
-function entries(entry: Partial<_Entries_Description_>): _Entries_Description_ {
+// a sketch's proposal, none but the entries given, nothing taken out but what's given
+function entries(entry: Partial<_Proposal_Description_>): _Proposal_Description_ {
   return { ...NOTHING_PROPOSED, ...entry }
 }
 
@@ -158,8 +160,28 @@ describe("a sketch's proposal", () => {
     const language = descriptionOf("TYPESCRIPT")!
     expect(described.variant$.filter((each) => each.variant === "NumericLiteral")).toEqual([proposed.variant$[0]!])
     expect(described.variant$.length).toBe(language.variant$.length)
-    expect(described.base$).toEqual([...language.base$, ...proposed.base$])
+    expect(described.base$).toEqual([...language.base$.filter((each) => !proposed.base$.some((brought) => brought.base === each.base)), ...proposed.base$])
     expect(described.axis$).toEqual([...language.axis$.filter((each) => !proposed.axis$.some((brought) => brought.axis === each.axis)), ...proposed.axis$])
+  })
+
+  // a break to the nearest loop and one to a named loop, merged: the variant gone and the base that held both taken out
+  const MERGED_BREAK: _Variant_Description_ = { variant: "BreakStatement", template: [syntax("break"), zeroOrOne(slot("label")), zeroOrOne(syntax(";"))] }
+
+  test("takes its language's entries out by name, as a merge takes out the variant gone and the base that held both", () => {
+    const proposed = entries({ variant$: [MERGED_BREAK], removed$: ["LabelledBreakStatement", "Break"] })
+    const described = describedOf({ language: "TYPESCRIPT", proposed })!
+    expect(described.variant$.some((each) => each.variant === "LabelledBreakStatement")).toBe(false)
+    expect(described.base$.some((each) => each.base === "Break")).toBe(false)
+    expect(baseChainOf(described, "BreakStatement")).toEqual([])
+    expect(entryProblem$Of(described)).toEqual([])
+    expect(removalProblem$Of({ language: "TYPESCRIPT", proposed })).toEqual([])
+  })
+
+  test("taking out a name its language hasn't, or one it brings, is a problem", () => {
+    expect(removalProblem$Of({ language: "TYPESCRIPT", proposed: entries({ removed$: ["BreakValueStatement"] }) })).toEqual(["taken out: BreakValueStatement, which TYPESCRIPT's description hasn't"])
+    const problem$: Array<string> = []
+    proposedOf({ variant$: [MERGED_BREAK], base$: [], axis$: [], token$: [], removed$: ["BreakStatement"] }, "proposed", problem$)
+    expect(problem$).toEqual(["proposed.removed$: BreakStatement taken out and brought both"])
   })
 })
 

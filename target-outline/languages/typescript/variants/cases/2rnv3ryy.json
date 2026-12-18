@@ -1,0 +1,63 @@
+{
+  "title": "A generic type alias",
+  "description": "Result<T>, a T, or an Error",
+  "language": "TYPESCRIPT",
+  "snippet": "type Result<T> = T | Error;\n",
+  "node": {
+    "variant": "TypeAliasDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          5,
+          11
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          11,
+          14
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "UnionType",
+        "span": [
+          17,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          26,
+          27
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

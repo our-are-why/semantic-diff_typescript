@@ -1,0 +1,28 @@
+{
+  "title": "A return without one",
+  "description": "return, nothing found, undefined given back",
+  "language": "JAVASCRIPT",
+  "snippet": "function find(items, id) {\n  for (const item of items) {\n    if (item.id === id) return item;\n  }\n  return;\n}\n",
+  "node": {
+    "variant": "ReturnStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          100,
+          106
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          106,
+          107
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

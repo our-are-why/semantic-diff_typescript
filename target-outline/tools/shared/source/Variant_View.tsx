@@ -8,7 +8,7 @@ import {
   type _Drawn_Variant_,
   type _Placed_Part_
 } from "./loadCase_Variant.ts"
-import { baseChainOf, standingLineOf } from "./loadCase_Tree.ts"
+import { baseChainOf, standingLineOf, NOTHING_PROPOSED } from "./loadCase_Tree.ts"
 import { baseLineOf } from "./Tree_View.tsx"
 import { notationOf, notationOf__Element, axis$Of__Template, type _Cell_Reading_ } from "./template.ts"
 import type { _Hover_View_ } from "./kinds.ts"
@@ -26,8 +26,9 @@ export { Variant_View }
 // token itself, and the text of the snippet it covers, an element read no
 // times a dash in the two rows under it; and under them the entries it's
 // read against, its template, its bases, the axes of its attributes, the rules of
-// the tokens it says, and the templates of the variants its children are, as
-// the AST's row names them. Pointing at a column outlines its part in the
+// the tokens it says, the templates of the variants its children are, as
+// the AST's row names them, and the names of the entries its sketch takes
+// out of the description, with where each stood. Pointing at a column outlines its part in the
 // snippet, and at a part in the snippet, lights its column
 function Variant_View({
   drawn
@@ -108,6 +109,15 @@ function Variant_View({
             {child$.map((child) => [
               <dt class="templateVariant-tree">{child.name}</dt>,
               <dd class="template-tree">{child.template === undefined ? "not described" : notationOf(child.template)}{description === undefined ? null : <span class="standing-tree"> {standingLineOf(description, drawn.proposed, child.name)}</span>}</dd>
+            ])}
+          </dl>
+        ]}
+        {drawn.proposed.removed$.length === 0 ? null : [
+          <h3 class="descriptionTitle-tree descriptionPart-tree">taken out</h3>,
+          <dl class="templates-tree">
+            {drawn.proposed.removed$.map((name) => [
+              <dt class="templateVariant-tree">{name}</dt>,
+              <dd class="template-tree">taken out here{description === undefined ? null : <span class="standing-tree"> was {standingLineOf(description, NOTHING_PROPOSED, name)}</span>}</dd>
             ])}
           </dl>
         ]}

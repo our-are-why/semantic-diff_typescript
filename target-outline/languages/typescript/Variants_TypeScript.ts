@@ -74,9 +74,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // shorthand property's and a destructured name's are
     { variant: "ImportSpecifier", template: [slot("imported"), syntax("as"), slot("local")] },
     { variant: "ShorthandImportSpecifier", template: [shared("imported", "local")] },
-    // leaving with nothing, or with a value, a variant each, under Return
-    { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
-    { variant: "ReturnExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // leaving the function, giving back its value, undefined where none's written: one variant, the value the user's
+    // own content
+    { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ThrowStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("throw"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ForOfStatement", template: [syntax("for"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
     { variant: "WhileStatement", template: [syntax("while"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
@@ -90,33 +90,33 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "LabelledContinueStatement", template: [syntax("continue"), slot("label"), zeroOrOne(syntax(";"))] },
     // a label used, the specification's, its names apart from variables'
     { variant: "LabelIdentifier", template: [says("REFERENCE")] },
-    { variant: "TypeAliasDeclaration", template: [zeroOrOne(attribute("export")), syntax("type"), slot("name"), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
+    { variant: "TypeAliasDeclaration", template: [zeroOrOne(attribute("export")), syntax("type"), slot("name"), zeroOrOne(slot("typeParameters")), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     // the specification's four, async and * each an essence, under HoistableDeclaration, sharing name, parameters and
     // body; its return type after its parameters, as a parameter's type after its name
-    { variant: "FunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncFunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "GeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncGeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "FunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncFunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncGeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
     // a class's members under ClassElement, sharing name, an access word and static attributes of each: its methods,
     // Babel's, decorators theirs as an object's are not, async and * essences as a function's, under
     // ClassMethodDefinition; get and set accessors, the compiler's, under AccessorDeclaration; its fields, readonly too
-    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "GeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "GetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("get"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "SetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("set"), slot("name"), slot("parameters"), slot("body")] },
     // a method's signature, no body: an overload's, its access word and static attributes, and an abstract one's, its
     // body in each subclass, abstract an essence, under MethodSignatureDefinition
-    { variant: "MethodSignature", template: [zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
-    { variant: "AbstractMethodSignature", template: [zeroOrOne(attribute("access")), syntax("abstract"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
+    { variant: "MethodSignature", template: [zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
+    { variant: "AbstractMethodSignature", template: [zeroOrOne(attribute("access")), syntax("abstract"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
     // an object's methods, Babel's, no decorators, no attributes, async and * essences, under ObjectMethodDefinition
-    { variant: "ObjectMethod", template: [slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncObjectMethod", template: [syntax("async"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "GeneratorObjectMethod", template: [syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncGeneratorObjectMethod", template: [syntax("async"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "ObjectMethod", template: [slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncObjectMethod", template: [syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GeneratorObjectMethod", template: [syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncGeneratorObjectMethod", template: [syntax("async"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     // the words of a member's attributes, each a variant, the compiler's
     { variant: "PublicKeyword", template: [syntax("public")] },
     { variant: "PrivateKeyword", template: [syntax("private")] },
@@ -124,10 +124,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "StaticKeyword", template: [syntax("static")] },
     { variant: "ReadonlyKeyword", template: [syntax("readonly")] },
     // a class, and an abstract one, only for extending, abstract an essence, under ClassDefinition
-    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), slot("body")] },
-    { variant: "AbstractClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("abstract"), syntax("class"), slot("name"), slot("body")] },
+    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
+    { variant: "AbstractClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("abstract"), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
     { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";"))] },
-    { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), slot("body")] },
+    { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
     // ours, as ClassBody: the compiler holds the members on the declaration
     { variant: "InterfaceBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     { variant: "PropertySignature", template: [slot("name"), zeroOrOne(syntax("?")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
@@ -149,6 +149,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a type parameter, the compiler's: a name declared, its constraint after extends and its default after =, each
     // optional
     { variant: "TypeParameter", template: [slot("name"), zeroOrOne(group(syntax("extends"), slot("constraint"))), zeroOrOne(group(syntax("="), slot("default")))] },
+    // a declaration's type parameters, the compiler's, one at least, an optional slot after the name of whatever takes
+    // them, before an arrow's parameters
+    { variant: "TypeParameterList", template: [syntax("<"), slot("items"), zeroOrMore(group(syntax(","), slot("items"))), zeroOrOne(syntax(",")), syntax(">")] },
     // a value used as a type, the compiler's wrapper, as TypeReference holds its name
     { variant: "LiteralType", template: [slot("literal")] },
     { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
@@ -170,8 +173,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ElementAccess", template: [syntax("["), slot("index"), syntax("]")] },
     { variant: "OptionalElementAccess", template: [syntax("?."), syntax("["), slot("index"), syntax("]")] },
     // an arrow, async an essence as a function's, the specification's two, under ArrowDefinition
-    { variant: "ArrowFunction", template: [slot("parameters"), syntax("=>"), slot("body")] },
-    { variant: "AsyncArrowFunction", template: [syntax("async"), slot("parameters"), syntax("=>"), slot("body")] },
+    { variant: "ArrowFunction", template: [zeroOrOne(slot("typeParameters")), slot("parameters"), syntax("=>"), slot("body")] },
+    { variant: "AsyncArrowFunction", template: [syntax("async"), zeroOrOne(slot("typeParameters")), slot("parameters"), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
     { variant: "ConditionalExpression", template: [slot("condition"), syntax("?"), slot("whenTrue"), syntax(":"), slot("whenFalse")] },
     // ... in an array or a call; in an object, SpreadAssignment, the compiler's, as PropertyAssignment
@@ -212,8 +215,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ShorthandBindingElement", template: [shared("propertyName", "name"), zeroOrOne(group(syntax("="), slot("default")))] },
     { variant: "TemplateExpression", template: [syntax("`"), zeroOrMore(choice(slot("words"), slot("interpolations"), ...marks())), syntax("`")] },
     { variant: "Interpolation", template: [syntax("${"), slot("expression"), syntax("}")] },
-    // // and one prose child, as a string's
-    { variant: "SingleLineCommentTrivia", template: [syntax("//"), zeroOrOne(slot("text"))] },
+    // // and one prose child, as a string's: one variant, on a statement or on its own, the slot holding it saying
+    // which
     { variant: "SingleLineComment", template: [syntax("//"), zeroOrOne(slot("text"))] },
     { variant: "BindingIdentifier", template: [says("NAME")] },
     { variant: "IdentifierReference", template: [says("REFERENCE")] },
@@ -248,7 +251,6 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "PropertyMember", member$: ["PropertyAccess", "OptionalPropertyAccess"], label$: ["name"], axis$: [] },
     { base: "ElementMember", member$: ["ElementAccess", "OptionalElementAccess"], label$: ["index"], axis$: [] },
     { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] },
-    { base: "Return", member$: ["ReturnStatement", "ReturnExpressionStatement"], label$: [], axis$: [] },
     { base: "Break", member$: ["BreakStatement", "LabelledBreakStatement"], label$: [], axis$: [] },
     { base: "Continue", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] },
     { base: "VariableDeclaration", member$: ["LexicalDeclaration", "VarDeclaration"], label$: ["name"], axis$: [] },
@@ -262,7 +264,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "ObjectMethodDefinition", member$: ["ObjectMethod", "AsyncObjectMethod", "GeneratorObjectMethod", "AsyncGeneratorObjectMethod"], label$: ["name", "parameters", "body"], axis$: [] },
     { base: "ArrowDefinition", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] },
     { base: "ClassDefinition", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] },
-    { base: "MethodSignatureDefinition", member$: ["MethodSignature", "AbstractMethodSignature"], label$: ["name", "parameters", "returnType"], axis$: ["access"] }
+    { base: "MethodSignatureDefinition", member$: ["MethodSignature", "AbstractMethodSignature"], label$: ["name", "parameters", "returnType"], axis$: ["access"] },
+    { base: "Literal", member$: ["PrimitiveLiteral", "CollectionLiteral"], label$: [], axis$: [] },
+    { base: "PrimitiveLiteral", member$: ["NullLiteral", "BooleanLiteral", "NumericLiteral", "StringLiteral"], label$: [], axis$: [] },
+    { base: "CollectionLiteral", member$: ["ArrayLiteralExpression", "ObjectLiteralExpression"], label$: [], axis$: [] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [

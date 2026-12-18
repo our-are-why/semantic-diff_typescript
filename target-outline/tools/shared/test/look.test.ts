@@ -6,13 +6,14 @@
 import { describe, expect, test } from "bun:test"
 import { placedOf__TreeDiff } from "../source/loadCase_TreeDiff.ts"
 import { says, slot, syntax, zeroOrMore } from "../../../languages/templates.ts"
-import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Tree_ } from "../../../languages/Case_Tree.ts"
 import type { _Diff_TreeDiff_ } from "../../../tree-diff/Case_TreeDiff.ts"
 
 // a statement said or yelled, of an expression added or subtracted: two
 // pairs of variants, each pair under a base
-const PROPOSED: _Entries_Description_ = {
+const PROPOSED: _Proposal_Description_ = {
+  removed$: [],
   variant$: [
     { variant: "File", template: [zeroOrMore(slot("statements"))] },
     { variant: "Say", template: [syntax("say"), slot("expression"), syntax(";")] },
@@ -57,7 +58,7 @@ const DIFF$: Array<_Diff_TreeDiff_> = [
   { kind: "REPLACE", run_original: run([0, 1], 2), run_proposal: run([0, 1], 2) }
 ]
 
-function placed(proposed: _Entries_Description_) {
+function placed(proposed: _Proposal_Description_) {
   return placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed, diff$: DIFF$ })
 }
 

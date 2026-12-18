@@ -1,0 +1,65 @@
+{
+  "title": "A generic method",
+  "description": "load<T>, what's under key, as whatever type T is",
+  "language": "TYPESCRIPT",
+  "snippet": "class Store {\n  load<T>(key: string): T {\n    return read(key);\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          16,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          20,
+          23
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          23,
+          36
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          37
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "TypeReference",
+        "span": [
+          38,
+          39
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          40,
+          67
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

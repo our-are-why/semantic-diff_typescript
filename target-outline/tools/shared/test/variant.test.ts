@@ -9,7 +9,7 @@ import { cell$Of, notationOf__Element } from "../source/template.ts"
 import { loadCase_Variant, placedOf__Variant } from "../source/loadCase_Variant.ts"
 import { NOTHING_PROPOSED } from "../source/loadCase_Tree.ts"
 import { attribute, group, says, slot, syntax, zeroOrMore, zeroOrOne } from "../../../languages/templates.ts"
-import type { _Entries_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Variant_ } from "../../../languages/Case_Variant.ts"
 
 const ROOT = `${import.meta.dir}/../../../../`
@@ -41,7 +41,7 @@ describe("a reading's cells", () => {
 
 describe("a variant case", () => {
   // a sum read in "total = price + tax;", the assignment round it context
-  const PROPOSED: _Entries_Description_ = { ...NOTHING_PROPOSED, variant$: [{ variant: "Sum", template: [slot("left"), syntax("+"), slot("right")] }, { variant: "Name", template: [says("REFERENCE")] }] }
+  const PROPOSED: _Proposal_Description_ = { ...NOTHING_PROPOSED, variant$: [{ variant: "Sum", template: [slot("left"), syntax("+"), slot("right")] }, { variant: "Name", template: [says("REFERENCE")] }] }
   const SNIPPET = "total = price + tax;"
   const SUM: _Node_Variant_ = { variant: "Sum", part$: [{ kind: "SLOT", label: "left", variant: "Name", span: [8, 13] }, { kind: "SYNTAX", span: [14, 15], freedom: "FIXED" }, { kind: "SLOT", label: "right", variant: "Name", span: [16, 19] }] }
 
@@ -74,7 +74,8 @@ describe("a variant case", () => {
   })
 
   test("is held to the description: its parts read one way, its attributes' options its axis's", () => {
-    const proposed: _Entries_Description_ = {
+    const proposed: _Proposal_Description_ = {
+      removed$: [],
       variant$: [{ variant: "Member", template: [zeroOrOne(attribute("access")), says("NAME")] }, { variant: "PrivateKeyword", template: [syntax("private")] }],
       base$: [],
       axis$: [{ axis: "access", option$: ["PrivateKeyword"], unwritten: { kind: "NO_OPTION" } }],

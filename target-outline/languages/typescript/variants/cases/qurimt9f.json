@@ -1,0 +1,56 @@
+{
+  "title": "A generic interface",
+  "description": "Pair<A, B>, a first of type A and a second of type B",
+  "language": "TYPESCRIPT",
+  "snippet": "export interface Pair<A, B> {\n  first: A;\n  second: B;\n}\n",
+  "node": {
+    "variant": "InterfaceDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          17,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          21,
+          27
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "InterfaceBody",
+        "span": [
+          28,
+          56
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

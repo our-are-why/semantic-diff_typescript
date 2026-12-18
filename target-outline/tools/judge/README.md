@@ -11,8 +11,9 @@ cases, each judged by the user, in this tool, before anything's built.
   in phase 1, Markdown from phase 2, what changed said in a line. In a
   language's target, a frame is a snippet, each sketch a tree it might be
   read as, with what it proposes of the language's description, templates
-  for its variants, bases grouping them and axes of their attributes, drawn
-  as its description in place of the language's; the sketch picked, judged
+  for its variants, bases grouping them and axes of their attributes, and the
+  entries it takes out, as a merge takes out the variant gone, drawn as its
+  description in place of the language's; the sketch picked, judged
   yay, what it proposes goes into the language's description. In the tree
   diff target, a frame is two snippets, each sketch the tree each is read
   as, what it proposes and the diffs between the trees; where the sketches
@@ -34,12 +35,16 @@ cases, each judged by the user, in this tool, before anything's built.
   the round's author in the case format, drawn the same way.
 - Where readings compete, sketches A, B, C, the user picking one beside the
   verdict.
-- **Judged blind.** A frame shows the case and its sketches, nothing else:
-  no settled case, no past verdict, nothing saying whether the case is new or
-  settled and judged again: "im not sure i should be able to compare cases
-  while judging.. that can compromise the resutls". The author's rule, its
-  prediction, written before seeing the drawing, and its notes go in the
-  round file and are never shown in the judge.
+- **Judged blind.** A frame shows the case, its sketches and its author's
+  case for one, nothing else: no settled case, no past verdict, nothing saying
+  whether the case is new or settled and judged again: "im not sure i should
+  be able to compare cases while judging.. that can compromise the resutls".
+  The author's rule, its prediction, written before seeing the drawing, and
+  its notes go in the round file and are never shown in the judge.
+- **The author's case.** Every frame argues for a sketch, the picked one
+  where there are several, the one there is where there's one: why, a point
+  each, and why not, where the author's unsure or the other side's worth
+  hearing. Shown on the frame, under its sketches.
 - The user marks each **yay**, **kinda**, **nay**, **maybe** or **idk**,
   with a note. Yay: right. Kinda: acceptable, close, could be better. Nay:
   wrong. Maybe: undecided, could go either way; kinda and maybe aren't the

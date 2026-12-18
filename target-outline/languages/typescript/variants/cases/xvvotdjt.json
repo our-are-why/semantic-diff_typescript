@@ -1,0 +1,56 @@
+{
+  "title": "A generic class",
+  "description": "Stack<T>, items of whatever type T is",
+  "language": "TYPESCRIPT",
+  "snippet": "export class Stack<T> {\n  items: Array<T> = [];\n}\n",
+  "node": {
+    "variant": "ClassDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          13,
+          18
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          18,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "ClassBody",
+        "span": [
+          22,
+          49
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

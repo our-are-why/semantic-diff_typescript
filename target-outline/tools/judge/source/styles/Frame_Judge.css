@@ -140,6 +140,38 @@
   font-weight: 700;
 }
 
+.argument-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacer);
+  margin-bottom: calc(var(--spacer) * 3);
+  padding: calc(var(--spacer) * 2);
+  border: 1px solid var(--hairlineGrey);
+  border-radius: calc(var(--borderRadius) * 2);
+}
+
+.argumentTitle-frame,
+.againstTitle-frame {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.againstTitle-frame {
+  margin-top: var(--spacer);
+}
+
+.points-frame {
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(var(--spacer) * 0.75);
+  margin: 0;
+  padding-left: calc(var(--spacer) * 2.5);
+}
+
+.point-frame {
+  line-height: 1.5;
+}
+
 .verdict-frame {
   display: flex;
   flex-direction: column;

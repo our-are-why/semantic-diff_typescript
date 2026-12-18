@@ -1,0 +1,54 @@
+{
+  "title": "An object",
+  "description": "{ x: 0, y: 0 }, the value origin is given",
+  "language": "JAVASCRIPT",
+  "snippet": "const origin = { x: 0, y: 0 };\n",
+  "node": {
+    "variant": "ObjectLiteralExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "properties",
+        "variant": "PropertyAssignment",
+        "span": [
+          17,
+          21
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          21,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "properties",
+        "variant": "PropertyAssignment",
+        "span": [
+          23,
+          27
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          28,
+          29
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

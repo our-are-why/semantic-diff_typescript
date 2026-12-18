@@ -10,11 +10,12 @@ import type {
 } from "../../../languages/Case_Tree.ts"
 import type {
   _Description_Language_,
-  _Entries_Description_
+  _Proposal_Description_
 } from "../../../languages/Variant_Tree.ts"
 import {
   describedOf,
   entryProblem$Of,
+  removalProblem$Of,
   tokenProblemOf,
   label$Of,
   recordOf,
@@ -43,7 +44,7 @@ type _Loaded_Variant_ =
 // entries of a description it brings of its own, a sketch's, held to and
 // drawn in place of its language's, a case none
 type _Drawn_Variant_ = Pick<_Case_Variant_, "language" | "snippet" | "node"> & {
-  proposed: _Entries_Description_
+  proposed: _Proposal_Description_
 }
 
 // a part where it lies: the part, the stretch of the snippet it covers and
@@ -186,7 +187,7 @@ function placedOf__Variant(drawn: _Drawn_Variant_): { placed: _Placed_Variant_, 
   const variant = description?.variant$.find((each) => each.variant === drawn.node.variant)
   if (description === undefined) problem$.push(`no description of ${drawn.language}'s variants`)
   else {
-    problem$.push(...entryProblem$Of(description))
+    problem$.push(...removalProblem$Of(drawn), ...entryProblem$Of(description))
     if (variant === undefined) problem$.push(`node: variant ${JSON.stringify(drawn.node.variant)} isn't one ${drawn.language}'s description has`)
   }
   if (variant !== undefined) {

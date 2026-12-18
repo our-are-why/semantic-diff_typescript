@@ -1,0 +1,82 @@
+{
+  "title": "A generic function",
+  "description": "wrap<T>, a value of whatever type T is put in a Box",
+  "language": "TYPESCRIPT",
+  "snippet": "export function wrap<T>(value: T): Box<T> {\n  return { value };\n}\n",
+  "node": {
+    "variant": "FunctionDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          16,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "typeParameters",
+        "variant": "TypeParameterList",
+        "span": [
+          20,
+          23
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          23,
+          33
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          33,
+          34
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "TypeReference",
+        "span": [
+          35,
+          41
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          42,
+          65
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
