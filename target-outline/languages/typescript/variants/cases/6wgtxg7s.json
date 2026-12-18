@@ -1,0 +1,29 @@
+{
+  "title": "A decrement before",
+  "description": "--remaining, each time round",
+  "language": "JAVASCRIPT",
+  "snippet": "while (remaining > 0) {\n  --remaining;\n}\n",
+  "node": {
+    "variant": "PrefixMinusMinusExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          26,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "operand",
+        "variant": "IdentifierReference",
+        "span": [
+          28,
+          37
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

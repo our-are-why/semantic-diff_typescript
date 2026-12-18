@@ -40,6 +40,11 @@ const BINARY = [
 // its token
 const UNARY = [["delete", "DeleteExpression"], ["void", "VoidExpression"], ["typeof", "TypeOfExpression"], ["+", "PrefixPlusExpression"], ["-", "PrefixMinusExpression"], ["~", "PrefixTildeExpression"], ["!", "PrefixExclamationExpression"]] as const
 
+// the assigning operators, = on its own, the compound and the logical families each its operators, each its text and
+// its variant, named by its token as the compiler names it
+const COMPOUND_ASSIGNMENT = [["*=", "AsteriskEqualsExpression"], ["/=", "SlashEqualsExpression"], ["%=", "PercentEqualsExpression"], ["+=", "PlusEqualsExpression"], ["-=", "MinusEqualsExpression"], ["<<=", "LessThanLessThanEqualsExpression"], [">>=", "GreaterThanGreaterThanEqualsExpression"], [">>>=", "GreaterThanGreaterThanGreaterThanEqualsExpression"], ["&=", "AmpersandEqualsExpression"], ["^=", "CaretEqualsExpression"], ["|=", "BarEqualsExpression"], ["**=", "AsteriskAsteriskEqualsExpression"]] as const
+const LOGICAL_ASSIGNMENT = [["&&=", "AmpersandAmpersandEqualsExpression"], ["||=", "BarBarEqualsExpression"], ["??=", "QuestionQuestionEqualsExpression"]] as const
+
 // a base's members, one or more
 const members = (name$: ReadonlyArray<string>): [string, ...Array<string>] => [name$[0]!, ...name$.slice(1)]
 
@@ -103,29 +108,38 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a chain nested to the left, each access a level, its object and one member, a unit, .name a PropertyAccess, [index]
     // an ElementAccess; a call a CallExpression round whatever it calls, access and call composing
     { variant: "AccessExpression", template: [slot("object"), slot("member")] },
-    // its dot chosen, . or ?., as const or let: ?. short-circuits as && does, in its token
-    { variant: "PropertyAccess", template: [syntax(".", "?."), slot("name")] },
-    // ?. there or not before its bracket, nothing for it to be chosen against
-    { variant: "ElementAccess", template: [zeroOrOne(syntax("?.")), syntax("["), slot("index"), syntax("]")] },
+    // a step into an object, a variant each: . and a name, or [ ] and an index; with ?. before, short-circuiting where the
+    // object is null or undefined, a variant of its own; under PropertyMember and ElementMember, on Member
+    { variant: "PropertyAccess", template: [syntax("."), slot("name")] },
+    { variant: "OptionalPropertyAccess", template: [syntax("?."), slot("name")] },
+    { variant: "ElementAccess", template: [syntax("["), slot("index"), syntax("]")] },
+    { variant: "OptionalElementAccess", template: [syntax("?."), syntax("["), slot("index"), syntax("]")] },
     { variant: "ArrowFunction", template: [zeroOrOne(slot("execution")), slot("parameters"), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
-    // ?. there or not between callee and arguments, the call made only where what's called isn't nullish
     { variant: "ConditionalExpression", template: [slot("condition"), syntax("?"), slot("whenTrue"), syntax(":"), slot("whenFalse")] },
     // ... in an array or a call; in an object, SpreadAssignment, the compiler's, as PropertyAssignment
     { variant: "SpreadElement", template: [syntax("..."), slot("expression")] },
     { variant: "SpreadAssignment", template: [syntax("..."), slot("expression")] },
     { variant: "ThisExpression", template: [syntax("this")] },
-    { variant: "PostfixUnaryExpression", template: [slot("operand"), syntax("++", "--")] },
     { variant: "AsExpression", template: [slot("expression"), syntax("as"), slot("type")] },
     { variant: "ParenthesizedExpression", template: [syntax("("), slot("expression"), syntax(")")] },
-    { variant: "CallExpression", template: [slot("callee"), zeroOrOne(syntax("?.")), slot("arguments")] },
+    // a call round whatever it calls, and its arguments; with ?. before them, made only where what's called isn't null
+    // or undefined, a variant of its own; both under Call
+    { variant: "CallExpression", template: [slot("callee"), slot("arguments")] },
+    { variant: "OptionalCallExpression", template: [slot("callee"), syntax("?."), slot("arguments")] },
     { variant: "NewExpression", template: [syntax("new"), slot("expression"), zeroOrOne(slot("arguments"))] },
     // each unary operator a variant, under the base UnaryExpression, sharing operand
     ...UNARY.map(([text, variant]): _Variant_Description_ => ({ variant, template: [syntax(text), slot("operand")] })),
-    // ++ and -- before the operand, as settled, its token chosen, update to be judged again
-    { variant: "PrefixUnaryExpression", template: [syntax("++", "--"), slot("operand")] },
-    // storing: its target written, its value read; the assigning token chosen, = or one with its arithmetic folded in
-    { variant: "AssignmentExpression", template: [slot("target"), syntax("=", "+=", "-=", "*=", "/=", "%=", "**=", "&&=", "||=", "??="), slot("value")] },
+    // ++ and -- a variant each, before the operand or after it, under PrefixUpdateExpression and PostfixUpdateExpression
+    // on UpdateExpression: ++x gives the new value, x++ the old
+    { variant: "PrefixPlusPlusExpression", template: [syntax("++"), slot("operand")] },
+    { variant: "PrefixMinusMinusExpression", template: [syntax("--"), slot("operand")] },
+    { variant: "PostfixPlusPlusExpression", template: [slot("operand"), syntax("++")] },
+    { variant: "PostfixMinusMinusExpression", template: [slot("operand"), syntax("--")] },
+    // storing, its target written, its value read: = straight under the base AssignmentExpression, each compound and
+    // logical form a variant under its family
+    { variant: "EqualsExpression", template: [slot("target"), syntax("="), slot("value")] },
+    ...[...COMPOUND_ASSIGNMENT, ...LOGICAL_ASSIGNMENT].map(([text, variant]): _Variant_Description_ => ({ variant, template: [slot("target"), syntax(text), slot("value")] })),
     { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
     // each binary operator a variant, its token fixed, under its family, on the base BinaryExpression, sharing left and
     // right
@@ -162,7 +176,17 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "KeywordType", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] },
     { base: "BinaryExpression", member$: members(BINARY.map(([family]) => family)), label$: ["left", "right"], axis$: [] },
     ...BINARY.map(([family, operator$]) => ({ base: family, member$: members(operator$.map(([, variant]) => variant)), label$: [], axis$: [] })),
-    { base: "UnaryExpression", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] }
+    { base: "UnaryExpression", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] },
+    { base: "UpdateExpression", member$: ["PrefixUpdateExpression", "PostfixUpdateExpression"], label$: ["operand"], axis$: [] },
+    { base: "PrefixUpdateExpression", member$: ["PrefixPlusPlusExpression", "PrefixMinusMinusExpression"], label$: [], axis$: [] },
+    { base: "PostfixUpdateExpression", member$: ["PostfixPlusPlusExpression", "PostfixMinusMinusExpression"], label$: [], axis$: [] },
+    { base: "AssignmentExpression", member$: ["EqualsExpression", "CompoundAssignment", "LogicalAssignment"], label$: ["target", "value"], axis$: [] },
+    { base: "CompoundAssignment", member$: members(COMPOUND_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
+    { base: "LogicalAssignment", member$: members(LOGICAL_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
+    { base: "Member", member$: ["PropertyMember", "ElementMember"], label$: [], axis$: [] },
+    { base: "PropertyMember", member$: ["PropertyAccess", "OptionalPropertyAccess"], label$: ["name"], axis$: [] },
+    { base: "ElementMember", member$: ["ElementAccess", "OptionalElementAccess"], label$: ["index"], axis$: [] },
+    { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] }
   ],
   axis$: [],
   token$: []

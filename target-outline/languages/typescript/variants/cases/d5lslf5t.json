@@ -1,0 +1,38 @@
+{
+  "title": "A construction",
+  "description": "new Date(ms), the value when is given",
+  "language": "TYPESCRIPT",
+  "snippet": "const when = new Date(ms);\n",
+  "node": {
+    "variant": "NewExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          13,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          17,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "arguments",
+        "variant": "ArgumentList",
+        "span": [
+          21,
+          25
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

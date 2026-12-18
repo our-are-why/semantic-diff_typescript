@@ -68,7 +68,7 @@
                                   12,
                                   13
                                 ],
-                                "freedom": "CHOSEN"
+                                "freedom": "FIXED"
                               },
                               {
                                 "kind": "SLOT",
@@ -187,7 +187,7 @@
                                               34,
                                               35
                                             ],
-                                            "freedom": "CHOSEN"
+                                            "freedom": "FIXED"
                                           },
                                           {
                                             "kind": "SLOT",

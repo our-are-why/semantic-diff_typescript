@@ -1,0 +1,29 @@
+{
+  "title": "An increment",
+  "description": "count++, once for each item",
+  "language": "TYPESCRIPT",
+  "snippet": "for (const item of items) {\n  count++;\n}\n",
+  "node": {
+    "variant": "PostfixPlusPlusExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "operand",
+        "variant": "IdentifierReference",
+        "span": [
+          30,
+          35
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          35,
+          37
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

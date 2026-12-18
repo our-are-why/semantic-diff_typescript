@@ -17,7 +17,7 @@
                 "kind": "SLOT",
                 "label": "expression",
                 "node": {
-                  "variant": "AssignmentExpression",
+                  "variant": "EqualsExpression",
                   "part$": [
                     {
                       "kind": "SLOT",
@@ -41,7 +41,7 @@
                         6,
                         7
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -124,7 +124,7 @@
                 "kind": "SLOT",
                 "label": "expression",
                 "node": {
-                  "variant": "AssignmentExpression",
+                  "variant": "PlusEqualsExpression",
                   "part$": [
                     {
                       "kind": "SLOT",
@@ -148,7 +148,7 @@
                         6,
                         8
                       ],
-                      "freedom": "CHOSEN"
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",

@@ -1,0 +1,38 @@
+{
+  "title": "An assignment",
+  "description": "count = 0, what reset does",
+  "language": "TYPESCRIPT",
+  "snippet": "function reset() {\n  count = 0;\n}\n",
+  "node": {
+    "variant": "EqualsExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "target",
+        "variant": "IdentifierReference",
+        "span": [
+          21,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          29,
+          30
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

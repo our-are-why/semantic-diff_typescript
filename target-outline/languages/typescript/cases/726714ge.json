@@ -70,7 +70,7 @@
                     "kind": "SLOT",
                     "label": "member",
                     "node": {
-                      "variant": "ElementAccess",
+                      "variant": "OptionalElementAccess",
                       "part$": [
                         {
                           "kind": "SYNTAX",

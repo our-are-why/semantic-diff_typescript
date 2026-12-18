@@ -1,0 +1,29 @@
+{
+  "title": "An optional property member",
+  "description": "?.address, read of user if user isn't null or undefined",
+  "language": "JAVASCRIPT",
+  "snippet": "const city = user?.address;\n",
+  "node": {
+    "variant": "OptionalPropertyAccess",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          19
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          19,
+          26
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

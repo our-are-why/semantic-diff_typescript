@@ -85,7 +85,7 @@
                                     17,
                                     18
                                   ],
-                                  "freedom": "CHOSEN"
+                                  "freedom": "FIXED"
                                 },
                                 {
                                   "kind": "SLOT",
@@ -121,7 +121,7 @@
                               25,
                               26
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -234,7 +234,7 @@
                             "kind": "SLOT",
                             "label": "member",
                             "node": {
-                              "variant": "PropertyAccess",
+                              "variant": "OptionalPropertyAccess",
                               "part$": [
                                 {
                                   "kind": "SYNTAX",
@@ -242,7 +242,7 @@
                                     17,
                                     19
                                   ],
-                                  "freedom": "CHOSEN"
+                                  "freedom": "FIXED"
                                 },
                                 {
                                   "kind": "SLOT",
@@ -270,7 +270,7 @@
                       "kind": "SLOT",
                       "label": "member",
                       "node": {
-                        "variant": "PropertyAccess",
+                        "variant": "OptionalPropertyAccess",
                         "part$": [
                           {
                             "kind": "SYNTAX",
@@ -278,7 +278,7 @@
                               26,
                               28
                             ],
-                            "freedom": "CHOSEN"
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",

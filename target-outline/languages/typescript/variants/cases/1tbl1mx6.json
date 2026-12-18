@@ -1,0 +1,38 @@
+{
+  "title": "A fallback assigned",
+  "description": "name ??= \"guest\", name given guest only if it's null or undefined",
+  "language": "JAVASCRIPT",
+  "snippet": "name ??= \"guest\";\n",
+  "node": {
+    "variant": "QuestionQuestionEqualsExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "target",
+        "variant": "IdentifierReference",
+        "span": [
+          0,
+          4
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          5,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "StringLiteral",
+        "span": [
+          9,
+          16
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

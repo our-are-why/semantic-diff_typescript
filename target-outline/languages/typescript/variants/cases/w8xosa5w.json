@@ -1,0 +1,38 @@
+{
+  "title": "An optional call",
+  "description": "onSave?.(draft), called only if onSave isn't null or undefined",
+  "language": "JAVASCRIPT",
+  "snippet": "function finish(draft, onSave) {\n  onSave?.(draft);\n}\n",
+  "node": {
+    "variant": "OptionalCallExpression",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "callee",
+        "variant": "IdentifierReference",
+        "span": [
+          35,
+          41
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          41,
+          43
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "arguments",
+        "variant": "ArgumentList",
+        "span": [
+          43,
+          50
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "A property member",
+  "description": ".name, read of user",
+  "language": "TYPESCRIPT",
+  "snippet": "const label = user.name;\n",
+  "node": {
+    "variant": "PropertyAccess",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          18,
+          19
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          19,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

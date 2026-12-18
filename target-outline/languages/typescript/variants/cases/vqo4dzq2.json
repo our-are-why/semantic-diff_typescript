@@ -1,0 +1,45 @@
+{
+  "title": "An optional element member",
+  "description": "?.[0], items' first if items isn't null or undefined",
+  "language": "TYPESCRIPT",
+  "snippet": "const first = items?.[0];\n",
+  "node": {
+    "variant": "OptionalElementAccess",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          21
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          21,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "index",
+        "variant": "NumericLiteral",
+        "span": [
+          22,
+          23
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

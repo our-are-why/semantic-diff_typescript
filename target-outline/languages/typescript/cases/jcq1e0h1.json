@@ -16,7 +16,7 @@
               "kind": "SLOT",
               "label": "expression",
               "node": {
-                "variant": "PostfixUnaryExpression",
+                "variant": "PostfixPlusPlusExpression",
                 "part$": [
                   {
                     "kind": "SLOT",
@@ -40,7 +40,7 @@
                       5,
                       7
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   }
                 ]
               }
