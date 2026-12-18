@@ -1,0 +1,55 @@
+{
+  "title": "An overload",
+  "description": "parse(text), one of parse's two signatures, its one body below them",
+  "language": "TYPESCRIPT",
+  "snippet": "class Parser {\n  parse(text: string): Tree;\n  parse(text: string, strict: boolean): Tree;\n  parse(text: string, strict?: boolean): Tree {\n    return read(text, strict);\n  }\n}\n",
+  "node": {
+    "variant": "MethodSignature",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          17,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          22,
+          36
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          37
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "TypeReference",
+        "span": [
+          38,
+          42
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          42,
+          43
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

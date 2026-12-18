@@ -1,0 +1,55 @@
+{
+  "title": "A type parameter",
+  "description": "T, any type that's an Item, Item itself if none's given",
+  "language": "TYPESCRIPT",
+  "snippet": "type Page<T extends Item = Item> = Array<T>;\n",
+  "node": {
+    "variant": "TypeParameter",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          12,
+          19
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "constraint",
+        "variant": "TypeReference",
+        "span": [
+          20,
+          24
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          25,
+          26
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "default",
+        "variant": "TypeReference",
+        "span": [
+          27,
+          31
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -108,6 +108,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "GetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("get"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "SetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("set"), slot("name"), slot("parameters"), slot("body")] },
+    // a method's signature, no body: an overload's, its access word and static attributes, and an abstract one's, its
+    // body in each subclass, abstract an essence, under MethodSignatureDefinition
+    { variant: "MethodSignature", template: [zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
+    { variant: "AbstractMethodSignature", template: [zeroOrOne(attribute("access")), syntax("abstract"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
     // an object's methods, Babel's, no decorators, no attributes, async and * essences, under ObjectMethodDefinition
     { variant: "ObjectMethod", template: [slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AsyncObjectMethod", template: [syntax("async"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -142,6 +146,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a type by its name, a reference, as a name used is; its type arguments optional
     { variant: "TypeReference", template: [slot("name"), zeroOrOne(slot("typeArguments"))] },
     { variant: "TypeArgumentList", template: [...listed("<", "items", ">")] },
+    // a type parameter, the compiler's: a name declared, its constraint after extends and its default after =, each
+    // optional
+    { variant: "TypeParameter", template: [slot("name"), zeroOrOne(group(syntax("extends"), slot("constraint"))), zeroOrOne(group(syntax("="), slot("default")))] },
     // a value used as a type, the compiler's wrapper, as TypeReference holds its name
     { variant: "LiteralType", template: [slot("literal")] },
     { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
@@ -254,7 +261,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "AccessorDeclaration", member$: ["GetAccessorDeclaration", "SetAccessorDeclaration"], label$: ["parameters", "body"], axis$: [] },
     { base: "ObjectMethodDefinition", member$: ["ObjectMethod", "AsyncObjectMethod", "GeneratorObjectMethod", "AsyncGeneratorObjectMethod"], label$: ["name", "parameters", "body"], axis$: [] },
     { base: "ArrowDefinition", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] },
-    { base: "ClassDefinition", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] }
+    { base: "ClassDefinition", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] },
+    { base: "MethodSignatureDefinition", member$: ["MethodSignature", "AbstractMethodSignature"], label$: ["name", "parameters", "returnType"], axis$: ["access"] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [

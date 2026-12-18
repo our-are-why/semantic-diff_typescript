@@ -1,0 +1,63 @@
+{
+  "title": "An abstract method",
+  "description": "speak(), abstract, a string, its body in each subclass",
+  "language": "TYPESCRIPT",
+  "snippet": "abstract class Animal {\n  abstract speak(): string;\n}\n",
+  "node": {
+    "variant": "AbstractMethodSignature",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          26,
+          34
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          35,
+          40
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          40,
+          42
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          42,
+          43
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "StringKeyword",
+        "span": [
+          44,
+          50
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          50,
+          51
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
