@@ -10,11 +10,11 @@
         "kind": "SLOT",
         "label": "statements",
         "node": {
-          "variant": "FunctionDeclaration",
+          "variant": "AsyncFunctionDeclaration",
           "part$": [
             {
-              "kind": "SLOT",
-              "label": "moduleAccess",
+              "kind": "ATTRIBUTE",
+              "axis": "export",
               "node": {
                 "variant": "ExportKeyword",
                 "part$": [
@@ -30,21 +30,12 @@
               }
             },
             {
-              "kind": "SLOT",
-              "label": "execution",
-              "node": {
-                "variant": "AsyncKeyword",
-                "part$": [
-                  {
-                    "kind": "SYNTAX",
-                    "span": [
-                      7,
-                      12
-                    ],
-                    "freedom": "FIXED"
-                  }
-                ]
-              }
+              "kind": "SYNTAX",
+              "span": [
+                7,
+                12
+              ],
+              "freedom": "FIXED"
             },
             {
               "kind": "SYNTAX",

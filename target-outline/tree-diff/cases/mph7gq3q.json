@@ -14,8 +14,8 @@
             "variant": "FunctionDeclaration",
             "part$": [
               {
-                "kind": "SLOT",
-                "label": "moduleAccess",
+                "kind": "ATTRIBUTE",
+                "axis": "export",
                 "node": {
                   "variant": "ExportKeyword",
                   "part$": [
@@ -321,8 +321,8 @@
             "variant": "FunctionDeclaration",
             "part$": [
               {
-                "kind": "SLOT",
-                "label": "moduleAccess",
+                "kind": "ATTRIBUTE",
+                "axis": "export",
                 "node": {
                   "variant": "ExportKeyword",
                   "part$": [

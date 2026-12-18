@@ -10,24 +10,15 @@
         "kind": "SLOT",
         "label": "statements",
         "node": {
-          "variant": "FunctionDeclaration",
+          "variant": "AsyncGeneratorDeclaration",
           "part$": [
             {
-              "kind": "SLOT",
-              "label": "execution",
-              "node": {
-                "variant": "AsyncKeyword",
-                "part$": [
-                  {
-                    "kind": "SYNTAX",
-                    "span": [
-                      0,
-                      5
-                    ],
-                    "freedom": "FIXED"
-                  }
-                ]
-              }
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "FIXED"
             },
             {
               "kind": "SYNTAX",
@@ -38,21 +29,12 @@
               "freedom": "FIXED"
             },
             {
-              "kind": "SLOT",
-              "label": "generation",
-              "node": {
-                "variant": "AsteriskToken",
-                "part$": [
-                  {
-                    "kind": "SYNTAX",
-                    "span": [
-                      14,
-                      15
-                    ],
-                    "freedom": "FIXED"
-                  }
-                ]
-              }
+              "kind": "SYNTAX",
+              "span": [
+                14,
+                15
+              ],
+              "freedom": "FIXED"
             },
             {
               "kind": "SLOT",

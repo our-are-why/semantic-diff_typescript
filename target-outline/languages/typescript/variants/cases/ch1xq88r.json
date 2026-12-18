@@ -1,0 +1,55 @@
+{
+  "title": "A generator",
+  "description": "function* ids, yielding 1",
+  "language": "JAVASCRIPT",
+  "snippet": "function* ids() {\n  yield 1;\n}\n",
+  "node": {
+    "variant": "GeneratorDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          8
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          8,
+          9
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          10,
+          13
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          13,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          16,
+          30
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

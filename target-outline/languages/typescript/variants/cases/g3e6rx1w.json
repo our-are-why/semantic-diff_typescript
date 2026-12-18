@@ -1,0 +1,54 @@
+{
+  "title": "A var",
+  "description": "var legacy = true, scoped to its function",
+  "language": "JAVASCRIPT",
+  "snippet": "var legacy = true;\n",
+  "node": {
+    "variant": "VarDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          4,
+          10
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          11,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "TrueLiteral",
+        "span": [
+          13,
+          17
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          18
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

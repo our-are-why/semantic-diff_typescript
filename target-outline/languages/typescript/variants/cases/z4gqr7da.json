@@ -1,0 +1,56 @@
+{
+  "title": "An exported function",
+  "description": "export function area",
+  "language": "TYPESCRIPT",
+  "snippet": "export function area(radius) {\n  return radius * radius;\n}\n",
+  "node": {
+    "variant": "FunctionDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          16,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          20,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          29,
+          58
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

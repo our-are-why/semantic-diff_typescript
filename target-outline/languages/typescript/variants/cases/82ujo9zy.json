@@ -1,0 +1,29 @@
+{
+  "title": "A for...of's const",
+  "description": "const job, each job in turn",
+  "language": "TYPESCRIPT",
+  "snippet": "for (const job of jobs) {\n  run(job);\n}\n",
+  "node": {
+    "variant": "ForConstDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          5,
+          10
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          11,
+          14
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

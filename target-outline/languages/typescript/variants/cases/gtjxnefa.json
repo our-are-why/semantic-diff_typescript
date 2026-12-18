@@ -1,0 +1,63 @@
+{
+  "title": "An exported constant",
+  "description": "export const LIMIT = 10",
+  "language": "JAVASCRIPT",
+  "snippet": "export const LIMIT = 10;\n",
+  "node": {
+    "variant": "ConstDeclaration",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "export",
+        "option": "ExportKeyword",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          7,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          13,
+          18
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          21,
+          23
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

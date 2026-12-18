@@ -32,7 +32,7 @@
               "kind": "SLOT",
               "label": "declaration",
               "node": {
-                "variant": "VariableDeclaration",
+                "variant": "ForConstDeclaration",
                 "part$": [
                   {
                     "kind": "SYNTAX",
@@ -40,7 +40,7 @@
                       5,
                       10
                     ],
-                    "freedom": "CHOSEN"
+                    "freedom": "FIXED"
                   },
                   {
                     "kind": "SLOT",

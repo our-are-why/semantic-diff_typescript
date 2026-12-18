@@ -1,7 +1,7 @@
 // TypeScript's and JavaScript's variants, as far as the tree cases have
 // needed them, each its template
 import type { _Description_Language_, _Variant_Description_ } from "../Variant_Tree.ts"
-import { syntax, says, slot, shared, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
+import { syntax, says, slot, shared, attribute, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
 
 export { DESCRIPTION__TYPESCRIPT }
 
@@ -52,7 +52,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
   language$: ["TYPESCRIPT", "JAVASCRIPT"],
   variant$: [
     { variant: "SourceFile", template: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
-    { variant: "VariableDeclaration", template: [zeroOrMore(slot("leadingTrivia")), syntax("const", "let", "var"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // const, let and var a variant each, under the base VariableDeclaration, sharing name: let and const under
+    // LexicalDeclaration, scoped to their block, a const's value required, it never being assigned again; var scoped to
+    // its function
+    { variant: "ConstDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("export")), syntax("const"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), syntax("="), slot("value"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "LetDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("export")), syntax("let"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    { variant: "VarDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("export")), syntax("var"), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // a for...of's declaration, the loop giving it its value each turn, a variant each, under ForDeclaration
+    { variant: "ForConstDeclaration", template: [syntax("const"), slot("name")] },
+    { variant: "ForLetDeclaration", template: [syntax("let"), slot("name")] },
+    { variant: "ForVarDeclaration", template: [syntax("var"), slot("name")] },
     // a default import, then named or namespace imports after a comma, or those alone
     { variant: "ImportDeclaration", template: [syntax("import"), choice(group(slot("default"), zeroOrOne(group(syntax(","), slot("imports")))), slot("imports")), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
     // the default's name in a specifier, as every other imported name, ESTree's
@@ -78,10 +87,14 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "LabelledContinueStatement", template: [syntax("continue"), slot("label"), zeroOrOne(syntax(";"))] },
     // a label used, the specification's, its names apart from variables'
     { variant: "LabelIdentifier", template: [says("REFERENCE")] },
-    { variant: "TypeAliasDeclaration", template: [zeroOrOne(slot("moduleAccess")), syntax("type"), slot("name"), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
+    { variant: "TypeAliasDeclaration", template: [zeroOrOne(attribute("export")), syntax("type"), slot("name"), syntax("="), slot("type"), zeroOrOne(syntax(";"))] },
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
-    // its return type after its parameters, as a parameter's type after its name
-    { variant: "FunctionDeclaration", template: [zeroOrOne(slot("moduleAccess")), zeroOrOne(slot("execution")), syntax("function"), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    // the specification's four, async and * each an essence, under HoistableDeclaration, sharing name, parameters and
+    // body; its return type after its parameters, as a parameter's type after its name
+    { variant: "FunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncFunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncGeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), syntax("*"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
     // a class's method, Babel's: decorators and access words, which an object's may not hold
     { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -89,9 +102,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ObjectMethod", template: [zeroOrOne(slot("execution")), zeroOrOne(slot("generation")), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AccessModifier", template: [syntax("public", "private", "protected")] },
     { variant: "AsteriskToken", template: [syntax("*")] },
-    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("moduleAccess")), syntax("class"), slot("name"), slot("body")] },
+    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), slot("body")] },
     { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(slot("memberAccess")), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";"))] },
-    { variant: "InterfaceDeclaration", template: [zeroOrOne(slot("moduleAccess")), syntax("interface"), slot("name"), slot("body")] },
+    { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), slot("body")] },
     // ours, as ClassBody: the compiler holds the members on the declaration
     { variant: "InterfaceBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     { variant: "PropertySignature", template: [slot("name"), zeroOrOne(syntax("?")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
@@ -101,6 +114,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AsyncKeyword", template: [syntax("async")] },
     { variant: "ParameterList", template: [...listed("(", "items", ")")] },
     { variant: "Parameter", template: [slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("default")))] },
+    // every argument left gathered, never with a default, a variant of its own, under ParameterDeclaration
+    { variant: "RestParameter", template: [syntax("..."), slot("name"), zeroOrOne(group(syntax(":"), slot("type")))] },
     // a type by its name, a reference, as a name used is; its type arguments optional
     { variant: "TypeReference", template: [slot("name"), zeroOrOne(slot("typeArguments"))] },
     { variant: "TypeArgumentList", template: [...listed("<", "items", ">")] },
@@ -203,8 +218,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] },
     { base: "Return", member$: ["ReturnStatement", "ReturnExpressionStatement"], label$: [], axis$: [] },
     { base: "Break", member$: ["BreakStatement", "LabelledBreakStatement"], label$: [], axis$: [] },
-    { base: "Continue", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] }
+    { base: "Continue", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] },
+    { base: "VariableDeclaration", member$: ["LexicalDeclaration", "VarDeclaration"], label$: ["name"], axis$: [] },
+    { base: "LexicalDeclaration", member$: ["ConstDeclaration", "LetDeclaration"], label$: [], axis$: [] },
+    { base: "ForDeclaration", member$: ["ForConstDeclaration", "ForLetDeclaration", "ForVarDeclaration"], label$: ["name"], axis$: [] },
+    { base: "HoistableDeclaration", member$: ["FunctionDeclaration", "AsyncFunctionDeclaration", "GeneratorDeclaration", "AsyncGeneratorDeclaration"], label$: ["name", "parameters", "body"], axis$: [] },
+    { base: "ParameterDeclaration", member$: ["Parameter", "RestParameter"], label$: ["name"], axis$: [] }
   ],
-  axis$: [],
+  // export, saying a declaration can be reached from another module, an attribute of what it exports
+  axis$: [
+    { axis: "export", option$: ["ExportKeyword"], unwritten: { kind: "NO_OPTION" } }
+  ],
   token$: []
 }

@@ -1,0 +1,54 @@
+{
+  "title": "A constant",
+  "description": "const LIMIT = 100, never assigned again",
+  "language": "TYPESCRIPT",
+  "snippet": "const LIMIT = 100;\n",
+  "node": {
+    "variant": "ConstDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          6,
+          11
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          12,
+          13
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          14,
+          17
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          18
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

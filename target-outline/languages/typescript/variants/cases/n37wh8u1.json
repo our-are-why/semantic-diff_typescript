@@ -1,0 +1,38 @@
+{
+  "title": "A parameter",
+  "description": "name: string, greet's parameter",
+  "language": "TYPESCRIPT",
+  "snippet": "function greet(name: string) {\n  log(name);\n}\n",
+  "node": {
+    "variant": "Parameter",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          15,
+          19
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "StringKeyword",
+        "span": [
+          21,
+          27
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

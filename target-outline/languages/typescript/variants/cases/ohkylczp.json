@@ -1,0 +1,55 @@
+{
+  "title": "An async function",
+  "description": "async function load, fetching url",
+  "language": "TYPESCRIPT",
+  "snippet": "async function load(url) {\n  return await fetch(url);\n}\n",
+  "node": {
+    "variant": "AsyncFunctionDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          5
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          6,
+          14
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          15,
+          19
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          19,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          25,
+          55
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,54 @@
+{
+  "title": "A let",
+  "description": "let count = 0, assigned again later",
+  "language": "JAVASCRIPT",
+  "snippet": "let count = 0;\n",
+  "node": {
+    "variant": "LetDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          12,
+          13
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          13,
+          14
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

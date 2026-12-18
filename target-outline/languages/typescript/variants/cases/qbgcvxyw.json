@@ -1,0 +1,29 @@
+{
+  "title": "A rest parameter",
+  "description": "...values, every argument from here on",
+  "language": "JAVASCRIPT",
+  "snippet": "function sum(...values) {\n  return values.length;\n}\n",
+  "node": {
+    "variant": "RestParameter",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          13,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          16,
+          22
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

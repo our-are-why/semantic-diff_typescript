@@ -1,0 +1,29 @@
+{
+  "title": "A for...of's let",
+  "description": "let line, each line in turn",
+  "language": "JAVASCRIPT",
+  "snippet": "for (let line of lines) {\n  print(line);\n}\n",
+  "node": {
+    "variant": "ForLetDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          5,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          9,
+          13
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

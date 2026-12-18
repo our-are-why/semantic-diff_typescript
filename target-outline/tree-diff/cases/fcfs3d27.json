@@ -119,7 +119,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "VariableDeclaration",
+            "variant": "ConstDeclaration",
             "part$": [
               {
                 "kind": "SYNTAX",
@@ -127,7 +127,7 @@
                   25,
                   30
                 ],
-                "freedom": "CHOSEN"
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",
@@ -350,7 +350,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "VariableDeclaration",
+            "variant": "ConstDeclaration",
             "part$": [
               {
                 "kind": "SYNTAX",
@@ -358,7 +358,7 @@
                   25,
                   30
                 ],
-                "freedom": "CHOSEN"
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",

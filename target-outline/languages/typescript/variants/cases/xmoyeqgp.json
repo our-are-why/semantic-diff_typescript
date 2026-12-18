@@ -1,0 +1,47 @@
+{
+  "title": "A function",
+  "description": "function area, radius squared",
+  "language": "JAVASCRIPT",
+  "snippet": "function area(radius) {\n  return radius * radius;\n}\n",
+  "node": {
+    "variant": "FunctionDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          9,
+          13
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          13,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          22,
+          51
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
