@@ -218,9 +218,10 @@
   },
   "diff$": [
     {
-      "kind": "PAIR_REPLACE",
-      "pair_replace": [
+      "kind": "PAIR",
+      "pair": [
         {
+          "kind": "TOKEN_REPLACE",
           "run_original": {
             "node": [
               0,
@@ -243,6 +244,7 @@
           }
         },
         {
+          "kind": "TOKEN_REPLACE",
           "run_original": {
             "node": [
               0,

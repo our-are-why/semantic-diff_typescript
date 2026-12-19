@@ -5,7 +5,6 @@ export {
   type _Language_Case_,
   type _Diff_Case_,
   type _REPLACE_Diff_,
-  type _PAIR_REPLACE_Diff_,
   type _RESPACE_Diff_,
   type _RESPACE_INSERT_Diff_,
   type _RESPACE_REMOVE_Diff_,
@@ -42,7 +41,6 @@ interface _Case_SemanticDiff_ {
 type _Diff_Case_ =
   _VerifyUniqueKind_<[
     _REPLACE_Diff_,
-    _PAIR_REPLACE_Diff_,
     _RESPACE_Diff_,
     _RESPACE_INSERT_Diff_,
     _RESPACE_REMOVE_Diff_,
@@ -131,16 +129,6 @@ type _Driver_Diff_ =
 interface _MOVE_Diff_ extends
   _$_Diff_Case_<"MOVE">,
   _Map_Overlay_ {}
-
-// two stretches replaced together, each half by its own, the two never apart,
-// as a string's matched quotes
-interface _PAIR_REPLACE_Diff_ extends
-  _$_Diff_Case_<"PAIR_REPLACE"> {
-  pair_replace: [
-    _Map_Overlay_,
-    _Map_Overlay_
-  ]
-}
 
 interface _SWAP_Diff_ extends
   _$_Diff_Case_<"SWAP"> {

@@ -82,7 +82,6 @@ interface _Placed_Notch_ {
 // each kind, in the kinds' order, with the shape of what it holds
 const SHAPE_KIND = {
   REPLACE: "MAP",
-  PAIR_REPLACE: "PAIR_REPLACE",
   RESPACE: "MAP",
   RESPACE_INSERT: "PROPOSAL",
   RESPACE_REMOVE: "ORIGINAL",
@@ -97,7 +96,7 @@ const SHAPE_KIND = {
   COPY: "COPY",
   INSERT: "PROPOSAL",
   REMOVE: "ORIGINAL"
-} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "NODE_REPLACE" | "PAIR" | "PAIR_REPLACE" | "PAIR_SWAP" | "COPY" | "PROPOSAL" | "ORIGINAL">
+} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "NODE_REPLACE" | "PAIR" | "PAIR_SWAP" | "COPY" | "PROPOSAL" | "ORIGINAL">
 
 const KIND$ = Object.keys(SHAPE_KIND) as Array<_Kind_Diff_>
 
@@ -184,8 +183,8 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
     const [first = PLACEHOLDER_OVERLAY, ...rest] = overlay$At(key, 1)
     return [first, ...rest]
   }
-  // a pair of maps, a swap's or a paired replace's, by its field
-  const pairAt = (key: "pair_swap" | "pair_replace"): [_Map_Overlay_, _Map_Overlay_] => {
+  // a swap's pair of maps
+  const pairAt = (key: "pair_swap"): [_Map_Overlay_, _Map_Overlay_] => {
     const pair = arrayOf(record[key], `${where}.${key}`, problem$)
     if (pair.length !== 2) problem$.push(`${where}.${key}: ${pair.length} maps, not 2`)
     const mapOf = (map: unknown, index: number) => {
@@ -214,7 +213,6 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
     if (first.kind !== second.kind) problem$.push(`${where}.pair: a ${first.kind} and a ${second.kind}, not two of one kind`)
     return { kind: "PAIR", pair: [first, second] }
   }
-  if (shape === "PAIR_REPLACE") return { kind: "PAIR_REPLACE", pair_replace: pairAt("pair_replace") }
   if (shape === "COPY") {
     const [first = PLACEHOLDER_OVERLAY, second = PLACEHOLDER_OVERLAY, ...rest] = overlay$At("overlay$_proposal", 2)
     return { kind: "COPY", overlay_original: overlayAt("overlay_original"), overlay$_proposal: [first, second, ...rest] }
@@ -318,8 +316,8 @@ function arrayOf(value: unknown, where: string, problem$: Array<string>): Array<
 // stands in the proposal
 function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   const placed = (side: _Side_Overlay_, role: _Role_Overlay_, overlay: _Overlay_Diff_, part = 0): _Placed_Overlay_ => ({ side, role, part, overlay })
-  if (diff.kind === "SWAP" || diff.kind === "PAIR_REPLACE") {
-    return (diff.kind === "SWAP" ? diff.pair_swap : diff.pair_replace).flatMap((map, part) => [
+  if (diff.kind === "SWAP") {
+    return diff.pair_swap.flatMap((map, part) => [
       placed("ORIGINAL", "WHOLE", map.overlay_original, part),
       placed("PROPOSAL", "WHOLE", map.overlay_proposal, part)
     ])

@@ -94,16 +94,6 @@ describe("a tree diff's looks", () => {
     expect(each.look$).toEqual(placed(PROPOSED).look$)
   })
 
-  test("a paired replace is one change, its two halves each replaced, drawn on both sides as one record", () => {
-    const pair: _Diff_TreeDiff_ = { kind: "PAIR_REPLACE", pair_replace: [{ run_original: run([0], 0), run_proposal: run([0], 0) }, { run_original: run([0, 1], 1), run_proposal: run([0, 1], 1) }] }
-    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed: { ...PROPOSED, base$: [] }, diff$: [pair] })
-    expect(each.problem$).toEqual([])
-    expect(each.look$).toEqual([{ kind: "OWN" }])
-    const target = each.snippetDiff.diff$_target
-    expect(target.length).toBe(1)
-    expect(target[0]!.kind).toBe("PAIR_REPLACE")
-  })
-
   test("a node replace is one record holding what drove it; any other diff inside it a change of its own", () => {
     const diff$: Array<_Diff_TreeDiff_> = [
       { kind: "NODE_REPLACE", run_original: run([], 0), run_proposal: run([], 0), driver$: [{ kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }], moved$: [] },

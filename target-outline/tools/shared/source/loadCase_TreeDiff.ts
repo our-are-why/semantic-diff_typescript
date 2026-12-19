@@ -76,7 +76,6 @@ const SIDE$: Array<_Which_Side_> = [
 
 const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "REPLACE",
-  "PAIR_REPLACE",
   "MOVE",
   "SWAP",
   "COPY",
@@ -190,8 +189,8 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     }
     const kind = record["kind"]
     if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]
-    // a pair of maps, a swap's or a paired replace's, by its field
-    const pair = (field: "pair_swap" | "pair_replace"): [_Map_TreeDiff_, _Map_TreeDiff_] | undefined => {
+    // a swap's pair of maps
+    const pair = (field: "pair_swap"): [_Map_TreeDiff_, _Map_TreeDiff_] | undefined => {
       const pair$ = arrayOf(record[field], `${at}.${field}`, problem$)
       if (pair$.length !== 2) problem$.push(`${at}.${field}: not two maps`)
       const [first, second] = pair$.map((one, index_Map) => map(recordOf(one, `${at}.${field}[${index_Map}]`, problem$), `${at}.${field}[${index_Map}]`))
@@ -200,10 +199,6 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     if (kind === "SWAP") {
       const pair_swap = pair("pair_swap")
       return pair_swap === undefined ? [] : [{ kind, pair_swap }]
-    }
-    if (kind === "PAIR_REPLACE") {
-      const pair_replace = pair("pair_replace")
-      return pair_replace === undefined ? [] : [{ kind, pair_replace }]
     }
     if (kind === "COPY") {
       const [first, second, ...rest] = runs("run$_proposal", 2)
@@ -357,7 +352,6 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
     const PROJECT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => _Diff_Case_ } = {
       REPLACE: (each) => ({ kind: "REPLACE", ...map(each, "") }),
       MOVE: (each) => ({ kind: "MOVE", ...map(each, "") }),
-      PAIR_REPLACE: (each) => ({ kind: "PAIR_REPLACE", pair_replace: [map(each.pair_replace[0], "pair_replace[0]."), map(each.pair_replace[1], "pair_replace[1].")] }),
       SWAP: (each) => ({ kind: "SWAP", pair_swap: [map(each.pair_swap[0], "pair_swap[0]."), map(each.pair_swap[1], "pair_swap[1].")] }),
       COPY: (each) => {
         const [first, second, ...rest] = each.run$_proposal.map((one, at) => run("PROPOSAL", one, `run$_proposal[${at}]`, "WHOLE"))
@@ -461,7 +455,6 @@ function spot$Of(diff: _Diff_TreeDiff_): Array<_Spot_Diff_> {
   const SPOT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => Array<_Spot_Diff_> } = {
     REPLACE: map,
     MOVE: map,
-    PAIR_REPLACE: (each) => [...map(each.pair_replace[0]), ...map(each.pair_replace[1])],
     SWAP: (each) => [...map(each.pair_swap[0]), ...map(each.pair_swap[1])],
     COPY: (each) => [run("ORIGINAL", each.run_original), ...each.run$_proposal.map((one) => run("PROPOSAL", one))],
     INSERT: (each) => [place("ORIGINAL", each.place_original), run("PROPOSAL", each.run_proposal)],

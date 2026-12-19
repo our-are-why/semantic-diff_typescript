@@ -17,7 +17,6 @@ export {
   type _Diff_TreeDiff_,
   type _Kind_TreeDiff_,
   type _REPLACE_TreeDiff_,
-  type _PAIR_REPLACE_TreeDiff_,
   type _MOVE_TreeDiff_,
   type _SWAP_TreeDiff_,
   type _COPY_TreeDiff_,
@@ -55,7 +54,6 @@ interface _Side_TreeDiff_ {
 
 type _Diff_TreeDiff_ =
   | _REPLACE_TreeDiff_
-  | _PAIR_REPLACE_TreeDiff_
   | _MOVE_TreeDiff_
   | _SWAP_TreeDiff_
   | _COPY_TreeDiff_
@@ -76,15 +74,6 @@ interface _REPLACE_TreeDiff_ extends
   kind: "REPLACE"
 }
 
-// two runs of the original replaced together, each by a run of the proposal
-// in its place, the two never apart, as a string's matched quotes
-interface _PAIR_REPLACE_TreeDiff_ {
-  kind: "PAIR_REPLACE"
-  pair_replace: [
-    _Map_TreeDiff_,
-    _Map_TreeDiff_
-  ]
-}
 // a run of the original, the same in the proposal, somewhere else
 interface _MOVE_TreeDiff_ extends
   _Map_TreeDiff_ {
