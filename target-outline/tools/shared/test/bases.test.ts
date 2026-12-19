@@ -96,11 +96,11 @@ describe("a base", () => {
   const FIELD: _Variant_Description_ = { variant: "Field", template: [zeroOrOne(attribute("access")), slot("name"), zeroOrOne(slot("value"))] }
 
   test("whose members hold the slots it shares and the axes it takes holds", () => {
-    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [{ base: "ClassElement", member$: ["Method", "Field"], label$: ["name"], axis$: ["access"] }] }))).toEqual([])
+    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [{ base: "ClassElement", kind: "VARIANTS", member$: ["Method", "Field"], label$: ["name"], axis$: ["access"] }] }))).toEqual([])
   })
 
   test("a member without a slot it shares, or an axis it takes, is a problem", () => {
-    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS, { axis: "static", option$: ["PublicModifier"], unwritten: { kind: "NO_OPTION" } }], base$: [{ base: "ClassElement", member$: ["Method", "Field"], label$: ["name", "body"], axis$: ["static"] }] }))).toEqual([
+    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS, { axis: "static", option$: ["PublicModifier"], unwritten: { kind: "NO_OPTION" } }], base$: [{ base: "ClassElement", kind: "VARIANTS", member$: ["Method", "Field"], label$: ["name", "body"], axis$: ["static"] }] }))).toEqual([
       "variant Method: no attribute @static, which its base ClassElement takes",
       "variant Field: no slot body, which its base ClassElement shares",
       "variant Field: no attribute @static, which its base ClassElement takes"
@@ -109,15 +109,15 @@ describe("a base", () => {
 
   test("in a base, its members hold what the base above it shares too", () => {
     expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [
-      { base: "Callable", member$: ["Method"], label$: [], axis$: [] },
-      { base: "ClassElement", member$: ["Callable", "Field"], label$: ["parameters"], axis$: [] }
+      { base: "Callable", kind: "VARIANTS", member$: ["Method"], label$: [], axis$: [] },
+      { base: "ClassElement", kind: "VARIANTS", member$: ["Callable", "Field"], label$: ["parameters"], axis$: [] }
     ] }))).toEqual([
       "variant Field: no slot parameters, which its base ClassElement shares"
     ])
   })
 
   test("whose member is neither a variant nor a base described, or is a variant's name, is a problem", () => {
-    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [{ base: "Field", member$: ["Method", "Accessor"], label$: [], axis$: [] }] }))).toEqual([
+    expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [{ base: "Field", kind: "VARIANTS", member$: ["Method", "Accessor"], label$: [], axis$: [] }] }))).toEqual([
       "base Field: a variant's name too",
       "base Field: member Accessor, neither a variant nor a base described"
     ])
@@ -125,8 +125,8 @@ describe("a base", () => {
 
   test("a member of two bases is a problem, the bases being a tree", () => {
     expect(entryProblem$Of(entries({ variant$: [METHOD, FIELD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [
-      { base: "ClassElement", member$: ["Method", "Field"], label$: [], axis$: [] },
-      { base: "FunctionLike", member$: ["Method"], label$: [], axis$: [] }
+      { base: "ClassElement", kind: "VARIANTS", member$: ["Method", "Field"], label$: [], axis$: [] },
+      { base: "FunctionLike", kind: "VARIANTS", member$: ["Method"], label$: [], axis$: [] }
     ] }))).toEqual([
       "base ClassElement: member Method, a member of FunctionLike too",
       "base FunctionLike: member Method, a member of ClassElement too"
@@ -135,8 +135,8 @@ describe("a base", () => {
 
   test("among the bases above it is a problem", () => {
     expect(entryProblem$Of(entries({ variant$: [METHOD, PUBLIC, PRIVATE], axis$: [ACCESS], base$: [
-      { base: "Outer", member$: ["Inner"], label$: [], axis$: [] },
-      { base: "Inner", member$: ["Outer", "Method"], label$: [], axis$: [] }
+      { base: "Outer", kind: "VARIANTS", member$: ["Inner"], label$: [], axis$: [] },
+      { base: "Inner", kind: "VARIANTS", member$: ["Outer", "Method"], label$: [], axis$: [] }
     ] }))).toEqual([
       "base Outer: among the bases above it",
       "base Inner: among the bases above it"
@@ -145,8 +145,8 @@ describe("a base", () => {
 
   test("chain runs from a variant's own base out to the widest", () => {
     const description = entries({ variant$: [METHOD], base$: [
-      { base: "BinaryExpression", member$: ["AdditiveExpression"], label$: [], axis$: [] },
-      { base: "AdditiveExpression", member$: ["Method"], label$: [], axis$: [] }
+      { base: "BinaryExpression", kind: "VARIANTS", member$: ["AdditiveExpression"], label$: [], axis$: [] },
+      { base: "AdditiveExpression", kind: "VARIANTS", member$: ["Method"], label$: [], axis$: [] }
     ] })
     expect(baseChainOf(description, "Method")).toEqual(["AdditiveExpression", "BinaryExpression"])
     expect(baseChainOf(description, "BinaryExpression")).toEqual([])
@@ -155,7 +155,7 @@ describe("a base", () => {
 
 describe("a sketch's proposal", () => {
   test("stands in place of its language's entries of the same names, beside the rest", () => {
-    const proposed = entries({ variant$: [{ variant: "NumericLiteral", template: [says("LITERAL")] }], axis$: [ACCESS], base$: [{ base: "Literal", member$: ["NumericLiteral"], label$: [], axis$: [] }] })
+    const proposed = entries({ variant$: [{ variant: "NumericLiteral", template: [says("LITERAL")] }], axis$: [ACCESS], base$: [{ base: "Literal", kind: "VARIANTS", member$: ["NumericLiteral"], label$: [], axis$: [] }] })
     const described = describedOf({ language: "TYPESCRIPT", proposed })!
     const language = descriptionOf("TYPESCRIPT")!
     expect(described.variant$.filter((each) => each.variant === "NumericLiteral")).toEqual([proposed.variant$[0]!])
@@ -189,7 +189,7 @@ describe("a sketch's base", () => {
   test("stands in place of its language's variant of the same name, as an operator's family over the variants", () => {
     const proposed = entries({
       variant$: [{ variant: "PlusExpression", template: [slot("left"), syntax("+"), slot("right")] }, { variant: "MinusExpression", template: [slot("left"), syntax("-"), slot("right")] }],
-      base$: [{ base: "BinaryExpression", member$: ["AdditiveExpression"], label$: ["left", "right"], axis$: [] }, { base: "AdditiveExpression", member$: ["PlusExpression", "MinusExpression"], label$: [], axis$: [] }]
+      base$: [{ base: "BinaryExpression", kind: "VARIANTS", member$: ["AdditiveExpression"], label$: ["left", "right"], axis$: [] }, { base: "AdditiveExpression", kind: "VARIANTS", member$: ["PlusExpression", "MinusExpression"], label$: [], axis$: [] }]
     })
     const described = describedOf({ language: "TYPESCRIPT", proposed })!
     expect(described.variant$.some((each) => each.variant === "BinaryExpression")).toBe(false)

@@ -1,0 +1,79 @@
+{
+  "title": "A for await",
+  "description": "each line, waited for as it comes",
+  "language": "TYPESCRIPT",
+  "snippet": "for await (const line of lines) {\n  print(line);\n}\n",
+  "node": {
+    "variant": "ForAwaitOfStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          3
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          4,
+          9
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "declaration",
+        "variant": "ForConstDeclaration",
+        "span": [
+          11,
+          21
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          22,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "iterable",
+        "variant": "IdentifierReference",
+        "span": [
+          25,
+          30
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          30,
+          31
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          32,
+          50
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

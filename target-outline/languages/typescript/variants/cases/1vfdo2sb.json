@@ -1,0 +1,55 @@
+{
+  "title": "An optional property",
+  "description": "theme, a string, or not there at all, where fontSize always is",
+  "language": "TYPESCRIPT",
+  "snippet": "interface Settings {\n  theme?: string;\n  fontSize: number;\n}\n",
+  "node": {
+    "variant": "PropertySignature",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          23,
+          28
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "optional",
+        "option": "QuestionToken",
+        "span": [
+          28,
+          29
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          29,
+          30
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "StringKeyword",
+        "span": [
+          31,
+          37
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "CHOSEN",
+        "span": [
+          37,
+          38
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

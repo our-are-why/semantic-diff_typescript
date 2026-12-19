@@ -1,0 +1,55 @@
+{
+  "title": "A readonly property",
+  "description": "x, a number, never written after the Point's made",
+  "language": "TYPESCRIPT",
+  "snippet": "interface Point {\n  readonly x: number;\n  readonly y: number;\n}\n",
+  "node": {
+    "variant": "PropertySignature",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "readonly",
+        "option": "ReadonlyKeyword",
+        "span": [
+          20,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          29,
+          30
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          30,
+          31
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "NumberKeyword",
+        "span": [
+          32,
+          38
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "CHOSEN",
+        "span": [
+          38,
+          39
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

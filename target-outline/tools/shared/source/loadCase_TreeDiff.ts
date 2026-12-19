@@ -349,7 +349,8 @@ interface _Spot_Diff_ {
 }
 
 // how each diff is drawn. A rewrap round one node on each side, the two of
-// variants that differ under a base they share, is a variant change. A diff
+// variants that differ under a base of variants they share, is a variant
+// change; a group they share makes none. A diff
 // with a run or a place inside a variant change's whole and outside every
 // core of it, on its side, drove it, the innermost such where they nest; a
 // variant change is drawn as one whatever else it's inside. Any other diff
@@ -362,8 +363,9 @@ function look$Of__TreeDiff(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Si
     const original = path.ORIGINAL === undefined ? undefined : nodeAt(side.ORIGINAL.root, path.ORIGINAL)
     const proposal = path.PROPOSAL === undefined ? undefined : nodeAt(side.PROPOSAL.root, path.PROPOSAL)
     if (original === undefined || proposal === undefined || original.variant === proposal.variant) return []
-    const above = new Set(baseChainOf(description, original.variant))
-    if (!baseChainOf(description, proposal.variant).some((base) => above.has(base))) return []
+    const ofVariants = (name: string) => description.base$.some((each) => each.base === name && each.kind === "VARIANTS")
+    const above = new Set(baseChainOf(description, original.variant).filter(ofVariants))
+    if (!baseChainOf(description, proposal.variant).filter(ofVariants).some((base) => above.has(base))) return []
     return [{ index, whole: { ORIGINAL: path.ORIGINAL!, PROPOSAL: path.PROPOSAL! }, core: { ORIGINAL: diff.run$_core__original, PROPOSAL: diff.run$_core__proposal } }]
   })
   return diff$.map((diff, index): _Look_Diff_ => {

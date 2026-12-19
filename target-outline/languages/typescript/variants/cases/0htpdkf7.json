@@ -1,0 +1,37 @@
+{
+  "title": "A throw",
+  "description": "throw new Error(...), the function stopped with an error",
+  "language": "JAVASCRIPT",
+  "snippet": "if (!user) {\n  throw new Error(\"not found\");\n}\n",
+  "node": {
+    "variant": "ThrowStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "NewExpression",
+        "span": [
+          21,
+          43
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          43,
+          44
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,55 @@
+{
+  "title": "An optional field",
+  "description": "subtitle, a string, or never set",
+  "language": "TYPESCRIPT",
+  "snippet": "class Article {\n  subtitle?: string;\n}\n",
+  "node": {
+    "variant": "PropertyDeclaration",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          18,
+          26
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "optional",
+        "option": "QuestionToken",
+        "span": [
+          26,
+          27
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "StringKeyword",
+        "span": [
+          29,
+          35
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          35,
+          36
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

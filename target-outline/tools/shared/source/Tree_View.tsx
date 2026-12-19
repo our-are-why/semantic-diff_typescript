@@ -220,6 +220,7 @@ function Description_View({
 function baseLineOf(description: _Description_Language_ | undefined, base: _Description_Language_["base$"][number]): string {
   const above = description === undefined ? [] : baseChainOf(description, base.base)
   return [
+    base.kind === "VARIANTS" ? "variants" : "group",
     `members ${base.member$.join(", ")}`,
     ...(base.label$.length === 0 ? [] : [`shares ${base.label$.join(", ")}`]),
     ...(base.axis$.length === 0 ? [] : [`takes ${base.axis$.map((axis) => `@${axis}`).join(", ")}`]),

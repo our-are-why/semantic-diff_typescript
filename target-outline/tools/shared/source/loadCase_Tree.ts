@@ -495,7 +495,9 @@ function baseOf(value: unknown, where: string, problem$: Array<string>): _Base_D
   const names = (field: string) => arrayOf(record[field], `${where}.${field}`, problem$).map((each, index) => nameOf(each, `${where}.${field}[${index}]`, problem$))
   const [first, ...rest] = names("member$")
   if (first === undefined) problem$.push(`${where}.member$: empty, not one member`)
-  return { base: nameOf(record["base"], `${where}.base`, problem$), member$: [first ?? "", ...rest], label$: names("label$"), axis$: names("axis$") }
+  const kind = record["kind"]
+  if (kind !== "VARIANTS" && kind !== "GROUP") problem$.push(`${where}.kind: ${JSON.stringify(kind)} is neither VARIANTS nor GROUP`)
+  return { base: nameOf(record["base"], `${where}.base`, problem$), kind: kind === "GROUP" ? "GROUP" : "VARIANTS", member$: [first ?? "", ...rest], label$: names("label$"), axis$: names("axis$") }
 }
 
 // an axis: its name; its options, one or more, each a variant's name; and

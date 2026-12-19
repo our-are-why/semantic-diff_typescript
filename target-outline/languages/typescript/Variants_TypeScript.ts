@@ -78,7 +78,9 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // own content
     { variant: "ReturnStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ThrowStatement", template: [zeroOrMore(slot("leadingTrivia")), syntax("throw"), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
+    // a for of, and one waiting for each item, await an essence, the specification's, under ForOf
     { variant: "ForOfStatement", template: [syntax("for"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
+    { variant: "ForAwaitOfStatement", template: [syntax("for"), syntax("await"), syntax("("), slot("declaration"), syntax("of"), slot("iterable"), syntax(")"), slot("body")] },
     { variant: "WhileStatement", template: [syntax("while"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     // its three parts each optional, the condition left out meaning true
     { variant: "ForStatement", template: [syntax("for"), syntax("("), zeroOrOne(slot("initializer")), syntax(";"), zeroOrOne(slot("condition")), syntax(";"), zeroOrOne(slot("incrementor")), syntax(")"), slot("body")] },
@@ -102,16 +104,18 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a class's members under ClassElement, sharing name, an access word and static attributes of each: its methods,
     // Babel's, decorators theirs as an object's are not, async and * essences as a function's, under
     // ClassMethodDefinition; get and set accessors, the compiler's, under AccessorDeclaration; its fields, readonly too
-    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "GeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("async"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "GetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("get"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "SetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), syntax("set"), slot("name"), slot("parameters"), slot("body")] },
+    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("async"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "GetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("get"), slot("name"), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "SetAccessorDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("set"), slot("name"), slot("parameters"), slot("body")] },
     // a method's signature, no body: an overload's, its access word and static attributes, and an abstract one's, its
     // body in each subclass, abstract an essence, under MethodSignatureDefinition
     { variant: "MethodSignature", template: [zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
     { variant: "AbstractMethodSignature", template: [zeroOrOne(attribute("access")), syntax("abstract"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), zeroOrOne(syntax(";"))] },
+    // an abstract field, abstract an essence, no value here, each subclass giving one, as an abstract method's body
+    { variant: "AbstractPropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), syntax("abstract"), zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(attribute("optional")), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(syntax(";"))] },
     // an object's methods, Babel's, no decorators, no attributes, async and * essences, under ObjectMethodDefinition
     { variant: "ObjectMethod", template: [slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AsyncObjectMethod", template: [syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -123,19 +127,26 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ProtectedKeyword", template: [syntax("protected")] },
     { variant: "StaticKeyword", template: [syntax("static")] },
     { variant: "ReadonlyKeyword", template: [syntax("readonly")] },
+    { variant: "QuestionToken", template: [syntax("?")] },
+    { variant: "ExclamationToken", template: [syntax("!")] },
+    { variant: "OverrideKeyword", template: [syntax("override")] },
     // a class, and an abstract one, only for extending, abstract an essence, under ClassDefinition
     { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
     { variant: "AbstractClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("abstract"), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
-    { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))), zeroOrOne(syntax(";"))] },
+    // a field: an override attribute; ! or ?, two axes, the choice saying they never meet, @definite with its type and
+    // no value, or @optional, a type and a value each optional
+    { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), zeroOrOne(attribute("readonly")), slot("name"), choice(group(attribute("definite"), syntax(":"), slot("type")), group(zeroOrOne(attribute("optional")), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))))), zeroOrOne(syntax(";"))] },
     { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
     // ours, as ClassBody: the compiler holds the members on the declaration
     { variant: "InterfaceBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
-    { variant: "PropertySignature", template: [slot("name"), zeroOrOne(syntax("?")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
+    // an interface's property: readonly and ? attributes, who may write it and whether it has to be there
+    { variant: "PropertySignature", template: [zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(attribute("optional")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
     { variant: "ClassBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     { variant: "Decorator", template: [syntax("@"), slot("expression")] },
     { variant: "ExportKeyword", template: [syntax("export")] },
     { variant: "ParameterList", template: [...listed("(", "items", ")")] },
-    { variant: "Parameter", template: [slot("name"), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("default")))] },
+    // a parameter, ? an attribute, whether it has to be given, or a default, never both
+    { variant: "Parameter", template: [slot("name"), choice(group(attribute("optional"), zeroOrOne(group(syntax(":"), slot("type")))), group(zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("default")))))] },
     // every argument left gathered, never with a default, a variant of its own, under ParameterDeclaration
     { variant: "RestParameter", template: [syntax("..."), slot("name"), zeroOrOne(group(syntax(":"), slot("type")))] },
     // a constructor's parameter its access word or readonly makes a field too, the compiler's term, under
@@ -173,8 +184,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ElementAccess", template: [syntax("["), slot("index"), syntax("]")] },
     { variant: "OptionalElementAccess", template: [syntax("?."), syntax("["), slot("index"), syntax("]")] },
     // an arrow, async an essence as a function's, the specification's two, under ArrowDefinition
-    { variant: "ArrowFunction", template: [zeroOrOne(slot("typeParameters")), slot("parameters"), syntax("=>"), slot("body")] },
-    { variant: "AsyncArrowFunction", template: [syntax("async"), zeroOrOne(slot("typeParameters")), slot("parameters"), syntax("=>"), slot("body")] },
+    { variant: "ArrowFunction", template: [zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), syntax("=>"), slot("body")] },
+    { variant: "AsyncArrowFunction", template: [syntax("async"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), syntax("=>"), slot("body")] },
     { variant: "AwaitExpression", template: [syntax("await"), slot("expression")] },
     { variant: "ConditionalExpression", template: [slot("condition"), syntax("?"), slot("whenTrue"), syntax(":"), slot("whenFalse")] },
     // ... in an array or a call; in an object, SpreadAssignment, the compiler's, as PropertyAssignment
@@ -236,45 +247,51 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "Word", template: [says("WORD")] }
   ],
   base$: [
-    { base: "BooleanLiteral", member$: ["TrueLiteral", "FalseLiteral"], label$: [], axis$: [] },
-    { base: "KeywordType", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] },
-    { base: "BinaryExpression", member$: members(BINARY.map(([family]) => family)), label$: ["left", "right"], axis$: [] },
-    ...BINARY.map(([family, operator$]) => ({ base: family, member$: members(operator$.map(([, variant]) => variant)), label$: [], axis$: [] })),
-    { base: "UnaryExpression", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] },
-    { base: "UpdateExpression", member$: ["PrefixUpdateExpression", "PostfixUpdateExpression"], label$: ["operand"], axis$: [] },
-    { base: "PrefixUpdateExpression", member$: ["PrefixPlusPlusExpression", "PrefixMinusMinusExpression"], label$: [], axis$: [] },
-    { base: "PostfixUpdateExpression", member$: ["PostfixPlusPlusExpression", "PostfixMinusMinusExpression"], label$: [], axis$: [] },
-    { base: "AssignmentExpression", member$: ["EqualsExpression", "CompoundAssignment", "LogicalAssignment"], label$: ["target", "value"], axis$: [] },
-    { base: "CompoundAssignment", member$: members(COMPOUND_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
-    { base: "LogicalAssignment", member$: members(LOGICAL_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
-    { base: "Member", member$: ["PropertyMember", "ElementMember"], label$: [], axis$: [] },
-    { base: "PropertyMember", member$: ["PropertyAccess", "OptionalPropertyAccess"], label$: ["name"], axis$: [] },
-    { base: "ElementMember", member$: ["ElementAccess", "OptionalElementAccess"], label$: ["index"], axis$: [] },
-    { base: "Call", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] },
-    { base: "Break", member$: ["BreakStatement", "LabelledBreakStatement"], label$: [], axis$: [] },
-    { base: "Continue", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] },
-    { base: "VariableDeclaration", member$: ["LexicalDeclaration", "VarDeclaration"], label$: ["name"], axis$: [] },
-    { base: "LexicalDeclaration", member$: ["ConstDeclaration", "LetDeclaration"], label$: [], axis$: [] },
-    { base: "ForDeclaration", member$: ["ForConstDeclaration", "ForLetDeclaration", "ForVarDeclaration"], label$: ["name"], axis$: [] },
-    { base: "HoistableDeclaration", member$: ["FunctionDeclaration", "AsyncFunctionDeclaration", "GeneratorDeclaration", "AsyncGeneratorDeclaration"], label$: ["name", "parameters", "body"], axis$: [] },
-    { base: "ParameterDeclaration", member$: ["Parameter", "RestParameter", "ParameterProperty"], label$: ["name"], axis$: [] },
-    { base: "ClassElement", member$: ["ClassMethodDefinition", "AccessorDeclaration", "PropertyDeclaration"], label$: ["name"], axis$: ["access", "static"] },
-    { base: "ClassMethodDefinition", member$: ["ClassMethod", "AsyncClassMethod", "GeneratorClassMethod", "AsyncGeneratorClassMethod"], label$: ["parameters", "body"], axis$: [] },
-    { base: "AccessorDeclaration", member$: ["GetAccessorDeclaration", "SetAccessorDeclaration"], label$: ["parameters", "body"], axis$: [] },
-    { base: "ObjectMethodDefinition", member$: ["ObjectMethod", "AsyncObjectMethod", "GeneratorObjectMethod", "AsyncGeneratorObjectMethod"], label$: ["name", "parameters", "body"], axis$: [] },
-    { base: "ArrowDefinition", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] },
-    { base: "ClassDefinition", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] },
-    { base: "MethodSignatureDefinition", member$: ["MethodSignature", "AbstractMethodSignature"], label$: ["name", "parameters", "returnType"], axis$: ["access"] },
-    { base: "Literal", member$: ["PrimitiveLiteral", "CollectionLiteral"], label$: [], axis$: [] },
-    { base: "PrimitiveLiteral", member$: ["NullLiteral", "BooleanLiteral", "NumericLiteral", "StringLiteral"], label$: [], axis$: [] },
-    { base: "CollectionLiteral", member$: ["ArrayLiteralExpression", "ObjectLiteralExpression"], label$: [], axis$: [] }
+    { base: "BooleanLiteral", kind: "VARIANTS", member$: ["TrueLiteral", "FalseLiteral"], label$: [], axis$: [] },
+    { base: "KeywordType", kind: "VARIANTS", member$: [KEYWORD_TYPE[0][1], ...KEYWORD_TYPE.slice(1).map(([, variant]) => variant)], label$: [], axis$: [] },
+    { base: "BinaryExpression", kind: "VARIANTS", member$: members(BINARY.map(([family]) => family)), label$: ["left", "right"], axis$: [] },
+    ...BINARY.map(([family, operator$]) => ({ base: family, kind: "VARIANTS" as const, member$: members(operator$.map(([, variant]) => variant)), label$: [], axis$: [] })),
+    { base: "UnaryExpression", kind: "VARIANTS", member$: members(UNARY.map(([, variant]) => variant)), label$: ["operand"], axis$: [] },
+    { base: "UpdateExpression", kind: "VARIANTS", member$: ["PrefixUpdateExpression", "PostfixUpdateExpression"], label$: ["operand"], axis$: [] },
+    { base: "PrefixUpdateExpression", kind: "VARIANTS", member$: ["PrefixPlusPlusExpression", "PrefixMinusMinusExpression"], label$: [], axis$: [] },
+    { base: "PostfixUpdateExpression", kind: "VARIANTS", member$: ["PostfixPlusPlusExpression", "PostfixMinusMinusExpression"], label$: [], axis$: [] },
+    { base: "AssignmentExpression", kind: "VARIANTS", member$: ["EqualsExpression", "CompoundAssignment", "LogicalAssignment"], label$: ["target", "value"], axis$: [] },
+    { base: "CompoundAssignment", kind: "VARIANTS", member$: members(COMPOUND_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
+    { base: "LogicalAssignment", kind: "VARIANTS", member$: members(LOGICAL_ASSIGNMENT.map(([, variant]) => variant)), label$: [], axis$: [] },
+    { base: "Member", kind: "VARIANTS", member$: ["PropertyMember", "ElementMember"], label$: [], axis$: [] },
+    { base: "PropertyMember", kind: "VARIANTS", member$: ["PropertyAccess", "OptionalPropertyAccess"], label$: ["name"], axis$: [] },
+    { base: "ElementMember", kind: "VARIANTS", member$: ["ElementAccess", "OptionalElementAccess"], label$: ["index"], axis$: [] },
+    { base: "Call", kind: "VARIANTS", member$: ["CallExpression", "OptionalCallExpression"], label$: ["callee", "arguments"], axis$: [] },
+    { base: "Break", kind: "VARIANTS", member$: ["BreakStatement", "LabelledBreakStatement"], label$: [], axis$: [] },
+    { base: "Continue", kind: "VARIANTS", member$: ["ContinueStatement", "LabelledContinueStatement"], label$: [], axis$: [] },
+    { base: "VariableDeclaration", kind: "VARIANTS", member$: ["LexicalDeclaration", "VarDeclaration"], label$: ["name"], axis$: [] },
+    { base: "LexicalDeclaration", kind: "VARIANTS", member$: ["ConstDeclaration", "LetDeclaration"], label$: [], axis$: [] },
+    { base: "ForDeclaration", kind: "VARIANTS", member$: ["ForConstDeclaration", "ForLetDeclaration", "ForVarDeclaration"], label$: ["name"], axis$: [] },
+    { base: "HoistableDeclaration", kind: "VARIANTS", member$: ["FunctionDeclaration", "AsyncFunctionDeclaration", "GeneratorDeclaration", "AsyncGeneratorDeclaration"], label$: ["name", "parameters", "body"], axis$: [] },
+    { base: "ParameterDeclaration", kind: "VARIANTS", member$: ["Parameter", "RestParameter", "ParameterProperty"], label$: ["name"], axis$: [] },
+    // a class's members, sharing name, each taking an access word; static taken lower, by the bases whose every member
+    // can be static, an abstract member never
+    { base: "ClassElement", kind: "VARIANTS", member$: ["ClassMethodDefinition", "AccessorDeclaration", "PropertyDeclaration", "MethodSignatureDefinition", "AbstractPropertyDeclaration"], label$: ["name"], axis$: ["access"] },
+    { base: "ClassMethodDefinition", kind: "VARIANTS", member$: ["ClassMethod", "AsyncClassMethod", "GeneratorClassMethod", "AsyncGeneratorClassMethod"], label$: ["parameters", "body"], axis$: ["static"] },
+    { base: "AccessorDeclaration", kind: "VARIANTS", member$: ["GetAccessorDeclaration", "SetAccessorDeclaration"], label$: ["parameters", "body"], axis$: ["static"] },
+    { base: "ObjectMethodDefinition", kind: "VARIANTS", member$: ["ObjectMethod", "AsyncObjectMethod", "GeneratorObjectMethod", "AsyncGeneratorObjectMethod"], label$: ["name", "parameters", "body"], axis$: [] },
+    { base: "ArrowDefinition", kind: "VARIANTS", member$: ["ArrowFunction", "AsyncArrowFunction"], label$: ["parameters", "body"], axis$: [] },
+    { base: "ClassDefinition", kind: "VARIANTS", member$: ["ClassDeclaration", "AbstractClassDeclaration"], label$: ["name", "body"], axis$: [] },
+    { base: "MethodSignatureDefinition", kind: "VARIANTS", member$: ["MethodSignature", "AbstractMethodSignature"], label$: ["name", "parameters", "returnType"], axis$: ["access"] },
+    { base: "Literal", kind: "VARIANTS", member$: ["PrimitiveLiteral", "CollectionLiteral"], label$: [], axis$: [] },
+    { base: "PrimitiveLiteral", kind: "VARIANTS", member$: ["NullLiteral", "BooleanLiteral", "NumericLiteral", "StringLiteral"], label$: [], axis$: [] },
+    { base: "CollectionLiteral", kind: "VARIANTS", member$: ["ArrayLiteralExpression", "ObjectLiteralExpression"], label$: [], axis$: [] },
+    { base: "ForOf", kind: "VARIANTS", member$: ["ForOfStatement", "ForAwaitOfStatement"], label$: ["declaration", "iterable", "body"], axis$: [] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [
     { axis: "export", option$: ["ExportKeyword"], unwritten: { kind: "NO_OPTION" } },
     { axis: "access", option$: ["PublicKeyword", "PrivateKeyword", "ProtectedKeyword"], unwritten: { kind: "OPTION", option: "PublicKeyword" } },
     { axis: "static", option$: ["StaticKeyword"], unwritten: { kind: "NO_OPTION" } },
-    { axis: "readonly", option$: ["ReadonlyKeyword"], unwritten: { kind: "NO_OPTION" } }
+    { axis: "readonly", option$: ["ReadonlyKeyword"], unwritten: { kind: "NO_OPTION" } },
+    { axis: "optional", option$: ["QuestionToken"], unwritten: { kind: "NO_OPTION" } },
+    { axis: "definite", option$: ["ExclamationToken"], unwritten: { kind: "NO_OPTION" } },
+    { axis: "override", option$: ["OverrideKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
   token$: [],
   standing$: STANDING__TYPESCRIPT

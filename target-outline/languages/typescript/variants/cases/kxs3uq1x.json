@@ -1,0 +1,65 @@
+{
+  "title": "An override",
+  "description": "area, replacing the one Square gets from Shape",
+  "language": "TYPESCRIPT",
+  "snippet": "class Square extends Shape {\n  override area(): number {\n    return this.side ** 2;\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "override",
+        "option": "OverrideKeyword",
+        "span": [
+          31,
+          39
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          40,
+          44
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          44,
+          46
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          46,
+          47
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "NumberKeyword",
+        "span": [
+          48,
+          54
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          55,
+          87
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

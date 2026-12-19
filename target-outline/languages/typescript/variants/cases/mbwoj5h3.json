@@ -1,0 +1,21 @@
+{
+  "title": "A literal type",
+  "description": "\"idle\", the one string that type allows",
+  "language": "TYPESCRIPT",
+  "snippet": "type Status = \"idle\" | \"busy\";\n",
+  "node": {
+    "variant": "LiteralType",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "literal",
+        "variant": "StringLiteral",
+        "span": [
+          14,
+          20
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,38 @@
+{
+  "title": "A union type",
+  "description": "\"idle\" | \"busy\", one or the other",
+  "language": "TYPESCRIPT",
+  "snippet": "type Status = \"idle\" | \"busy\";\n",
+  "node": {
+    "variant": "UnionType",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "types",
+        "variant": "LiteralType",
+        "span": [
+          14,
+          20
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          21,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "types",
+        "variant": "LiteralType",
+        "span": [
+          23,
+          29
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

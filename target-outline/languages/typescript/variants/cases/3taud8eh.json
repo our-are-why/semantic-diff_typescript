@@ -1,0 +1,65 @@
+{
+  "title": "A static method",
+  "description": "fromHex, Color's own, not each color's",
+  "language": "TYPESCRIPT",
+  "snippet": "class Color {\n  static fromHex(hex: string): Color {\n    return new Color(hex);\n  }\n}\n",
+  "node": {
+    "variant": "ClassMethod",
+    "part$": [
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "static",
+        "option": "StaticKeyword",
+        "span": [
+          16,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          23,
+          30
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          30,
+          43
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          43,
+          44
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "TypeReference",
+        "span": [
+          45,
+          50
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          51,
+          83
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

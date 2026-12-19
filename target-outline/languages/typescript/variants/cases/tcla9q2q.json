@@ -1,0 +1,54 @@
+{
+  "title": "An abstract field",
+  "description": "wheels, a number every kind of Vehicle has to give",
+  "language": "TYPESCRIPT",
+  "snippet": "abstract class Vehicle {\n  abstract wheels: number;\n}\n",
+  "node": {
+    "variant": "AbstractPropertyDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          35
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          36,
+          42
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          42,
+          43
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "NumberKeyword",
+        "span": [
+          44,
+          50
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          50,
+          51
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

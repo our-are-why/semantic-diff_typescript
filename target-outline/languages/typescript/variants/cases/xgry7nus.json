@@ -1,0 +1,55 @@
+{
+  "title": "An arrow's return type",
+  "description": "(n: number): number, what double gives back said",
+  "language": "TYPESCRIPT",
+  "snippet": "const double = (n: number): number => n * 2;\n",
+  "node": {
+    "variant": "ArrowFunction",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          15,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          26,
+          27
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "NumberKeyword",
+        "span": [
+          28,
+          34
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          35,
+          37
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "AsteriskExpression",
+        "span": [
+          38,
+          43
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,55 @@
+{
+  "title": "A definitely set field",
+  "description": "canvas, an HTMLCanvasElement, set where TypeScript can't see, never checked as missing",
+  "language": "TYPESCRIPT",
+  "snippet": "class Chart {\n  canvas!: HTMLCanvasElement;\n}\n",
+  "node": {
+    "variant": "PropertyDeclaration",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          16,
+          22
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "definite",
+        "option": "ExclamationToken",
+        "span": [
+          22,
+          23
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          23,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "TypeReference",
+        "span": [
+          25,
+          42
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          42,
+          43
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

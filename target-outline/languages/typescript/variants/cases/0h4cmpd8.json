@@ -1,0 +1,55 @@
+{
+  "title": "An overload",
+  "description": "read(text), one of read's two signatures",
+  "language": "TYPESCRIPT",
+  "snippet": "class Parser {\n  read(text: string): Tree;\n  read(file: File): Tree;\n  read(input: string | File): Tree {\n    return parse(input);\n  }\n}\n",
+  "node": {
+    "variant": "MethodSignature",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          17,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          21,
+          35
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          35,
+          36
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "TypeReference",
+        "span": [
+          37,
+          41
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          41,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

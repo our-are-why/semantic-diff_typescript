@@ -1,0 +1,63 @@
+{
+  "title": "An abstract method",
+  "description": "render, each kind of Exporter's own",
+  "language": "TYPESCRIPT",
+  "snippet": "abstract class Exporter {\n  abstract render(): string;\n}\n",
+  "node": {
+    "variant": "AbstractMethodSignature",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          28,
+          36
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          37,
+          43
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "parameters",
+        "variant": "ParameterList",
+        "span": [
+          43,
+          45
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          45,
+          46
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "returnType",
+        "variant": "StringKeyword",
+        "span": [
+          47,
+          53
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          53,
+          54
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,47 @@
+{
+  "title": "An optional parameter",
+  "description": "level, a number, or left out of the call",
+  "language": "TYPESCRIPT",
+  "snippet": "function log(message: string, level?: number) {\n  write(level ?? 0, message);\n}\n",
+  "node": {
+    "variant": "Parameter",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          30,
+          35
+        ]
+      },
+      {
+        "kind": "ATTRIBUTE",
+        "axis": "optional",
+        "option": "QuestionToken",
+        "span": [
+          35,
+          36
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          37
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "type",
+        "variant": "NumberKeyword",
+        "span": [
+          38,
+          44
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

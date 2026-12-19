@@ -23,8 +23,8 @@ const PROPOSED: _Proposal_Description_ = {
     { variant: "Ref", template: [says("REFERENCE")] }
   ],
   base$: [
-    { base: "Speech", member$: ["Say", "Yell"], label$: ["expression"], axis$: [] },
-    { base: "Additive", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
+    { base: "Speech", kind: "VARIANTS", member$: ["Say", "Yell"], label$: ["expression"], axis$: [] },
+    { base: "Additive", kind: "VARIANTS", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
   ],
   axis$: [],
   token$: []
@@ -80,6 +80,18 @@ describe("a tree diff's looks", () => {
     const each = placed({ ...PROPOSED, base$: [] })
     expect(each.problem$).toEqual([])
     expect(each.look$.every((look) => look.kind === "OWN")).toBe(true)
+  })
+
+  test("a group the variants share makes no variant change, every diff a change of its own, where a base of variants would", () => {
+    const grouped = placed({ ...PROPOSED, base$: PROPOSED.base$.map((base) => ({ ...base, kind: "GROUP" as const })) })
+    expect(grouped.problem$).toEqual([])
+    expect(grouped.look$.every((look) => look.kind === "OWN")).toBe(true)
+  })
+
+  test("a group above a base of variants leaves its variant change one", () => {
+    const each = placed({ ...PROPOSED, base$: [...PROPOSED.base$, { base: "Statement", kind: "GROUP", member$: ["Speech"], label$: [], axis$: [] }] })
+    expect(each.problem$).toEqual([])
+    expect(each.look$).toEqual(placed(PROPOSED).look$)
   })
 
   test("a rewrap between nodes of one variant is a change of its own", () => {
