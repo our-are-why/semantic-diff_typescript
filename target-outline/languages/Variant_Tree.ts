@@ -16,7 +16,6 @@ export {
   type _Proposal_Description_,
   type _Variant_Description_,
   type _Base_Description_,
-  type _Kind_Base_,
   type _Axis_Description_,
   type _Meant_Unwritten_,
   type _Token_Description_,
@@ -89,15 +88,14 @@ interface _Variant_Description_ {
   ]
 }
 
-// a base: a grouping no node is of, by its name; its kind; its members,
-// each a variant or a base, none a member of two bases, so the bases are a
-// tree; the labels of the slots its members share, each a slot every
-// variant under it has; and the axes its members take, each an attribute
-// every variant under it may hold. A base in between may add none of
-// either, grouping its members by what they are
+// a base: a grouping no node is of, by its name; its members, each a
+// variant or a base, none a member of two bases, so the bases are a tree;
+// the labels of the slots its members share, each a slot every variant
+// under it has; and the axes its members take, each an attribute every
+// variant under it may hold. A base in between may add none of either,
+// grouping its members by what they are
 interface _Base_Description_ {
   base: string
-  kind: _Kind_Base_
   member$: [
     string,
     ...Array<string>
@@ -105,14 +103,6 @@ interface _Base_Description_ {
   label$: Array<string>
   axis$: Array<string>
 }
-
-// a base's kind: variants of one thing, a node changing from one of them to
-// another, its parts kept, a variant change; or a group, its members only
-// classified together, a change between them never a variant change but
-// what a shared base of variants makes it
-type _Kind_Base_ =
-  | "VARIANTS"
-  | "GROUP"
 
 // an axis of attributes, by its name: its options, each a variant, the one
 // an attribute's node is; and what's meant where none is written

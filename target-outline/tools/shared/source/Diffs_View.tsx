@@ -2,7 +2,7 @@ import {
   overlay$Of__Diff,
   notch$Of__Diff
 } from "./loadCase_SemanticDiff.ts"
-import { shownText, drawnKindOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
+import { shownText, drawnKindOf, variantChangeLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import type { _Diff_Case_ } from "../../../diff/Case_SemanticDiff.ts"
 import "./styles/Diffs_View.css"
 
@@ -54,8 +54,9 @@ function Diffs_View({
   )
 }
 
-// what a diff's look says of it: a variant changed, or the variant change it
-// drove, by its number; a change of its own nothing
+// what a diff's look says of it: a variant changed, on the base its nodes
+// share or none, or the variant change it drove, by its number; a change of
+// its own nothing
 function lookLineOf(look: _Look_Diff_ | undefined): string {
-  return look?.kind === "VARIANT_CHANGE" ? "variant changed" : look?.kind === "DRIVER" ? `drives #${look.of + 1}` : ""
+  return look?.kind === "VARIANT_CHANGE" ? variantChangeLineOf(look.shared) : look?.kind === "DRIVER" ? `drives #${look.of + 1}` : ""
 }

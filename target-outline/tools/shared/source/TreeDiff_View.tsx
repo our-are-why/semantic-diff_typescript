@@ -18,7 +18,7 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
-import { drawnKindOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
+import { drawnKindOf, variantChangeLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
 import "./styles/TreeDiff_View.css"
 
@@ -186,7 +186,7 @@ function Diff_Mark({
   mark: _Mark_Part_
   look: _Look_Diff_ | undefined
 }) {
-  const said = look?.kind === "VARIANT_CHANGE" ? "variant changed" : `${mark.kind.toLowerCase()}${mark.role === "CORE" ? " core" : ""}${look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}`
+  const said = look?.kind === "VARIANT_CHANGE" ? variantChangeLineOf(look.shared) : `${mark.kind.toLowerCase()}${mark.role === "CORE" ? " core" : ""}${look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}`
   return <span class="mark-treeDiff" data-kind={drawnKindOf(look, mark.kind)}>#{mark.diff + 1} {said}</span>
 }
 

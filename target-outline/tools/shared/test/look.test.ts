@@ -1,7 +1,7 @@
-// How a tree diff's diffs are drawn: a rewrap between two variants of a base
-// they share is a variant change; a diff in its wrapper drove it, the
-// innermost variant change's where they nest; a diff in a core is a change
-// of its own, as is every diff where no base is shared.
+// How a tree diff's diffs are drawn: a rewrap between two variants is a
+// variant change, with the nearest base both are built on, or none, the two
+// mutually exclusive; a diff in its wrapper drove it, the innermost variant
+// change's where they nest; a diff in a core is a change of its own.
 
 import { describe, expect, test } from "bun:test"
 import { placedOf__TreeDiff } from "../source/loadCase_TreeDiff.ts"
@@ -23,8 +23,8 @@ const PROPOSED: _Proposal_Description_ = {
     { variant: "Ref", template: [says("REFERENCE")] }
   ],
   base$: [
-    { base: "Speech", kind: "VARIANTS", member$: ["Say", "Yell"], label$: ["expression"], axis$: [] },
-    { base: "Additive", kind: "VARIANTS", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
+    { base: "Speech", member$: ["Say", "Yell"], label$: ["expression"], axis$: [] },
+    { base: "Additive", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
   ],
   axis$: [],
   token$: []
@@ -63,33 +63,33 @@ function placed(proposed: _Proposal_Description_) {
 }
 
 describe("a tree diff's looks", () => {
-  test("a rewrap between variants of a shared base is a variant change, what's in its wrapper drove it, the innermost where they nest, what's in a core its own", () => {
+  test("a rewrap between variants of a shared base is a variant change on it, what's in its wrapper drove it, the innermost where they nest, what's in a core its own", () => {
     const each = placed(PROPOSED)
     expect(each.problem$).toEqual([])
     expect(each.look$).toEqual([
-      { kind: "VARIANT_CHANGE" },
+      { kind: "VARIANT_CHANGE", shared: { kind: "BASE", base: "Speech" } },
       { kind: "DRIVER", of: 0 },
-      { kind: "VARIANT_CHANGE" },
+      { kind: "VARIANT_CHANGE", shared: { kind: "BASE", base: "Additive" } },
       { kind: "DRIVER", of: 2 },
       { kind: "OWN" }
     ])
     expect(each.look$__Snippet).toEqual(each.look$)
   })
 
-  test("where the variants share no base, every diff is a change of its own", () => {
+  test("where the variants share no base, a rewrap between them is a variant change all the same, sharing none, the two mutually exclusive", () => {
     const each = placed({ ...PROPOSED, base$: [] })
     expect(each.problem$).toEqual([])
-    expect(each.look$.every((look) => look.kind === "OWN")).toBe(true)
+    expect(each.look$).toEqual([
+      { kind: "VARIANT_CHANGE", shared: { kind: "NONE" } },
+      { kind: "DRIVER", of: 0 },
+      { kind: "VARIANT_CHANGE", shared: { kind: "NONE" } },
+      { kind: "DRIVER", of: 2 },
+      { kind: "OWN" }
+    ])
   })
 
-  test("a group the variants share makes no variant change, every diff a change of its own, where a base of variants would", () => {
-    const grouped = placed({ ...PROPOSED, base$: PROPOSED.base$.map((base) => ({ ...base, kind: "GROUP" as const })) })
-    expect(grouped.problem$).toEqual([])
-    expect(grouped.look$.every((look) => look.kind === "OWN")).toBe(true)
-  })
-
-  test("a group above a base of variants leaves its variant change one", () => {
-    const each = placed({ ...PROPOSED, base$: [...PROPOSED.base$, { base: "Statement", kind: "GROUP", member$: ["Speech"], label$: [], axis$: [] }] })
+  test("the base a variant change is on is the nearest both are built on, not one further down", () => {
+    const each = placed({ ...PROPOSED, base$: [...PROPOSED.base$, { base: "Statement", member$: ["Speech"], label$: [], axis$: [] }, { base: "Expression", member$: ["Additive"], label$: [], axis$: [] }] })
     expect(each.problem$).toEqual([])
     expect(each.look$).toEqual(placed(PROPOSED).look$)
   })
