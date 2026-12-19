@@ -1,5 +1,7 @@
 # Identity: the semantics
 
+Written before the tree, its description and the tree diff records existed. TREE_IDENTITY.md concentrates it for the tree: what still holds, what the description answers, what the rounds have settled. Deferring a pair, marked decided below, is an idea held in reserve, not a requirement.
+
 Identity is the core's first stage: which node on one side is which on the other. This note gathers what identity means, before any implementation: what a pair claims, what makes one, and how it goes wrong. The implementation follows from it and is not described here.
 
 Each point is marked **Decided** (with the user), **Proposed** (not yet agreed) or **Open**. Begun 10 December 2026.
