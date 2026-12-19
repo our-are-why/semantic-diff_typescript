@@ -17,6 +17,7 @@ export {
   type _Diff_TreeDiff_,
   type _Kind_TreeDiff_,
   type _REPLACE_TreeDiff_,
+  type _PAIR_REPLACE_TreeDiff_,
   type _MOVE_TreeDiff_,
   type _SWAP_TreeDiff_,
   type _COPY_TreeDiff_,
@@ -25,6 +26,11 @@ export {
   type _WRAP_TreeDiff_,
   type _UNWRAP_TreeDiff_,
   type _REWRAP_TreeDiff_,
+  type _TOKEN_REPLACE_TreeDiff_,
+  type _NODE_REPLACE_TreeDiff_,
+  type _PAIR_TreeDiff_,
+  type _Replace_TreeDiff_,
+  type _Driver_TreeDiff_,
   type _Map_TreeDiff_,
   type _Run_TreeDiff_,
   type _Place_TreeDiff_,
@@ -49,6 +55,7 @@ interface _Side_TreeDiff_ {
 
 type _Diff_TreeDiff_ =
   | _REPLACE_TreeDiff_
+  | _PAIR_REPLACE_TreeDiff_
   | _MOVE_TreeDiff_
   | _SWAP_TreeDiff_
   | _COPY_TreeDiff_
@@ -57,6 +64,9 @@ type _Diff_TreeDiff_ =
   | _WRAP_TreeDiff_
   | _UNWRAP_TreeDiff_
   | _REWRAP_TreeDiff_
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_TreeDiff_
+  | _PAIR_TreeDiff_
 
 type _Kind_TreeDiff_ = _Diff_TreeDiff_["kind"]
 
@@ -66,6 +76,15 @@ interface _REPLACE_TreeDiff_ extends
   kind: "REPLACE"
 }
 
+// two runs of the original replaced together, each by a run of the proposal
+// in its place, the two never apart, as a string's matched quotes
+interface _PAIR_REPLACE_TreeDiff_ {
+  kind: "PAIR_REPLACE"
+  pair_replace: [
+    _Map_TreeDiff_,
+    _Map_TreeDiff_
+  ]
+}
 // a run of the original, the same in the proposal, somewhere else
 interface _MOVE_TreeDiff_ extends
   _Map_TreeDiff_ {
@@ -142,6 +161,42 @@ interface _REWRAP_TreeDiff_ extends
   ]
 }
 
+// tokens replaced: both runs take tokens only
+interface _TOKEN_REPLACE_TreeDiff_ extends
+  _Map_TreeDiff_ {
+  kind: "TOKEN_REPLACE"
+}
+// a node replaced: each run takes one part, a node. Everything inside it is
+// replaced too, but what's kept: in place, the same slot on both sides, not
+// listed; or moved, listed, a run where it was in the original node and one
+// where it is in the proposal's. What drove it, the changes on its own parts
+// that made it the other variant, held in it; any other diff inside it is a
+// change of its own
+interface _NODE_REPLACE_TreeDiff_ extends
+  _Map_TreeDiff_ {
+  kind: "NODE_REPLACE"
+  driver$: Array<_Driver_TreeDiff_>
+  moved$: Array<_Map_TreeDiff_>
+}
+// two replaces that can't happen apart, both of one kind
+interface _PAIR_TreeDiff_ {
+  kind: "PAIR"
+  pair: [
+    _Replace_TreeDiff_,
+    _Replace_TreeDiff_
+  ]
+}
+// a replace, of tokens or of a node
+type _Replace_TreeDiff_ =
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_TreeDiff_
+// a change that drove a node replace
+type _Driver_TreeDiff_ =
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_TreeDiff_
+  | _INSERT_TreeDiff_
+  | _REMOVE_TreeDiff_
+  | _PAIR_TreeDiff_
 // a run of the original and a run of the proposal
 interface _Map_TreeDiff_ {
   run_original: _Run_TreeDiff_

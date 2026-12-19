@@ -102,6 +102,73 @@ Each to be answered by a round's frames, not here.
 
 Whitespace has no place in the tree yet, so its changes wait.
 
+## The records, as sketched
+
+Worked out with the user after rounds 16 to 18, to be tried in the rounds:
+mechanical, each record saying what happened to parts of the trees, no
+meaning mapped onto them. Replaces split by what they take, tokens or a
+node; a pair cuts across both.
+
+```ts
+// tokens replaced: both runs take tokens only
+interface _TOKEN_REPLACE_ { kind: "TOKEN_REPLACE", run_original: _Run_, run_proposal: _Run_ }
+
+// a node replaced: each run takes one part, a node. Everything inside it is
+// replaced too, but what's kept: in place, not listed, or moved, listed
+interface _NODE_REPLACE_ {
+  kind: "NODE_REPLACE"
+  run_original: _Run_
+  run_proposal: _Run_
+  driver$: Array<_Driver_>   // the granular changes on its own parts that made it the other variant
+  moved$: Array<_Moved_>     // kept pieces that went somewhere else inside it
+}
+interface _Moved_ { run_original: _Run_, run_proposal: _Run_ }
+type _Driver_ = _TOKEN_REPLACE_ | _NODE_REPLACE_ | _INSERT_ | _REMOVE_ | _PAIR_
+
+// two replaces that can't happen apart, both of one kind, token or node
+interface _PAIR_ { kind: "PAIR", pair: [_Replace_, _Replace_] }
+type _Replace_ = _TOKEN_REPLACE_ | _NODE_REPLACE_
+```
+
+Inserts and removals as before. A pair of tokens is a string's matched
+quotes; a pair of nodes, a JSX tag's name in its opening and closing tags,
+once JSX is described.
+
+**Read from the trees, never stored:** what the trees and the description
+already say, so a copy can't go stale when a base changes.
+
+```ts
+// a node replace's two nodes
+type _Variant_Relation_ =
+  | { kind: "SAME_VARIANT" }                // only where a piece moved up or down
+  | { kind: "SHARED_BASE", base: string }   // the nearest both are built on
+  | { kind: "SHARED_AXIS", axis: string }   // two options of one attribute
+  | { kind: "NO_BASE" }                     // mutually exclusive
+
+// each moved piece, from its two places, each relative to its node
+type _Movement_ =
+  | { kind: "DEEPER", level$: number }
+  | { kind: "SHALLOWER", level$: number }
+  | { kind: "SIDEWAYS" }                    // the same depth, another slot
+```
+
+**Every part of a node replace's two nodes is in one of four states:**
+driven, listed in driver$; moved, listed in moved$; in place, the same slot
+on both sides at the same place among its items, not listed, changes inside
+it records of their own; or replaced, neither, the node replace covering it.
+Nothing outside the four.
+
+**Kept in place, not listed.** const made let keeps count and 0 where they
+were: the trees show it, so nothing repeats it. A piece that moved is
+listed, its two places pairing it across the sides, which the trees alone
+don't say.
+
+**Open, for the rounds:** what drives a node replace whose two nodes' parts
+don't line up, Array.from(x) made [...x], each part a driver or the node
+replace covering them; a nesting's new parts, .filter(f) round items,
+covered by the node replace or listed; whether a node replace with nothing
+kept names its token as a driver, as true made false might.
+
 ## How it's judged
 
 Rounds from the smallest change up, one change a frame: two snippets, their

@@ -3,7 +3,10 @@ import type {
   _Notch_Diff_,
   _Language_Case_,
   _Diff_Case_,
-  _Overlay_Diff_
+  _Overlay_Diff_,
+  _Map_Overlay_,
+  _Driver_Diff_,
+  _Replace_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
 
 export {
@@ -57,6 +60,8 @@ type _Side_Overlay_ =
 type _Role_Overlay_ =
   | "WHOLE"
   | "CORE"
+  | "DRIVER"
+  | "MOVED"
 
 // part: which of a diff's parts the overlay is, pointed at together: a
 // swap's first map or its second; 0 for any other diff, all one part
@@ -77,18 +82,22 @@ interface _Placed_Notch_ {
 // each kind, in the kinds' order, with the shape of what it holds
 const SHAPE_KIND = {
   REPLACE: "MAP",
+  PAIR_REPLACE: "PAIR_REPLACE",
   RESPACE: "MAP",
   RESPACE_INSERT: "PROPOSAL",
   RESPACE_REMOVE: "ORIGINAL",
   WRAP: "WRAP",
   UNWRAP: "UNWRAP",
   REWRAP: "REWRAP",
+  TOKEN_REPLACE: "MAP",
+  NODE_REPLACE: "NODE_REPLACE",
+  PAIR: "PAIR",
   MOVE: "MAP",
   SWAP: "PAIR_SWAP",
   COPY: "COPY",
   INSERT: "PROPOSAL",
   REMOVE: "ORIGINAL"
-} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "PAIR_SWAP" | "COPY" | "PROPOSAL" | "ORIGINAL">
+} satisfies Record<_Kind_Diff_, "MAP" | "WRAP" | "UNWRAP" | "REWRAP" | "NODE_REPLACE" | "PAIR" | "PAIR_REPLACE" | "PAIR_SWAP" | "COPY" | "PROPOSAL" | "ORIGINAL">
 
 const KIND$ = Object.keys(SHAPE_KIND) as Array<_Kind_Diff_>
 
@@ -175,19 +184,37 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
     const [first = PLACEHOLDER_OVERLAY, ...rest] = overlay$At(key, 1)
     return [first, ...rest]
   }
-  if (shape === "PAIR_SWAP") {
-    const pair = arrayOf(record["pair_swap"], `${where}.pair_swap`, problem$)
-    if (pair.length !== 2) problem$.push(`${where}.pair_swap: ${pair.length} maps, not 2`)
+  // a pair of maps, a swap's or a paired replace's, by its field
+  const pairAt = (key: "pair_swap" | "pair_replace"): [_Map_Overlay_, _Map_Overlay_] => {
+    const pair = arrayOf(record[key], `${where}.${key}`, problem$)
+    if (pair.length !== 2) problem$.push(`${where}.${key}: ${pair.length} maps, not 2`)
     const mapOf = (map: unknown, index: number) => {
       if (map === undefined) return { overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
-      const recordMap = recordOf(map, `${where}.pair_swap[${index}]`, problem$)
+      const recordMap = recordOf(map, `${where}.${key}[${index}]`, problem$)
       return {
-        overlay_original: overlayOf(recordMap["overlay_original"], `${where}.pair_swap[${index}].overlay_original`, problem$),
-        overlay_proposal: overlayOf(recordMap["overlay_proposal"], `${where}.pair_swap[${index}].overlay_proposal`, problem$)
+        overlay_original: overlayOf(recordMap["overlay_original"], `${where}.${key}[${index}].overlay_original`, problem$),
+        overlay_proposal: overlayOf(recordMap["overlay_proposal"], `${where}.${key}[${index}].overlay_proposal`, problem$)
       }
     }
-    return { kind: "SWAP", pair_swap: [mapOf(pair[0], 0), mapOf(pair[1], 1)] }
+    return [mapOf(pair[0], 0), mapOf(pair[1], 1)]
   }
+  if (shape === "PAIR_SWAP") return { kind: "SWAP", pair_swap: pairAt("pair_swap") }
+  if (shape === "PAIR") {
+    const half$ = arrayOf(record["pair"], `${where}.pair`, problem$).flatMap((one, index): Array<_Replace_Diff_> => {
+      const half = diffOf(one, `${where}.pair[${index}]`, problem$)
+      if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE") return [half]
+      problem$.push(`${where}.pair[${index}]: a ${half.kind}, not a token replace or a node replace`)
+      return []
+    })
+    const [first, second] = half$
+    if (half$.length !== 2 || first === undefined || second === undefined) {
+      problem$.push(`${where}.pair: not two replaces`)
+      return { kind: "REPLACE", overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
+    }
+    if (first.kind !== second.kind) problem$.push(`${where}.pair: a ${first.kind} and a ${second.kind}, not two of one kind`)
+    return { kind: "PAIR", pair: [first, second] }
+  }
+  if (shape === "PAIR_REPLACE") return { kind: "PAIR_REPLACE", pair_replace: pairAt("pair_replace") }
   if (shape === "COPY") {
     const [first = PLACEHOLDER_OVERLAY, second = PLACEHOLDER_OVERLAY, ...rest] = overlay$At("overlay$_proposal", 2)
     return { kind: "COPY", overlay_original: overlayAt("overlay_original"), overlay$_proposal: [first, second, ...rest] }
@@ -208,7 +235,20 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
       overlay$_core__proposal: pieceAt("overlay$_core__proposal")
     }
   }
-  return { kind: kind_Diff as "REPLACE" | "RESPACE" | "MOVE", ...map }
+  if (shape === "NODE_REPLACE") {
+    const driver$ = arrayOf(record["driver$"], `${where}.driver$`, problem$).flatMap((one, index): Array<_Driver_Diff_> => {
+      const driver = diffOf(one, `${where}.driver$[${index}]`, problem$)
+      if (driver.kind === "TOKEN_REPLACE" || driver.kind === "NODE_REPLACE" || driver.kind === "INSERT" || driver.kind === "REMOVE" || driver.kind === "PAIR") return [driver]
+      problem$.push(`${where}.driver$[${index}]: a ${driver.kind}, not a token replace, a node replace, an insert, a removal or a pair`)
+      return []
+    })
+    const moved$ = arrayOf(record["moved$"], `${where}.moved$`, problem$).map((one, index) => {
+      const piece = recordOf(one, `${where}.moved$[${index}]`, problem$)
+      return { overlay_original: overlayOf(piece["overlay_original"], `${where}.moved$[${index}].overlay_original`, problem$), overlay_proposal: overlayOf(piece["overlay_proposal"], `${where}.moved$[${index}].overlay_proposal`, problem$) }
+    })
+    return { kind: "NODE_REPLACE", ...map, driver$, moved$ }
+  }
+  return { kind: kind_Diff as "REPLACE" | "RESPACE" | "MOVE" | "TOKEN_REPLACE", ...map }
 }
 
 const PLACEHOLDER_OVERLAY: _Overlay_Diff_ = {
@@ -273,17 +313,26 @@ function arrayOf(value: unknown, where: string, problem$: Array<string>): Array<
 }
 
 // a diff's overlays, each on its side, its whole and, for the wraps, its
-// core's pieces, in order; a swap's in its maps' order, each map's
-// original then its proposal; a copy's original, then each place it
+// core's pieces, in order; a swap's and a paired replace's in its maps'
+// order, each map's original then its proposal; a copy's original, then each place it
 // stands in the proposal
 function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
   const placed = (side: _Side_Overlay_, role: _Role_Overlay_, overlay: _Overlay_Diff_, part = 0): _Placed_Overlay_ => ({ side, role, part, overlay })
-  if (diff.kind === "SWAP") {
-    return diff.pair_swap.flatMap((map, part) => [
+  if (diff.kind === "SWAP" || diff.kind === "PAIR_REPLACE") {
+    return (diff.kind === "SWAP" ? diff.pair_swap : diff.pair_replace).flatMap((map, part) => [
       placed("ORIGINAL", "WHOLE", map.overlay_original, part),
       placed("PROPOSAL", "WHOLE", map.overlay_proposal, part)
     ])
   }
+  if (diff.kind === "NODE_REPLACE") {
+    return [
+      placed("ORIGINAL", "WHOLE", diff.overlay_original),
+      placed("PROPOSAL", "WHOLE", diff.overlay_proposal),
+      ...diff.driver$.flatMap((driver) => overlay$Of__Diff(driver).map((each) => each.role === "WHOLE" ? { ...each, role: "DRIVER" as const } : each)),
+      ...diff.moved$.flatMap((piece) => [placed("ORIGINAL", "MOVED", piece.overlay_original), placed("PROPOSAL", "MOVED", piece.overlay_proposal)])
+    ]
+  }
+  if (diff.kind === "PAIR") return diff.pair.flatMap((half, part) => overlay$Of__Diff(half).map((each) => ({ ...each, part })))
   if (diff.kind === "COPY") {
     return [
       placed("ORIGINAL", "WHOLE", diff.overlay_original),
@@ -313,6 +362,8 @@ function overlay$Of__Diff(diff: _Diff_Case_): Array<_Placed_Overlay_> {
 // the original, where its text goes in; a removal's, of whitespace or not,
 // on the proposal, where its text went
 function notch$Of__Diff(diff: _Diff_Case_): Array<_Placed_Notch_> {
+  if (diff.kind === "NODE_REPLACE") return diff.driver$.flatMap((driver) => notch$Of__Diff(driver))
+  if (diff.kind === "PAIR") return diff.pair.flatMap((half) => notch$Of__Diff(half))
   if ("notch_original" in diff) return [{ side: "ORIGINAL", notch: diff.notch_original }]
   if ("notch_proposal" in diff) return [{ side: "PROPOSAL", notch: diff.notch_proposal }]
   return []

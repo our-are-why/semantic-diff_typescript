@@ -1,0 +1,361 @@
+{
+  "title": "return made throw",
+  "description": "error thrown instead of returned",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "if (!valid) {\n  return error;\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ConditionalBlock",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "if",
+                "node": {
+                  "variant": "IfBlock",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        0,
+                        2
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        3,
+                        4
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "condition",
+                      "node": {
+                        "variant": "PrefixExclamationExpression",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              4,
+                              5
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "operand",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    5,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        10,
+                        11
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "body",
+                      "node": {
+                        "variant": "Block",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              12,
+                              13
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "statements",
+                            "node": {
+                              "variant": "ReturnStatement",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    16,
+                                    22
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "expression",
+                                  "node": {
+                                    "variant": "IdentifierReference",
+                                    "part$": [
+                                      {
+                                        "kind": "REFERENCE",
+                                        "span": [
+                                          23,
+                                          28
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    28,
+                                    29
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              30,
+                              31
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "if (!valid) {\n  throw error;\n}\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ConditionalBlock",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "if",
+                "node": {
+                  "variant": "IfBlock",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        0,
+                        2
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        3,
+                        4
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "condition",
+                      "node": {
+                        "variant": "PrefixExclamationExpression",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              4,
+                              5
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "operand",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    5,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        10,
+                        11
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "body",
+                      "node": {
+                        "variant": "Block",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              12,
+                              13
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "statements",
+                            "node": {
+                              "variant": "ThrowStatement",
+                              "part$": [
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    16,
+                                    21
+                                  ],
+                                  "freedom": "FIXED"
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "expression",
+                                  "node": {
+                                    "variant": "IdentifierReference",
+                                    "part$": [
+                                      {
+                                        "kind": "REFERENCE",
+                                        "span": [
+                                          22,
+                                          27
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SYNTAX",
+                                  "span": [
+                                    27,
+                                    28
+                                  ],
+                                  "freedom": "FIXED"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              29,
+                              30
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "NODE_REPLACE",
+      "run_original": {
+        "node": [
+          0,
+          0,
+          4
+        ],
+        "part": [
+          1,
+          2
+        ]
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          0,
+          4
+        ],
+        "part": [
+          1,
+          2
+        ]
+      },
+      "driver$": [
+        {
+          "kind": "TOKEN_REPLACE",
+          "run_original": {
+            "node": [
+              0,
+              0,
+              4,
+              1
+            ],
+            "part": [
+              0,
+              1
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              0,
+              4,
+              1
+            ],
+            "part": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "moved$": []
+    }
+  ],
+  "note$": []
+}

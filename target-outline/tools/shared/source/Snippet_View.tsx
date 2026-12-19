@@ -88,7 +88,7 @@ function placed$Of({
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
     overlay$Of__Diff(diff).flatMap((placed) =>
       placed.side === side && !(placed.role === "CORE" && look$[index]?.kind === "VARIANT_CHANGE")
-        ? [{ index, part: placed.part, kind: drawnKindOf(look$[index], diff.kind), role: placed.role, overlay: placed.overlay }]
+        ? [{ index, part: placed.part, kind: drawnKindOf(look$[index], diff.kind, placed.role), role: placed.role, overlay: placed.overlay }]
         : []
     )
   )
@@ -106,7 +106,7 @@ function notched$Of({
   side: _Side_Overlay_
 }): Array<_Notched_Snippet_> {
   return case_SemanticDiff.diff$_target.flatMap((diff, index) =>
-    notch$Of__Diff(diff).flatMap((placed) => placed.side === side ? [{ index, kind: drawnKindOf(look$[index], diff.kind), notch: placed.notch }] : [])
+    notch$Of__Diff(diff).flatMap((placed) => placed.side === side ? [{ index, kind: drawnKindOf(look$[index], diff.kind, diff.kind === "NODE_REPLACE" ? "DRIVER" : "WHOLE"), notch: placed.notch }] : [])
   )
 }
 
@@ -183,7 +183,7 @@ function Snippet_View({
         <span
           class={[
             "box-snippet",
-            box.placed.role === "CORE" ? "isCore-box" : "",
+            box.placed.role === "CORE" || box.placed.role === "MOVED" ? "isCore-box" : "",
             box.child$.some((child) => child.from === box.from && child.to === box.to) ? "holdsSame-box" : "",
             isHovered ? "isHovered-box" : ""
           ].filter((name) => name !== "").join(" ")}

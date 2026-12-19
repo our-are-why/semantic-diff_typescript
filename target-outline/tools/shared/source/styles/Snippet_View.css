@@ -67,6 +67,20 @@
   color: #fff;
 }
 
+/* a partial replace pointed at: its whole's edge thicker, what drove it
+   tinted deeper, the text dark in both */
+.box-snippet[data-kind="VARIANT_CHANGE"].isHovered-box {
+  border-width: 2.5px;
+  background-color: transparent;
+  color: inherit;
+}
+
+.box-snippet[data-kind="VARIANT_DRIVER"].isHovered-box {
+  background-color: var(--kindTint);
+  color: inherit;
+  box-shadow: 0 0 0 1.5px var(--kindInk);
+}
+
 /* a core's piece: the content a wrapper's round, kept, underlined, dashed,
    inside its diff's box rather than boxed itself. The underline is drawn
    under the text, the text not moved, and stops short of the piece's ends,

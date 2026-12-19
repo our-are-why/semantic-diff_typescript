@@ -4,12 +4,17 @@ import type {
   _Diff_TreeDiff_,
   _Kind_TreeDiff_,
   _Map_TreeDiff_,
+  _NODE_REPLACE_TreeDiff_,
+  _Driver_TreeDiff_,
+  _Replace_TreeDiff_,
   _Run_TreeDiff_,
   _Place_TreeDiff_,
   _Path_TreeDiff_
 } from "../../../tree-diff/Case_TreeDiff.ts"
 import type {
   _Diff_Case_,
+  _Driver_Diff_,
+  _Replace_Diff_,
   _Overlay_Diff_,
   _Notch_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
@@ -29,7 +34,7 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import type { _Drawn_Snippet_ } from "./loadCase_SemanticDiff.ts"
-import type { _Look_Diff_, _Shared_Base_ } from "./kinds.ts"
+import type { _Look_Diff_, _Shared_Base_, _Variant_Relation_, _Movement_ } from "./kinds.ts"
 
 export {
   loadCase_TreeDiff,
@@ -71,6 +76,7 @@ const SIDE$: Array<_Which_Side_> = [
 
 const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "REPLACE",
+  "PAIR_REPLACE",
   "MOVE",
   "SWAP",
   "COPY",
@@ -78,7 +84,10 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "REMOVE",
   "WRAP",
   "UNWRAP",
-  "REWRAP"
+  "REWRAP",
+  "TOKEN_REPLACE",
+  "NODE_REPLACE",
+  "PAIR"
 ]
 
 // a part a diff takes: the diff, by its index, its kind, and whether the
@@ -86,13 +95,15 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
 interface _Mark_Part_ {
   diff: number
   kind: _Kind_TreeDiff_
-  role: "WHOLE" | "CORE"
+  role: "WHOLE" | "CORE" | "DRIVER" | "MOVED"
 }
 
-// a place a diff notches: the diff, by its index, and its kind
+// a place a diff notches: the diff, by its index, its kind, and whether
+// it's the diff's own place or a place of a change that drove it
 interface _Mark_Place_ {
   diff: number
   kind: _Kind_TreeDiff_
+  role: "WHOLE" | "DRIVER"
 }
 
 // a side, placed: its snippet, its tree where it lies, and the parts and
@@ -179,15 +190,45 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     }
     const kind = record["kind"]
     if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]
+    // a pair of maps, a swap's or a paired replace's, by its field
+    const pair = (field: "pair_swap" | "pair_replace"): [_Map_TreeDiff_, _Map_TreeDiff_] | undefined => {
+      const pair$ = arrayOf(record[field], `${at}.${field}`, problem$)
+      if (pair$.length !== 2) problem$.push(`${at}.${field}: not two maps`)
+      const [first, second] = pair$.map((one, index_Map) => map(recordOf(one, `${at}.${field}[${index_Map}]`, problem$), `${at}.${field}[${index_Map}]`))
+      return first === undefined || second === undefined ? undefined : [first, second]
+    }
     if (kind === "SWAP") {
-      const pair$ = arrayOf(record["pair_swap"], `${at}.pair_swap`, problem$)
-      if (pair$.length !== 2) problem$.push(`${at}.pair_swap: not two maps`)
-      const [first, second] = pair$.map((one, index_Map) => map(recordOf(one, `${at}.pair_swap[${index_Map}]`, problem$), `${at}.pair_swap[${index_Map}]`))
-      return first === undefined || second === undefined ? [] : [{ kind, pair_swap: [first, second] }]
+      const pair_swap = pair("pair_swap")
+      return pair_swap === undefined ? [] : [{ kind, pair_swap }]
+    }
+    if (kind === "PAIR_REPLACE") {
+      const pair_replace = pair("pair_replace")
+      return pair_replace === undefined ? [] : [{ kind, pair_replace }]
     }
     if (kind === "COPY") {
       const [first, second, ...rest] = runs("run$_proposal", 2)
       return first === undefined || second === undefined ? [] : [{ kind, run_original: run("run_original"), run$_proposal: [first, second, ...rest] }]
+    }
+    if (kind === "TOKEN_REPLACE") return [{ kind, ...map(record, at) }]
+    if (kind === "NODE_REPLACE") {
+      const driver$ = diff$Of__TreeDiff(record["driver$"], `${at}.driver$`, problem$).flatMap((driver, index_Driver): Array<_Driver_TreeDiff_> => {
+        if (driver.kind === "TOKEN_REPLACE" || driver.kind === "NODE_REPLACE" || driver.kind === "INSERT" || driver.kind === "REMOVE" || driver.kind === "PAIR") return [driver]
+        problem$.push(`${at}.driver$[${index_Driver}]: a ${driver.kind}, not a token replace, a node replace, an insert, a removal or a pair`)
+        return []
+      })
+      const moved$ = arrayOf(record["moved$"], `${at}.moved$`, problem$).map((one, index_Moved) => map(recordOf(one, `${at}.moved$[${index_Moved}]`, problem$), `${at}.moved$[${index_Moved}]`))
+      return [{ kind, ...map(record, at), driver$, moved$ }]
+    }
+    if (kind === "PAIR") {
+      const half$ = diff$Of__TreeDiff(record["pair"], `${at}.pair`, problem$).flatMap((half, index_Half): Array<_Replace_TreeDiff_> => {
+        if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE") return [half]
+        problem$.push(`${at}.pair[${index_Half}]: a ${half.kind}, not a token replace or a node replace`)
+        return []
+      })
+      const [first, second] = half$
+      if (half$.length !== 2 || first === undefined || second === undefined) { problem$.push(`${at}.pair: not two replaces`); return [] }
+      if (first.kind !== second.kind) problem$.push(`${at}.pair: a ${first.kind} and a ${second.kind}, not two of one kind`)
+      return [{ kind, pair: [first, second] }]
     }
     if (kind === "INSERT") return [{ kind, place_original: place("place_original"), run_proposal: run("run_proposal") }]
     if (kind === "REMOVE") return [{ kind, run_original: run("run_original"), place_proposal: place("place_proposal") }]
@@ -251,26 +292,26 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
     const where = `diff$[${index}]`
     const found: Array<boolean> = []
     // a run found on its side: its stretch of text, its parts marked
-    const run = (which: _Which_Side_, each: _Run_TreeDiff_, field: string, role: _Mark_Part_["role"]): _Overlay_Diff_ => {
+    const run = (which: _Which_Side_, each: _Run_TreeDiff_, field: string, role: _Mark_Part_["role"], kind: _Kind_TreeDiff_ = diff.kind): _Overlay_Diff_ => {
       const stretch = stretchOf(side[which], each)
       if (stretch === undefined) {
         problem$.push(`${where}.${field}: no node at [${each.node.join(", ")}] of the ${which.toLowerCase()}'s tree with parts ${each.part[0]} to ${each.part[1] - 1}`)
         found.push(false)
         return { pointStart: 0, expectedText: "" }
       }
-      for (let at = each.part[0]; at < each.part[1]; at++) added(side[which].mark$, `${stretch.node.index}:${at}`, { diff: index, kind: diff.kind, role })
+      for (let at = each.part[0]; at < each.part[1]; at++) added(side[which].mark$, `${stretch.node.index}:${at}`, { diff: index, kind, role })
       return { pointStart: stretch.from, expectedText: [...side[which].snippet].slice(stretch.from, stretch.to).join("") }
     }
     // a place found on its side: its point, or the start of its line where
     // the run it stands for on the other side is whole lines; marked
-    const place = (which: _Which_Side_, each: _Place_TreeDiff_, field: string, other: { which: _Which_Side_, run: _Run_TreeDiff_ }): _Notch_Diff_ => {
+    const place = (which: _Which_Side_, each: _Place_TreeDiff_, field: string, other: { which: _Which_Side_, run: _Run_TreeDiff_ }, role: _Mark_Place_["role"] = "WHOLE", kind: _Kind_TreeDiff_ = diff.kind): _Notch_Diff_ => {
       const node = nodeAt(side[which].root, each.node)
       if (node === undefined || each.before > node.part$.length) {
         problem$.push(`${where}.${field}: no place before part ${each.before} of a node at [${each.node.join(", ")}] of the ${which.toLowerCase()}'s tree`)
         found.push(false)
         return { kind: "POINT", point: 0 }
       }
-      added(side[which].place$, `${node.index}:${each.before}`, { diff: index, kind: diff.kind })
+      added(side[which].place$, `${node.index}:${each.before}`, { diff: index, kind, role })
       const next = node.part$[each.before]
       const point = next === undefined ? node.pointEnd : startOf(next)
       const stretch = stretchOf(side[other.which], other.run)
@@ -291,9 +332,32 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
       overlay_original: run("ORIGINAL", each.run_original, `${prefix}run_original`, "WHOLE"),
       overlay_proposal: run("PROPOSAL", each.run_proposal, `${prefix}run_proposal`, "WHOLE")
     })
+    // a token replace, a node replace with what drove it and its moved pieces,
+    // a pair, an insert or a removal, as the diff target has it; its parts
+    // and places marked as its own, or as what drove the node replace it's in
+    const projectedOf = (each: _Diff_TreeDiff_, prefix: string, role: "WHOLE" | "DRIVER"): _Diff_Case_ => {
+      const mapAs = (one: _Map_TreeDiff_, field: string, role_Map: _Mark_Part_["role"]) => ({
+        overlay_original: run("ORIGINAL", one.run_original, `${field}run_original`, role_Map, each.kind),
+        overlay_proposal: run("PROPOSAL", one.run_proposal, `${field}run_proposal`, role_Map, each.kind)
+      })
+      if (each.kind === "TOKEN_REPLACE") return { kind: "TOKEN_REPLACE", ...mapAs(each, prefix, role) }
+      if (each.kind === "NODE_REPLACE") {
+        return {
+          kind: "NODE_REPLACE",
+          ...mapAs(each, prefix, role),
+          driver$: each.driver$.map((driver, at) => projectedOf(driver, `${prefix}driver$[${at}].`, "DRIVER") as _Driver_Diff_),
+          moved$: each.moved$.map((piece, at) => mapAs(piece, `${prefix}moved$[${at}].`, "MOVED"))
+        }
+      }
+      if (each.kind === "PAIR") return { kind: "PAIR", pair: [projectedOf(each.pair[0], `${prefix}pair[0].`, role) as _Replace_Diff_, projectedOf(each.pair[1], `${prefix}pair[1].`, role) as _Replace_Diff_] }
+      if (each.kind === "INSERT") return { kind: "INSERT", notch_original: place("ORIGINAL", each.place_original, `${prefix}place_original`, { which: "PROPOSAL", run: each.run_proposal }, role, each.kind), overlay_proposal: run("PROPOSAL", each.run_proposal, `${prefix}run_proposal`, role, each.kind) }
+      if (each.kind === "REMOVE") return { kind: "REMOVE", overlay_original: run("ORIGINAL", each.run_original, `${prefix}run_original`, role, each.kind), notch_proposal: place("PROPOSAL", each.place_proposal, `${prefix}place_proposal`, { which: "ORIGINAL", run: each.run_original }, role, each.kind) }
+      return (PROJECT[each.kind] as (one: _Diff_TreeDiff_) => _Diff_Case_)(each)
+    }
     const PROJECT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => _Diff_Case_ } = {
       REPLACE: (each) => ({ kind: "REPLACE", ...map(each, "") }),
       MOVE: (each) => ({ kind: "MOVE", ...map(each, "") }),
+      PAIR_REPLACE: (each) => ({ kind: "PAIR_REPLACE", pair_replace: [map(each.pair_replace[0], "pair_replace[0]."), map(each.pair_replace[1], "pair_replace[1].")] }),
       SWAP: (each) => ({ kind: "SWAP", pair_swap: [map(each.pair_swap[0], "pair_swap[0]."), map(each.pair_swap[1], "pair_swap[1].")] }),
       COPY: (each) => {
         const [first, second, ...rest] = each.run$_proposal.map((one, at) => run("PROPOSAL", one, `run$_proposal[${at}]`, "WHOLE"))
@@ -311,6 +375,9 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
         const [first, ...rest] = each.run$_core__original.map((one, at) => run("ORIGINAL", one, `run$_core__original[${at}]`, "CORE"))
         return { kind: "UNWRAP", ...map(each, ""), overlay$_core__original: [first!, ...rest] }
       },
+      TOKEN_REPLACE: (each) => projectedOf(each, "", "WHOLE"),
+      NODE_REPLACE: (each) => projectedOf(each, "", "WHOLE"),
+      PAIR: (each) => projectedOf(each, "", "WHOLE"),
       REWRAP: (each) => {
         inside("ORIGINAL", each.run_original, each.run$_core__original, "run$_core__original")
         inside("PROPOSAL", each.run_proposal, each.run$_core__proposal, "run$_core__proposal")
@@ -324,6 +391,7 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
     diff$_target.push(projected)
     projected$.push(index)
   })
+  problem$.push(...replaceProblem$Of(drawn.diff$, side))
   const look$ = look$Of__TreeDiff(drawn.diff$, side, describedOf(drawn))
   const look$__Snippet = projected$.map((index): _Look_Diff_ => {
     const look = look$[index]!
@@ -348,27 +416,35 @@ interface _Spot_Diff_ {
   at: { kind: "RUN", part: [number, number] } | { kind: "PLACE", before: number }
 }
 
-// how each diff is drawn. A rewrap round one node on each side, the two of
-// variants that differ, is a variant change, with the nearest base both are
-// built on, or none, the two mutually exclusive. A diff
+// how each diff is drawn. A node replace is one, with how its two nodes'
+// variants stand, read from the trees, and each moved piece's movement; what
+// drove it inside it; any other diff a change of its own. In the cases carried
+// over, a rewrap round one node on each side, the two of variants that differ,
+// is read as a variant change, a diff in its whole outside its cores driving it. A diff
 // with a run or a place inside a variant change's whole and outside every
 // core of it, on its side, drove it, the innermost such where they nest; a
 // variant change is drawn as one whatever else it's inside. Any other diff
 // is a change of its own
 function look$Of__TreeDiff(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>, description: _Entries_Description_ | undefined): Array<_Look_Diff_> {
-  const change$ = diff$.flatMap((diff, index) => {
-    if (diff.kind !== "REWRAP" || description === undefined) return []
-    const pathOf = (run: _Run_TreeDiff_) => run.part[1] - run.part[0] === 1 ? [...run.node, run.part[0]] : undefined
-    const path = { ORIGINAL: pathOf(diff.run_original), PROPOSAL: pathOf(diff.run_proposal) }
+  // the nearest base a run's node on each side is built on, the two of variants that differ
+  const sharedOf = (run_original: _Run_TreeDiff_, run_proposal: _Run_TreeDiff_): _Shared_Base_ | undefined => {
+    const path = { ORIGINAL: wholeOf(run_original), PROPOSAL: wholeOf(run_proposal) }
     const original = path.ORIGINAL === undefined ? undefined : nodeAt(side.ORIGINAL.root, path.ORIGINAL)
     const proposal = path.PROPOSAL === undefined ? undefined : nodeAt(side.PROPOSAL.root, path.PROPOSAL)
-    if (original === undefined || proposal === undefined || original.variant === proposal.variant) return []
+    if (original === undefined || proposal === undefined || original.variant === proposal.variant) return undefined
+    if (description === undefined) return { kind: "NONE" }
     const proposalChain = baseChainOf(description, proposal.variant)
     const nearest = baseChainOf(description, original.variant).find((base) => proposalChain.includes(base))
-    const shared: _Shared_Base_ = nearest === undefined ? { kind: "NONE" } : { kind: "BASE", base: nearest }
-    return [{ index, shared, whole: { ORIGINAL: path.ORIGINAL!, PROPOSAL: path.PROPOSAL! }, core: { ORIGINAL: diff.run$_core__original, PROPOSAL: diff.run$_core__proposal } }]
+    return nearest === undefined ? { kind: "NONE" } : { kind: "BASE", base: nearest }
+  }
+  const change$ = diff$.flatMap((diff, index) => {
+    if (diff.kind !== "REWRAP" || description === undefined) return []
+    const shared = sharedOf(diff.run_original, diff.run_proposal)
+    if (shared === undefined) return []
+    return [{ index, shared, whole: { ORIGINAL: wholeOf(diff.run_original)!, PROPOSAL: wholeOf(diff.run_proposal)! }, core: { ORIGINAL: diff.run$_core__original, PROPOSAL: diff.run$_core__proposal } }]
   })
   return diff$.map((diff, index): _Look_Diff_ => {
+    if (diff.kind === "NODE_REPLACE") return { kind: "NODE_REPLACE", relation: relationOf(diff, side, description), movement$: diff.moved$.map((piece) => movementOf(diff, piece, side)) }
     const change = change$.find((each) => each.index === index)
     if (change !== undefined) return { kind: "VARIANT_CHANGE", shared: change.shared }
     const holding$ = change$.filter((change) => spot$Of(diff).some((spot) => isUnder(spot.node, change.whole[spot.which]) && !change.core[spot.which].some((core) => isInCore(spot, core))))
@@ -385,13 +461,17 @@ function spot$Of(diff: _Diff_TreeDiff_): Array<_Spot_Diff_> {
   const SPOT: { [__Kind__ in _Kind_TreeDiff_]: (each: Extract<_Diff_TreeDiff_, { kind: __Kind__ }>) => Array<_Spot_Diff_> } = {
     REPLACE: map,
     MOVE: map,
+    PAIR_REPLACE: (each) => [...map(each.pair_replace[0]), ...map(each.pair_replace[1])],
     SWAP: (each) => [...map(each.pair_swap[0]), ...map(each.pair_swap[1])],
     COPY: (each) => [run("ORIGINAL", each.run_original), ...each.run$_proposal.map((one) => run("PROPOSAL", one))],
     INSERT: (each) => [place("ORIGINAL", each.place_original), run("PROPOSAL", each.run_proposal)],
     REMOVE: (each) => [run("ORIGINAL", each.run_original), place("PROPOSAL", each.place_proposal)],
     WRAP: map,
     UNWRAP: map,
-    REWRAP: map
+    REWRAP: map,
+    TOKEN_REPLACE: map,
+    NODE_REPLACE: map,
+    PAIR: (each) => [...spot$Of(each.pair[0]), ...spot$Of(each.pair[1])]
   }
   return (SPOT[diff.kind] as (each: _Diff_TreeDiff_) => Array<_Spot_Diff_>)(diff)
 }
@@ -399,6 +479,85 @@ function spot$Of(diff: _Diff_TreeDiff_): Array<_Spot_Diff_> {
 // whether a node is the one at a path or under it
 function isUnder(node: _Path_TreeDiff_, path: _Path_TreeDiff_): boolean {
   return node.length >= path.length && path.every((step, at) => node[at] === step)
+}
+
+// the path of the one node a run takes, where it takes one part
+function wholeOf(run: _Run_TreeDiff_): _Path_TreeDiff_ | undefined {
+  return run.part[1] - run.part[0] === 1 ? [...run.node, run.part[0]] : undefined
+}
+
+// how a node replace's two nodes' variants stand: the same; on the nearest
+// base both are built on; two options of one axis; or neither
+function relationOf(diff: _NODE_REPLACE_TreeDiff_, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>, description: _Entries_Description_ | undefined): _Variant_Relation_ {
+  const original = nodeOf__Run(side.ORIGINAL.root, diff.run_original), proposal = nodeOf__Run(side.PROPOSAL.root, diff.run_proposal)
+  if (original === undefined || proposal === undefined) return { kind: "NO_BASE" }
+  if (original.variant === proposal.variant) return { kind: "SAME_VARIANT" }
+  if (description === undefined) return { kind: "NO_BASE" }
+  const proposalChain = baseChainOf(description, proposal.variant)
+  const nearest = baseChainOf(description, original.variant).find((base) => proposalChain.includes(base))
+  if (nearest !== undefined) return { kind: "SHARED_BASE", base: nearest }
+  const axis = description.axis$.find((each) => each.option$.includes(original.variant) && each.option$.includes(proposal.variant))
+  return axis === undefined ? { kind: "NO_BASE" } : { kind: "SHARED_AXIS", axis: axis.axis }
+}
+
+// where a moved piece went, from its place in the original node to its place
+// in the proposal's: deeper, shallower, or sideways at the same depth, into
+// another slot; in place where nothing about its place differs
+function movementOf(diff: _NODE_REPLACE_TreeDiff_, piece: _Map_TreeDiff_, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>): _Movement_ | { kind: "IN_PLACE" } {
+  const label$Of = (which: _Which_Side_, whole: _Run_TreeDiff_, run: _Run_TreeDiff_): Array<string> => {
+    const from = [...whole.node, whole.part[0]], to = [...run.node, run.part[0]]
+    const label$: Array<string> = []
+    let node = nodeAt(side[which].root, from)
+    for (const step of to.slice(from.length)) {
+      const part = node?.part$[step]
+      label$.push(part === undefined ? "?" : part.kind === "SLOT" ? part.label : part.kind === "SHARED" ? part.label$.join("&") : part.kind === "ATTRIBUTE" ? `@${part.axis}` : `token ${step}`)
+      node = part !== undefined && holdsNode(part) ? part.node : undefined
+    }
+    return label$
+  }
+  const original = label$Of("ORIGINAL", diff.run_original, piece.run_original), proposal = label$Of("PROPOSAL", diff.run_proposal, piece.run_proposal)
+  if (proposal.length > original.length) return { kind: "DEEPER", level$: proposal.length - original.length }
+  if (proposal.length < original.length) return { kind: "SHALLOWER", level$: original.length - proposal.length }
+  return original.join("/") === proposal.join("/") ? { kind: "IN_PLACE" } : { kind: "SIDEWAYS" }
+}
+
+// the node a run takes, where it takes one part and that part holds a node
+function nodeOf__Run(root: _Placed_Node_, run: _Run_TreeDiff_): _Placed_Node_ | undefined {
+  const whole = wholeOf(run)
+  return whole === undefined ? undefined : nodeAt(root, whole)
+}
+
+// the replaces held to what they say: a token replace's runs tokens only; a
+// node replace's one node each side, of variants that differ unless a piece
+// moved up or down, what drove it and its moved pieces inside it, none of
+// them in place; a pair's two of one kind; each inside a pair or a node
+// replace held to the same
+function replaceProblem$Of(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>): Array<string> {
+  const tokensOnly = (which: _Which_Side_, run: _Run_TreeDiff_) => {
+    const node = nodeAt(side[which].root, run.node)
+    return node === undefined || node.part$.slice(run.part[0], run.part[1]).every((part) => !holdsNode(part))
+  }
+  const check = (diff: _Diff_TreeDiff_, where: string): Array<string> => {
+    if (diff.kind === "TOKEN_REPLACE") return tokensOnly("ORIGINAL", diff.run_original) && tokensOnly("PROPOSAL", diff.run_proposal) ? [] : [`${where}: a token replace takes tokens only`]
+    if (diff.kind === "PAIR") return [...check(diff.pair[0], `${where}.pair[0]`), ...check(diff.pair[1], `${where}.pair[1]`)]
+    if (diff.kind !== "NODE_REPLACE") return []
+    const original = nodeOf__Run(side.ORIGINAL.root, diff.run_original), proposal = nodeOf__Run(side.PROPOSAL.root, diff.run_proposal)
+    if (original === undefined || proposal === undefined) return [`${where}: a node replace takes one node on each side`]
+    const problem$: Array<string> = []
+    const movement$ = diff.moved$.map((piece) => movementOf(diff, piece, side))
+    if (original.variant === proposal.variant && !movement$.some((movement) => movement.kind === "DEEPER" || movement.kind === "SHALLOWER")) problem$.push(`${where}: both nodes are ${original.variant} and nothing moved up or down: the change belongs inside the node`)
+    const whole = { ORIGINAL: wholeOf(diff.run_original)!, PROPOSAL: wholeOf(diff.run_proposal)! }
+    diff.driver$.forEach((driver, at) => {
+      if (!spot$Of(driver).every((spot) => isUnder(spot.node, whole[spot.which]))) problem$.push(`${where}.driver$[${at}]: not inside the node replaced`)
+      problem$.push(...check(driver, `${where}.driver$[${at}]`))
+    })
+    diff.moved$.forEach((piece, at) => {
+      if (!isUnder([...piece.run_original.node, piece.run_original.part[0]], whole.ORIGINAL) || !isUnder([...piece.run_proposal.node, piece.run_proposal.part[0]], whole.PROPOSAL)) problem$.push(`${where}.moved$[${at}]: not inside the node replaced`)
+      if (movement$[at]!.kind === "IN_PLACE") problem$.push(`${where}.moved$[${at}]: in the same place on both sides, kept in place, not moved`)
+    })
+    return problem$
+  }
+  return diff$.flatMap((diff, index) => check(diff, `diff$[${index}]`))
 }
 
 // whether a spot lies inside a core: under one of its parts, or, on its

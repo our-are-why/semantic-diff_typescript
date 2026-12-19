@@ -94,6 +94,65 @@ describe("a tree diff's looks", () => {
     expect(each.look$).toEqual(placed(PROPOSED).look$)
   })
 
+  test("a paired replace is one change, its two halves each replaced, drawn on both sides as one record", () => {
+    const pair: _Diff_TreeDiff_ = { kind: "PAIR_REPLACE", pair_replace: [{ run_original: run([0], 0), run_proposal: run([0], 0) }, { run_original: run([0, 1], 1), run_proposal: run([0, 1], 1) }] }
+    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed: { ...PROPOSED, base$: [] }, diff$: [pair] })
+    expect(each.problem$).toEqual([])
+    expect(each.look$).toEqual([{ kind: "OWN" }])
+    const target = each.snippetDiff.diff$_target
+    expect(target.length).toBe(1)
+    expect(target[0]!.kind).toBe("PAIR_REPLACE")
+  })
+
+  test("a node replace is one record holding what drove it; any other diff inside it a change of its own", () => {
+    const diff$: Array<_Diff_TreeDiff_> = [
+      { kind: "NODE_REPLACE", run_original: run([], 0), run_proposal: run([], 0), driver$: [{ kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }], moved$: [] },
+      { kind: "TOKEN_REPLACE", run_original: run([0, 1, 2], 0), run_proposal: run([0, 1, 2], 0) }
+    ]
+    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed: PROPOSED, diff$ })
+    expect(each.problem$).toEqual([])
+    expect(each.look$).toEqual([{ kind: "NODE_REPLACE", relation: { kind: "SHARED_BASE", base: "Speech" }, movement$: [] }, { kind: "OWN" }])
+    const target = each.snippetDiff.diff$_target[0]!
+    expect(target.kind === "NODE_REPLACE" ? target.driver$.map((driver) => driver.kind) : []).toEqual(["TOKEN_REPLACE"])
+    expect(each.side.ORIGINAL.mark$.get("1:0")).toEqual([{ diff: 0, kind: "TOKEN_REPLACE", role: "DRIVER" }])
+  })
+
+  test("a node replace's two variants read from the trees: on a shared base, as options of one axis, or neither", () => {
+    const relation = (proposed: _Proposal_Description_) => placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed, diff$: [{ kind: "NODE_REPLACE", run_original: run([], 0), run_proposal: run([], 0), driver$: [], moved$: [] }] }).look$[0]
+    expect(relation(PROPOSED)).toEqual({ kind: "NODE_REPLACE", relation: { kind: "SHARED_BASE", base: "Speech" }, movement$: [] })
+    expect(relation({ ...PROPOSED, base$: [], axis$: [{ axis: "tone", option$: ["Say", "Yell"], unwritten: { kind: "NO_OPTION" } }] })).toEqual({ kind: "NODE_REPLACE", relation: { kind: "SHARED_AXIS", axis: "tone" }, movement$: [] })
+    expect(relation({ ...PROPOSED, base$: [] })).toEqual({ kind: "NODE_REPLACE", relation: { kind: "NO_BASE" }, movement$: [] })
+  })
+
+  test("a kept piece that moved is listed with its two places, its movement read from them; the same variant only where it moved up or down", () => {
+    // "say a;" made "say a + b;": a nested one level deeper, the expression a Ref made a Plus
+    const SAID: _Node_Tree_ = { variant: "File", part$: [{ kind: "SLOT", label: "statements", node: { variant: "Say", part$: [
+      { kind: "SYNTAX", span: [0, 3], freedom: "FIXED" }, { kind: "SLOT", label: "expression", node: ref(4) }, { kind: "SYNTAX", span: [5, 6], freedom: "FIXED" }
+    ] } }] }
+    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a;", tree: SAID }, proposal: { snippet: "say a + b;", tree: ORIGINAL }, proposed: PROPOSED, diff$: [
+      { kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [], moved$: [{ run_original: run([0], 1), run_proposal: run([0, 1], 0) }] }
+    ] })
+    expect(each.problem$).toEqual([])
+    expect(each.look$).toEqual([{ kind: "NODE_REPLACE", relation: { kind: "NO_BASE" }, movement$: [{ kind: "DEEPER", level$: 1 }] }])
+    const same = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "say a + b;", tree: ORIGINAL }, proposed: PROPOSED, diff$: [{ kind: "NODE_REPLACE", run_original: run([], 0), run_proposal: run([], 0), driver$: [], moved$: [] }] })
+    expect(same.problem$).toEqual(["diff$[0]: both nodes are Say and nothing moved up or down: the change belongs inside the node"])
+  })
+
+  test("a node replace holding a driver outside its node, or a token replace taking a node, is a problem", () => {
+    const placed = (diff$: Array<_Diff_TreeDiff_>) => placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed: PROPOSED, diff$ })
+    expect(placed([{ kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [{ kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }], moved$: [] }]).problem$).toEqual(["diff$[0].driver$[0]: not inside the node replaced"])
+    expect(placed([{ kind: "TOKEN_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1) }]).problem$).toEqual(["diff$[0]: a token replace takes tokens only"])
+  })
+
+  test("a pair holds two replaces of one kind, one change, drawn on both sides as one record", () => {
+    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "yell a - c;", tree: PROPOSAL }, proposed: { ...PROPOSED, base$: [] }, diff$: [
+      { kind: "PAIR", pair: [{ kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }, { kind: "TOKEN_REPLACE", run_original: run([0, 1], 1), run_proposal: run([0, 1], 1) }] }
+    ] })
+    expect(each.problem$).toEqual([])
+    expect(each.look$).toEqual([{ kind: "OWN" }])
+    expect(each.snippetDiff.diff$_target.map((diff) => diff.kind)).toEqual(["PAIR"])
+  })
+
   test("a rewrap between nodes of one variant is a change of its own", () => {
     const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "say a + b;", tree: ORIGINAL }, proposed: PROPOSED, diff$: [DIFF$[2]!] })
     expect(each.look$).toEqual([{ kind: "OWN" }])

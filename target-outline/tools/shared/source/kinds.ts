@@ -12,7 +12,11 @@ export {
   type _Hover_View_,
   type _Look_Diff_,
   type _Shared_Base_,
-  variantChangeLineOf
+  type _Variant_Relation_,
+  type _Movement_,
+  variantChangeLineOf,
+  relationLineOf,
+  movementLineOf
 }
 
 // a case's kinds, each once, in the kinds' order
@@ -37,6 +41,33 @@ type _Look_Diff_ =
   | { kind: "OWN" }
   | { kind: "VARIANT_CHANGE", shared: _Shared_Base_ }
   | { kind: "DRIVER", of: number }
+  | { kind: "NODE_REPLACE", relation: _Variant_Relation_, movement$: Array<_Movement_ | { kind: "IN_PLACE" }> }
+
+// a node replace's two nodes, read from the trees: the same variant, where a
+// piece moved up or down; on the nearest base both are built on; two options
+// of one axis; or none of these, mutually exclusive
+type _Variant_Relation_ =
+  | { kind: "SAME_VARIANT" }
+  | { kind: "SHARED_BASE", base: string }
+  | { kind: "SHARED_AXIS", axis: string }
+  | { kind: "NO_BASE" }
+
+// where a node replace's moved piece went, read from its two places
+type _Movement_ =
+  | { kind: "DEEPER", level$: number }
+  | { kind: "SHALLOWER", level$: number }
+  | { kind: "SIDEWAYS" }
+
+// a node replace's relation in words
+function relationLineOf(relation: _Variant_Relation_): string {
+  return relation.kind === "SAME_VARIANT" ? "the same variant" : relation.kind === "SHARED_BASE" ? `on ${relation.base}` : relation.kind === "SHARED_AXIS" ? `options of @${relation.axis}` : "no base shared"
+}
+
+// a moved piece's movement in words
+function movementLineOf(movement: _Movement_ | { kind: "IN_PLACE" }): string {
+  const levels = (n: number) => `${n} level${n === 1 ? "" : "s"}`
+  return movement.kind === "DEEPER" ? `moved ${levels(movement.level$)} deeper` : movement.kind === "SHALLOWER" ? `moved ${levels(movement.level$)} up` : movement.kind === "SIDEWAYS" ? "moved sideways" : "in place"
+}
 
 // the nearest base a variant change's two nodes are both built on, or none,
 // the two mutually exclusive
@@ -46,13 +77,13 @@ type _Shared_Base_ =
 
 // a variant change in words: on the base its two nodes share, or none
 function variantChangeLineOf(shared: _Shared_Base_): string {
-  return shared.kind === "BASE" ? `variant changed on ${shared.base}` : "variant changed, no base shared"
+  return shared.kind === "BASE" ? `variant replaced on ${shared.base}` : "variant replaced, no base shared"
 }
 
 // the kind a diff's boxes are drawn as: a variant change's, what drove
 // one's, or its own kind
-function drawnKindOf(look: _Look_Diff_ | undefined, kind: string): string {
-  return look?.kind === "VARIANT_CHANGE" ? "VARIANT_CHANGE" : look?.kind === "DRIVER" ? "VARIANT_DRIVER" : kind
+function drawnKindOf(look: _Look_Diff_ | undefined, kind: string, role: string = "WHOLE"): string {
+  return role === "DRIVER" || look?.kind === "DRIVER" ? "VARIANT_DRIVER" : look?.kind === "VARIANT_CHANGE" || look?.kind === "NODE_REPLACE" ? "VARIANT_CHANGE" : kind
 }
 
 // what's pointed at: nothing; a whole diff, from the list of diffs; or one

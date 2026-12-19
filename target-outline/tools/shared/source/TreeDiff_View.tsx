@@ -18,7 +18,7 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
-import { drawnKindOf, variantChangeLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
+import { drawnKindOf, variantChangeLineOf, relationLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
 import "./styles/TreeDiff_View.css"
 
@@ -107,7 +107,7 @@ function NodeDiff_Box({
   return (
     <div
       class={isLit(own$, hover) ? "box-node isHovered-node" : "box-node"}
-      data-kind={own$[0] === undefined ? undefined : drawnKindOf(look$[own$[0].diff], own$[0].kind)}
+      data-kind={own$[0] === undefined ? undefined : drawnKindOf(look$[own$[0].diff], own$[0].kind, own$[0].role)}
       onMouseOver={(event) => {
         const first = own$[0]
         if (first === undefined) return
@@ -129,7 +129,7 @@ function NodeDiff_Box({
             : (
               <span
                 class={isLit(marked, hover) ? "token-node tokenDiff-node isHovered-token" : "token-node tokenDiff-node"}
-                data-kind={marked[0] === undefined ? undefined : drawnKindOf(look$[marked[0].diff], marked[0].kind)}
+                data-kind={marked[0] === undefined ? undefined : drawnKindOf(look$[marked[0].diff], marked[0].kind, marked[0].role)}
                 onMouseOver={(event) => {
                   const first = marked[0]
                   if (first === undefined) return
@@ -165,13 +165,13 @@ function Place_Notch({
   return (
     <span
       class={hover.kind !== "NONE" && hover.index === mark.diff ? "notch-treeDiff isHovered-notchTree" : "notch-treeDiff"}
-      data-kind={drawnKindOf(look, mark.kind)}
+      data-kind={drawnKindOf(look, mark.kind, mark.role)}
       onMouseOver={(event) => {
         event.stopPropagation()
         setHover({ kind: "DIFF", index: mark.diff })
       }}
     >
-      ▾ #{mark.diff + 1} {mark.kind.toLowerCase()}{look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}
+      ▾ #{mark.diff + 1} {mark.kind.toLowerCase()}{mark.role === "DRIVER" ? ", drove it" : look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}
     </span>
   )
 }
@@ -186,7 +186,7 @@ function Diff_Mark({
   mark: _Mark_Part_
   look: _Look_Diff_ | undefined
 }) {
-  const said = look?.kind === "VARIANT_CHANGE" ? variantChangeLineOf(look.shared) : `${mark.kind.toLowerCase()}${mark.role === "CORE" ? " core" : ""}${look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}`
+  const said = mark.role === "DRIVER" ? `${mark.kind.toLowerCase()}, drove it` : mark.role === "MOVED" ? "moved" : look?.kind === "NODE_REPLACE" ? `node replace, ${relationLineOf(look.relation)}` : look?.kind === "VARIANT_CHANGE" ? variantChangeLineOf(look.shared) : `${mark.kind.toLowerCase()}${mark.role === "CORE" ? " core" : ""}${look?.kind === "DRIVER" ? `, drives #${look.of + 1}` : ""}`
   return <span class="mark-treeDiff" data-kind={drawnKindOf(look, mark.kind)}>#{mark.diff + 1} {said}</span>
 }
 
