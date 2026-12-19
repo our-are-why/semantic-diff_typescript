@@ -29,6 +29,7 @@ export {
   type _NODE_REPLACE_TreeDiff_,
   type _PAIR_TreeDiff_,
   type _Replace_TreeDiff_,
+  type _Half_Pair_TreeDiff_,
   type _Driver_TreeDiff_,
   type _Map_TreeDiff_,
   type _Run_TreeDiff_,
@@ -167,14 +168,18 @@ interface _NODE_REPLACE_TreeDiff_ extends
   driver$: Array<_Driver_TreeDiff_>
   moved$: Array<_Map_TreeDiff_>
 }
-// two replaces that can't happen apart, both of one kind
+// two replaces or two moves that can't happen apart, both of one kind
 interface _PAIR_TreeDiff_ {
   kind: "PAIR"
   pair: [
-    _Replace_TreeDiff_,
-    _Replace_TreeDiff_
+    _Half_Pair_TreeDiff_,
+    _Half_Pair_TreeDiff_
   ]
 }
+// what a pair holds: a replace, of tokens or of a node, or a move
+type _Half_Pair_TreeDiff_ =
+  | _Replace_TreeDiff_
+  | _MOVE_TreeDiff_
 // a replace, of tokens or of a node
 type _Replace_TreeDiff_ =
   | _TOKEN_REPLACE_TreeDiff_

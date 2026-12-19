@@ -143,6 +143,21 @@ describe("a tree diff's looks", () => {
     expect(each.snippetDiff.diff$_target.map((diff) => diff.kind)).toEqual(["PAIR"])
   })
 
+  test("a pair holds two moves as well, a swap: each into the other's place, one record", () => {
+    // "say a + b;" made "say b + a;"
+    const SWAPPED: _Node_Tree_ = { variant: "File", part$: [{ kind: "SLOT", label: "statements", node: { variant: "Say", part$: [
+      { kind: "SYNTAX", span: [0, 3], freedom: "FIXED" },
+      { kind: "SLOT", label: "expression", node: { variant: "Plus", part$: [{ kind: "SLOT", label: "left", node: ref(4) }, { kind: "SYNTAX", span: [6, 7], freedom: "FIXED" }, { kind: "SLOT", label: "right", node: ref(8) }] } },
+      { kind: "SYNTAX", span: [9, 10], freedom: "FIXED" }
+    ] } }] }
+    const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "say b + a;", tree: SWAPPED }, proposed: PROPOSED, diff$: [
+      { kind: "PAIR", pair: [{ kind: "MOVE", run_original: run([0, 1], 0), run_proposal: run([0, 1], 2) }, { kind: "MOVE", run_original: run([0, 1], 2), run_proposal: run([0, 1], 0) }] }
+    ] })
+    expect(each.problem$).toEqual([])
+    const target = each.snippetDiff.diff$_target[0]!
+    expect(target.kind === "PAIR" ? target.pair.map((half) => half.kind) : []).toEqual(["MOVE", "MOVE"])
+  })
+
   test("a rewrap between nodes of one variant is a change of its own", () => {
     const each = placedOf__TreeDiff({ language: "TYPESCRIPT", original: { snippet: "say a + b;", tree: ORIGINAL }, proposal: { snippet: "say a + b;", tree: ORIGINAL }, proposed: PROPOSED, diff$: [DIFF$[2]!] })
     expect(each.look$).toEqual([{ kind: "OWN" }])

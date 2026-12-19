@@ -185,30 +185,54 @@
   },
   "diff$": [
     {
-      "kind": "REPLACE",
+      "kind": "NODE_REPLACE",
       "run_original": {
         "node": [
-          0,
           0
         ],
         "part": [
-          1,
-          2
+          0,
+          1
         ]
       },
       "run_proposal": {
         "node": [
-          0,
           0
         ],
         "part": [
-          1,
-          2
+          0,
+          1
         ]
-      }
+      },
+      "driver$": [
+        {
+          "kind": "TOKEN_REPLACE",
+          "run_original": {
+            "node": [
+              0,
+              0
+            ],
+            "part": [
+              1,
+              2
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              0
+            ],
+            "part": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "moved$": []
     },
     {
-      "kind": "UNWRAP",
+      "kind": "NODE_REPLACE",
       "run_original": {
         "node": [
           0,
@@ -229,17 +253,30 @@
           3
         ]
       },
-      "run$_core__original": [
+      "driver$": [],
+      "moved$": [
         {
-          "node": [
-            0,
-            0,
-            2
-          ],
-          "part": [
-            2,
-            3
-          ]
+          "run_original": {
+            "node": [
+              0,
+              0,
+              2
+            ],
+            "part": [
+              2,
+              3
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              0
+            ],
+            "part": [
+              2,
+              3
+            ]
+          }
         }
       ]
     }

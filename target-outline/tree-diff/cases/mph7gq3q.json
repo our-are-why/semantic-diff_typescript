@@ -618,12 +618,11 @@
   },
   "diff$": [
     {
-      "kind": "REPLACE",
+      "kind": "NODE_REPLACE",
       "run_original": {
         "node": [
           0,
           6,
-          1,
           1
         ],
         "part": [
@@ -635,14 +634,43 @@
         "node": [
           0,
           6,
-          1,
           1
         ],
         "part": [
           1,
           2
         ]
-      }
+      },
+      "driver$": [
+        {
+          "kind": "TOKEN_REPLACE",
+          "run_original": {
+            "node": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "part": [
+              1,
+              2
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "part": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "moved$": []
     }
   ],
   "note$": []

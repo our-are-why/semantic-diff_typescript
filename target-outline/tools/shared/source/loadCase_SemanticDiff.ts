@@ -6,7 +6,7 @@ import type {
   _Overlay_Diff_,
   _Map_Overlay_,
   _Driver_Diff_,
-  _Replace_Diff_
+  _Half_Pair_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
 
 export {
@@ -199,15 +199,15 @@ function diffOf(value: unknown, where: string, problem$: Array<string>): _Diff_C
   }
   if (shape === "PAIR_SWAP") return { kind: "SWAP", pair_swap: pairAt("pair_swap") }
   if (shape === "PAIR") {
-    const half$ = arrayOf(record["pair"], `${where}.pair`, problem$).flatMap((one, index): Array<_Replace_Diff_> => {
+    const half$ = arrayOf(record["pair"], `${where}.pair`, problem$).flatMap((one, index): Array<_Half_Pair_Diff_> => {
       const half = diffOf(one, `${where}.pair[${index}]`, problem$)
-      if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE") return [half]
-      problem$.push(`${where}.pair[${index}]: a ${half.kind}, not a token replace or a node replace`)
+      if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE" || half.kind === "MOVE") return [half]
+      problem$.push(`${where}.pair[${index}]: a ${half.kind}, not a token replace, a node replace or a move`)
       return []
     })
     const [first, second] = half$
     if (half$.length !== 2 || first === undefined || second === undefined) {
-      problem$.push(`${where}.pair: not two replaces`)
+      problem$.push(`${where}.pair: not two replaces or moves`)
       return { kind: "REPLACE", overlay_original: PLACEHOLDER_OVERLAY, overlay_proposal: PLACEHOLDER_OVERLAY }
     }
     if (first.kind !== second.kind) problem$.push(`${where}.pair: a ${first.kind} and a ${second.kind}, not two of one kind`)

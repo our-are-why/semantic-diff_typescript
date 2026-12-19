@@ -15,6 +15,7 @@ export {
   type _NODE_REPLACE_Diff_,
   type _PAIR_Diff_,
   type _Replace_Diff_,
+  type _Half_Pair_Diff_,
   type _Driver_Diff_,
   type _MOVE_Diff_,
   type _SWAP_Diff_,
@@ -105,14 +106,18 @@ interface _NODE_REPLACE_Diff_ extends
   moved$: Array<_Map_Overlay_>
 }
 
-// two replaces that can't happen apart, both of one kind
+// two replaces or two moves that can't happen apart, both of one kind
 interface _PAIR_Diff_ extends
   _$_Diff_Case_<"PAIR"> {
   pair: [
-    _Replace_Diff_,
-    _Replace_Diff_
+    _Half_Pair_Diff_,
+    _Half_Pair_Diff_
   ]
 }
+
+type _Half_Pair_Diff_ =
+  | _Replace_Diff_
+  | _MOVE_Diff_
 
 type _Replace_Diff_ =
   | _TOKEN_REPLACE_Diff_

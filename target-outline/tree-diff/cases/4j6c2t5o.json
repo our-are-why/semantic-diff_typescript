@@ -150,25 +150,45 @@
   },
   "diff$": [
     {
-      "kind": "REPLACE",
+      "kind": "NODE_REPLACE",
       "run_original": {
-        "node": [
-          0
-        ],
+        "node": [],
         "part": [
           0,
           1
         ]
       },
       "run_proposal": {
-        "node": [
-          0
-        ],
+        "node": [],
         "part": [
           0,
           1
         ]
-      }
+      },
+      "driver$": [
+        {
+          "kind": "TOKEN_REPLACE",
+          "run_original": {
+            "node": [
+              0
+            ],
+            "part": [
+              0,
+              1
+            ]
+          },
+          "run_proposal": {
+            "node": [
+              0
+            ],
+            "part": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "moved$": []
     }
   ],
   "note$": []

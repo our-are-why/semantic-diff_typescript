@@ -422,9 +422,10 @@
   },
   "diff$": [
     {
-      "kind": "SWAP",
-      "pair_swap": [
+      "kind": "PAIR",
+      "pair": [
         {
+          "kind": "MOVE",
           "run_original": {
             "node": [],
             "part": [
@@ -441,6 +442,7 @@
           }
         },
         {
+          "kind": "MOVE",
           "run_original": {
             "node": [],
             "part": [

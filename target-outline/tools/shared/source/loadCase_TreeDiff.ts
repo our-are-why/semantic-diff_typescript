@@ -7,6 +7,7 @@ import type {
   _NODE_REPLACE_TreeDiff_,
   _Driver_TreeDiff_,
   _Replace_TreeDiff_,
+  _Half_Pair_TreeDiff_,
   _Run_TreeDiff_,
   _Place_TreeDiff_,
   _Path_TreeDiff_
@@ -15,6 +16,7 @@ import type {
   _Diff_Case_,
   _Driver_Diff_,
   _Replace_Diff_,
+  _Half_Pair_Diff_,
   _Overlay_Diff_,
   _Notch_Diff_
 } from "../../../diff/Case_SemanticDiff.ts"
@@ -215,13 +217,13 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
       return [{ kind, ...map(record, at), driver$, moved$ }]
     }
     if (kind === "PAIR") {
-      const half$ = diff$Of__TreeDiff(record["pair"], `${at}.pair`, problem$).flatMap((half, index_Half): Array<_Replace_TreeDiff_> => {
-        if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE") return [half]
-        problem$.push(`${at}.pair[${index_Half}]: a ${half.kind}, not a token replace or a node replace`)
+      const half$ = diff$Of__TreeDiff(record["pair"], `${at}.pair`, problem$).flatMap((half, index_Half): Array<_Half_Pair_TreeDiff_> => {
+        if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE" || half.kind === "MOVE") return [half]
+        problem$.push(`${at}.pair[${index_Half}]: a ${half.kind}, not a token replace, a node replace or a move`)
         return []
       })
       const [first, second] = half$
-      if (half$.length !== 2 || first === undefined || second === undefined) { problem$.push(`${at}.pair: not two replaces`); return [] }
+      if (half$.length !== 2 || first === undefined || second === undefined) { problem$.push(`${at}.pair: not two replaces or moves`); return [] }
       if (first.kind !== second.kind) problem$.push(`${at}.pair: a ${first.kind} and a ${second.kind}, not two of one kind`)
       return [{ kind, pair: [first, second] }]
     }
@@ -344,7 +346,7 @@ function placedOf__TreeDiff(drawn: _Drawn_TreeDiff_): _Placed_TreeDiff_ {
           moved$: each.moved$.map((piece, at) => mapAs(piece, `${prefix}moved$[${at}].`, "MOVED"))
         }
       }
-      if (each.kind === "PAIR") return { kind: "PAIR", pair: [projectedOf(each.pair[0], `${prefix}pair[0].`, role) as _Replace_Diff_, projectedOf(each.pair[1], `${prefix}pair[1].`, role) as _Replace_Diff_] }
+      if (each.kind === "PAIR") return { kind: "PAIR", pair: [projectedOf(each.pair[0], `${prefix}pair[0].`, role) as _Half_Pair_Diff_, projectedOf(each.pair[1], `${prefix}pair[1].`, role) as _Half_Pair_Diff_] }
       if (each.kind === "INSERT") return { kind: "INSERT", notch_original: place("ORIGINAL", each.place_original, `${prefix}place_original`, { which: "PROPOSAL", run: each.run_proposal }, role, each.kind), overlay_proposal: run("PROPOSAL", each.run_proposal, `${prefix}run_proposal`, role, each.kind) }
       if (each.kind === "REMOVE") return { kind: "REMOVE", overlay_original: run("ORIGINAL", each.run_original, `${prefix}run_original`, role, each.kind), notch_proposal: place("PROPOSAL", each.place_proposal, `${prefix}place_proposal`, { which: "ORIGINAL", run: each.run_original }, role, each.kind) }
       return (PROJECT[each.kind] as (one: _Diff_TreeDiff_) => _Diff_Case_)(each)
