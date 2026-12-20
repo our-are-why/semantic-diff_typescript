@@ -1,0 +1,38 @@
+{
+  "title": "A name exported under another",
+  "description": "load as read, in export { load as read };",
+  "language": "TYPESCRIPT",
+  "snippet": "export { load as read };\n",
+  "node": {
+    "variant": "ExportSpecifier",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "local",
+        "variant": "IdentifierReference",
+        "span": [
+          9,
+          13
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "exported",
+        "variant": "IdentifierName",
+        "span": [
+          17,
+          21
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

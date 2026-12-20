@@ -1,0 +1,24 @@
+{
+  "title": "A name exported as itself",
+  "description": "load, in export { load, save };",
+  "language": "JAVASCRIPT",
+  "snippet": "export { load, save };\n",
+  "node": {
+    "variant": "ShorthandExportSpecifier",
+    "part$": [
+      {
+        "kind": "SHARED",
+        "label$": [
+          "local",
+          "exported"
+        ],
+        "variant": "IdentifierReference",
+        "span": [
+          9,
+          13
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

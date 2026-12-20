@@ -119,7 +119,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "ExportAssignment",
+            "variant": "ExportDefaultExpression",
             "part$": [
               {
                 "kind": "SYNTAX",
@@ -284,7 +284,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "ExportAssignment",
+            "variant": "ExportDefaultExpression",
             "part$": [
               {
                 "kind": "SYNTAX",

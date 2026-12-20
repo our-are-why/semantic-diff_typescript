@@ -1,0 +1,54 @@
+{
+  "title": "Names passed through from another module",
+  "description": "export { parse } from \"./parse\";, the statement",
+  "language": "TYPESCRIPT",
+  "snippet": "export { parse } from \"./parse\";\n",
+  "node": {
+    "variant": "ReExportDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          6
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "exports",
+        "variant": "NamedExports",
+        "span": [
+          7,
+          16
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "module",
+        "variant": "StringLiteral",
+        "span": [
+          22,
+          31
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          31,
+          32
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

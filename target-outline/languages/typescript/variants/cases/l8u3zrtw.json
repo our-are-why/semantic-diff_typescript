@@ -1,0 +1,45 @@
+{
+  "title": "A default export, on a base",
+  "description": "export default app;, the statement",
+  "language": "TYPESCRIPT",
+  "snippet": "const app = createApp();\nexport default app;\n",
+  "node": {
+    "variant": "ExportDefaultExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          25,
+          31
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          32,
+          39
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          40,
+          43
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          43,
+          44
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

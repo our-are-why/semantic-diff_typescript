@@ -1,0 +1,37 @@
+{
+  "title": "This module's names exported",
+  "description": "export { load, save };, the statement",
+  "language": "JAVASCRIPT",
+  "snippet": "function load() {}\nfunction save() {}\nexport { load, save };\n",
+  "node": {
+    "variant": "ExportDeclaration",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          38,
+          44
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "exports",
+        "variant": "NamedExports",
+        "span": [
+          45,
+          59
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          59,
+          60
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

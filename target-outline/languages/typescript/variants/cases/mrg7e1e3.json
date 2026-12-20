@@ -1,0 +1,54 @@
+{
+  "title": "An array literal",
+  "description": "[small, large], the array written out",
+  "language": "JAVASCRIPT",
+  "snippet": "const sizes = [small, large];\n",
+  "node": {
+    "variant": "ArrayLiteralExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "elements",
+        "variant": "IdentifierReference",
+        "span": [
+          15,
+          20
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          20,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "elements",
+        "variant": "IdentifierReference",
+        "span": [
+          22,
+          27
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

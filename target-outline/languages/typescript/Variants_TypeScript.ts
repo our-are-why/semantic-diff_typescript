@@ -98,7 +98,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AsyncFunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "GeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AsyncGeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
-    { variant: "ExportAssignment", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
+    // the statements that export, on Export: a default export, this module's names, another module's names passed
+    // through, everything passed through; a declaration exported is its own variant, export its attribute
+    { variant: "ExportDefaultExpression", template: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))] },
+    { variant: "ExportDeclaration", template: [syntax("export"), slot("exports"), zeroOrOne(syntax(";"))] },
+    { variant: "ReExportDeclaration", template: [syntax("export"), slot("exports"), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
+    { variant: "ExportAllDeclaration", template: [syntax("export"), syntax("*"), syntax("from"), slot("module"), zeroOrOne(syntax(";"))] },
+    { variant: "NamedExports", template: [...listed("{", "items", "}")] },
+    // a name exported, as an import's: local as exported, or one node for both
+    { variant: "ExportSpecifier", template: [slot("local"), syntax("as"), slot("exported")] },
+    { variant: "ShorthandExportSpecifier", template: [shared("local", "exported")] },
     // a class's members under ClassElement, sharing name, an access word and static attributes of each: its methods,
     // Babel's, decorators theirs as an object's are not, async and * essences as a function's, under
     // ClassMethodDefinition; get and set accessors, the compiler's, under AccessorDeclaration; its fields, readonly too
@@ -298,7 +307,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "PropertyAssignmentDefinition", member$: ["PropertyAssignment", "ShorthandPropertyAssignment"], label$: ["name", "value"], axis$: [] },
     { base: "ObjectLiteralElement", member$: ["PropertyAssignmentDefinition", "SpreadAssignment", "ObjectMethodDefinition"], label$: [], axis$: [] },
     { base: "BindingElementDefinition", member$: ["BindingElement", "ShorthandBindingElement"], label$: ["propertyName", "name", "default"], axis$: [] },
-    { base: "ImportSpecifierDefinition", member$: ["ImportSpecifier", "ShorthandImportSpecifier"], label$: ["imported", "local"], axis$: [] }
+    { base: "ImportSpecifierDefinition", member$: ["ImportSpecifier", "ShorthandImportSpecifier"], label$: ["imported", "local"], axis$: [] },
+    // the statements that export, variants round 18, sharing no slot; a name exported's two forms, as an import's
+    { base: "Export", member$: ["ExportDefaultExpression", "ExportDeclaration", "ReExportDeclaration", "ExportAllDeclaration"], label$: [], axis$: [] },
+    { base: "ExportSpecifierDefinition", member$: ["ExportSpecifier", "ShorthandExportSpecifier"], label$: ["local", "exported"], axis$: [] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [

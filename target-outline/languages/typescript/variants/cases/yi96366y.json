@@ -1,0 +1,54 @@
+{
+  "title": "An object literal",
+  "description": "{ x: 1, y: 2 }, the object written out",
+  "language": "TYPESCRIPT",
+  "snippet": "const point = { x: 1, y: 2 };\n",
+  "node": {
+    "variant": "ObjectLiteralExpression",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "properties",
+        "variant": "PropertyAssignment",
+        "span": [
+          16,
+          20
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          20,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "properties",
+        "variant": "PropertyAssignment",
+        "span": [
+          22,
+          26
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          27,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

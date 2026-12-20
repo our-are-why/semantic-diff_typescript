@@ -1,0 +1,29 @@
+{
+  "title": "A decorator on a method",
+  "description": "@logged, on the method save",
+  "language": "TYPESCRIPT",
+  "snippet": "class Store {\n  @logged\n  save(item: Item) {\n    write(item);\n  }\n}\n",
+  "node": {
+    "variant": "Decorator",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          16,
+          17
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          17,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

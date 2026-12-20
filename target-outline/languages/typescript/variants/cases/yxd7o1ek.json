@@ -1,0 +1,29 @@
+{
+  "title": "A decorator on a class",
+  "description": "@injectable, on the class Service",
+  "language": "TYPESCRIPT",
+  "snippet": "@injectable\nclass Service {\n  run() {}\n}\n",
+  "node": {
+    "variant": "Decorator",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          1,
+          11
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
