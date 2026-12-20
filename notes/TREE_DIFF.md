@@ -212,7 +212,7 @@ pairing, each with the changes inside it.
   it, what it keeps in place, its kept pieces that moved, a wrap's core.
 - **A retarget,** a use made to name another binding, a node replace of the
   same variant; which of rename or retarget, binding resolution says, from
-  the description's scoping, to be designed.
+  the description, designed in BINDING.md.
 - **A move, a copy, a swap,** across places: never facts, the user: "i
   dont want swaps as facts".
 

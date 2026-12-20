@@ -182,7 +182,8 @@ from its node would strain this; none has turned up.
 3. **A declared name renamed everywhere,** `price` made `cost`: a rename,
    its names' tokens replaced; a use made to name another binding, a
    retarget, a node replace; binding resolution to decide, from the
-   description's scoping, to be designed.
+   description, designed in BINDING.md. Facts round 3 settled three of each
+   with their declarations in view.
 4. **A kept slot whose occupant's every part changed,** a block of all new
    statements: the same block or another.
 5. **Nodes of fixed tokens only,** `return;`, `break;`, `{}`: paired by
