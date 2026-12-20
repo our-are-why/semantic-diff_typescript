@@ -64,7 +64,8 @@ interface _About_Case_ {
 const LOAD_KIND: { [__Kind__ in _Kind_Target_]: (file: { id: string, text: string }) => _Case_Target_ } = {
   DIFF: (file) => ({ kind: "DIFF", loaded: loadCase_SemanticDiff(file) }),
   TREE: (file) => ({ kind: "TREE", loaded: loadCase_Tree(file) }),
-  TREE_DIFF: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file) }),
+  TREE_DIFF_FACTS: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "FACTS") }),
+  TREE_DIFF_INFORMED: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "INFORMED") }),
   VARIANT: (file) => ({ kind: "VARIANT", loaded: loadCase_Variant(file) })
 }
 

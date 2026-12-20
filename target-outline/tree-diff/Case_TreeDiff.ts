@@ -5,6 +5,15 @@
 // parts; where it notches a point, a place between two parts. What no diff
 // takes is the same before and after. Shared by every language, as the
 // trees are. The respaces aren't here: whitespace has no place in a tree yet.
+//
+// Two layers, each a target of its own. The facts: what two trees show,
+// paired only on facts of the trees, in place, a slot's items aligned in
+// order; anything else taken out or put in. The informed, on the facts:
+// pairs across places, moves, copies, swaps, wraps, and a node replace's
+// kept pieces that moved, each with the changes inside it; every informed
+// record reducing to facts, regrouping them, never inventing a change nor
+// hiding one. A facts case holds the facts' kinds only; read as an
+// informed one, it leaves the facts as they are.
 
 import type {
   _Language_Case_,
@@ -13,6 +22,13 @@ import type {
 
 export {
   type _Case_TreeDiff_,
+  type _Layer_TreeDiff_,
+  type _Diff_Facts_TreeDiff_,
+  type _Kind_Facts_TreeDiff_,
+  type _NODE_REPLACE_Facts_TreeDiff_,
+  type _PAIR_Facts_TreeDiff_,
+  type _Replace_Facts_TreeDiff_,
+  type _Driver_Facts_TreeDiff_,
   type _Side_TreeDiff_,
   type _Diff_TreeDiff_,
   type _Kind_TreeDiff_,
@@ -47,6 +63,11 @@ interface _Case_TreeDiff_ {
   note$: Array<string>
 }
 
+// which of the two a target's cases are read at
+type _Layer_TreeDiff_ =
+  | "FACTS"
+  | "INFORMED"
+
 // a snippet and the tree it's read as, as a tree case has them
 interface _Side_TreeDiff_ {
   snippet: string
@@ -68,6 +89,44 @@ type _Diff_TreeDiff_ =
   | _PAIR_TreeDiff_
 
 type _Kind_TreeDiff_ = _Diff_TreeDiff_["kind"]
+
+// a diff as the facts have it: tokens or a node replaced in place, a run put
+// in or taken out, a pair of replaces; every kind of the informed layer's
+// besides, an informed case's, which takes them all
+type _Diff_Facts_TreeDiff_ =
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_Facts_TreeDiff_
+  | _INSERT_TreeDiff_
+  | _REMOVE_TreeDiff_
+  | _PAIR_Facts_TreeDiff_
+
+type _Kind_Facts_TreeDiff_ = _Diff_Facts_TreeDiff_["kind"]
+
+// a node replaced, as the facts have it: what drove it, the changes on its
+// own parts lined up by the two templates; its kept pieces that moved the
+// informed layer's
+interface _NODE_REPLACE_Facts_TreeDiff_ extends
+  _Map_TreeDiff_ {
+  kind: "NODE_REPLACE"
+  driver$: Array<_Driver_Facts_TreeDiff_>
+}
+// two replaces that can't happen apart, both of one kind
+interface _PAIR_Facts_TreeDiff_ {
+  kind: "PAIR"
+  pair: [
+    _Replace_Facts_TreeDiff_,
+    _Replace_Facts_TreeDiff_
+  ]
+}
+type _Replace_Facts_TreeDiff_ =
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_Facts_TreeDiff_
+type _Driver_Facts_TreeDiff_ =
+  | _TOKEN_REPLACE_TreeDiff_
+  | _NODE_REPLACE_Facts_TreeDiff_
+  | _INSERT_TreeDiff_
+  | _REMOVE_TreeDiff_
+  | _PAIR_Facts_TreeDiff_
 
 // a run of the original written as a run of the proposal in its place
 interface _REPLACE_TreeDiff_ extends

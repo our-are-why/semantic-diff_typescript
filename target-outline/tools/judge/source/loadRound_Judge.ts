@@ -7,7 +7,7 @@ import {
   LANGUAGE$
 } from "../../shared/source/loadCase_Tree.ts"
 import {
-  diff$Of__TreeDiff,
+  diff$Of__TreeDiff, LAYER__Kind,
   placedOf__TreeDiff
 } from "../../shared/source/loadCase_TreeDiff.ts"
 import {
@@ -206,14 +206,15 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     return { label, where: where_Sketch, record: recordSketch }
   })
   if (base.argument.kind === "MADE" && !label$.includes(base.argument.sketch)) problem$.push(`${where}.argument.sketch: ${JSON.stringify(base.argument.sketch)} is none of the frame's sketches, ${label$.join(", ")}`)
-  if (kind === "TREE_DIFF") {
+  if (kind === "TREE_DIFF_FACTS" || kind === "TREE_DIFF_INFORMED") {
+    const layer = LAYER__Kind[kind]
     const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)
     const snippet_proposal = stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$)
     const diffed$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
       const tree_original = nodeOf(recordSketch["tree_original"], `${where_Sketch}.tree_original`, problem$)
       const tree_proposal = nodeOf(recordSketch["tree_proposal"], `${where_Sketch}.tree_proposal`, problem$)
       const proposed = proposedOf(recordSketch["proposed"], `${where_Sketch}.proposed`, problem$)
-      const diff$ = diff$Of__TreeDiff(recordSketch["diff$"], `${where_Sketch}.diff$`, problem$)
+      const diff$ = diff$Of__TreeDiff(recordSketch["diff$"], `${where_Sketch}.diff$`, problem$, layer)
       placement$.push(...placedOf__TreeDiff({ language: language as _Language_Case_, original: { snippet: snippet_original, tree: tree_original }, proposal: { snippet: snippet_proposal, tree: tree_proposal }, proposed, diff$ }).problem$.map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
       return { label, tree_original, tree_proposal, proposed, diff$ }
     })

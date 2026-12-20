@@ -17,7 +17,7 @@ TREE_DIFF.md follow:
 | kept | paired, the same | nothing, or changes inside it |
 | kept | paired, its text changed | a token replace on its token |
 | kept | not paired | a node replace, its kept pieces paired inside it |
-| moved | paired | a move, or a moved piece inside a node replace |
+| moved | paired | the informed layer's: a move, or a moved piece inside a node replace |
 | none on the other side | unpaired | put in, or taken out |
 
 A node replace's drivers, its moved pieces and its scope, the lowest node
@@ -62,6 +62,8 @@ What IDENTITY.md had to guess at, the trees now say.
 
 ## Settled by the rounds
 
+These are the informed target's, as every case settled before the split is.
+
 - **A name's or a literal's text changed:** its node is the same, its token
   replaced (tree diff round 16). IDENTITY.md's first open question, leaves
   paired across a change of text, settled so for a node holding one token.
@@ -73,31 +75,25 @@ What IDENTITY.md had to guess at, the trees now say.
   18 and 19).
 - **Two pieces trading places:** a pair of two moves (round 20).
 
-## What's paired here, what downstream
+## What the facts pair, what the informed layer pairs
 
-After round 21, the user: moves and copies "need to be moved to a downstream
-layer". So identity, as the records need it, is only the pairing no choice
-among candidates makes:
+After round 21 tree diffs split into two layers, each a target, as
+TREE_DIFF.md's two layers say.
 
-- **In place,** the same slot; a slot's items aligned in order, identical
-  items anchoring, those between paired by place.
-- **Inside one node replace,** the old occupant's pieces found again in the
-  new occupant of the same slot.
-- **A name node's identity is the binding it declares or uses.** Renamed,
-  the same binding, its names kept, their tokens replaced; a use made to
-  name another binding, a node replace of it. Binding resolution, from the
-  description's scoping, decides which, once designed.
-
-That pairing rests on facts of the two trees: place, order, containment,
-bindings, each pair shown by pointing at the trees, never a score, and
-unmoved by an edit elsewhere. Pairs across places, moves, copies, swaps, are
-the reading layer's, downstream: judgments on weighed evidence, where the
-circles, the weights and the margin of the approach below come in. Those
-are deterministic too, the same two trees always weighed the same way; what
-they give is a judgment that can be wrong, a lone `"timeout"` scoring high,
-and that an unrelated change to the counts can move. Frames 4 to 6 of round 21 said as much: a
-lone string or name in two places taken out and put in, "rather safe than
-sorry".
+- **The facts pair on facts of the two trees:** in place, the same slot; a
+  slot's items aligned in order, identical items anchoring, those between
+  paired by place; a name node by its binding, renamed, the same binding,
+  its tokens replaced, or retargeted, a node replace, once binding
+  resolution from the description's scoping is designed. Each pair shown by
+  pointing at the trees, never a score, and unmoved by an edit elsewhere.
+- **The informed layer pairs across places:** moves, copies, swaps, and a
+  node replace's kept pieces that moved, each by weighed evidence, where the
+  circles, the weights and the margin of the approach below come in. They
+  are deterministic too, the same two trees always weighed the same way;
+  what they give is a judgment that can be wrong, a lone `"timeout"`
+  scoring high, and that an unrelated change to the counts can move. Where
+  it's thin, the facts are left as they are: round 21's lone string or name
+  in two places taken out and put in, "rather safe than sorry".
 
 ## The model, proposed
 
@@ -108,11 +104,11 @@ together, not the order.
    parents paired, pair: kept, changed inside, or their token replaced.
    Where the variant differs, the slot's occupant is replaced and only what
    it keeps pairs.
-2. **Identical, unique, anywhere,** downstream since round 21. An unpaired piece identical to exactly
+2. **Identical, unique, anywhere,** the informed layer's. An unpaired piece identical to exactly
    one unpaired piece on the other side, its structure and its free text,
    pairs with it: a move. The largest such pieces first, so a statement
    moves whole.
-3. **Free content carried over,** downstream since round 21. A piece not identical but carrying its
+3. **Free content carried over,** the informed layer's. A piece not identical but carrying its
    own free content, a name it declares, a literal, words, is the same
    piece changed: the rule IDENTITY.md proposed, to be tried in rounds.
 4. **Order breaks ties.** Identical copies pair first with first, the extra
@@ -120,9 +116,8 @@ together, not the order.
 
 ## The approach to try
 
-For the reading layer's pairs since round 21, moves and copies, and for any
-choice left in place.
-
+For the informed layer's pairs, moves, copies, kept pieces that moved, and
+for any choice the facts leave in place.
 
 The user's circles, from the talks behind IDENTITY.md: a node's circle, what
 lies within r steps of it on the tree, up to its ancestors, down to its
@@ -177,11 +172,11 @@ from its node would strain this; none has turned up.
 
 ## Open, for rounds
 
-1. **Moved and changed,** downstream since round 21: `log(event)` moved into a block and made
+1. **Moved and changed,** the informed layer's: `log(event)` moved into a block and made
    `log(evt)`, the same call moved, its argument changed, or one taken out
    and another put in. Rule 3 says the same; `log` is a reference, bounded,
    weaker than a declared name.
-2. **Copies,** downstream since round 21: of identical candidates, which is the original, by order and
+2. **Copies,** the informed layer's: of identical candidates, which is the original, by order and
    place; and what a copy is as a record, the diff target's COPY, one
    original still there and written again, not yet judged in the tree diff
    rounds since the note.
@@ -193,7 +188,7 @@ from its node would strain this; none has turned up.
    statements: the same block or another.
 5. **Nodes of fixed tokens only,** `return;`, `break;`, `{}`: paired by
    place alone.
-6. **Coincidence,** settled in round 21 as taken out and put in, a move read downstream if at all: `"timeout"` taken out of one function and written into
+6. **Coincidence,** settled in round 21 as taken out and put in, the informed layer leaving the facts as they are: `"timeout"` taken out of one function and written into
    another, two strings, not one moved.
 7. **An argument moved to another call,** settled in round 21: taken out and
    put in, both issues closed.

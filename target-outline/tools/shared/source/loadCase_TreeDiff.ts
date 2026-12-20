@@ -1,5 +1,7 @@
 import type {
   _Case_TreeDiff_,
+  _Layer_TreeDiff_,
+  _Kind_Facts_TreeDiff_,
   _Side_TreeDiff_,
   _Diff_TreeDiff_,
   _Kind_TreeDiff_,
@@ -46,6 +48,8 @@ export {
   look$Of__TreeDiff,
   SIDE$,
   KIND$__TreeDiff,
+  KIND$__Layer,
+  LAYER__Kind,
   type _Loaded_TreeDiff_,
   type _Drawn_TreeDiff_,
   type _Which_Side_,
@@ -91,6 +95,28 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "PAIR"
 ]
 
+// the kinds the facts take: what two trees show, paired only in place
+const KIND$__Facts: Array<_Kind_Facts_TreeDiff_> = [
+  "TOKEN_REPLACE",
+  "NODE_REPLACE",
+  "INSERT",
+  "REMOVE",
+  "PAIR"
+]
+
+// the kinds each layer's records may be: the facts', and every kind for the
+// informed, on the facts
+const KIND$__Layer: Record<_Layer_TreeDiff_, Array<_Kind_TreeDiff_>> = {
+  FACTS: KIND$__Facts,
+  INFORMED: KIND$__TreeDiff
+}
+
+// the layer a tree diff target's kind reads its cases at
+const LAYER__Kind: Record<"TREE_DIFF_FACTS" | "TREE_DIFF_INFORMED", _Layer_TreeDiff_> = {
+  TREE_DIFF_FACTS: "FACTS",
+  TREE_DIFF_INFORMED: "INFORMED"
+}
+
 // a part a diff takes: the diff, by its index, its kind, and whether the
 // part is in its whole or in its core, what a wrap keeps inside it
 interface _Mark_Part_ {
@@ -130,16 +156,16 @@ interface _Placed_TreeDiff_ {
   problem$: Array<string>
 }
 
-// a tree diff case read from its file: its shape checked, and then each
-// side's tree where it lies and against its language's description, and its
-// diffs against the two trees
+// a tree diff case read from its file at its target's layer: its shape
+// checked, and then each side's tree where it lies and against its
+// language's description, and its diffs against the two trees
 function loadCase_TreeDiff({
   id,
   text
 }: {
   id: string
   text: string
-}): _Loaded_TreeDiff_ {
+}, layer: _Layer_TreeDiff_): _Loaded_TreeDiff_ {
   const problem$: Array<string> = []
   let value: unknown
   try {
@@ -156,7 +182,7 @@ function loadCase_TreeDiff({
     language: language as _Language_Case_,
     original: sideOf__TreeDiff(record["original"], "original", problem$),
     proposal: sideOf__TreeDiff(record["proposal"], "proposal", problem$),
-    diff$: diff$Of__TreeDiff(record["diff$"], "diff$", problem$),
+    diff$: diff$Of__TreeDiff(record["diff$"], "diff$", problem$, layer),
     note$: arrayOf(record["note$"], "note$", problem$).map((note, index) => stringOf(note, `note$[${index}]`, problem$))
   }
   if (problem$.length > 0) return { kind: "UNPARSED", id, text, problem$ }
@@ -172,9 +198,10 @@ function sideOf__TreeDiff(value: unknown, where: string, problem$: Array<string>
   }
 }
 
-// the diffs' shape: each a kind the diff target has, but the respaces, and
-// the runs and places its kind has
-function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string>): Array<_Diff_TreeDiff_> {
+// the diffs' shape: each a kind its layer takes, and the runs and places its
+// kind has; the facts' node replaces holding no kept piece that moved, read
+// as an informed case's with none
+function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string>, layer: _Layer_TreeDiff_): Array<_Diff_TreeDiff_> {
   return arrayOf(value, where, problem$).flatMap((each, index): Array<_Diff_TreeDiff_> => {
     const at = `${where}[${index}]`
     const record = recordOf(each, at, problem$)
@@ -190,6 +217,10 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
       return run$
     }
     const kind = record["kind"]
+    if (KIND$__TreeDiff.includes(kind as _Kind_TreeDiff_) && !KIND$__Layer[layer].includes(kind as _Kind_TreeDiff_)) {
+      problem$.push(`${at}.kind: a ${kind}, the informed layer's, not a fact`)
+      return []
+    }
     if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]
     // a swap's pair of maps
     const pair = (field: "pair_swap"): [_Map_TreeDiff_, _Map_TreeDiff_] | undefined => {
@@ -208,16 +239,17 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     }
     if (kind === "TOKEN_REPLACE") return [{ kind, ...map(record, at) }]
     if (kind === "NODE_REPLACE") {
-      const driver$ = diff$Of__TreeDiff(record["driver$"], `${at}.driver$`, problem$).flatMap((driver, index_Driver): Array<_Driver_TreeDiff_> => {
+      const driver$ = diff$Of__TreeDiff(record["driver$"], `${at}.driver$`, problem$, layer).flatMap((driver, index_Driver): Array<_Driver_TreeDiff_> => {
         if (driver.kind === "TOKEN_REPLACE" || driver.kind === "NODE_REPLACE" || driver.kind === "INSERT" || driver.kind === "REMOVE" || driver.kind === "PAIR") return [driver]
         problem$.push(`${at}.driver$[${index_Driver}]: a ${driver.kind}, not a token replace, a node replace, an insert, a removal or a pair`)
         return []
       })
-      const moved$ = arrayOf(record["moved$"], `${at}.moved$`, problem$).map((one, index_Moved) => map(recordOf(one, `${at}.moved$[${index_Moved}]`, problem$), `${at}.moved$[${index_Moved}]`))
+      if (layer === "FACTS" && "moved$" in record) problem$.push(`${at}.moved$: a node replace's kept pieces that moved are the informed layer's, not a fact`)
+      const moved$ = layer === "FACTS" ? [] : arrayOf(record["moved$"], `${at}.moved$`, problem$).map((one, index_Moved) => map(recordOf(one, `${at}.moved$[${index_Moved}]`, problem$), `${at}.moved$[${index_Moved}]`))
       return [{ kind, ...map(record, at), driver$, moved$ }]
     }
     if (kind === "PAIR") {
-      const half$ = diff$Of__TreeDiff(record["pair"], `${at}.pair`, problem$).flatMap((half, index_Half): Array<_Half_Pair_TreeDiff_> => {
+      const half$ = diff$Of__TreeDiff(record["pair"], `${at}.pair`, problem$, layer).flatMap((half, index_Half): Array<_Half_Pair_TreeDiff_> => {
         if (half.kind === "TOKEN_REPLACE" || half.kind === "NODE_REPLACE" || half.kind === "MOVE") return [half]
         problem$.push(`${at}.pair[${index_Half}]: a ${half.kind}, not a token replace, a node replace or a move`)
         return []
@@ -524,7 +556,7 @@ function nodeOf__Run(root: _Placed_Node_, run: _Run_TreeDiff_): _Placed_Node_ | 
 
 // the replaces held to what they say: a token replace's runs tokens only; a
 // node replace's one node each side, of variants that differ unless a piece
-// moved up or down, what drove it and its moved pieces inside it, none of
+// moved up or down or it's a retarget, what drove it and its moved pieces inside it, none of
 // them in place; a pair's two of one kind; each inside a pair or a node
 // replace held to the same
 function replaceProblem$Of(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Side_, Pick<_Placed_Side_, "root">>): Array<string> {
@@ -540,7 +572,7 @@ function replaceProblem$Of(diff$: Array<_Diff_TreeDiff_>, side: Record<_Which_Si
     if (original === undefined || proposal === undefined) return [`${where}: a node replace takes one node on each side`]
     const problem$: Array<string> = []
     const movement$ = diff.moved$.map((piece) => movementOf(diff, piece, side))
-    if (original.variant === proposal.variant && !movement$.some((movement) => movement.kind === "DEEPER" || movement.kind === "SHALLOWER")) problem$.push(`${where}: both nodes are ${original.variant} and nothing moved up or down: the change belongs inside the node`)
+    if (original.variant === proposal.variant && !isRetarget(original, proposal) && !movement$.some((movement) => movement.kind === "DEEPER" || movement.kind === "SHALLOWER")) problem$.push(`${where}: both nodes are ${original.variant} and nothing moved up or down: the change belongs inside the node`)
     const whole = { ORIGINAL: wholeOf(diff.run_original)!, PROPOSAL: wholeOf(diff.run_proposal)! }
     diff.driver$.forEach((driver, at) => {
       if (!spot$Of(driver).every((spot) => isUnder(spot.node, whole[spot.which]))) problem$.push(`${where}.driver$[${at}]: not inside the node replaced`)
@@ -577,6 +609,18 @@ function placedOf__Side(language: _Language_Case_, side: _Side_TreeDiff_, propos
 }
 
 // the node at a path: each step a part holding a node
+// a use made to name another binding, a retarget: two nodes of one variant,
+// each of reference tokens only, their text differing. Whether the use names
+// another binding, or its binding was renamed, a token replace, is binding
+// resolution's to say; either is written
+function isRetarget(original: _Placed_Node_, proposal: _Placed_Node_): boolean {
+  const name$Of = (node: _Placed_Node_) => node.part$.map((part) => holdsNode(part) || part.kind !== "REFERENCE" ? undefined : part.token.text)
+  const name$_Original = name$Of(original), name$_Proposal = name$Of(proposal)
+  return original.variant === proposal.variant && name$_Original.length > 0
+    && [...name$_Original, ...name$_Proposal].every((name) => name !== undefined)
+    && name$_Original.join(" ") !== name$_Proposal.join(" ")
+}
+
 function nodeAt(root: _Placed_Node_, path: _Path_TreeDiff_): _Placed_Node_ | undefined {
   let node: _Placed_Node_ | undefined = root
   for (const step of path) {

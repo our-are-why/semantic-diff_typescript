@@ -65,7 +65,7 @@ From the smallest:
    description names, though children inside may be the same.
 7. **A node new or gone:** nothing on the other side it corresponds to.
 8. **A node given a parent or losing one:** `x` made `f(x)`, and back.
-9. **A node moved,** read downstream since round 21, see below: the same node in another place, another slot, another
+9. **A node moved,** the informed layer's since round 21, see below: the same node in another place, another slot, another
    parent, another position among items.
 10. **Two nodes trading places, a node copied.**
 
@@ -95,7 +95,7 @@ Each to be answered by a round's frames, not here.
    new with `x` moved into it.
 5. **Items.** An item put in a list: which separator comes with it, the
    comma before or after.
-6. **A move,** read downstream since round 21. One record with the place it left and the place it took, or
+6. **A move,** the informed layer's since round 21. One record with the place it left and the place it took, or
    two.
 7. **Which kinds.** Each record kind earns its place in a round, none taken
    from the old set because it was there.
@@ -169,52 +169,86 @@ replace covering them; a nesting's new parts, .filter(f) round items,
 covered by the node replace or listed; whether a node replace with nothing
 kept names its token as a driver, as true made false might.
 
-## Mechanical, and what's read downstream
+## Two layers: the facts, and informed by them
 
-After tree diff round 21, the user: "remove and insert is a safer fallback
-than accidentally mislabeling move... maybe move is a downstream inferrence
-thing", then: "our node replace modernization moved to pure mechanics with
-the goal of removing semantic grouping / inference... im guessing moves,
-and copies need to be moved to a downstream layer... which we may tackle in
-this repo... just downstream".
+After tree diff round 21 the user wondered whether a move is "a downstream
+inferrence thing", remove and insert "a safer fallback than accidentally
+mislabeling move". Moving moves and copies downstream would have lost the
+changes inside a move, and, by the same logic, a node replace's kept pieces
+that moved. The user: "maybe what we are really after... are two layers of
+diffs... one dumber one that is insert, remove, replace... and then our more
+granular informed one on top of that"; "i feel like i need to judge the
+coarser diffs to some extent as well... like we need one for coarser
+facts... and one for informed from facts... so tree-diff gets split into
+those two". Round 22, drawing the settled moves again as taken out and put
+in, was pulled.
 
-**The records pair only where no choice among candidates is needed.**
+**The facts,** `target-outline/tree-diff/facts/`: what two trees show,
+paired only on facts of the trees, never a score.
 
 - **In place:** the same slot on both sides; in a slot of many items, a
   block's statements, a list's items, the items aligned in order, the
-  identical ones anchoring and those between paired by place, deterministic
-  with a fixed tie-break.
-- **Inside one node replace:** pieces of the old occupant found again
-  inside the new one in the same slot, in place, deeper, up or sideways,
-  moved$. Containment in one region replaced, no candidate elsewhere to
-  choose among; leaving them out would claim them changed.
-- **Everything else is taken out or put in.** Across places two snapshots
-  show a piece gone here and one there, and the records say that.
+  identical ones anchoring and those between paired by place, with a fixed
+  tie-break.
+- **Replaced in place:** a token replace; a node replace, what drove it
+  read by lining up the two templates; a pair of replaces that can't happen
+  apart.
+- **Everything else taken out or put in.**
+- **Renames and retargets.** A name node is the binding it declares or
+  uses, a fact of the trees by the language's scoping. Renamed, the binding
+  the same, its names kept and their tokens replaced; a use made to name
+  another binding, `wait()` made `log()` where `log` is declared, a node
+  replace of it, the same variant. The user: "a rename is a replace token and
+  retarget is a replace node". Binding resolution, from the description's
+  scoping, is yet to be designed; till then a name changed is a token
+  replace, as round 21 settled a parameter renamed.
 
-**Renames are mechanical, retargets too.** A name node is the binding it
-declares or uses. Renamed, the binding the same, every name kept and its
-token replaced: `price` made `cost` where it's declared and used. A use
-made to name another binding, `wait()` made `log()` where `log` is
-declared, is another reference: a node replace of it, the same variant. The
-user: "a rename is a replace token and retarget is a replace node". Which is
-which takes binding resolution, what each use names on each side, from the
-description's scoping, yet to be designed; till then a name changed is a
-token replace, as round 21 settled a parameter renamed.
+**The informed,** `target-outline/tree-diff/informed/`: on the facts, pairs
+across places, each with the changes inside it, read by diffing its two
+pieces with the facts' records.
 
-**Downstream, a reading layer of this repo's:** reading the records and the
-trees, it says what they don't, and may be wrong without the records being.
-
-- **Moves:** a piece taken out here and put in there, the same piece.
-- **Copies:** a piece put in, identical to one kept; with changes of its
+- **A move:** a piece taken out here and put in there, the same piece.
+- **A kept piece that moved,** inside a node replace: deeper, up, sideways;
+  a wrap's core stated, never left unsaid.
+- **A copy:** a piece put in, identical to one kept, or with changes of its
   own, the changed one almost certainly the copy, the user's thought.
-- **Swaps:** two pieces each where the other was.
-- **Groupings:** diffs that are one rewrite, an assignment shortened.
+- **A swap:** a pair of moves.
 
-**Kinds.** MOVE, COPY and SWAP leave the records, with a pair of moves;
-PAIR stays, of replaces that can't happen apart. Settled cases drawn with
-them are drawn again: the statement moved into a block, taken out and put
-in; the statements reordered, aligned in order, one kept and the other taken
-out and put in; the cases carried over in their turn.
+**Every informed record reduces to facts.** It regroups them, never invents
+a change nor hides one: a move is a removal and an insert of one piece, and
+the changes inside it; a kept piece that moved is part of what a node
+replace covers. Where the evidence is thin the informed layer leaves the
+facts as they are: round 21's lone string and its argument moved, taken out
+and put in.
+
+**Kinds.** The facts: token replace, node replace with its drivers and no
+moved$, insert, removal, a pair of replaces; a facts case holding any other
+is refused. The informed: every kind, the facts' among them, a node
+replace's moved$, move, copy, a pair of moves, and the kinds carried over.
+
+**The cases.** Every case settled before the split was judged as what a
+reader sees, so it's the informed target's: the moves and kept pieces of
+rounds 18 to 20 stand, and round 21's taken out and put in are the informed
+layer leaving the facts as they are. The facts begin with round 22's one
+verdict, given before it was pulled: the statement moved into a block,
+taken out and put in.
+
+**Open.**
+
+1. **A swap,** never a fact, the user: "i dont want swaps as facts". Facts
+   round 1 left the tie-break, one of two pieces kept, unjudgeable: "shit...
+   idk... this is a problem". What the facts say of two items trading
+   places: both taken out and put in, or each paired by place and changed
+   where it stands; for the next round.
+2. **The tie-break** among items aligned in order: the earlier in the
+   original kept, or another fixed rule.
+3. **Groupings,** diffs that are one rewrite, an assignment shortened: the
+   informed layer's, or a reading further on.
+4. **Checking the reduction:** at the test boundary, each informed case
+   against the facts of its two trees, once the facts are built, as a rule;
+   till then, a round may show one change in both layers.
+5. **The kinds carried over,** replace, wrap, unwrap, rewrap: their facts
+   part of their redrawing.
 
 ## How it's judged
 
@@ -230,7 +264,9 @@ trees, and the records, written out as data, with the author's case.
 7. A variant changed with none.
 8. A node new or gone.
 9. A parent given or lost.
-10. A move; a swap; a copy: read downstream since round 21, the records taking out and putting in.
+10. A move; a swap; a copy: the informed layer's, the facts taking out and putting in.
+
+Each in the layer it's in, the facts first where both read it.
 
 Then the settled tree diffs come back, drawn again in what's settled, and
 judged again.

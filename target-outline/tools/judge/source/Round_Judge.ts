@@ -13,7 +13,7 @@ import type {
   _Case_TreeDiff_,
   _Diff_TreeDiff_
 } from "../../../tree-diff/Case_TreeDiff.ts"
-import type { _Kind_Target_ } from "../../shared/source/targets.ts"
+import type { _Kind_Drawn_ } from "../../shared/source/targets.ts"
 
 export {
   type _Round_Judge_,
@@ -77,7 +77,7 @@ type _Frame_Round_ =
   | _TREE_DIFF_Frame_
   | _VARIANT_Frame_
 
-interface _Base_Frame_<__Kind__ extends _Kind_Target_> {
+interface _Base_Frame_<__Kind__ extends _Kind_Drawn_> {
   kind: __Kind__
   id: string
   origin: _Origin_Frame_

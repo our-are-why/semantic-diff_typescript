@@ -15,9 +15,13 @@ cases, each judged by the user, in this tool, before anything's built.
   entries it takes out, as a merge takes out the variant gone, drawn as its
   description in place of the language's; the sketch picked, judged
   yay, what it proposes goes into the language's description. In the tree
-  diff target, a frame is two snippets, each sketch the tree each is read
+  diff targets, a frame is two snippets, each sketch the tree each is read
   as, what it proposes and the diffs between the trees; where the sketches
-  share their trees, only the diffs are in question. In a language's
+  share their trees, only the diffs are in question. The tree diffs are two
+  targets, a layer each: the facts, what two trees show, paired only in
+  place, anything else taken out or put in; and the informed, on the facts,
+  pairs across places, moves, copies, a node replace's kept pieces that
+  moved, each reducing to facts. In a language's
   variants target, such as `target-outline/languages/typescript/variants/`,
   a frame is a snippet and one node in it, each sketch that node's reading:
   its variant, its parts, each a token or a child by the variant it is and
