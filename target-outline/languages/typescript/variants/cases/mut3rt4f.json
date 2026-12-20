@@ -1,0 +1,48 @@
+{
+  "title": "An emoji in a sentence",
+  "description": "🎉 in Ships the release 🎉, the sentence",
+  "language": "TYPESCRIPT",
+  "snippet": "// Ships the release 🎉\nship(release);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          9,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          13,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "symbols",
+        "variant": "Symbol",
+        "span": [
+          21,
+          22
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

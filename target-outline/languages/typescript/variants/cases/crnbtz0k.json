@@ -1,0 +1,48 @@
+{
+  "title": "A sentence's words and its mark",
+  "description": "Saves the draft., a sentence",
+  "language": "TYPESCRIPT",
+  "snippet": "// Saves the draft.\nsave(draft);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          9,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          13,
+          18
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          18,
+          19
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

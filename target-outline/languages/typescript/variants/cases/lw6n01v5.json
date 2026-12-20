@@ -1,0 +1,19 @@
+{
+  "title": "The word Don’t, a curly apostrophe",
+  "description": "Don’t, the word, in Don’t retry the upload.",
+  "language": "TYPESCRIPT",
+  "snippet": "// Don’t retry the upload.\nupload(file);\n",
+  "node": {
+    "variant": "Word",
+    "part$": [
+      {
+        "kind": "WORD",
+        "span": [
+          3,
+          8
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

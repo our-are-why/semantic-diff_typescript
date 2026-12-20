@@ -7,8 +7,8 @@
 import { describe, expect, test } from "bun:test"
 import { cell$Of, notationOf__Element } from "../source/template.ts"
 import { loadCase_Variant, placedOf__Variant } from "../source/loadCase_Variant.ts"
-import { NOTHING_PROPOSED } from "../source/loadCase_Tree.ts"
-import { attribute, group, says, slot, syntax, zeroOrMore, zeroOrOne } from "../../../languages/templates.ts"
+import { NOTHING_PROPOSED, proposedOf } from "../source/loadCase_Tree.ts"
+import { attribute, group, says, slot, syntax, syntaxPattern, zeroOrMore, zeroOrOne } from "../../../languages/templates.ts"
 import type { _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Variant_ } from "../../../languages/Case_Variant.ts"
 
@@ -115,6 +115,37 @@ describe("a token rule", () => {
 
   test("whose pattern isn't a regular expression is a problem", () => {
     expect(word("// Retry", "Retry", { rule: "broken", pattern: "[a-" })).toEqual(["token rule of WORD: \"[a-\" isn't a regular expression"])
+  })
+})
+
+describe("a syntax token held to a pattern", () => {
+  // a mark read in a comment, Punctuation's template a pattern
+  const PUNCTUATION: _Proposal_Description_ = { ...NOTHING_PROPOSED, variant$: [{ variant: "Punctuation", template: [syntaxPattern("\\p{P}")] }] }
+  const mark = (snippet: string, text: string, freedom: "FIXED" | "CHOSEN") => placedOf__Variant({
+    language: "TYPESCRIPT",
+    snippet,
+    node: { variant: "Punctuation", part$: [{ kind: "SYNTAX", freedom, span: [[...snippet].indexOf(text), [...snippet].indexOf(text) + 1] }] },
+    proposed: PUNCTUATION
+  }).problem$
+
+  test("fits any text the pattern matches whole, any script's marks", () => {
+    expect(mark("// Loads it — once.", "—", "CHOSEN")).toEqual([])
+    expect(mark("// 保存。", "。", "CHOSEN")).toEqual([])
+    expect(mark("// ¿Reintentar?", "¿", "CHOSEN")).toEqual([])
+  })
+
+  test("is chosen, one of the pattern's many, never fixed", () => {
+    expect(mark("// Loads it — once.", "—", "FIXED")).toEqual(["node.part$[0]: \"—\" fixed, where Punctuation's template has it chosen"])
+  })
+
+  test("doesn't fit a text the pattern doesn't match, an emoji not punctuation", () => {
+    expect(mark("// Ships 🎉", "🎉", "CHOSEN")).toEqual(["node: Punctuation's parts, \"🎉\", don't fit its template, /\\p{P}/"])
+  })
+
+  test("whose pattern isn't a regular expression is a problem", () => {
+    const problem$: Array<string> = []
+    proposedOf({ variant$: [{ variant: "Punctuation", template: [{ kind: "SYNTAX_PATTERN", pattern: "[a-", count: "ONE" }] }], base$: [], axis$: [], token$: [], removed$: [] }, "proposed", problem$)
+    expect(problem$).toEqual(["proposed.variant$[0].template[0].pattern: \"[a-\" isn't a regular expression"])
   })
 })
 

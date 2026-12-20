@@ -131,11 +131,13 @@ type _Meant_Unwritten_ =
   | { kind: "NO_OPTION" }
   | { kind: "OPTION", option: string }
 
-// an element of a template: a syntax token, a token the node says, a slot,
+// an element of a template: a syntax token, of its texts or of a pattern's, a
+// token the node says, a slot,
 // slots one node shares, an attribute, a group of elements, or a choice of
 // elements; each as often as its count says
 type _Element_Template_ =
   | _SYNTAX_Element_
+  | _SYNTAX_PATTERN_Element_
   | _SAYS_Element_
   | _SLOT_Element_
   | _SHARED_Element_
@@ -150,6 +152,14 @@ interface _SYNTAX_Element_ {
     string,
     ...Array<string>
   ]
+  count: _Count_Element_
+}
+
+// a syntax token, its text any the pattern matches whole, \p{P} Unicode's
+// punctuation: chosen, one of the many its grammar allows there
+interface _SYNTAX_PATTERN_Element_ {
+  kind: "SYNTAX_PATTERN"
+  pattern: string
   count: _Count_Element_
 }
 

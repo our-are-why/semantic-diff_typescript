@@ -1,0 +1,48 @@
+{
+  "title": "Code in a sentence",
+  "description": "`save()` in Calls `save()` first., the sentence",
+  "language": "JAVASCRIPT",
+  "snippet": "// Calls `save()` first.\nsave(draft);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "sources",
+        "variant": "Source",
+        "span": [
+          9,
+          17
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          18,
+          23
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,19 @@
+{
+  "title": "The word read-only",
+  "description": "read-only, the word, in Opens the file read-only.",
+  "language": "JAVASCRIPT",
+  "snippet": "// Opens the file read-only.\nopen(file);\n",
+  "node": {
+    "variant": "Word",
+    "part$": [
+      {
+        "kind": "WORD",
+        "span": [
+          18,
+          27
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

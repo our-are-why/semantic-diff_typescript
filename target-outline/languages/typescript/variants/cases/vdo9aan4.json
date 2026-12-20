@@ -1,0 +1,19 @@
+{
+  "title": "The word Don't",
+  "description": "Don't, the word, in Don't retry.",
+  "language": "JAVASCRIPT",
+  "snippet": "// Don't retry.\nstop(job);\n",
+  "node": {
+    "variant": "Word",
+    "part$": [
+      {
+        "kind": "WORD",
+        "span": [
+          3,
+          8
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

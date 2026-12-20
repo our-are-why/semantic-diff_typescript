@@ -19,7 +19,7 @@ import type {
   _Count_Element_,
   _Says_Element_
 } from "../../../languages/Variant_Tree.ts"
-import { readingCountOf, notationOf, syntaxTextOf, label$Of__Template, axis$Of__Template, type _Part_Fitted_ } from "./template.ts"
+import { readingCountOf, notationOf, freedomOf__Syntax, patternOf, label$Of__Template, axis$Of__Template, type _Part_Fitted_ } from "./template.ts"
 import { DESCRIPTION__TYPESCRIPT } from "../../../languages/typescript/Variants_TypeScript.ts"
 import { DESCRIPTION__MARKDOWN } from "../../../languages/markdown/Variants_Markdown.ts"
 import { DESCRIPTION__TEXT } from "../../../languages/text/Variants_Text.ts"
@@ -297,11 +297,10 @@ function describedProblem$Of(drawn: _Drawn_Tree_): Array<string> {
         : `${where}: ${node.variant}'s parts, ${read}, read ${reading} ways against its template, ${notationOf(variant.template)}: its options don't part ways there`)
     }
     if (variant !== undefined) {
-      const text$ = syntaxTextOf(variant.template)
       node.part$.forEach((part, at) => {
         if (part.kind !== "SYNTAX") return
         const text = point$.slice(part.span[0], part.span[1]).join("")
-        const freedom = text$.get(text)
+        const freedom = freedomOf__Syntax(variant.template, text)
         if (freedom !== undefined && freedom !== part.freedom) problem$.push(`${where}.part$[${at}]: ${JSON.stringify(text)} ${part.freedom.toLowerCase()}, where ${node.variant}'s template has it ${freedom.toLowerCase()}`)
       })
     }
@@ -393,16 +392,6 @@ function tokenProblemOf(description: _Entries_Description_, kind: _Token_Descrip
   const pattern = patternOf(token.pattern)
   if (pattern === undefined) return ""
   return pattern.test(text) ? "" : `${JSON.stringify(text)}, a ${kind.toLowerCase()} not ${token.rule}`
-}
-
-// a token rule's pattern, matching a text whole, letters of any script; none
-// where it isn't a regular expression
-function patternOf(pattern: string): RegExp | undefined {
-  try {
-    return new RegExp(`^(?:${pattern})$`, "u")
-  } catch {
-    return undefined
-  }
 }
 
 // the bases a variant or a base is under, its own first, then each one's
@@ -553,6 +542,11 @@ function elementOf(value: unknown, where: string, problem$: Array<string>): _Ele
   }
   const kind = record["kind"]
   if (kind === "SYNTAX") return { kind, text$: strings("text$"), count }
+  if (kind === "SYNTAX_PATTERN") {
+    const pattern = stringOf(record["pattern"], `${where}.pattern`, problem$)
+    if (patternOf(pattern) === undefined) problem$.push(`${where}.pattern: ${JSON.stringify(pattern)} isn't a regular expression`)
+    return { kind, pattern, count }
+  }
   if (kind === "SAYS") {
     const says$ = strings("says$")
     says$.forEach((each, index) => { if (!KIND$__SAYS.includes(each as _Says_Element_)) problem$.push(`${where}.says$[${index}]: ${JSON.stringify(each)} is none of ${KIND$__SAYS.join(", ")}`) })
@@ -567,7 +561,7 @@ function elementOf(value: unknown, where: string, problem$: Array<string>): _Ele
   if (kind === "ATTRIBUTE") return { kind, axis: nameOf(record["axis"], `${where}.axis`, problem$), count }
   if (kind === "GROUP") return { kind, element$: element$Of(record["element$"], `${where}.element$`, 2, problem$), count }
   if (kind === "CHOICE") return { kind, option$: element$Of(record["option$"], `${where}.option$`, 2, problem$), count }
-  problem$.push(`${where}.kind: ${JSON.stringify(kind)} is none of SYNTAX, SAYS, SLOT, SHARED, ATTRIBUTE, GROUP, CHOICE`)
+  problem$.push(`${where}.kind: ${JSON.stringify(kind)} is none of SYNTAX, SYNTAX_PATTERN, SAYS, SLOT, SHARED, ATTRIBUTE, GROUP, CHOICE`)
   return { kind: "SYNTAX", text$: [""], count: "ONE" }
 }
 

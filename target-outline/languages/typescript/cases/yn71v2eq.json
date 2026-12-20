@@ -86,32 +86,41 @@
                                   "part$": [
                                     {
                                       "kind": "SLOT",
-                                      "label": "words",
+                                      "label": "sentences",
                                       "node": {
-                                        "variant": "Word",
+                                        "variant": "Sentence",
                                         "part$": [
                                           {
-                                            "kind": "WORD",
-                                            "span": [
-                                              17,
-                                              24
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "kind": "SLOT",
-                                      "label": "words",
-                                      "node": {
-                                        "variant": "Word",
-                                        "part$": [
+                                            "kind": "SLOT",
+                                            "label": "words",
+                                            "node": {
+                                              "variant": "Word",
+                                              "part$": [
+                                                {
+                                                  "kind": "WORD",
+                                                  "span": [
+                                                    17,
+                                                    24
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
                                           {
-                                            "kind": "WORD",
-                                            "span": [
-                                              25,
-                                              27
-                                            ]
+                                            "kind": "SLOT",
+                                            "label": "words",
+                                            "node": {
+                                              "variant": "Word",
+                                              "part$": [
+                                                {
+                                                  "kind": "WORD",
+                                                  "span": [
+                                                    25,
+                                                    27
+                                                  ]
+                                                }
+                                              ]
+                                            }
                                           }
                                         ]
                                       }

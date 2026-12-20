@@ -1,0 +1,57 @@
+{
+  "title": "Quotes in a Russian sentence",
+  "description": "Сохраняет «черновик»., saves the draft, the sentence",
+  "language": "JAVASCRIPT",
+  "snippet": "// Сохраняет «черновик».\nsave(draft);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          13,
+          14
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          14,
+          22
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          22,
+          23
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

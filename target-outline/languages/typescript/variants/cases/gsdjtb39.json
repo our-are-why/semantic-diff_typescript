@@ -1,0 +1,66 @@
+{
+  "title": "A plus sign in a sentence",
+  "description": "+ in Loads + parses the file., the sentence",
+  "language": "JAVASCRIPT",
+  "snippet": "// Loads + parses the file.\nload(file);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "symbols",
+        "variant": "Symbol",
+        "span": [
+          9,
+          10
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          11,
+          17
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          18,
+          21
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          22,
+          26
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          26,
+          27
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

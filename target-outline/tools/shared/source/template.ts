@@ -12,7 +12,8 @@ export {
   cell$Of,
   notationOf,
   notationOf__Element,
-  syntaxTextOf,
+  freedomOf__Syntax,
+  patternOf,
   label$Of__Template,
   axis$Of__Template,
   type _Part_Fitted_,
@@ -163,11 +164,12 @@ function readingsOf__Once(element: _Element_Template_, part$: ReadonlyArray<_Par
 }
 
 // whether a part is what an element of one part asks for: a syntax token of
-// one of its texts, a token said of one of its kinds, a slot of its label,
+// one of its texts, or of a text its pattern matches, a token said of one of its kinds, a slot of its label,
 // slots shared of its labels, an attribute of its axis
 function fitsOf(element: Exclude<_Element_Template_, { kind: "GROUP" | "CHOICE" }>, part: _Part_Fitted_): boolean {
   const FITS: { [__Kind__ in typeof element["kind"]]: (each: Extract<_Element_Template_, { kind: __Kind__ }>) => boolean } = {
     SYNTAX: (each) => part.kind === "SYNTAX" && each.text$.includes(part.text),
+    SYNTAX_PATTERN: (each) => part.kind === "SYNTAX" && patternOf(each.pattern)?.test(part.text) === true,
     SAYS: (each) => (each.says$ as ReadonlyArray<string>).includes(part.kind),
     SLOT: (each) => part.kind === "SLOT" && part.label === each.label,
     SHARED: (each) => part.kind === "SHARED" && part.label$.length === each.label$.length && part.label$.every((label, index) => label === each.label$[index]),
@@ -191,7 +193,24 @@ function axis$Of__Template(template: ReadonlyArray<_Element_Template_>): Set<str
   return new Set(element$Of__Template(template).flatMap((element) => element.kind === "ATTRIBUTE" ? [element.axis] : []))
 }
 
-// every syntax text a template has, each with whether it's chosen, one of
+// how free a syntax token's text is where a template has it: fixed, the one
+// text of its element; chosen, one of several, or of a pattern's many; none
+// where the template hasn't it
+function freedomOf__Syntax(template: ReadonlyArray<_Element_Template_>, text: string): "FIXED" | "CHOSEN" | undefined {
+  return syntaxTextOf(template).get(text) ?? (element$Of__Template(template).some((element) => element.kind === "SYNTAX_PATTERN" && patternOf(element.pattern)?.test(text) === true) ? "CHOSEN" : undefined)
+}
+
+// a pattern, matching a text whole, letters of any script; none where it
+// isn't a regular expression
+function patternOf(pattern: string): RegExp | undefined {
+  try {
+    return new RegExp(`^(?:${pattern})$`, "u")
+  } catch {
+    return undefined
+  }
+}
+
+// every syntax text a template lists, each with whether it's chosen, one of
 // several its element allows
 function syntaxTextOf(template: ReadonlyArray<_Element_Template_>): Map<string, "FIXED" | "CHOSEN"> {
   const text$ = new Map<string, "FIXED" | "CHOSEN">()
@@ -212,7 +231,7 @@ const MARK_COUNT: Record<_Count_Element_, string> = {
 }
 
 // a template in grammar notation: syntax quoted, a choice of texts in
-// parentheses; a token said in angle brackets, its kinds; a slot its label,
+// parentheses, a pattern between slashes; a token said in angle brackets, its kinds; a slot its label,
 // slots one node shares their labels joined by &; an attribute its axis
 // after an @;
 // a group in parentheses; a choice its options between bars; each count's
@@ -224,6 +243,7 @@ function notationOf(template: ReadonlyArray<_Element_Template_>): string {
 function notationOf__Element(element: _Element_Template_): string {
   const NOTATION: { [__Kind__ in _Element_Template_["kind"]]: (each: Extract<_Element_Template_, { kind: __Kind__ }>) => string } = {
     SYNTAX: (each) => each.text$.length === 1 ? JSON.stringify(each.text$[0]) : `(${each.text$.map((text) => JSON.stringify(text)).join(" | ")})`,
+    SYNTAX_PATTERN: (each) => `/${each.pattern}/`,
     SAYS: (each) => `‹${each.says$.map((kind) => kind.toLowerCase()).join("|")}›`,
     SLOT: (each) => each.label,
     SHARED: (each) => each.label$.join("&"),

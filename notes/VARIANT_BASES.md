@@ -460,8 +460,10 @@ otherwise.
   block, or of its own.
 - Whether a fill may name a token's kind as well as nodes, a slot holding
   either; none needed so far.
-- Each token kind's rule in each language: a word's first, then a name's,
-  Unicode's identifier letters, $ and _, and a literal's, the number forms.
+- Each token kind's rule in each language: a word's first, Unicode's
+  letters, digits and combining marks of any script (PROSE.md), then a
+  name's, Unicode's identifier letters, $ and _, and a literal's, the number
+  forms.
 - Where the line falls between a keyword that is an essence, the
   declaration's variant, and one that is an attribute; and whether `export`
   is an attribute or wraps; see Keywords that combine.

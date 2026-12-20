@@ -28,43 +28,61 @@
                 "part$": [
                   {
                     "kind": "SLOT",
-                    "label": "words",
+                    "label": "sentences",
                     "node": {
-                      "variant": "Word",
+                      "variant": "Sentence",
                       "part$": [
                         {
-                          "kind": "WORD",
-                          "span": [
-                            3,
-                            10
-                          ]
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  3,
+                                  10
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "words",
+                          "node": {
+                            "variant": "Word",
+                            "part$": [
+                              {
+                                "kind": "WORD",
+                                "span": [
+                                  11,
+                                  16
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "marks",
+                          "node": {
+                            "variant": "Punctuation",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  16,
+                                  17
+                                ],
+                                "freedom": "CHOSEN"
+                              }
+                            ]
+                          }
                         }
                       ]
                     }
-                  },
-                  {
-                    "kind": "SLOT",
-                    "label": "words",
-                    "node": {
-                      "variant": "Word",
-                      "part$": [
-                        {
-                          "kind": "WORD",
-                          "span": [
-                            11,
-                            16
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "kind": "SYNTAX",
-                    "span": [
-                      16,
-                      17
-                    ],
-                    "freedom": "FIXED"
                   }
                 ]
               }

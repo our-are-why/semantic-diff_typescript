@@ -1,0 +1,21 @@
+{
+  "title": "A string that's a label",
+  "description": "Unsaved changes, the string's text, no mark at its end",
+  "language": "JAVASCRIPT",
+  "snippet": "const title = \"Unsaved changes\";\n",
+  "node": {
+    "variant": "Prose",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "sentences",
+        "variant": "Sentence",
+        "span": [
+          15,
+          30
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -24,7 +24,7 @@ import {
   LANGUAGE$,
   NOTHING_PROPOSED
 } from "./loadCase_Tree.ts"
-import { readingCountOf, cell$Of, notationOf, syntaxTextOf, type _Part_Fitted_, type _Cell_Reading_ } from "./template.ts"
+import { readingCountOf, cell$Of, notationOf, freedomOf__Syntax, type _Part_Fitted_, type _Cell_Reading_ } from "./template.ts"
 
 export {
   loadCase_Variant,
@@ -198,10 +198,9 @@ function placedOf__Variant(drawn: _Drawn_Variant_): { placed: _Placed_Variant_, 
         ? `node: ${drawn.node.variant}'s parts, ${read}, don't fit its template, ${notationOf(variant.template)}`
         : `node: ${drawn.node.variant}'s parts, ${read}, read ${reading} ways against its template, ${notationOf(variant.template)}: its options don't part ways there`)
     }
-    const text$ = syntaxTextOf(variant.template)
     part$.forEach(({ part, text }, at) => {
       if (part.kind !== "SYNTAX") return
-      const freedom = text$.get(text)
+      const freedom = freedomOf__Syntax(variant.template, text)
       if (freedom !== undefined && freedom !== part.freedom) problem$.push(`node.part$[${at}]: ${JSON.stringify(text)} ${part.freedom.toLowerCase()}, where ${drawn.node.variant}'s template has it ${freedom.toLowerCase()}`)
     })
   }

@@ -1,0 +1,30 @@
+{
+  "title": "A link beside a sentence",
+  "description": "Retries once. https://example.com/retry, the comment's text",
+  "language": "TYPESCRIPT",
+  "snippet": "// Retries once. https://example.com/retry\nretry(job);\n",
+  "node": {
+    "variant": "Prose",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "sentences",
+        "variant": "Sentence",
+        "span": [
+          3,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "sources",
+        "variant": "Source",
+        "span": [
+          17,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

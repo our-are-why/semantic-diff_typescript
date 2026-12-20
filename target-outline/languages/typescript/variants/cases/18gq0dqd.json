@@ -1,0 +1,66 @@
+{
+  "title": "A dash in a sentence",
+  "description": "Loads the file — once., the sentence",
+  "language": "TYPESCRIPT",
+  "snippet": "// Loads the file — once.\nload(file);\n",
+  "node": {
+    "variant": "Sentence",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          3,
+          8
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          9,
+          12
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          13,
+          17
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          18,
+          19
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "words",
+        "variant": "Word",
+        "span": [
+          20,
+          24
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "marks",
+        "variant": "Punctuation",
+        "span": [
+          24,
+          25
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

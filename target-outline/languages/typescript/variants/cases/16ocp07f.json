@@ -1,0 +1,20 @@
+{
+  "title": "A question mark's variant",
+  "description": "the ? ending Should this retry?",
+  "language": "TYPESCRIPT",
+  "snippet": "// Should this retry?\nretry(job);\n",
+  "node": {
+    "variant": "Punctuation",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "CHOSEN",
+        "span": [
+          20,
+          21
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

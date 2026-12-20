@@ -8,6 +8,7 @@ import type {
 
 export {
   syntax,
+  syntaxPattern,
   says,
   slot,
   shared,
@@ -25,6 +26,11 @@ export {
 
 function syntax(text: string, ...more: Array<string>): _Element_Template_ {
   return { kind: "SYNTAX", text$: [text, ...more], count: "ONE" }
+}
+
+// a syntax token of any text the pattern matches, chosen
+function syntaxPattern(pattern: string): _Element_Template_ {
+  return { kind: "SYNTAX_PATTERN", pattern, count: "ONE" }
 }
 
 function says(kind: _Says_Element_, ...more: Array<_Says_Element_>): _Element_Template_ {

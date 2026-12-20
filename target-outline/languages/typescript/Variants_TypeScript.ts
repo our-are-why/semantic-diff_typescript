@@ -2,7 +2,7 @@
 // needed them, each its template
 import type { _Description_Language_, _Variant_Description_ } from "../Variant_Tree.ts"
 import { STANDING__TYPESCRIPT } from "./Standing_TypeScript.ts"
-import { syntax, says, slot, shared, attribute, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
+import { syntax, syntaxPattern, says, slot, shared, attribute, group, choice, syntaxEach, zeroOrOne, zeroOrMore, oneOrMore } from "../templates.ts"
 
 export { DESCRIPTION__TYPESCRIPT }
 
@@ -16,10 +16,8 @@ const listed = (open: string, label: string, close: string) => [
 
 const PUNCTUATION = [".", ",", "!", "?", ":", ";", "-", "'", "\"", "(", ")"] as const
 
-// a word or a mark, each mark fixed, its own element, as the cases settled have it
+// the eleven ASCII marks, each fixed, its own element, as TemplateExpression, stale, still has them
 const marks = () => syntaxEach(...PUNCTUATION)
-
-const prose = (label: string) => choice(slot(label), ...marks())
 
 // the binary operators, each family the specification's, by its section, and its operators, each its text and its
 // variant, named by its token as the compiler names it
@@ -235,8 +233,17 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // its quotes matched, " at both ends or ' at both, a choice of two forms, the quote not changing the meaning,
     // round one prose child, Prose, what's in it the prose description's to read
     { variant: "StringLiteral", template: [choice(group(syntax("\""), zeroOrOne(slot("text")), syntax("\"")), group(syntax("'"), zeroOrOne(slot("text")), syntax("'")))] },
-    // prose in code, a string's or a comment's: its words and marks, as nlcst's shape is judged in the prose rounds
-    { variant: "Prose", template: [zeroOrMore(prose("words"))] },
+    // prose in code, a string's or a comment's, as nlcst's paragraph: its sentences, and beside them what's written into
+    // it that isn't language, a link
+    { variant: "Prose", template: [oneOrMore(choice(slot("sentences"), slot("sources")))] },
+    // a sentence, nlcst's, a mark at its end or not: its words, marks, symbols and sources, each a node
+    { variant: "Sentence", template: [oneOrMore(choice(slot("words"), slot("marks"), slot("symbols"), slot("sources")))] },
+    // a mark, any of Unicode's punctuation, chosen: one variant, which mark it is its text
+    { variant: "Punctuation", template: [syntaxPattern("\\p{P}")] },
+    // a symbol, any of Unicode's symbols, + © an emoji, chosen
+    { variant: "Symbol", template: [syntaxPattern("\\p{S}")] },
+    // what's written into prose that isn't language, nlcst's source: a link bare, code in backticks
+    { variant: "Source", template: [choice(says("LITERAL"), group(syntax("`"), says("LITERAL"), syntax("`")))] },
     // true and false a variant each, the compiler's, under the base BooleanLiteral: the language's own words, the
     // meaning changed
     { variant: "TrueLiteral", template: [syntax("true")] },
@@ -244,6 +251,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // null written as a value, ESTree's and Babel's; in a type, NullKeyword
     { variant: "NullLiteral", template: [syntax("null")] },
     { variant: "NumericLiteral", template: [says("LITERAL")] },
+    // a word, one token, a mark inside it, Don't, read-only, its spelling
     { variant: "Word", template: [says("WORD")] }
   ],
   base$: [
