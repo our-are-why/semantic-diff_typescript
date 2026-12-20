@@ -16,6 +16,7 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import { notationOf, axis$Of__Template } from "./template.ts"
+import { binding$Of, bindingLineOf, type _Binding_ } from "./binding.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
 import type { _Hover_View_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
@@ -26,7 +27,8 @@ export { Tree_View, baseLineOf }
 // outline as dark as its text is free; and under it every node a box, the
 // same rows in every box: the label of the slot it fills, or the axis of the
 // attribute it is, the root neither; its variant; the bases it's under, if
-// any; and its parts, in the order they're written, a token a chip, its text
+// any; what it names, a name declared or used, if the description says; and
+// its parts, in the order they're written, a token a chip, its text
 // and its kind, a syntax token its freedom too, a node in a slot or an
 // attribute a box of its own between them, told apart by its field. Under
 // the tree, apart, its language's description of each variant the tree has,
@@ -54,10 +56,12 @@ function Tree_View({
     ...node$.flatMap((node) => node.part$.flatMap((part) => holdsNode(part) ? [] : [{ index: node.index, part: 1, kind: `TREE_TOKEN_${part.token.freedom}`, role: "WHOLE" as const, overlay: { pointStart: part.token.pointStart, expectedText: part.token.text } }]))
   ]
   const description = describedOf(drawn)
+  const binding$ = description === undefined ? new Map<number, _Binding_>() : binding$Of(root, description)
+  const bindingLine = (index: number) => { const binding = binding$.get(index); return binding === undefined ? undefined : bindingLineOf(binding, node$, drawn.snippet) }
   const boxes = (
     <>
       <div class="skeleton-tree" onMouseLeave={() => setHover({ kind: "NONE" })}>
-        <Node_Box node={root} description={description} hover={hover} setHover={setHover} />
+        <Node_Box node={root} description={description} bindingLine={bindingLine} hover={hover} setHover={setHover} />
       </div>
       <Description_View node$={node$} description={description} proposed={drawn.proposed} hovered={hovered} />
     </>
@@ -84,16 +88,19 @@ function Tree_View({
 function Node_Box({
   node,
   description,
+  bindingLine,
   hover,
   setHover
 }: {
   node: _Placed_Node_
   description: _Description_Language_ | undefined
+  bindingLine: (index: number) => string | undefined
   hover: _Hover_View_
   setHover: (hover: _Hover_View_) => void
 }) {
   const field = fieldOf__Place(node.place, " & ")
   const base$ = description === undefined ? [] : baseChainOf(description, node.variant)
+  const binding = bindingLine(node.index)
   return (
     <div
       class={hover.kind !== "NONE" && hover.index === node.index ? "box-node isHovered-node" : "box-node"}
@@ -106,10 +113,11 @@ function Node_Box({
         {field.kind === "NONE" ? null : <Field_Box name={field.name}><span class="label-node">{field.text}</span></Field_Box>}
         <Field_Box name="variant"><span class="variant-node">{node.variant}</span></Field_Box>
         {base$.length === 0 ? null : <Field_Box name="base"><span class="base-node">{base$.join(" on ")}</span></Field_Box>}
+        {binding === undefined ? null : <Field_Box name="binding"><span class="binding-node">{binding}</span></Field_Box>}
       </div>
       <div class="parts-node">
         {node.part$.map((part) => holdsNode(part)
-          ? <div class="child-node"><Node_Box node={part.node} description={description} hover={hover} setHover={setHover} /></div>
+          ? <div class="child-node"><Node_Box node={part.node} description={description} bindingLine={bindingLine} hover={hover} setHover={setHover} /></div>
           : (
             <span class="token-node" data-kind={part.kind} data-freedom={part.token.freedom}>
               <span class="tokenText-node">{part.token.text}</span> {part.kind === "SYNTAX" ? `syntax, ${part.token.freedom.toLowerCase()}` : part.kind.toLowerCase()}
@@ -163,6 +171,9 @@ function Description_View({
   ])
   const axis$ = description === undefined ? [] : [...axisName$].flatMap((name) => description.axis$.filter((each) => each.axis === name))
   const token$ = description === undefined ? [] : description.token$.filter((token) => node$.some((node) => node.part$.some((part) => part.kind === token.kind)))
+  const region$ = description === undefined ? [] : description.region$.filter((each) => variant$.includes(each.variant))
+  const declaration$ = description === undefined ? [] : description.declaration$.filter((each) => variant$.includes(each.variant))
+  const use$ = description === undefined ? [] : description.use$.filter((each) => variant$.includes(each.variant))
   return (
     <section class="description-tree" aria-label="Description">
       <h3 class="descriptionTitle-tree">description</h3>
@@ -193,6 +204,33 @@ function Description_View({
           ])}
         </dl>
       ]}
+      {region$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">regions</h3>,
+        <dl class="templates-tree">
+          {region$.map((region) => [
+            <dt class="templateVariant-tree">{region.variant}</dt>,
+            <dd class="template-tree">opens a region{standingOf(`region ${region.variant}`)}</dd>
+          ])}
+        </dl>
+      ]}
+      {declaration$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">declarations</h3>,
+        <dl class="templates-tree">
+          {declaration$.map((declaration) => [
+            <dt class="templateVariant-tree">{declaration.variant}</dt>,
+            <dd class="template-tree">{declarationLineOf(declaration)}{standingOf(`declaration ${declaration.variant} ${declaration.label}`)}</dd>
+          ])}
+        </dl>
+      ]}
+      {use$.length === 0 ? null : [
+        <h3 class="descriptionTitle-tree descriptionPart-tree">uses</h3>,
+        <dl class="templates-tree">
+          {use$.map((use) => [
+            <dt class="templateVariant-tree">{use.variant}</dt>,
+            <dd class="template-tree">uses a name, looked up in {use.namespace}{standingOf(`use ${use.variant}`)}</dd>
+          ])}
+        </dl>
+      ]}
       {token$.length === 0 ? null : [
         <h3 class="descriptionTitle-tree descriptionPart-tree">tokens</h3>,
         <dl class="templates-tree">
@@ -213,6 +251,14 @@ function Description_View({
       ]}
     </section>
   )
+}
+
+// a declaration's line: its slot and its names' variants; the region it
+// declares into; its namespaces
+function declarationLineOf(declaration: _Description_Language_["declaration$"][number]): string {
+  const INTO: Record<_Description_Language_["declaration$"][number]["into"]["kind"], string> = { OWN: "its own region", NEAREST: "the nearest region", NEAREST_OF: "" }
+  const into = declaration.into.kind === "NEAREST_OF" ? `the nearest ${declaration.into.region$.join(" or ")}` : INTO[declaration.into.kind]
+  return `declares the ${declaration.name$.join(" or ")} in ${declaration.label}, into ${into}, in ${declaration.namespace$.join(" and ")}`
 }
 
 // a base's line: its members; the slots it shares and the axes it takes, if

@@ -15,6 +15,9 @@ import type {
   _Axis_Description_,
   _Meant_Unwritten_,
   _Token_Description_,
+  _Region_Description_,
+  _Declaration_Description_,
+  _Use_Description_,
   _Element_Template_,
   _Count_Element_,
   _Says_Element_
@@ -38,6 +41,7 @@ export {
   removalProblem$Of,
   tokenProblemOf,
   standingLineOf,
+  entryName$Of,
   label$Of,
   NOTHING_PROPOSED,
   recordOf,
@@ -68,6 +72,9 @@ const NOTHING_PROPOSED: _Proposal_Description_ = {
   base$: [],
   axis$: [],
   token$: [],
+  region$: [],
+  declaration$: [],
+  use$: [],
   removed$: []
 }
 
@@ -371,14 +378,62 @@ function entryProblem$Of(description: _Entries_Description_): Array<string> {
   description.token$.forEach((token) => {
     if (patternOf(token.pattern) === undefined) problem$.push(`token rule of ${token.kind}: ${JSON.stringify(token.pattern)} isn't a regular expression`)
   })
+  problem$.push(...bindingProblem$Of(description))
   return problem$
+}
+
+// what a description's names name, held together: each region, declaration
+// and use of a variant described, once each, a declaration once a slot; a
+// declaration's slot one its variant's template has, its names' variants
+// described, its own region one its variant opens, the regions it's declared
+// into the nearest of regions; and a use's namespace one some declaration
+// declares into, else nothing could ever name it
+function bindingProblem$Of(description: _Entries_Description_): Array<string> {
+  const problem$: Array<string> = []
+  const variant$ = description.variant$.map((each) => each.variant)
+  const region$ = description.region$.map((each) => each.variant)
+  const described = (variant: string, what: string) => { if (!variant$.includes(variant)) problem$.push(`${what}: ${variant}, a variant not described`) }
+  const twice = (name$: Array<string>, what: string) => name$.forEach((name, index) => { if (name$.indexOf(name) !== index) problem$.push(`${what} ${name}: described twice`) })
+  twice(region$, "region")
+  twice(description.declaration$.map((each) => `${each.variant} ${each.label}`), "declaration")
+  twice(description.use$.map((each) => each.variant), "use")
+  region$.forEach((variant) => described(variant, `region ${variant}`))
+  description.declaration$.forEach((declaration) => {
+    const what = `declaration ${declaration.variant} ${declaration.label}`
+    described(declaration.variant, what)
+    const template = description.variant$.find((each) => each.variant === declaration.variant)?.template
+    if (template !== undefined && !label$Of__Template(template).has(declaration.label)) problem$.push(`${what}: no slot ${declaration.label} in ${declaration.variant}'s template`)
+    declaration.name$.forEach((name) => described(name, `${what}, a name`))
+    if (declaration.into.kind === "OWN" && !region$.includes(declaration.variant)) problem$.push(`${what}: into its own region, but ${declaration.variant} opens none`)
+    if (declaration.into.kind === "NEAREST_OF") declaration.into.region$.filter((each) => !region$.includes(each)).forEach((each) => problem$.push(`${what}: into the nearest ${each}, which opens no region`))
+  })
+  const namespace$ = new Set(description.declaration$.flatMap((each) => each.namespace$))
+  description.use$.forEach((use) => {
+    described(use.variant, `use ${use.variant}`)
+    if (!namespace$.has(use.namespace)) problem$.push(`use ${use.variant}: namespace ${use.namespace}, which no declaration declares into`)
+  })
+  return problem$
+}
+
+// the names of a description's entries, each one its standing goes by: a
+// variant's, a base's, an axis's; a region's, a declaration's and a use's
+// by what they are and their variant, a declaration's by its slot too
+function entryName$Of(entries: _Entries_Description_): Array<string> {
+  return [
+    ...entries.variant$.map((each) => each.variant),
+    ...entries.base$.map((each) => each.base),
+    ...entries.axis$.map((each) => each.axis),
+    ...entries.region$.map((each) => `region ${each.variant}`),
+    ...entries.declaration$.map((each) => `declaration ${each.variant} ${each.label}`),
+    ...entries.use$.map((each) => `use ${each.variant}`)
+  ]
 }
 
 // where an entry a drawing shows stands, in words: proposed here, where the
 // drawing's sketch brings it; else its language's standing, settled, carried
 // over, or stale and why
 function standingLineOf(description: _Description_Language_, proposed: _Proposal_Description_, name: string): string {
-  if ([...proposed.variant$.map((each) => each.variant), ...proposed.base$.map((each) => each.base), ...proposed.axis$.map((each) => each.axis)].includes(name)) return "proposed here"
+  if (entryName$Of(proposed).includes(name)) return "proposed here"
   const standing = description.standing$.find((each) => each.name === name)?.standing
   if (standing === undefined) return "no standing"
   return standing.kind === "SETTLED" ? "settled" : standing.kind === "CARRIED" ? "carried over" : `stale: ${standing.why}`
@@ -418,7 +473,9 @@ function descriptionOf(language: _Language_Case_): _Description_Language_ | unde
 // and bases share their names, a base's members naming either: a variant
 // brought in place of a base of its name, a base in place of a variant's,
 // as BinaryExpression made a base over each operator's variant. Axes have
-// names of their own; a token rule stands in place of its kind's
+// names of their own; a token rule stands in place of its kind's; a region, a
+// declaration or a use in place of its variant's, a declaration of its
+// slot's, and one of a variant brought or taken out goes with it
 // each name a sketch takes out one its language's description has
 function removalProblem$Of(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): Array<string> {
   const description = descriptionOf(drawn.language)
@@ -438,7 +495,10 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
     variant$: [...description.variant$.filter((each) => !kind$.has(each.variant)), ...drawn.proposed.variant$],
     base$: [...description.base$.filter((each) => !kind$.has(each.base)), ...drawn.proposed.base$],
     axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$],
-    token$: [...description.token$.filter((each) => !drawn.proposed.token$.some((brought) => brought.kind === each.kind)), ...drawn.proposed.token$]
+    token$: [...description.token$.filter((each) => !drawn.proposed.token$.some((brought) => brought.kind === each.kind)), ...drawn.proposed.token$],
+    region$: [...description.region$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.region$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.region$],
+    declaration$: [...description.declaration$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.declaration$.some((brought) => brought.variant === each.variant && brought.label === each.label)), ...drawn.proposed.declaration$],
+    use$: [...description.use$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.use$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.use$]
   }
 }
 
@@ -465,8 +525,51 @@ function proposedOf(value: unknown, where: string, problem$: Array<string>): _Pr
     variant$: template$Of(record["variant$"], `${where}.variant$`, problem$),
     base$: arrayOf(record["base$"], `${where}.base$`, problem$).map((each, index) => baseOf(each, `${where}.base$[${index}]`, problem$)),
     axis$: arrayOf(record["axis$"], `${where}.axis$`, problem$).map((each, index) => axisOf(each, `${where}.axis$[${index}]`, problem$)),
-    token$: arrayOf(record["token$"], `${where}.token$`, problem$).map((each, index) => tokenOf(each, `${where}.token$[${index}]`, problem$))
+    token$: arrayOf(record["token$"], `${where}.token$`, problem$).map((each, index) => tokenOf(each, `${where}.token$[${index}]`, problem$)),
+    region$: bindingEntry$Of(record["region$"], `${where}.region$`, problem$).map((each, index) => regionOf(each, `${where}.region$[${index}]`, problem$)),
+    declaration$: bindingEntry$Of(record["declaration$"], `${where}.declaration$`, problem$).map((each, index) => declarationOf(each, `${where}.declaration$[${index}]`, problem$)),
+    use$: bindingEntry$Of(record["use$"], `${where}.use$`, problem$).map((each, index) => useOf(each, `${where}.use$[${index}]`, problem$))
   }
+}
+
+// a sketch's regions, declarations or uses: none where it brings none, a
+// sketch written before names were described; else each
+function bindingEntry$Of(value: unknown, where: string, problem$: Array<string>): Array<unknown> {
+  return value === undefined ? [] : arrayOf(value, where, problem$)
+}
+
+// a region: its variant
+function regionOf(value: unknown, where: string, problem$: Array<string>): _Region_Description_ {
+  const record = recordOf(value, where, problem$)
+  return { variant: nameOf(record["variant"], `${where}.variant`, problem$) }
+}
+
+// a declaration: its variant; its slot's label; its names' variants, one or
+// more; the region it's declared into, its own, the nearest, or the nearest
+// of regions, one or more; its namespaces, one or more
+function declarationOf(value: unknown, where: string, problem$: Array<string>): _Declaration_Description_ {
+  const record = recordOf(value, where, problem$)
+  const names = (field: string, from: Record<string, unknown>, at: string): [string, ...Array<string>] => {
+    const [first, ...rest] = arrayOf(from[field], `${at}.${field}`, problem$).map((each, index) => nameOf(each, `${at}.${field}[${index}]`, problem$))
+    if (first === undefined) problem$.push(`${at}.${field}: empty, not one`)
+    return [first ?? "", ...rest]
+  }
+  const into = recordOf(record["into"], `${where}.into`, problem$)
+  const kind = into["kind"]
+  if (kind !== "OWN" && kind !== "NEAREST" && kind !== "NEAREST_OF") problem$.push(`${where}.into.kind: ${JSON.stringify(kind)} is none of OWN, NEAREST, NEAREST_OF`)
+  return {
+    variant: nameOf(record["variant"], `${where}.variant`, problem$),
+    label: nameOf(record["label"], `${where}.label`, problem$),
+    name$: names("name$", record, where),
+    into: kind === "NEAREST_OF" ? { kind, region$: names("region$", into, `${where}.into`) } : kind === "OWN" ? { kind } : { kind: "NEAREST" },
+    namespace$: names("namespace$", record, where)
+  }
+}
+
+// a use: its variant, and the namespace it's looked up in
+function useOf(value: unknown, where: string, problem$: Array<string>): _Use_Description_ {
+  const record = recordOf(value, where, problem$)
+  return { variant: nameOf(record["variant"], `${where}.variant`, problem$), namespace: nameOf(record["namespace"], `${where}.namespace`, problem$) }
 }
 
 // a token rule: its kind, one a node says; its rule in words; its pattern

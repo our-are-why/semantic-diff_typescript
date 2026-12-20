@@ -18,6 +18,7 @@ import {
   type _Placed_Node_
 } from "./loadCase_Tree.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
+import { binding$Of, bindingLineOf } from "./binding.ts"
 import { drawnKindOf, variantChangeLineOf, relationLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
 import "./styles/TreeDiff_View.css"
@@ -29,7 +30,8 @@ const SIDE_NAME: Record<_Which_Side_, string> = {
   PROPOSAL: "proposal"
 }
 
-// a tree diff: its diffs drawn on the two snippets as a snippet diff draws
+// a tree diff: each name on each side with what it names, if the
+// description says; its diffs drawn on the two snippets as a snippet diff draws
 // them, each run the stretch of text from its first part to its last, each
 // place a notch, and listed under them; and under those, the two trees side
 // by side, every part a diff takes marked with the diff's number and kind,
@@ -58,7 +60,7 @@ function TreeDiff_View({
         {SIDE$.map((side) => (
           <section class="side-treeDiff" aria-label={`${SIDE_NAME[side]}'s tree`}>
             <h3 class="sideName-treeDiff">{SIDE_NAME[side]}'s tree</h3>
-            <NodeDiff_Box node={placed.side[side].root} placed={placed.side[side]} look$={placed.look$} description={description} mark$={[]} hover={hover} setHover={setHover} />
+            <NodeDiff_Box node={placed.side[side].root} placed={placed.side[side]} look$={placed.look$} description={description} bindingLine={bindingLineFor(placed.side[side], description)} mark$={[]} hover={hover} setHover={setHover} />
           </section>
         ))}
       </div>
@@ -78,8 +80,21 @@ function TreeDiff_View({
   )
 }
 
+// each name's binding on one side, in words, by its node's index
+function bindingLineFor(side: _Placed_Side_, description: _Description_Language_ | undefined): (index: number) => string | undefined {
+  if (description === undefined) return () => undefined
+  const binding$ = binding$Of(side.root, description)
+  const node$ = flat(side.root)
+  return (index) => { const binding = binding$.get(index); return binding === undefined ? undefined : bindingLineOf(binding, node$, side.snippet) }
+}
+
+// a tree's nodes in order, parents before children, each at its index
+function flat(node: _Placed_Node_): Array<_Placed_Node_> {
+  return [node, ...node.part$.flatMap((part) => holdsNode(part) ? flat(part.node) : [])]
+}
+
 // a node's box: its label, or labels, or its axis, its variant, the bases
-// it's under, and the marks of the diffs that take it; and its parts under
+// it's under, what it names, and the marks of the diffs that take it; and its parts under
 // them, a token a chip, a node a box of its own, each with its marks, a
 // diff's place a notch between them
 function NodeDiff_Box({
@@ -87,6 +102,7 @@ function NodeDiff_Box({
   placed,
   look$,
   description,
+  bindingLine,
   mark$,
   hover,
   setHover
@@ -95,6 +111,7 @@ function NodeDiff_Box({
   placed: _Placed_Side_
   look$: Array<_Look_Diff_>
   description: _Description_Language_ | undefined
+  bindingLine: (index: number) => string | undefined
   mark$: Array<_Mark_Part_>
   hover: _Hover_View_
   setHover: (hover: _Hover_View_) => void
@@ -104,6 +121,7 @@ function NodeDiff_Box({
   const placeAt = (before: number) => (placed.place$.get(`${node.index}:${before}`) ?? []).map((mark) => <Place_Notch mark={mark} look$={look$} hover={hover} setHover={setHover} />)
   const shown$ = (mark$: Array<_Mark_Part_>) => mark$.filter((mark) => !(mark.role === "CORE" && look$[mark.diff]?.kind === "VARIANT_CHANGE"))
   const own$ = shown$(mark$)
+  const binding = bindingLine(node.index)
   return (
     <div
       class={isLit(own$, hover) ? "box-node isHovered-node" : "box-node"}
@@ -119,13 +137,14 @@ function NodeDiff_Box({
         {field.kind === "NONE" ? null : <span class="field-node"><span class="name-node">{field.name}</span><span class="label-node">{field.text}</span></span>}
         <span class="field-node"><span class="name-node">variant</span><span class="variant-node">{node.variant}</span></span>
         {base$.length === 0 ? null : <span class="field-node"><span class="name-node">base</span><span class="base-node">{base$.join(" on ")}</span></span>}
+        {binding === undefined ? null : <span class="field-node"><span class="name-node">binding</span><span class="binding-node">{binding}</span></span>}
         {own$.map((mark) => <Diff_Mark mark={mark} look={look$[mark.diff]} />)}
       </div>
       <div class="parts-node">
         {node.part$.flatMap((part, at) => {
           const marked = shown$(placed.mark$.get(`${node.index}:${at}`) ?? [])
           const shown = holdsNode(part)
-            ? <div class="child-node"><NodeDiff_Box node={part.node} placed={placed} look$={look$} description={description} mark$={marked} hover={hover} setHover={setHover} /></div>
+            ? <div class="child-node"><NodeDiff_Box node={part.node} placed={placed} look$={look$} description={description} bindingLine={bindingLine} mark$={marked} hover={hover} setHover={setHover} /></div>
             : (
               <span
                 class={isLit(marked, hover) ? "token-node tokenDiff-node isHovered-token" : "token-node tokenDiff-node"}

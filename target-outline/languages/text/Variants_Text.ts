@@ -18,5 +18,8 @@ const DESCRIPTION__TEXT: _Description_Language_ = {
   base$: [],
   axis$: [],
   token$: [],
+  region$: [],
+  declaration$: [],
+  use$: [],
   standing$: ["Paragraph", "Sentence", "Quotation", "Word"].map(carried)
 }

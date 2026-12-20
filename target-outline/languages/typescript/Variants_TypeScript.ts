@@ -323,5 +323,8 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { axis: "override", option$: ["OverrideKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
   token$: [],
+  region$: [],
+  declaration$: [],
+  use$: [],
   standing$: STANDING__TYPESCRIPT
 }

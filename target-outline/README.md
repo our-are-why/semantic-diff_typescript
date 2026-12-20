@@ -16,8 +16,8 @@ Each target is a folder of its own, judged and shown by the same tools:
   whatever the language.
   - `Case_Tree.ts`: the format of a tree case, every language's.
   - `Variant_Tree.ts`: the format of a language's description, each of its
-    variants a template its nodes are held to; `templates.ts`, helpers for
-    writing one.
+    variants a template its nodes are held to, and what its names name, its
+    regions, declarations and uses; `templates.ts`, helpers for writing one.
   - `typescript/`, `markdown/`, `text/`: TypeScript's and JavaScript's,
     Markdown's, plain text's, each its description, `Variants_<language>.ts`,
     and its own `cases/` and `rounds/` as the diff target has them, and

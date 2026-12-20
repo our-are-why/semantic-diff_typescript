@@ -8,6 +8,7 @@ import {
   baseChainOf,
   describedOf,
   descriptionOf,
+  entryName$Of,
   entryProblem$Of,
   loadCase_Tree,
   placedOf,
@@ -208,7 +209,7 @@ describe("what's settled", () => {
   test("every entry of every language's description has a standing, once, and nothing else has one", () => {
     for (const language of ["TYPESCRIPT", "MARKDOWN", "TEXT"] as const) {
       const description = descriptionOf(language)!
-      const name$ = [...description.variant$.map((each) => each.variant), ...description.base$.map((each) => each.base), ...description.axis$.map((each) => each.axis)].sort()
+      const name$ = entryName$Of(description).sort()
       expect({ language, name$: description.standing$.map((each) => each.name).sort() }).toEqual({ language, name$ })
     }
   })

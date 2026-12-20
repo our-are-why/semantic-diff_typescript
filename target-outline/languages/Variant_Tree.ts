@@ -19,6 +19,10 @@ export {
   type _Axis_Description_,
   type _Meant_Unwritten_,
   type _Token_Description_,
+  type _Region_Description_,
+  type _Declaration_Description_,
+  type _Into_Declaration_,
+  type _Use_Description_,
   type _Standing_Description_,
   type _Standing_,
   type _Element_Template_,
@@ -59,15 +63,60 @@ type _Standing_ =
   | { kind: "CARRIED" }
   | { kind: "STALE", why: string }
 
-// a description's entries, its variants, its bases, its axes and the rules
-// of the tokens its nodes say: a language's whole, or what a sketch
-// proposes of one, each entry drawn and held to in place of the language's
-// of its name, a token rule of its kind
+// a description's entries, its variants, its bases, its axes, the rules
+// of the tokens its nodes say, and what its names name, its regions, its
+// declarations and its uses (notes/BINDING.md): a language's whole, or what a
+// sketch proposes of one, each entry drawn and held to in place of the
+// language's of its name, a token rule of its kind, a region or a use of its
+// variant, a declaration of its variant and label
 interface _Entries_Description_ {
   variant$: Array<_Variant_Description_>
   base$: Array<_Base_Description_>
   axis$: Array<_Axis_Description_>
   token$: Array<_Token_Description_>
+  region$: Array<_Region_Description_>
+  declaration$: Array<_Declaration_Description_>
+  use$: Array<_Use_Description_>
+}
+
+// a variant whose nodes open a region: a name declared into it is seen
+// anywhere inside it, before its declaration or after, a nearer region's own
+// declaration of the name hiding it
+interface _Region_Description_ {
+  variant: string
+}
+
+// a variant that declares: the slot holding what it declares, by its label;
+// every name under it of the variants named, not inside a region of its own;
+// the region it's declared into; and the namespaces it's declared in, the
+// language's own, a value's, a type's
+interface _Declaration_Description_ {
+  variant: string
+  label: string
+  name$: [
+    string,
+    ...Array<string>
+  ]
+  into: _Into_Declaration_
+  namespace$: [
+    string,
+    ...Array<string>
+  ]
+}
+
+// the region a declaration's names go into: the declaring node's own, a
+// function's for its parameters; the nearest round it, a const's; or the
+// nearest round it of these, a var's, the nearest function's or the file's
+type _Into_Declaration_ =
+  | { kind: "OWN" }
+  | { kind: "NEAREST" }
+  | { kind: "NEAREST_OF", region$: [string, ...Array<string>] }
+
+// a variant whose nodes use a name, its text, and the namespace it's looked
+// up in
+interface _Use_Description_ {
+  variant: string
+  namespace: string
 }
 
 // what a sketch proposes of a language's description: entries of its own, and

@@ -27,7 +27,10 @@ const PROPOSED: _Proposal_Description_ = {
     { base: "Additive", member$: ["Plus", "Minus"], label$: ["left", "right"], axis$: [] }
   ],
   axis$: [],
-  token$: []
+  token$: [],
+  region$: [],
+  declaration$: [],
+  use$: []
 }
 
 const ref = (from: number): _Node_Tree_ => ({ variant: "Ref", part$: [{ kind: "REFERENCE", span: [from, from + 1] }] })

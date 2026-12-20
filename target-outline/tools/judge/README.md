@@ -17,7 +17,10 @@ cases, each judged by the user, in this tool, before anything's built.
   yay, what it proposes goes into the language's description. In the tree
   diff targets, a frame is two snippets, each sketch the tree each is read
   as, what it proposes and the diffs between the trees; where the sketches
-  share their trees, only the diffs are in question. The tree diffs are two
+  share their trees, only the diffs are in question. In a tree, each name
+  says what it names, declared here, the line its declaration is on, or
+  free, where the description, its language's or the sketch's, says what
+  declares and what uses. The tree diffs are two
   targets, a layer each: the facts, what's kept and what isn't, runs taken
   out and put in, nothing saying what became what; and the informed, on the
   facts, every pairing, replaces, renames, retargets, moves, copies, never

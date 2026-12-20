@@ -17,5 +17,8 @@ const DESCRIPTION__MARKDOWN: _Description_Language_ = {
   base$: [],
   axis$: [],
   token$: [],
+  region$: [],
+  declaration$: [],
+  use$: [],
   standing$: ["root", "list", "listItem", "paragraph", "Word"].map(carried)
 }

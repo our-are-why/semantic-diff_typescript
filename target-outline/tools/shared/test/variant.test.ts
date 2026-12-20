@@ -79,7 +79,10 @@ describe("a variant case", () => {
       variant$: [{ variant: "Member", template: [zeroOrOne(attribute("access")), says("NAME")] }, { variant: "PrivateKeyword", template: [syntax("private")] }],
       base$: [],
       axis$: [{ axis: "access", option$: ["PrivateKeyword"], unwritten: { kind: "NO_OPTION" } }],
-      token$: []
+      token$: [],
+      region$: [],
+      declaration$: [],
+      use$: []
     }
     const member = (option: string): _Node_Variant_ => ({ variant: "Member", part$: [{ kind: "ATTRIBUTE", axis: "access", option, span: [0, 7] }, { kind: "NAME", span: [8, 12] }] })
     const right = placedOf__Variant({ language: "TYPESCRIPT", snippet: "private load", node: member("PrivateKeyword"), proposed })

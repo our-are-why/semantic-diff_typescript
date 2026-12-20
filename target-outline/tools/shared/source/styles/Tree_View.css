@@ -110,6 +110,12 @@
   color: #6a6a6a;
 }
 
+/* what a name names: declared here, the line it's declared on, or free */
+.binding-node {
+  font-size: 12px;
+  color: #6a6a6a;
+}
+
 /* a token: its text, and its freedom in its outline's colour */
 .token-node {
   padding: 0 0.6ch;

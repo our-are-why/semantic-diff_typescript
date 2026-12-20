@@ -50,12 +50,18 @@ What they don't say: which variants declare, into where, which open a
 region names are declared into, and which names are kept apart, a type
 `Foo` and a value `Foo` in TypeScript.
 
-## In the description, proposed
+## In the description
 
 A fifth kind of entry beside variants, bases, axes and tokens, in terms
 every language shares: a region, a declaration, a use, a namespace. The
 core knows none of scope, variable or function; a language's entries name
 its variants and slots, as its templates do.
+
+In the format now, `Variant_Tree.ts`, as below; a sketch proposes them as
+it does templates, and they're held together: each of a variant described,
+a declaration's slot one its template has, its own region one its variant
+opens, a use's namespace one some declaration declares into. TypeScript's
+description has none yet: the variant rounds are to judge them.
 
 ```ts
 interface _Entries_Description_ {
@@ -188,14 +194,19 @@ their own. Prose: none.
    no binding, as property names are; or bindings of a region of their own.
 6. **Matching names:** by text, or a language's normalizing, Markdown's
    link labels folding case and space.
-7. **Drawing it:** a frame showing each use's binding beside it, by the
-   line it's declared on or free, so what decides is visible.
+7. **Drawn,** in the tools: each name's box says what it names, declared
+   here, the line its declaration is on, or free, resolved within its side
+   as above (`tools/shared/source/binding.ts`); the description lists the
+   regions, declarations and uses for the tree's variants. Pairing across
+   the sides isn't drawn yet.
 
 ## How it's judged
 
-- **The entries,** in the variant rounds: a frame a snippet and one name in
-  it, each sketch what it names and the entries it proposes; the sketch
-  picked, judged yay, its entries into the description.
+- **The entries,** in tree rounds, the TypeScript trees target: a variant
+  frame holds one node, and what a name names needs the whole tree. A frame
+  a snippet's tree and one name in it, each sketch the entries it proposes
+  and so what the name names, drawn on its box; the sketch picked, judged
+  yay, its entries into the description.
 - **The facts on the open points,** in facts rounds, each drawn with each
   use's binding beside it.
 - **Measures:** planted renames and retargets, both kinds of error counted.
