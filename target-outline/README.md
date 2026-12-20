@@ -27,10 +27,11 @@ Each target is a folder of its own, judged and shown by the same tools:
   over runs of a node's parts and places between them instead of stretches
   of text. Shared by every language, as the trees are. Two targets, a
   layer each, with its own `cases/` and `rounds/`:
-  - `facts/`: what two trees show, paired only in place, a slot's items
-    aligned in order; anything else taken out or put in.
-  - `informed/`: on the facts, pairs across places, moves, copies, swaps,
-    wraps, a node replace's kept pieces that moved, each reducing to facts.
+  - `facts/`: what's kept and what isn't: runs taken out and put in,
+    nothing saying what became what.
+  - `informed/`: on the facts, every pairing, replaces, renames,
+    retargets, moves, copies, swaps, wraps, never touching what the facts
+    kept.
   - `Case_TreeDiff.ts`: the format of a tree diff case;
     `Issue__Case_TreeDiff.ts`, of an issue.
   - `cases/`, `rounds/` and `issues/`, as the diff target has them.

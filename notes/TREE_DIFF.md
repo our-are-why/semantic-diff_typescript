@@ -174,81 +174,70 @@ kept names its token as a driver, as true made false might.
 After tree diff round 21 the user wondered whether a move is "a downstream
 inferrence thing", remove and insert "a safer fallback than accidentally
 mislabeling move". Moving moves and copies downstream would have lost the
-changes inside a move, and, by the same logic, a node replace's kept pieces
-that moved. The user: "maybe what we are really after... are two layers of
-diffs... one dumber one that is insert, remove, replace... and then our more
-granular informed one on top of that"; "i feel like i need to judge the
-coarser diffs to some extent as well... like we need one for coarser
-facts... and one for informed from facts... so tree-diff gets split into
-those two". Round 22, drawing the settled moves again as taken out and put
-in, was pulled.
+changes inside a move, and a node replace's kept pieces that moved. The user:
+"maybe what we are really after... are two layers of diffs... one dumber one
+that is insert, remove, replace... and then our more granular informed one
+on top of that"; "i feel like i need to judge the coarser diffs to some
+extent as well... like we need one for coarser facts... and one for informed
+from facts... so tree-diff gets split into those two". Round 22 was pulled.
 
-**The facts,** `target-outline/tree-diff/facts/`: what two trees show,
-paired only on facts of the trees, never a score.
+Facts rounds 1 to 3 settled twenty cases with token and node replaces in
+the facts; round 4, testing an item between kept ones paired by place, was
+put aside half judged when the user asked: "you know i just wondered if we
+should make the coarse layer... only insert and remove", then "the first
+layer of diffs are remove and inserts only", and the facts were cleared to
+be judged again from round 1: "clear and rejudge".
 
-- **In place:** the same slot on both sides; in a slot of many items, a
-  block's statements, a list's items, the items aligned in order, the
-  identical ones anchoring and those between paired by place, with a fixed
-  tie-break.
-- **Replaced in place:** a token replace; a node replace, what drove it
-  read by lining up the two templates; a pair of replaces that can't happen
-  apart.
-- **Everything else taken out or put in.**
-- **Renames and retargets.** A name node is the binding it declares or
-  uses, a fact of the trees by the language's scoping. Renamed, the binding
-  the same, its names kept and their tokens replaced; a use made to name
-  another binding, `wait()` made `log()` where `log` is declared, a node
-  replace of it, the same variant. The user: "a rename is a replace token and
-  retarget is a replace node". Binding resolution, from the description's
-  scoping, is yet to be designed; till then a name changed is a token
-  replace, as round 21 settled a parameter renamed.
+**The facts,** `target-outline/tree-diff/facts/`: what's kept and what
+isn't. Runs taken out and runs put in, no record saying what became what.
 
-**The informed,** `target-outline/tree-diff/informed/`: on the facts, pairs
-across places, each with the changes inside it, read by diffing its two
-pieces with the facts' records.
+- **Kept,** proposed: a node of the same variant in the same place, a slot
+  of a kept parent, or an item aligned in order; identical items anchoring,
+  what nothing picks to keep taken out and put in, a delimiter between two
+  such items left alone (facts rounds 2 and 3, to be judged again).
+- **A node of another variant in its place** is taken out and the other put
+  in, whole: `const count = 0` made `let count = 0`, the statement out and
+  in, `count` and `0` with it.
+- **A node whose own text changed,** a name, a reference, a literal, is
+  taken out and put in whole, proposed: whether it's the same name renamed
+  or a use made to name another binding is a pairing, the informed layer's.
 
-- **A move:** a piece taken out here and put in there, the same piece.
-- **A kept piece that moved,** inside a node replace: deeper, up, sideways;
-  a wrap's core stated, never left unsaid.
-- **A copy:** a piece put in, identical to one kept, or with changes of its
-  own, the changed one almost certainly the copy, the user's thought.
-- **A swap:** a pair of moves.
+**The informed,** `target-outline/tree-diff/informed/`: on the facts, every
+pairing, each with the changes inside it.
 
-**Every informed record reduces to facts.** It regroups them, never invents
-a change nor hides one: a move is a removal and an insert of one piece, and
-the changes inside it; a kept piece that moved is part of what a node
-replace covers. Where the evidence is thin the informed layer leaves the
-facts as they are: round 21's lone string and its argument moved, taken out
-and put in.
+- **A token replace,** a removal and an insert at one place, its node the
+  same: a rename, a literal changed. The user: "a rename is a replace token
+  and retarget is a replace node".
+- **A node replace,** a node of another variant in its place, what drove
+  it, what it keeps in place, its kept pieces that moved, a wrap's core.
+- **A retarget,** a use made to name another binding, a node replace of the
+  same variant; which of rename or retarget, binding resolution says, from
+  the description's scoping, to be designed.
+- **A move, a copy, a swap,** across places: never facts, the user: "i
+  dont want swaps as facts".
 
-**Kinds.** The facts: token replace, node replace with its drivers and no
-moved$, insert, removal, a pair of replaces; a facts case holding any other
-is refused. The informed: every kind, the facts' among them, a node
-replace's moved$, move, copy, a pair of moves, and the kinds carried over.
+**The informed layer never touches what the facts kept.** It pairs what the
+facts took out with what they put in, and may read finer inside them, as a
+node replace finds `count` and `0` kept inside a declaration the facts took
+out whole; but a part the facts kept is never read as moved or replaced. So
+what the facts keep must be what no reading can contest, and that's what
+their rounds settle first. Where the evidence is thin the informed layer
+leaves the facts as they are: round 21's lone string and its argument moved,
+taken out and put in.
 
 **The cases.** Every case settled before the split was judged as what a
 reader sees, so it's the informed target's: the moves and kept pieces of
 rounds 18 to 20 stand, and round 21's taken out and put in are the informed
-layer leaving the facts as they are. The facts begin with round 22's one
-verdict, given before it was pulled: the statement moved into a block,
-taken out and put in.
+layer leaving the facts as they are.
 
 **Open.**
 
-1. **A swap,** never a fact, the user: "i dont want swaps as facts". Facts
-   round 1 left the tie-break, one of two pieces kept, unjudgeable: "shit...
-   idk... this is a problem". What the facts say of two items trading
-   places: both taken out and put in, or each paired by place and changed
-   where it stands; for the next round.
-2. **The tie-break** among items aligned in order: the earlier in the
-   original kept, or another fixed rule.
-3. **Groupings,** diffs that are one rewrite, an assignment shortened: the
-   informed layer's, or a reading further on.
-4. **Checking the reduction:** at the test boundary, each informed case
-   against the facts of its two trees, once the facts are built, as a rule;
-   till then, a round may show one change in both layers.
-5. **The kinds carried over,** replace, wrap, unwrap, rewrap: their facts
-   part of their redrawing.
+1. **What's kept:** a container of the same variant whose contents all
+   changed, `log(a)` made `warn(b)`; a name whose text changed, its node
+   out and in or kept with its token out and in.
+2. **Three items reversed,** any one keepable: none kept, or the middle.
+3. **The kinds carried over** in the informed target, replace, wrap, unwrap,
+   rewrap, and their redrawing.
 
 ## How it's judged
 

@@ -75,25 +75,24 @@ These are the informed target's, as every case settled before the split is.
   18 and 19).
 - **Two pieces trading places:** a pair of two moves (round 20).
 
-## What the facts pair, what the informed layer pairs
+## What the facts keep, what the informed layer pairs
 
-After round 21 tree diffs split into two layers, each a target, as
-TREE_DIFF.md's two layers say.
+Tree diffs are two layers, each a target, as TREE_DIFF.md's two layers say.
 
-- **The facts pair on facts of the two trees:** in place, the same slot; a
-  slot's items aligned in order, identical items anchoring, those between
-  paired by place; a name node by its binding, renamed, the same binding,
-  its tokens replaced, or retargeted, a node replace, once binding
-  resolution from the description's scoping is designed. Each pair shown by
-  pointing at the trees, never a score, and unmoved by an edit elsewhere.
-- **The informed layer pairs across places:** moves, copies, swaps, and a
-  node replace's kept pieces that moved, each by weighed evidence, where the
-  circles, the weights and the margin of the approach below come in. They
-  are deterministic too, the same two trees always weighed the same way;
-  what they give is a judgment that can be wrong, a lone `"timeout"`
-  scoring high, and that an unrelated change to the counts can move. Where
-  it's thin, the facts are left as they are: round 21's lone string or name
-  in two places taken out and put in, "rather safe than sorry".
+- **The facts pair nothing; they keep.** A node of the same variant in the
+  same place, a slot of a kept parent or an item aligned in order, identical
+  items anchoring, is kept; everything else is taken out or put in. Kept is
+  a fact of the two trees, never a score, and must be what no reading
+  contests.
+- **The informed layer pairs:** a removal with an insert at one place, a
+  token replace, a node replace, a rename, a retarget by binding
+  resolution; across places, moves, copies, swaps, by weighed evidence,
+  where the circles, the weights and the margin of the approach below come
+  in. Deterministic too, the same two trees always weighed the same way;
+  what they give is a judgment that can be wrong, and that an unrelated
+  change to the counts can move. Where it's thin, the facts are left as they
+  are: round 21's lone string or name in two places taken out and put in,
+  "rather safe than sorry".
 
 ## The model, proposed
 

@@ -309,7 +309,7 @@
   },
   "diff$": [
     {
-      "kind": "NODE_REPLACE",
+      "kind": "REMOVE",
       "run_original": {
         "node": [
           0
@@ -319,6 +319,21 @@
           4
         ]
       },
+      "place_proposal": {
+        "node": [
+          0
+        ],
+        "before": 3
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0
+        ],
+        "before": 3
+      },
       "run_proposal": {
         "node": [
           0
@@ -327,8 +342,7 @@
           3,
           4
         ]
-      },
-      "driver$": []
+      }
     }
   ],
   "note$": []

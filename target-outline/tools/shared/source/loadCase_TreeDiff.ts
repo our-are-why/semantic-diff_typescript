@@ -95,13 +95,10 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "PAIR"
 ]
 
-// the kinds the facts take: what two trees show, paired only in place
+// the kinds the facts take: what's taken out and what's put in
 const KIND$__Facts: Array<_Kind_Facts_TreeDiff_> = [
-  "TOKEN_REPLACE",
-  "NODE_REPLACE",
   "INSERT",
-  "REMOVE",
-  "PAIR"
+  "REMOVE"
 ]
 
 // the kinds each layer's records may be: the facts', and every kind for the
@@ -199,8 +196,7 @@ function sideOf__TreeDiff(value: unknown, where: string, problem$: Array<string>
 }
 
 // the diffs' shape: each a kind its layer takes, and the runs and places its
-// kind has; the facts' node replaces holding no kept piece that moved, read
-// as an informed case's with none
+// kind has
 function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string>, layer: _Layer_TreeDiff_): Array<_Diff_TreeDiff_> {
   return arrayOf(value, where, problem$).flatMap((each, index): Array<_Diff_TreeDiff_> => {
     const at = `${where}[${index}]`
@@ -244,8 +240,7 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
         problem$.push(`${at}.driver$[${index_Driver}]: a ${driver.kind}, not a token replace, a node replace, an insert, a removal or a pair`)
         return []
       })
-      if (layer === "FACTS" && "moved$" in record) problem$.push(`${at}.moved$: a node replace's kept pieces that moved are the informed layer's, not a fact`)
-      const moved$ = layer === "FACTS" ? [] : arrayOf(record["moved$"], `${at}.moved$`, problem$).map((one, index_Moved) => map(recordOf(one, `${at}.moved$[${index_Moved}]`, problem$), `${at}.moved$[${index_Moved}]`))
+      const moved$ = arrayOf(record["moved$"], `${at}.moved$`, problem$).map((one, index_Moved) => map(recordOf(one, `${at}.moved$[${index_Moved}]`, problem$), `${at}.moved$[${index_Moved}]`))
       return [{ kind, ...map(record, at), driver$, moved$ }]
     }
     if (kind === "PAIR") {

@@ -166,21 +166,16 @@ describe("a tree diff's looks", () => {
     expect(placed("say c + b;", replace([]))).toEqual(["diff$[0]: both nodes are Say and nothing moved up or down: the change belongs inside the node"])
   })
 
-  test("a facts case takes no move and no kept piece that moved, both the informed layer's; an informed case takes them", () => {
+  test("a facts case takes removals and inserts only, every pairing the informed layer's; an informed case takes them all", () => {
     const move = { kind: "MOVE", run_original: run([0], 0), run_proposal: run([0], 0) }
-    const replace = { kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [], moved$: [{ run_original: run([0, 1], 0), run_proposal: run([0, 1], 2) }] }
+    const token = { kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }
+    const replace = { kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [], moved$: [] }
+    const insert = { kind: "INSERT", place_original: { node: [0], before: 1 }, run_proposal: run([0], 1) }
     const facts: Array<string> = [], informed: Array<string> = []
-    expect(diff$Of__TreeDiff([move, replace], "diff$", facts, "FACTS").map((diff) => diff.kind)).toEqual(["NODE_REPLACE"])
-    expect(facts).toEqual(["diff$[0].kind: a MOVE, the informed layer's, not a fact", "diff$[1].moved$: a node replace's kept pieces that moved are the informed layer's, not a fact"])
-    expect(diff$Of__TreeDiff([move, replace], "diff$", informed, "INFORMED").map((diff) => diff.kind)).toEqual(["MOVE", "NODE_REPLACE"])
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", facts, "FACTS").map((diff) => diff.kind)).toEqual(["INSERT"])
+    expect(facts).toEqual(["diff$[0].kind: a MOVE, the informed layer's, not a fact", "diff$[1].kind: a TOKEN_REPLACE, the informed layer's, not a fact", "diff$[2].kind: a NODE_REPLACE, the informed layer's, not a fact"])
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", informed, "INFORMED").map((diff) => diff.kind)).toEqual(["MOVE", "TOKEN_REPLACE", "NODE_REPLACE", "INSERT"])
     expect(informed).toEqual([])
-  })
-
-  test("a facts node replace, holding no kept piece that moved, is read as an informed one with none", () => {
-    const problem$: Array<string> = []
-    const [replace] = diff$Of__TreeDiff([{ kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [] }], "diff$", problem$, "FACTS")
-    expect(problem$).toEqual([])
-    expect(replace?.kind === "NODE_REPLACE" ? replace.moved$ : undefined).toEqual([])
   })
 
   test("a rewrap between nodes of one variant is a change of its own", () => {
