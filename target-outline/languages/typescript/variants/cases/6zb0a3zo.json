@@ -1,0 +1,38 @@
+{
+  "title": "A property",
+  "description": "width: 10, in the object box is given",
+  "language": "JAVASCRIPT",
+  "snippet": "const box = { width: 10, height: 20 };\n",
+  "node": {
+    "variant": "PropertyAssignment",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "IdentifierName",
+        "span": [
+          14,
+          19
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          19,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "value",
+        "variant": "NumericLiteral",
+        "span": [
+          21,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

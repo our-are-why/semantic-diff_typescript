@@ -1,0 +1,38 @@
+{
+  "title": "A renamed import",
+  "description": "join imported, declared as joinPath",
+  "language": "TYPESCRIPT",
+  "snippet": "import { join as joinPath } from \"path\";\n",
+  "node": {
+    "variant": "ImportSpecifier",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "imported",
+        "variant": "IdentifierName",
+        "span": [
+          9,
+          13
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          14,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "local",
+        "variant": "BindingIdentifier",
+        "span": [
+          17,
+          25
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

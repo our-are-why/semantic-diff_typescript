@@ -1,0 +1,29 @@
+{
+  "title": "An object spread",
+  "description": "...defaults, its properties copied in first",
+  "language": "JAVASCRIPT",
+  "snippet": "const merged = { ...defaults, ...options };\n",
+  "node": {
+    "variant": "SpreadAssignment",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          17,
+          20
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "IdentifierReference",
+        "span": [
+          20,
+          28
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

@@ -1,0 +1,20 @@
+{
+  "title": "A keyword type",
+  "description": "number, what count gives back",
+  "language": "TYPESCRIPT",
+  "snippet": "function count(items: Array<Item>): number {\n  return items.length;\n}\n",
+  "node": {
+    "variant": "NumberKeyword",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          42
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

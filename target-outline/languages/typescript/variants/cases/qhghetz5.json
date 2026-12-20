@@ -1,0 +1,62 @@
+{
+  "title": "An else if",
+  "description": "else if (x < 0), checked when x > 0 isn't",
+  "language": "JAVASCRIPT",
+  "snippet": "if (x > 0) {\n  up();\n} else if (x < 0) {\n  down();\n}\n",
+  "node": {
+    "variant": "ElseIfBlock",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          23,
+          27
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          28,
+          30
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          31,
+          32
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "condition",
+        "variant": "LessThanExpression",
+        "span": [
+          32,
+          37
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          37,
+          38
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "body",
+        "variant": "Block",
+        "span": [
+          39,
+          52
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

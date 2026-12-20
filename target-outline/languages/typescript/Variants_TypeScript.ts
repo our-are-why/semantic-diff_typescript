@@ -289,7 +289,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { base: "Literal", member$: ["PrimitiveLiteral", "CollectionLiteral"], label$: [], axis$: [] },
     { base: "PrimitiveLiteral", member$: ["NullLiteral", "BooleanLiteral", "NumericLiteral", "StringLiteral"], label$: [], axis$: [] },
     { base: "CollectionLiteral", member$: ["ArrayLiteralExpression", "ObjectLiteralExpression"], label$: [], axis$: [] },
-    { base: "ForOf", member$: ["ForOfStatement", "ForAwaitOfStatement"], label$: ["declaration", "iterable", "body"], axis$: [] }
+    { base: "ForOf", member$: ["ForOfStatement", "ForAwaitOfStatement"], label$: ["declaration", "iterable", "body"], axis$: [] },
+    // carried variants on bases, variants round 14: the jumps, an if's branches, the types, an object literal's
+    // elements, a destructuring's and an import's two forms
+    { base: "JumpStatement", member$: ["ReturnStatement", "Break", "Continue", "ThrowStatement"], label$: [], axis$: [] },
+    { base: "ConditionalBranch", member$: ["IfBlock", "ElseIfBlock", "ElseBlock"], label$: ["body"], axis$: [] },
+    { base: "Type", member$: ["KeywordType", "TypeReference", "LiteralType", "UnionType"], label$: [], axis$: [] },
+    { base: "PropertyAssignmentDefinition", member$: ["PropertyAssignment", "ShorthandPropertyAssignment"], label$: ["name", "value"], axis$: [] },
+    { base: "ObjectLiteralElement", member$: ["PropertyAssignmentDefinition", "SpreadAssignment", "ObjectMethodDefinition"], label$: [], axis$: [] },
+    { base: "BindingElementDefinition", member$: ["BindingElement", "ShorthandBindingElement"], label$: ["propertyName", "name", "default"], axis$: [] },
+    { base: "ImportSpecifierDefinition", member$: ["ImportSpecifier", "ShorthandImportSpecifier"], label$: ["imported", "local"], axis$: [] }
   ],
   // export, saying a declaration can be reached from another module, an attribute of what it exports
   axis$: [

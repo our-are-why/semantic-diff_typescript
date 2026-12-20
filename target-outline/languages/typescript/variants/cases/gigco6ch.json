@@ -1,0 +1,38 @@
+{
+  "title": "A renamed destructuring",
+  "description": "id taken out of session, declared as userId",
+  "language": "JAVASCRIPT",
+  "snippet": "const { id: userId } = session;\n",
+  "node": {
+    "variant": "BindingElement",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "propertyName",
+        "variant": "IdentifierName",
+        "span": [
+          8,
+          10
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          10,
+          11
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "name",
+        "variant": "BindingIdentifier",
+        "span": [
+          12,
+          18
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

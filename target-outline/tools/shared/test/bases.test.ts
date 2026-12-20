@@ -164,15 +164,17 @@ describe("a sketch's proposal", () => {
     expect(described.axis$).toEqual([...language.axis$.filter((each) => !proposed.axis$.some((brought) => brought.axis === each.axis)), ...proposed.axis$])
   })
 
-  // a break to the nearest loop and one to a named loop, merged: the variant gone and the base that held both taken out
+  // a break to the nearest loop and one to a named loop, merged: the variant gone and the base that held both taken out,
+  // the jumps' base holding the merged variant in the base's place
   const MERGED_BREAK: _Variant_Description_ = { variant: "BreakStatement", template: [syntax("break"), zeroOrOne(slot("label")), zeroOrOne(syntax(";"))] }
+  const JUMPS_MERGED = { base: "JumpStatement", member$: ["ReturnStatement", "BreakStatement", "Continue", "ThrowStatement"] as [string, ...Array<string>], label$: [], axis$: [] }
 
   test("takes its language's entries out by name, as a merge takes out the variant gone and the base that held both", () => {
-    const proposed = entries({ variant$: [MERGED_BREAK], removed$: ["LabelledBreakStatement", "Break"] })
+    const proposed = entries({ variant$: [MERGED_BREAK], base$: [JUMPS_MERGED], removed$: ["LabelledBreakStatement", "Break"] })
     const described = describedOf({ language: "TYPESCRIPT", proposed })!
     expect(described.variant$.some((each) => each.variant === "LabelledBreakStatement")).toBe(false)
     expect(described.base$.some((each) => each.base === "Break")).toBe(false)
-    expect(baseChainOf(described, "BreakStatement")).toEqual([])
+    expect(baseChainOf(described, "BreakStatement")).toEqual(["JumpStatement"])
     expect(entryProblem$Of(described)).toEqual([])
     expect(removalProblem$Of({ language: "TYPESCRIPT", proposed })).toEqual([])
   })

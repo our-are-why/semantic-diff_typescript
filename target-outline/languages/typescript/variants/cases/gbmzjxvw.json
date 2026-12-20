@@ -1,0 +1,38 @@
+{
+  "title": "A union type",
+  "description": "string | number, either",
+  "language": "TYPESCRIPT",
+  "snippet": "let id: string | number;\n",
+  "node": {
+    "variant": "UnionType",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "types",
+        "variant": "StringKeyword",
+        "span": [
+          8,
+          14
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          15,
+          16
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "types",
+        "variant": "NumberKeyword",
+        "span": [
+          17,
+          23
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

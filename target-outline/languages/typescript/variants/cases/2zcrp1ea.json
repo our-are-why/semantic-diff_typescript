@@ -1,0 +1,28 @@
+{
+  "title": "A continue",
+  "description": "continue, on to the next line",
+  "language": "JAVASCRIPT",
+  "snippet": "for (const line of lines) {\n  if (!line) continue;\n  print(line);\n}\n",
+  "node": {
+    "variant": "ContinueStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          41,
+          49
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          49,
+          50
+        ]
+      }
+    ]
+  },
+  "note$": []
+}

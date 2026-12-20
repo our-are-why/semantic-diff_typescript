@@ -1,0 +1,37 @@
+{
+  "title": "A throw",
+  "description": "throw new TypeError(...), parse stopped with an error",
+  "language": "JAVASCRIPT",
+  "snippet": "function parse(text) {\n  if (!text) throw new TypeError(\"empty\");\n  return read(text);\n}\n",
+  "node": {
+    "variant": "ThrowStatement",
+    "part$": [
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          36,
+          41
+        ]
+      },
+      {
+        "kind": "SLOT",
+        "label": "expression",
+        "variant": "NewExpression",
+        "span": [
+          42,
+          64
+        ]
+      },
+      {
+        "kind": "SYNTAX",
+        "freedom": "FIXED",
+        "span": [
+          64,
+          65
+        ]
+      }
+    ]
+  },
+  "note$": []
+}
