@@ -323,22 +323,34 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { axis: "override", option$: ["OverrideKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
   token$: [],
-  // what names name, values, TypeScript trees round 25: the file, a block and a function each a region; const and let
-  // into the nearest region, var into the nearest function or the file, a function's name into the region round it,
-  // its parameters into its own, an import's local names into the file, as a value and a type; a name used looked up
-  // among values. The other functions, arrows, methods, classes, loops, and types named, rounds to come
+  // what names name, values, TypeScript trees rounds 25 and 26: the file, a block, every kind of function, an arrow, a
+  // method and a for-of each a region; const and let into the nearest region, var into the nearest function of any
+  // kind or the file; a function's name into the region round it, its parameters into its own; a for-of's const the
+  // loop's; a class's name into the region round it as a value and a type, a method's name a member, declaring
+  // nothing; an import's local names into the file, as a value and a type; a name used looked up among values.
+  // Generators, an object's methods, accessors, other loops, catch, and types named, rounds to come
   region$: [
     { variant: "SourceFile" },
     { variant: "Block" },
-    { variant: "FunctionDeclaration" }
+    { variant: "FunctionDeclaration" },
+    { variant: "AsyncFunctionDeclaration" },
+    { variant: "ArrowFunction" },
+    { variant: "ClassMethod" },
+    { variant: "ForOfStatement" }
   ],
   declaration$: [
     { variant: "ConstDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
     { variant: "LetDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
-    { variant: "VarDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST_OF", region$: ["FunctionDeclaration", "SourceFile"] }, namespace$: ["VALUE"] },
+    { variant: "VarDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST_OF", region$: ["FunctionDeclaration", "AsyncFunctionDeclaration", "ArrowFunction", "ClassMethod", "SourceFile"] }, namespace$: ["VALUE"] },
     { variant: "FunctionDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
     { variant: "FunctionDeclaration", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
-    { variant: "ImportDeclaration", label: "imports", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] }
+    { variant: "ImportDeclaration", label: "imports", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] },
+    { variant: "ArrowFunction", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
+    { variant: "AsyncFunctionDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
+    { variant: "AsyncFunctionDeclaration", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
+    { variant: "ClassMethod", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
+    { variant: "ForConstDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
+    { variant: "ClassDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] }
   ],
   use$: [
     { variant: "IdentifierReference", namespace: "VALUE" }
