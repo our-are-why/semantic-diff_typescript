@@ -1,0 +1,240 @@
+{
+  "title": "A free name changed, an argument",
+  "description": "draft made final, neither declared here",
+  "language": "TYPESCRIPT",
+  "original": {
+    "snippet": "save(draft);\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "CallExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "callee",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              0,
+                              4
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "arguments",
+                      "node": {
+                        "variant": "ArgumentList",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              4,
+                              5
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "items",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    5,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              10,
+                              11
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  11,
+                  12
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "save(final);\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "CallExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "callee",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              0,
+                              4
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "arguments",
+                      "node": {
+                        "variant": "ArgumentList",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              4,
+                              5
+                            ],
+                            "freedom": "FIXED"
+                          },
+                          {
+                            "kind": "SLOT",
+                            "label": "items",
+                            "node": {
+                              "variant": "IdentifierReference",
+                              "part$": [
+                                {
+                                  "kind": "REFERENCE",
+                                  "span": [
+                                    5,
+                                    10
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "span": [
+                              10,
+                              11
+                            ],
+                            "freedom": "FIXED"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  11,
+                  12
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "note$": [
+    "A to me is the presumptive... B assumes semantics... nodes are tangible things in a way... A is just pointing out the mechanical change... which a downstream layer can perhaps better interpret"
+  ]
+}

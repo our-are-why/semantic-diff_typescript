@@ -1,0 +1,78 @@
+# Snippet to structural diff
+
+A fresh slate, since 2026-12-21: two snippets of TypeScript or JavaScript
+in, the structural diff between their trees out, nothing else. The user: "i
+want to only focus on snippet to structural diff... i want to put
+everything we have in this project more or less and put it in legacy /
+archive folder... i just want to tuck it away... and kind of pull-in / copy
+what we need from it". Everything from before is in `legacy-archive/`,
+untouched: the judge and the gallery still run from there.
+
+## What's here
+
+- `structural/cases/`: the sixty-two settled structural cases, copied from
+  the archive: each two snippets, their trees and the structural diff
+  between them.
+
+What a tree is, a language's description and TypeScript's, and what a case
+is, come in piece by piece, with the user looking over each: "we will do
+that piece by piece with my oversight". Until then they're the archive's,
+`legacy-archive/target-outline/languages/` and `tree-diff/Case_TreeDiff.ts`.
+
+## The path, to build
+
+1. **Snippet to tree:** TypeScript read into our tree, by TypeScript's
+   description. Never built.
+2. **Tree to structural diff:** the rules below.
+
+## The rules
+
+1. A node of the same kind in the same place is kept.
+2. The text that changed inside a kept node is taken out and put in.
+3. A node's parts line up as a list:
+   - identical parts anchor, in order, but only where every longest run of
+     them needs the part: two things trading places anchor neither; a copy
+     pairs first with first;
+   - between anchors, parts of the same kind pair in order, first with
+     first, the same way; each pair kept and compared inside, the rest
+     taken out or put in;
+   - the same delimiter between two items pairs as itself.
+
+Nothing about names, values or meaning. Every settled case agrees with these
+rules.
+
+## What the cases settle, by example
+
+| Change | Structurally |
+| --- | --- |
+| `10` made `20` | the number kept, its text out and in |
+| `log(message)` made `warn(message)`, nothing declared | the callee kept, its text out and in |
+| `total` renamed `sum`, with its use | both names kept, their text out and in |
+| `save(draft)` made `save(final)`, both declared | the argument kept, its text out and in |
+| `log(a)` made `warn(b)` | the call kept, both names respelled |
+| a word, a mark, an emoji, a link, code in backticks changed | kept, its text out and in |
+| `price + tax` made `tax + price` | each operand kept, respelled |
+| two functions, methods, imports, properties trading places | each place's node kept, its inside compared to the tokens |
+| `x, y, z` reversed | the middle kept, the ends respelled |
+| `twice` made `three times` | `twice` kept as `three`, `times` put in |
+| a statement moved into a block | the block kept, the statement out at the top, in inside it |
+| a statement written twice | the first kept, the copy put in |
+| `const` made `let` | another kind: the declaration out and in whole |
+
+## Open
+
+1. **Another kind, the same shape:** `async` put on a function, `+` made
+   `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
+   only the word marked. Structural round 11, waiting to be judged, in the
+   archive.
+2. **Two things of different kinds trading places:** one stretch out and in,
+   or each on its own (structural round 10, idk).
+3. **Still to survey:** attributes, `export` or `private`; optional parts, a
+   return type, a default, a `;`; wrapping, `f(x)` made `f(g(x))`; list
+   corners, empty to one, duplicates; comments; empty blocks filled; quotes;
+   a branch changing role; changes at several depths.
+
+## Above it, for later
+
+The semantic layers, binary and taxonomic, which things are the same and
+what became what: `legacy-archive/notes/TREE_DIFF.md`.

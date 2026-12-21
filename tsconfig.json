@@ -29,5 +29,5 @@
     "types": ["bun"]
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "target-outline/tools/*/source"]
+  "exclude": ["node_modules", "legacy-archive/target-outline/tools/*/source"]
 }
