@@ -42,7 +42,7 @@ untouched: the judge and the gallery still run from there.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
   Seventy-one variants, those the settled cases use, the words of their
-  attributes, and those only their slots need; thirteen fragments; eight
+  attributes, and those only their slots need; fourteen fragments; eight
   bases, those that take a fragment or that a slot names; six axes. The
   other variants stay in the archive until a case needs them, the other
   bases until something reads them.
@@ -73,6 +73,20 @@ untouched: the judge and the gallery still run from there.
 - `tree/expand.ts`: a variant's template written out whole, no fragment,
   take or base left in it, for whatever reads templates. By its test, each
   one expands to the archive's template, so no tree changes.
+- `tree/automaton.ts`: a template as steps, what may come next after each of
+  its leaves, no group, choice or count left.
+- `tree/read.ts`: a snippet read as a tree, by its language's description
+  and nothing else, no parser's tree in between: the description made into
+  functions once, one for each leaf of each template, composed of small ones,
+  and reading is calling them (`BRANCHES.md`). One rule: each part is the
+  longest it can be, the first one first. What that alone doesn't decide, a
+  slot says in the description: how tight it binds, what it never starts
+  with, where on its line it lies, where its text ends; and a `;` where it
+  may be left out. By its test, every settled snippet of the variants here,
+  187, is read as its settled tree. What the description hasn't isn't read,
+  and says how far it got. However long a list is, it's read in a loop; only
+  nesting goes deeper, a thousand ( in one another read, three thousand too
+  deep.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
@@ -85,7 +99,7 @@ archive's, `legacy-archive/target-outline/languages/` and
 ## The path, to build
 
 1. **Snippet to tree:** TypeScript read into our tree, by TypeScript's
-   description. Never built.
+   description. Built, for the variants the settled cases use.
 2. **Tree to structural diff:** the rules below.
 
 ## The rules
@@ -134,9 +148,10 @@ Nothing about names, values or meaning. Every settled case agrees with rules
 
 ## Open
 
-0. **For the parser, TypeScript's description reading a snippet itself:**
-   the rules no template says, a line break ending a statement, a `<`, a string's text ending at its quote. A
-   snippet is always valid code; the compiler says so, in the tests only.
+0. **For the reader:** variants TypeScript has and the description doesn't
+   yet, brought from the archive as cases need them; a comment inside an
+   expression, `a /* x */ + b`, which no variant holds yet; the compiler,
+   in the tests only, saying each snippet is valid code.
    Where a comment may go is the specification's; which node holds it, or
    whether it stands on its own, is judged, and said variant by variant.
    Not decided yet: a comment above an import. Not judged yet: a comment in

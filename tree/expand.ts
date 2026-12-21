@@ -69,6 +69,7 @@ type _By_Count_<Value> = Record<_Count_Element_, Value>
 const EXPANDED__By_Kind: _By_Kind_ = {
   SYNTAX: itself,
   SYNTAX_PATTERN: itself,
+  OMISSIBLE: itself,
   CONTENT: itself,
   SLOT: itself,
   SHARED: itself,

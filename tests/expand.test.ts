@@ -11,7 +11,7 @@ import type { _Description_Language_, _Element_Template_, _Fragment_Description_
 // plain data, held to elements written with the same helpers
 function expanded(given: Partial<_Description_Language_> & { take$?: Array<string>, own$: Array<_Element_Template_> }): unknown {
   const variant = { variant: "V", take$: given.take$ ?? [], own$: given.own$ }
-  const description = { variant$: [variant], fragment$: given.fragment$ ?? [], base$: given.base$ ?? [], axis$: [], order$: [] }
+  const description = { variant$: [variant], fragment$: given.fragment$ ?? [], base$: given.base$ ?? [], axis$: [], order$: [], word: "[a-z]+" }
   return expandVariant(description, variant)
 }
 

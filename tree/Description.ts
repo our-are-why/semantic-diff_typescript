@@ -30,6 +30,10 @@
 //   a + b * c could be read two ways, so the slot says too how tight what
 //   fills it binds: as tight as the node it's in, tighter, or any way. How
 //   tight a variant binds is its place in its base's order.
+// - A snippet is read by its description (read.ts), each part the longest it
+//   can be. What that alone doesn't decide, a slot says: what it never
+//   starts with, where on its line it lies, and where its text ends, if
+//   that's known before what's in it is read, a string's at its quote.
 // - A content token says what its text may be, a pattern, but never one of
 //   its except$, a name that isn't a word the language reserves. No pattern
 //   takes whitespace, whitespace never being in a token (Node.ts).
@@ -49,6 +53,7 @@ export {
   type _Element_Leaf_,
   type _SYNTAX_Element_,
   type _SYNTAX_PATTERN_Element_,
+  type _OMISSIBLE_Element_,
   type _CONTENT_Element_,
   type _SLOT_Element_,
   type _SHARED_Element_,
@@ -58,16 +63,21 @@ export {
   type _FRAGMENT_Element_,
   type _OWN_Element_,
   type _Count_Element_,
-  type _Binds_Slot_
+  type _Binds_Slot_,
+  type _Line_Slot_,
+  type _Text_Slot_
 }
 
-// a language's variants, its fragments, its bases, its axes and its orders
+// a language's variants, its fragments, its bases, its axes and its orders;
+// and a word of it, a pattern: a syntax token that starts one is all of it,
+// never const cut from constant
 interface _Description_Language_ {
   variant$: Array<_Variant_Description_>
   fragment$: Array<_Fragment_Description_>
   base$: Array<_Base_Description_>
   axis$: Array<_Axis_Description_>
   order$: Array<_Order_Description_>
+  word: string
 }
 
 // a variant: its name in its language; the fragments it takes, by name, the
@@ -159,6 +169,7 @@ type _Element_Fragment_ =
 type _Element_Leaf_ =
   | _SYNTAX_Element_
   | _SYNTAX_PATTERN_Element_
+  | _OMISSIBLE_Element_
   | _CONTENT_Element_
   | _SLOT_Element_
   | _SHARED_Element_
@@ -183,6 +194,18 @@ interface _SYNTAX_PATTERN_Element_ {
   count: _Count_Element_
 }
 
+// a syntax token that may be left out, but only before what a pattern
+// matches, from where it would have been: a ; at a line's end or before a }
+interface _OMISSIBLE_Element_ {
+  kind: "OMISSIBLE"
+  text$: [
+    string,
+    ...Array<string>
+  ]
+  before: string
+  count: _Count_Element_
+}
+
 // a token the writer decides, a name, a number, a word, what it is its
 // variant's to say: its text any the pattern matches whole, a regular
 // expression read with Unicode, but none of except$
@@ -194,7 +217,9 @@ interface _CONTENT_Element_ {
 }
 
 // a node in a slot, by its label; what may fill it, each a variant or a base;
-// and how tight that has to bind
+// how tight that has to bind; the syntax it never starts with, a statement's
+// expression never with {, which starts a block; where on its line it lies;
+// and what its text is
 interface _SLOT_Element_ {
   kind: "SLOT"
   label: string
@@ -203,6 +228,9 @@ interface _SLOT_Element_ {
     ...Array<string>
   ]
   binds: _Binds_Slot_
+  never$: Array<string>
+  line: _Line_Slot_
+  text: _Text_Slot_
   count: _Count_Element_
 }
 
@@ -275,6 +303,20 @@ type _Binds_Slot_ =
   | "ANY"
   | "AS_TIGHT"
   | "TIGHTER"
+
+// where what fills a slot lies: anywhere; on the line of the token before it;
+// or above what's after it, first on its line, no blank line between
+type _Line_Slot_ =
+  | "ANYWHERE"
+  | "SAME"
+  | "ABOVE"
+
+// the text what fills a slot is read from: whatever it turns out to be; or
+// cut first, all a pattern matches from where the slot starts, whitespace
+// too, what fills it then read inside that and nowhere else
+type _Text_Slot_ =
+  | { kind: "AS_READ" }
+  | { kind: "CUT", pattern: string }
 
 // exactly once; none or once; none or more; once or more
 type _Count_Element_ =

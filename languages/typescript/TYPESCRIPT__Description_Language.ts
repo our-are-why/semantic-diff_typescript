@@ -15,10 +15,15 @@ import { type _Description_Language_ } from "../../tree/Description.ts"
 import {
   syntax,
   syntaxPattern,
+  omissible,
   content,
   slot,
   asTight,
   tighter,
+  neverStarting,
+  sameLine,
+  above,
+  cut,
   shared,
   attribute,
   group,
@@ -94,7 +99,32 @@ const ESCAPE_STRING__Pattern = String.raw`\\(?:u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x
 const LINK__Pattern = String.raw`https?://[^\s"<>\x60]*[^\s"<>\x60?!.,:;*_~')\]]`
 const CODE__Pattern = String.raw`[^\s\x60]+`
 
+// Where a text ends, known before what's in it is read, each a pattern
+
+// a comment's, at its line's end, or before its */; a string's, before the
+// quote that ends it, one after a \ not one
+const LINE__Pattern = String.raw`[^\r\n\u2028\u2029]*`
+const TO_CLOSE__Pattern = String.raw`(?:[^*]|\*(?!/))*`
+const TO_DOUBLE__Pattern = String.raw`(?:[^"\\\r\n]|\\[^])*`
+const TO_SINGLE__Pattern = String.raw`(?:[^'\\\r\n]|\\[^])*`
+
+// a sentence's, after the mark that ends it, whatever closes round it with
+// it, where a space or the text's end follows; not after a full stop with a
+// word in small letters next, e.g. this. Never a link or code alone, which
+// stands beside the sentences
+const SENTENCE__Pattern = [
+  String.raw`(?!\s*(?:${LINK__Pattern}|\x60[^\x60]*\x60)\s*$)`,
+  String.raw`(?:[^.!?…。！？]|[.!?…](?![.!?…\p{Pe}\p{Pf}"']*(?:\s|$))|\.(?=\s+\p{Ll})(?!\s+${LINK__Pattern}))*`,
+  String.raw`[.!?…。！？]*[\p{Pe}\p{Pf}"']*`
+].join("")
+
+// where a ; may be left out: at a line's end, a comment after it or not, at
+// the text's, or before a }
+const END__Pattern = String.raw`[^\S\r\n\u2028\u2029]*(?:$|[\r\n\u2028\u2029}]|//|/\*)`
+
 const TYPESCRIPT__Description_Language: _Description_Language_ = {
+  word: NAME__Pattern,
+
   fragment$: [
     // Taken, round the whole of what takes them
 
@@ -103,7 +133,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       fragment: "Trivia",
       take$: [],
-      own$: [zeroOrMore(slot("leadingTrivia", "Comment")), own(), zeroOrMore(slot("trailingTrivia", "Comment"))]
+      own$: [zeroOrMore(above(slot("leadingTrivia", "Comment"))), own(), zeroOrMore(sameLine(slot("trailingTrivia", "Comment")))]
     },
     // a class's or a member's decorators, before everything else of it, a
     // class's export too
@@ -149,6 +179,12 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       fragment: "Initializer",
       take$: [],
       own$: [syntax("="), slot("value", "Expression")]
+    },
+    // a statement's end
+    {
+      fragment: "End",
+      take$: [],
+      own$: [omissible(END__Pattern, ";")]
     },
     // what a function takes and gives back
     {
@@ -227,7 +263,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         ),
         syntax("from"),
         slot("module", "StringLiteral"),
-        zeroOrOne(syntax(";"))
+        fragment("End")
       ]
     },
     // the default's name, declared here
@@ -242,7 +278,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "ExportDefaultExpression",
       take$: [],
-      own$: [syntax("export"), syntax("default"), slot("expression", "Expression"), zeroOrOne(syntax(";"))]
+      own$: [syntax("export"), syntax("default"), slot("expression", "Expression"), fragment("End")]
     },
 
     // Declarations
@@ -256,7 +292,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         slot("name", "BindingIdentifier"),
         zeroOrOne(fragment("Annotation")),
         fragment("Initializer"),
-        zeroOrOne(syntax(";"))
+        fragment("End")
       ]
     },
     {
@@ -267,7 +303,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         slot("name", "BindingIdentifier"),
         zeroOrOne(fragment("Annotation")),
         zeroOrOne(fragment("Initializer")),
-        zeroOrOne(syntax(";"))
+        fragment("End")
       ]
     },
     {
@@ -345,7 +381,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         slot("name", "PropertyName"),
         zeroOrOne(attribute("optional")),
         fragment("Annotation"),
-        zeroOrOne(syntax(";", ","))
+        omissible(END__Pattern, ";", ",")
       ]
     },
     {
@@ -399,9 +435,13 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "ReturnStatement",
       take$: ["Trivia"],
-      own$: [syntax("return"), zeroOrOne(slot("expression", "Expression")), zeroOrOne(syntax(";"))]
+      own$: [syntax("return"), zeroOrOne(sameLine(slot("expression", "Expression"))), fragment("End")]
     },
-    { variant: "ExpressionStatement", take$: ["Trivia"], own$: [slot("expression", "Expression"), zeroOrOne(syntax(";"))] },
+    {
+      variant: "ExpressionStatement",
+      take$: ["Trivia"],
+      own$: [neverStarting(slot("expression", "Expression"), "{", "function", "class"), fragment("End")]
+    },
     // an if with its else ifs and its else, ours, side by side by what each
     // is: the compiler nests each else if in the one before
     {
@@ -411,7 +451,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     },
     { variant: "IfBlock", take$: [], own$: [fragment("If")] },
     { variant: "ElseIfBlock", take$: [], own$: [syntax("else"), fragment("If")] },
-    { variant: "ElseBlock", take$: [], own$: [syntax("else"), slot("body", "Statement")] },
+    { variant: "ElseBlock", take$: [], own$: [syntax("else"), neverStarting(slot("body", "Statement"), "if")] },
 
     // Expressions
 
@@ -494,19 +534,19 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [
         choice(
-          group(syntax("\""), zeroOrOne(slot("text", "Prose")), syntax("\"")),
-          group(syntax("'"), zeroOrOne(slot("text", "Prose")), syntax("'"))
+          group(syntax("\""), zeroOrOne(cut(TO_DOUBLE__Pattern, slot("text", "Prose"))), syntax("\"")),
+          group(syntax("'"), zeroOrOne(cut(TO_SINGLE__Pattern, slot("text", "Prose"))), syntax("'"))
         )
       ]
     },
 
     // Comments, and the prose in them and in strings
 
-    { variant: "SingleLineComment", take$: [], own$: [syntax("//"), zeroOrOne(slot("text", "Prose"))] },
-    { variant: "MultiLineComment", take$: [], own$: [syntax("/*"), zeroOrOne(slot("text", "Prose")), syntax("*/")] },
+    { variant: "SingleLineComment", take$: [], own$: [syntax("//"), zeroOrOne(cut(LINE__Pattern, slot("text", "Prose")))] },
+    { variant: "MultiLineComment", take$: [], own$: [syntax("/*"), zeroOrOne(cut(TO_CLOSE__Pattern, slot("text", "Prose"))), syntax("*/")] },
     // its sentences, and beside them what's written in it that isn't
     // language, a link
-    { variant: "Prose", take$: [], own$: [oneOrMore(choice(slot("sentences", "Sentence"), slot("sources", "Source")))] },
+    { variant: "Prose", take$: [], own$: [oneOrMore(choice(cut(SENTENCE__Pattern, slot("sentences", "Sentence")), slot("sources", "Source")))] },
     // a mark at its end or not
     {
       variant: "Sentence",

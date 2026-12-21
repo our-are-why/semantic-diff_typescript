@@ -3,6 +3,7 @@
 The rules, read in full each session:
 
 @tests/README.md
+@notes/BRANCHES.md
 @legacy-archive/target-outline/tools/judge/README.md
 
 What's Claude's alone:

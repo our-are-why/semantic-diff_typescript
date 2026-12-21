@@ -3,7 +3,7 @@
 // settled trees' nodes each fill a slot that takes them.
 
 import { describe, expect, test } from "bun:test"
-import { Glob } from "bun"
+import { structural$, archived$, case$, type _Node_Case_ } from "./settled.ts"
 import { expandVariant, type _Element_Expanded_ } from "../tree/expand.ts"
 import { TYPESCRIPT__Description_Language as DESCRIPTION } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
 import { DESCRIPTION__TYPESCRIPT } from "../legacy-archive/target-outline/languages/typescript/Variants_TypeScript.ts"
@@ -68,6 +68,8 @@ describe("against the archive's", () => {
       case "CONTENT":
       case "SYNTAX_PATTERN":
         return { kind: element.kind, count: element.count }
+      case "OMISSIBLE":
+        return { kind: "SYNTAX", text$: element.text$, count: "ZERO_OR_ONE" }
       case "SLOT":
         return { kind: "SLOT", label: element.label, count: element.count }
       case "SHARED":
@@ -115,27 +117,6 @@ describe("the names it gives", () => {
     expect(variant$.filter((variant) => !reached.has(variant))).toEqual([])
   })
 })
-
-// a node of a case, as far as these need it
-interface _Node_Case_ {
-  variant: string
-  part$: Array<{ kind: string, span?: [number, number], label?: string, label$?: Array<string>, axis?: string, node?: _Node_Case_ }>
-}
-
-const variant$Of = (node: _Node_Case_): Array<string> => [node.variant, ...node.part$.flatMap(({ node: held }) => held === undefined ? [] : variant$Of(held))]
-
-// the settled trees: both of each structural case, and the archive's tree
-// cases, those of the variants here
-const ROOT = `${import.meta.dir}/..`
-const structural$ = await Promise.all([...new Glob("structural/cases/*.json").scanSync(ROOT)].sort().map(async (file) => {
-  const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
-  return { file, read$: [original, proposal] as Array<{ snippet: string, tree: _Node_Case_ }> }
-}))
-const archived$ = await Promise.all([...new Glob("legacy-archive/target-outline/languages/typescript/cases/*.json").scanSync(ROOT)].sort().map(async (file) => {
-  const { snippet, tree } = await Bun.file(`${ROOT}/${file}`).json()
-  return { file, read$: [{ snippet, tree }] as Array<{ snippet: string, tree: _Node_Case_ }> }
-}))
-const case$ = [...structural$, ...archived$.filter(({ read$ }) => read$.every(({ tree }) => variant$Of(tree).every((variant) => variant$.includes(variant))))]
 
 test("the settled trees held to it are every structural case's, and the archive's of the variants here, half of them", () => {
   expect(structural$.length).toBe(62)

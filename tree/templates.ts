@@ -16,10 +16,15 @@ import {
 export {
   syntax,
   syntaxPattern,
+  omissible,
   content,
   slot,
   asTight,
   tighter,
+  neverStarting,
+  sameLine,
+  above,
+  cut,
   shared,
   attribute,
   group,
@@ -43,6 +48,11 @@ function syntaxPattern(pattern: string): _Element_Template_ {
   return { kind: "SYNTAX_PATTERN", pattern, count: "ONE" }
 }
 
+// a syntax token left out only before what the pattern matches
+function omissible(before: string, text: string, ...more: Array<string>): _Element_Template_ {
+  return { kind: "OMISSIBLE", text$: [text, ...more], before, count: "ONE" }
+}
+
 // a token of any text the pattern matches, but none of those after it
 function content(pattern: string, ...except$: Array<string>): _Element_Template_ {
   return { kind: "CONTENT", pattern, except$, count: "ONE" }
@@ -50,7 +60,7 @@ function content(pattern: string, ...except$: Array<string>): _Element_Template_
 
 // a slot, by its label, and what may fill it, each a variant or a base
 function slot(label: string, fill: string, ...more: Array<string>): _SLOT_Element_ {
-  return { kind: "SLOT", label, fill$: [fill, ...more], binds: "ANY", count: "ONE" }
+  return { kind: "SLOT", label, fill$: [fill, ...more], binds: "ANY", never$: [], line: "ANYWHERE", text: { kind: "AS_READ" }, count: "ONE" }
 }
 
 // a slot whose fill binds as tight as the node it's in, or tighter
@@ -61,6 +71,26 @@ function asTight(element: _SLOT_Element_): _SLOT_Element_ {
 // a slot whose fill binds tighter than the node it's in
 function tighter(element: _SLOT_Element_): _SLOT_Element_ {
   return { ...element, binds: "TIGHTER" }
+}
+
+// a slot never filled by what starts with one of these
+function neverStarting(element: _SLOT_Element_, ...never$: Array<string>): _SLOT_Element_ {
+  return { ...element, never$ }
+}
+
+// a slot on the line of the token before it
+function sameLine(element: _SLOT_Element_): _SLOT_Element_ {
+  return { ...element, line: "SAME" }
+}
+
+// a slot above what's after it, no blank line between
+function above(element: _SLOT_Element_): _SLOT_Element_ {
+  return { ...element, line: "ABOVE" }
+}
+
+// a slot whose text is cut first, all the pattern matches
+function cut(pattern: string, element: _SLOT_Element_): _SLOT_Element_ {
+  return { ...element, text: { kind: "CUT", pattern } }
 }
 
 // slots one node fills, by their labels, and what may fill them
