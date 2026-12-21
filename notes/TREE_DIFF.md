@@ -183,10 +183,13 @@ layer 1 should be 'mechanical' or 'structural' and layer 2 can be
   place is kept; the text changed inside a kept node is taken out and put in.
   Nothing about names, values or meaning: no binding, nothing "established"
   elsewhere. A node's parts line up as a list: identical parts anchor, in
-  order, two trading places anchoring neither; between anchors, parts pair
-  first with first, the same kind kept, the extra taken out or put in
-  (structural round 9, twice made three times: twice kept as three, times
-  put in). Structural rounds 8 and 9 judged the twenty-three settled cases
+  order, but only where every longest run of them needs the part, so two
+  trading places anchor neither and a copy pairs first with first; between
+  anchors, parts of the same kind pair in order, first with first, by the
+  same need, each pair kept and compared inside, the rest taken out or put
+  in (structural round 9, twice made three times: twice kept as three, times
+  put in; a statement moved into a block, the block kept). A delimiter
+  between two items, the same on both sides, pairs as itself. Structural rounds 8 and 9 judged the twenty-three settled cases
   the rules drew otherwise again: every settled structural case now agrees
   with them, two sentences swapped, maybe, being reconciled.
 - **The semantic layer** reads both trees and the structural changes and is
