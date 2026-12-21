@@ -25,6 +25,9 @@
 //   variant under it; an attribute's axis says the same of it by its
 //   options. What may is the language's to say, as far as the description
 //   has it: its syntax only, never what a name refers to or a type allows.
+// - A content token says what its text may be, a pattern, but never one of
+//   its except$, a name that isn't a word the language reserves. No pattern
+//   takes whitespace, whitespace never being in a token (Node.ts).
 // - Which languages are read by a description is its reader's to say:
 //   TypeScript's reads TypeScript and JavaScript alike.
 
@@ -155,10 +158,13 @@ interface _SYNTAX_PATTERN_Element_ {
   count: _Count_Element_
 }
 
-// a token the writer decides: a name, a number, a word, what it is its
-// variant's to say
+// a token the writer decides, a name, a number, a word, what it is its
+// variant's to say: its text any the pattern matches whole, a regular
+// expression read with Unicode, but none of except$
 interface _CONTENT_Element_ {
   kind: "CONTENT"
+  pattern: string
+  except$: Array<string>
   count: _Count_Element_
 }
 

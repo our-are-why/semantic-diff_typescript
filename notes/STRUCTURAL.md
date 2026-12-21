@@ -42,7 +42,7 @@ untouched: the judge and the gallery still run from there.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
   Sixty-five variants, the fifty-one the settled cases use, the eight words
-  of their attributes and the six only their slots need; eleven fragments;
+  of their attributes and the six only their slots need; twelve fragments;
   six bases, those that take a fragment or that a slot names; six axes. The
   other variants stay in the archive until a case needs them, the other
   bases until something reads them.
@@ -53,6 +53,10 @@ untouched: the judge and the gallery still run from there.
   is drawn, which node it is. Syntax only: not whether a name is declared
   or a value is of its type. By their test, all sixty-two cases' trees keep
   to it.
+- **Each content token says what its text may be**, a pattern, and the texts
+  it's never: a name the specification's, a variable's never a reserved
+  word; a number the specification's; a word letters and digits of any
+  script, joined inside by an apostrophe or a hyphen.
 - `tree/expand.ts`: a variant's template written out whole, no fragment,
   take or base left in it, for whatever reads templates. By its test, each
   of the sixty-five expands to the archive's template, so no tree changes.
@@ -117,13 +121,17 @@ Nothing about names, values or meaning. Every settled case agrees with rules
 
 ## Open
 
-0. **For the parser, TypeScript's description reading a snippet itself:** the
-   text a name, a number or a word may have; which operator binds tighter;
-   the rules no template says, a line break ending a statement, a `<`. A
+0. **For the parser, TypeScript's description reading a snippet itself:**
+   which operator binds tighter; the rules no template says, a line break
+   ending a statement, a `<`, a string's text ending at its quote. A
    snippet is always valid code; the compiler says so, in the tests only.
    Where a comment may go is the specification's; which node holds it, or
    whether it stands on its own, is judged, and said variant by variant.
-   Not judged yet: a property named by a string or a number.
+   Not judged yet: a property named by a string or a number; and in prose,
+   `retry_count`, `1.5`, `e.g.` and `file.txt`, each now cut at its mark;
+   `\n` in a string; code in backticks with a space in it; an emoji of
+   several characters, 👍🏽 cut in two, ❤️ and 👨‍👩‍👧 not read whole, where no
+   visible character was to be cut.
 1. **Another kind, the same shape:** `async` put on a function, `+` made
    `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
    only the word marked. Structural round 11, waiting to be judged, in the

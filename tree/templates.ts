@@ -40,8 +40,9 @@ function syntaxPattern(pattern: string): _Element_Template_ {
   return { kind: "SYNTAX_PATTERN", pattern, count: "ONE" }
 }
 
-function content(): _Element_Template_ {
-  return { kind: "CONTENT", count: "ONE" }
+// a token of any text the pattern matches, but none of those after it
+function content(pattern: string, ...except$: Array<string>): _Element_Template_ {
+  return { kind: "CONTENT", pattern, except$, count: "ONE" }
 }
 
 // a slot, by its label, and what may fill it, each a variant or a base

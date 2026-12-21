@@ -59,10 +59,12 @@ describe("against the archive's", () => {
     }
   }
 
-  // an element as the slate has it, but for what fills its slots, which the
-  // archive never said
+  // an element as the slate has it, but for what fills its slots and what
+  // its content may be, which the archive never said
   function unfilled(element: _Element_Expanded_): unknown {
     switch (element.kind) {
+      case "CONTENT":
+        return { kind: "CONTENT", count: element.count }
       case "SLOT":
       case "SHARED": {
         const { fill$: _, ...rest } = element
@@ -112,13 +114,16 @@ describe("the names it gives", () => {
   })
 })
 
-describe("what fills each slot", () => {
-  // a node of a case, as far as this needs it
-  interface _Node_Case_ {
-    variant: string
-    part$: Array<{ label?: string, label$?: Array<string>, axis?: string, node?: _Node_Case_ }>
-  }
+// a node of a case, as far as these need it
+interface _Node_Case_ {
+  variant: string
+  part$: Array<{ kind: string, span?: [number, number], label?: string, label$?: Array<string>, axis?: string, node?: _Node_Case_ }>
+}
 
+const ROOT = `${import.meta.dir}/../structural/cases`
+const file$ = [...new Glob("*.json").scanSync(ROOT)].sort()
+
+describe("what fills each slot", () => {
   function filled$Of(node: _Node_Case_): Array<string> {
     return node.part$.flatMap(({ label, label$, axis, node: held }) => held === undefined ? [] : [
       ...(label$ ?? [label ?? `@${axis}`]).map((place) => `${node.variant}.${place}: ${held.variant}`),
@@ -126,8 +131,7 @@ describe("what fills each slot", () => {
     ])
   }
 
-  const ROOT = `${import.meta.dir}/../structural/cases`
-  test.each([...new Glob("*.json").scanSync(ROOT)].sort())("is what its slot takes, in both trees of %s", async (file) => {
+  test.each(file$)("is what its slot takes, in both trees of %s", async (file) => {
     const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
     const filled$ = [...filled$Of(original.tree), ...filled$Of(proposal.tree)]
     expect(filled$.length).toBeGreaterThan(0)
@@ -147,5 +151,84 @@ describe("what fills each slot", () => {
     expect(admitted$.has("ConstDeclaration.name: BindingIdentifier")).toBe(true)
     expect(admitted$.has("ConstDeclaration.name: IdentifierReference")).toBe(false)
     expect(admitted$.has("PropertyAccess.name: IdentifierReference")).toBe(false)
+  })
+})
+
+describe("what the writer's tokens may be", () => {
+  function content$Of(element: _Element_Expanded_): Array<{ pattern: string, except$: Array<string> }> {
+    switch (element.kind) {
+      case "CONTENT":
+        return [element]
+      case "GROUP":
+        return element.element$.flatMap(content$Of)
+      case "CHOICE":
+        return element.option$.flatMap(content$Of)
+      default:
+        return []
+    }
+  }
+
+  // whether a variant has a content token of the text
+  function may(variant: string, text: string): boolean {
+    return template$.get(variant)!.flatMap(content$Of).some(({ pattern, except$ }) => new RegExp(`^(?:${pattern})$`, "u").test(text) && !except$.includes(text))
+  }
+
+  // the texts of a tree's tokens the language doesn't decide, each with its
+  // variant
+  function written$Of(node: _Node_Case_, character$: Array<string>): Array<[string, string]> {
+    return node.part$.flatMap(({ kind, span, node: held }): Array<[string, string]> =>
+      held !== undefined ? written$Of(held, character$)
+        : span !== undefined && kind !== "SYNTAX" ? [[node.variant, character$.slice(...span).join("")]]
+        : [])
+  }
+
+  test.each(file$)("is what they are in both trees of %s", async (file) => {
+    const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
+    const written$ = [original, proposal].flatMap(({ tree, snippet }) => written$Of(tree, [...snippet]))
+    expect(written$.length).toBeGreaterThan(0)
+    expect(written$.filter(([variant, text]) => !may(variant, text))).toEqual([])
+  })
+
+  const taken = (variant: string, ...text$: Array<string>) => expect(text$.filter((text) => !may(variant, text))).toEqual([])
+  const refused = (variant: string, ...text$: Array<string>) => expect(text$.filter((text) => may(variant, text))).toEqual([])
+
+  test("a name: a letter of any script, $ or _ first, digits after", () => {
+    for (const variant of ["BindingIdentifier", "IdentifierReference", "IdentifierName"]) {
+      taken(variant, "total", "$", "_", "_id", "x1", "été", "цена", "価格", "\\u0061bc", "\\u{61}bc", "constant", "undefined", "type", "from", "number")
+      refused(variant, "", "1x", "a-b", "a b", "a.b", "#x", "🎉")
+    }
+  })
+
+  test("a reserved word names a member, never a variable", () => {
+    taken("IdentifierName", "default", "class", "new", "if")
+    refused("BindingIdentifier", "default", "class", "new", "if")
+    refused("IdentifierReference", "default", "null", "true", "this")
+  })
+
+  test("a number, however the specification has it written", () => {
+    taken("NumericLiteral", "0", "10", "1_000_000", "0.9", ".5", "5.", "1e10", "1.5E-3", "0xFF", "0b1010", "0o17", "0xdead_beef")
+    refused("NumericLiteral", "", ".", "1_", "_1", "1__0", "017", "08", "0x", "0b2", "1e", "10n", "-1", "1.2.3", "10px")
+  })
+
+  test("a word: letters and digits of any script, an apostrophe or a hyphen only inside", () => {
+    taken("Word", "file", "Don't", "Don’t", "read-only", "state-of-the-art", "3", "2nd", "черновик", "e\u0301te\u0301")
+    refused("Word", "", "-", "'tis", "dogs'", "a--b", "a b", "file.", "load()", "🎉", "+")
+    // a mark with no letter to combine with, as ❤ is followed by, where it had
+    // been read as a word
+    refused("Word", "\ufe0f", "\u0301", "a-\u0301")
+  })
+
+  test("a link stops before the mark that ends its sentence; code is what its backticks hold", () => {
+    taken("Source", "https://example.com/retries", "https://example.com/", "http://a.b/c?d=e&f#g", "load()", "a.b")
+    refused("Source", "a b", "`")
+    const [link] = template$.get("Source")!.flatMap(content$Of)
+    const linkIn = (text: string) => new RegExp(link!.pattern, "u").exec(text)?.[0]
+    expect(linkIn("See https://example.com/retry.")).toBe("https://example.com/retry")
+    expect(linkIn("(https://example.com/retry)")).toBe("https://example.com/retry")
+    expect(linkIn("at https://example.com/, then")).toBe("https://example.com/")
+  })
+
+  test("never whitespace, whitespace being in no token", () => {
+    for (const variant of variant$) refused(variant, " ", "\n", "\t", "\u00a0", "a b", "1 0", "https://a.b c")
   })
 })

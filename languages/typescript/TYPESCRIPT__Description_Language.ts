@@ -30,6 +30,41 @@ import {
 
 export { TYPESCRIPT__Description_Language }
 
+// What the writer's tokens may be, each a pattern
+
+// a name, the specification's IdentifierName: a letter of any script, $ or
+// _, then digits and combining marks too, any of them written as an escape
+const ESCAPE__Pattern = String.raw`\\u(?:[\da-fA-F]{4}|\{[\da-fA-F]+\})`
+const NAME__Pattern = String.raw`(?:[$_\p{ID_Start}]|${ESCAPE__Pattern})(?:[$\u200c\u200d\p{ID_Continue}]|${ESCAPE__Pattern})*`
+
+// the words no variable can be named, anywhere, the specification's; those
+// it reserves only in places, await, yield, let, static, aren't here: where
+// they are is for the rules no template says
+const RESERVED$__Word = [
+  "break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete", "do", "else", "enum",
+  "export", "extends", "false", "finally", "for", "function", "if", "import", "in", "instanceof", "new", "null",
+  "return", "super", "switch", "this", "throw", "true", "try", "typeof", "var", "void", "while", "with"
+]
+
+// a number, the specification's: hexadecimal, octal, binary or decimal, _
+// between two digits; a bigint, 10n, is another kind of value, not here yet
+const NUMBER__Pattern = [
+  String.raw`0[xX][\da-fA-F](?:_?[\da-fA-F])*`,
+  String.raw`0[oO][0-7](?:_?[0-7])*`,
+  String.raw`0[bB][01](?:_?[01])*`,
+  String.raw`(?:(?:0|[1-9](?:_?\d)*)(?:\.(?:\d(?:_?\d)*)?)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?`
+].join("|")
+
+// a word in prose: letters and digits of any script, with the marks that
+// combine with them, joined inside by an apostrophe, straight or curly, or a
+// hyphen
+const WORD__Pattern = String.raw`[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’\-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*`
+
+// a link in prose, up to the mark that ends its sentence or closes round it;
+// and code in backticks, \x60
+const LINK__Pattern = String.raw`https?://[^\s"<>\x60]*[^\s"<>\x60?!.,:;*_~')\]]`
+const CODE__Pattern = String.raw`[^\s\x60]+`
+
 const TYPESCRIPT__Description_Language: _Description_Language_ = {
   fragment$: [
     // Taken, round the whole of what takes them
@@ -101,6 +136,12 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       fragment: "Listed",
       take$: [],
       own$: [own(), zeroOrMore(group(syntax(","), own())), zeroOrOne(syntax(","))]
+    },
+    // a name a variable can have
+    {
+      fragment: "Identifier",
+      take$: [],
+      own$: [content(NAME__Pattern, ...RESERVED$__Word)]
     },
     // a condition and what it decides, a branch's, on its own or after else
     {
@@ -355,16 +396,16 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       own$: [slot("name", "IdentifierName"), syntax(":"), slot("value", "Expression")]
     },
 
-    // Names, by what each does: declares, refers to what's declared, or
-    // names a member
+    // Names, by what each does: declares, refers, or names a member, which
+    // may be any word, a reserved one too
 
-    { variant: "BindingIdentifier", take$: [], own$: [content()] },
-    { variant: "IdentifierReference", take$: [], own$: [content()] },
-    { variant: "IdentifierName", take$: [], own$: [content()] },
+    { variant: "BindingIdentifier", take$: [], own$: [fragment("Identifier")] },
+    { variant: "IdentifierReference", take$: [], own$: [fragment("Identifier")] },
+    { variant: "IdentifierName", take$: [], own$: [content(NAME__Pattern)] },
 
     // Literals
 
-    { variant: "NumericLiteral", take$: [], own$: [content()] },
+    { variant: "NumericLiteral", take$: [], own$: [content(NUMBER__Pattern)] },
     { variant: "NullLiteral", take$: [], own$: [syntax("null")] },
     // the same quote at both ends, so a choice of two forms, not two chosen
     // tokens
@@ -392,7 +433,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       own$: [oneOrMore(choice(slot("words", "Word"), slot("marks", "Punctuation"), slot("symbols", "Symbol"), slot("sources", "Source")))]
     },
     // a mark inside a word, Don't, read-only, is the word's spelling
-    { variant: "Word", take$: [], own$: [content()] },
+    { variant: "Word", take$: [], own$: [content(WORD__Pattern)] },
     // any mark of Unicode's, and any symbol, + © an emoji: which one it is,
     // its text
     { variant: "Punctuation", take$: [], own$: [syntaxPattern("\\p{P}")] },
@@ -401,7 +442,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "Source",
       take$: [],
-      own$: [choice(content(), group(syntax("`"), content(), syntax("`")))]
+      own$: [choice(content(LINK__Pattern), group(syntax("`"), content(CODE__Pattern), syntax("`")))]
     }
   ],
 
