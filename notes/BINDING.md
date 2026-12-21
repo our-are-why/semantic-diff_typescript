@@ -155,9 +155,15 @@ what's outside the snippet being the same on both sides.
 - **A use whose text changed:** its binding paired, kept, its token taken
   out and put in, a rename; not paired, a retarget, taken out and put in.
 - **A use whose text didn't change:** kept, as any node the same in its
-  place, even where what it names changed.
-- **A free name changed:** another free binding, taken out and put in, as
-  facts round 1's swapped operands were.
+  place, even where what it names changed: proposed. Facts round 7, a use
+  newly hidden and a use left behind by a rename, both maybe, leaning to its
+  node out and in: "im not sure if upstream IdentifierReference change is in
+  scope here". Open.
+- **A free name changed:** kept, its text out and in, the mechanical change,
+  facts round 7, log made warn and draft made final, both free: "A to me is
+  the presumptive... B assumes semantics". Free names that trade places,
+  facts round 1's swapped operands, each out and in, the names established
+  already (open 8).
 - **A property's name:** no binding, kept by its place (facts round 2).
 
 The facts still only take out and put in; resolution decides only, for a
@@ -222,6 +228,21 @@ their own. Prose: none.
    a variant brought keeping its own, and takes one out by its name,
    `declaration ImportDeclaration imports`. Pairing across the sides isn't
    drawn yet.
+8. **Established, not declared:** facts round 7's free name changed,
+   log made warn, the user: "A to me is the presumptive... B assumes
+   semantics... nodes are tangible things in a way... A is just pointing out
+   the mechanical change... which a downstream layer can perhaps better
+   interpret"; and on price + tax made tax + price, "they already exist / are
+   established even though they arent bound /declared... so swapping spots
+   they are swapping their node... its about being established regardless
+   if declared upstream". So, proposed, not settled: a name whose text
+   changed in place keeps its node, its text out and in, unless the new name
+   is already established in the original tree, declared or free, when it
+   arrives there, its node out and in. It agrees with every name settled,
+   renames, retargets, swaps, without resolution. Open: declarations put in
+   or taken out by the change, "weird cases where the declarations get
+   introduced or removed in the proposed tree"; and literals and words,
+   "maybe... and probably partly". For a round.
 
 ## How it's judged
 
