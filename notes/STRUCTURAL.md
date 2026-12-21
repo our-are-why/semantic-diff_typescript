@@ -41,7 +41,7 @@ untouched: the judge and the gallery still run from there.
   of element; what they give is the element itself.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
-  Seventy variants, those the settled cases use, the words of their
+  Seventy-one variants, those the settled cases use, the words of their
   attributes, and those only their slots need; thirteen fragments; eight
   bases, those that take a fragment or that a slot names; six axes. The
   other variants stay in the archive until a case needs them, the other
@@ -57,6 +57,15 @@ untouched: the judge and the gallery still run from there.
   it's never: a name the specification's, a variable's never a reserved
   word; a number the specification's; a word Unicode's rule for words, and
   two things more, a hyphen joining and `e.g.` one to its last full stop.
+- **How tight an expression binds is said slot by slot**: a slot a node
+  starts or ends with says whether what fills it binds as tight as the
+  node, tighter, or any way, and the base Expression's order says which
+  variants bind tighter, the specification's levels. So `a + b * c` has one
+  reading, by the description alone. Checked by hand with a throwaway
+  reader that knows only the description: of 1.2 million texts of this
+  description's operators, the 60,850 TypeScript takes, and of 140,468 of
+  every operator the archive has settled, the 107,386, each read one way,
+  TypeScript's.
 - **A comment is held as TypeScript's compiler has it**, "stick with
   typescript over prettier": after a token on its line, by what holds that
   token; directly above a thing, by the thing; with a blank line under it,
@@ -126,8 +135,7 @@ Nothing about names, values or meaning. Every settled case agrees with rules
 ## Open
 
 0. **For the parser, TypeScript's description reading a snippet itself:**
-   which operator binds tighter; the rules no template says, a line break
-   ending a statement, a `<`, a string's text ending at its quote. A
+   the rules no template says, a line break ending a statement, a `<`, a string's text ending at its quote. A
    snippet is always valid code; the compiler says so, in the tests only.
    Where a comment may go is the specification's; which node holds it, or
    whether it stands on its own, is judged, and said variant by variant.

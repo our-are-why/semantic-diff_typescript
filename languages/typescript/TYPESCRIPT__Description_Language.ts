@@ -17,6 +17,8 @@ import {
   syntaxPattern,
   content,
   slot,
+  asTight,
+  tighter,
   shared,
   attribute,
   group,
@@ -116,17 +118,22 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [zeroOrOne(attribute("export")), own()]
     },
-    // two operands, the operator between them inside
+    // two operands, the operator between them inside; one after another, they
+    // group from the left, a - b - c the - of a - b and c
     {
       fragment: "Binary",
       take$: [],
-      own$: [slot("left", "Expression"), own(), slot("right", "Expression")]
+      own$: [asTight(slot("left", "Expression")), own(), tighter(slot("right", "Expression"))]
     },
     // a target written and a value read, the operator between them inside
     {
       fragment: "Assignment",
       take$: [],
-      own$: [slot("target", "IdentifierReference", "AccessExpression"), own(), slot("value", "Expression")]
+      own$: [
+        slot("target", "IdentifierReference", "AccessExpression", "ParenthesizedExpression"),
+        own(),
+        slot("value", "Expression")
+      ]
     },
 
     // Placed, where they come
@@ -291,7 +298,10 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "Decorator",
       take$: [],
-      own$: [syntax("@"), slot("expression", "IdentifierReference", "AccessExpression", "CallExpression")]
+      own$: [
+        syntax("@"),
+        slot("expression", "IdentifierReference", "AccessExpression", "CallExpression", "ParenthesizedExpression")
+      ]
     },
     // a declaration's type parameters, one at least
     {
@@ -406,9 +416,9 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     // Expressions
 
     // a chain nested to the left, each access an object and one step into it
-    { variant: "AccessExpression", take$: [], own$: [slot("object", "Expression"), slot("member", "PropertyAccess")] },
+    { variant: "AccessExpression", take$: [], own$: [asTight(slot("object", "Expression")), slot("member", "PropertyAccess")] },
     { variant: "PropertyAccess", take$: [], own$: [syntax("."), slot("name", "IdentifierName")] },
-    { variant: "CallExpression", take$: [], own$: [slot("callee", "Expression"), slot("arguments", "ArgumentList")] },
+    { variant: "CallExpression", take$: [], own$: [asTight(slot("callee", "Expression")), slot("arguments", "ArgumentList")] },
     {
       variant: "ArgumentList",
       take$: [],
@@ -418,8 +428,15 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "ConditionalExpression",
       take$: [],
-      own$: [slot("condition", "Expression"), syntax("?"), slot("whenTrue", "Expression"), syntax(":"), slot("whenFalse", "Expression")]
+      own$: [
+        tighter(slot("condition", "Expression")),
+        syntax("?"),
+        slot("whenTrue", "Expression"),
+        syntax(":"),
+        slot("whenFalse", "Expression")
+      ]
     },
+    { variant: "ParenthesizedExpression", take$: [], own$: [syntax("("), slot("expression", "Expression"), syntax(")")] },
     // each operator its own variant, named by its token, its operands from
     // its base, BinaryExpression
     { variant: "AsteriskExpression", take$: [], own$: [syntax("*")] },
@@ -533,6 +550,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         "NullLiteral",
         "ArrayLiteralExpression",
         "ObjectLiteralExpression",
+        "ParenthesizedExpression",
         "AccessExpression",
         "CallExpression",
         "ConditionalExpression",
@@ -573,6 +591,21 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     { base: "Comment", member$: ["SingleLineComment", "MultiLineComment"], take$: [] },
     // the specification's: what a property, a method or a member is named by
     { base: "PropertyName", member$: ["IdentifierName", "StringPropertyName"], take$: [] }
+  ],
+
+  // the specification's order, its grammar's levels
+  order$: [
+    {
+      base: "Expression",
+      level$: [
+        ["AccessExpression", "CallExpression"],
+        ["AsteriskExpression", "SlashExpression"],
+        ["PlusExpression"],
+        ["AmpersandAmpersandExpression"],
+        ["ConditionalExpression"],
+        ["AssignmentExpression"]
+      ]
+    }
   ],
 
   axis$: [

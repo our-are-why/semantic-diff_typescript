@@ -9,6 +9,7 @@ import {
   type _GROUP_Element_,
   type _CHOICE_Element_,
   type _FRAGMENT_Element_,
+  type _SLOT_Element_,
   type _OWN_Element_
 } from "./Description.ts"
 
@@ -17,6 +18,8 @@ export {
   syntaxPattern,
   content,
   slot,
+  asTight,
+  tighter,
   shared,
   attribute,
   group,
@@ -46,8 +49,18 @@ function content(pattern: string, ...except$: Array<string>): _Element_Template_
 }
 
 // a slot, by its label, and what may fill it, each a variant or a base
-function slot(label: string, fill: string, ...more: Array<string>): _Element_Template_ {
-  return { kind: "SLOT", label, fill$: [fill, ...more], count: "ONE" }
+function slot(label: string, fill: string, ...more: Array<string>): _SLOT_Element_ {
+  return { kind: "SLOT", label, fill$: [fill, ...more], binds: "ANY", count: "ONE" }
+}
+
+// a slot whose fill binds as tight as the node it's in, or tighter
+function asTight(element: _SLOT_Element_): _SLOT_Element_ {
+  return { ...element, binds: "AS_TIGHT" }
+}
+
+// a slot whose fill binds tighter than the node it's in
+function tighter(element: _SLOT_Element_): _SLOT_Element_ {
+  return { ...element, binds: "TIGHTER" }
 }
 
 // slots one node fills, by their labels, and what may fill them

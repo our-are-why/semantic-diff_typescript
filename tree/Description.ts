@@ -1,7 +1,8 @@
 // A language's description of its nodes, in terms every language shares:
 // its variants, each a kind of node; its fragments, pieces of template no
 // node is of, shared by whatever takes or places them; its bases, grouping
-// its variants by what they are; and the axes of its attributes. A tree's
+// its variants by what they are; the axes of its attributes; and its
+// orders, which of its variants bind tighter. A tree's
 // nodes refer to it, each by its variant, each slot by its label, each
 // attribute by its axis; nothing in a node repeats it.
 //
@@ -25,6 +26,10 @@
 //   variant under it; an attribute's axis says the same of it by its
 //   options. What may is the language's to say, as far as the description
 //   has it: its syntax only, never what a name refers to or a type allows.
+// - Where a node starts or ends with a slot, nothing of its own outside it,
+//   a + b * c could be read two ways, so the slot says too how tight what
+//   fills it binds: as tight as the node it's in, tighter, or any way. How
+//   tight a variant binds is its place in its base's order.
 // - A content token says what its text may be, a pattern, but never one of
 //   its except$, a name that isn't a word the language reserves. No pattern
 //   takes whitespace, whitespace never being in a token (Node.ts).
@@ -37,6 +42,7 @@ export {
   type _Fragment_Description_,
   type _Base_Description_,
   type _Axis_Description_,
+  type _Order_Description_,
   type _Meant_Unwritten_,
   type _Element_Template_,
   type _Element_Fragment_,
@@ -51,15 +57,17 @@ export {
   type _CHOICE_Element_,
   type _FRAGMENT_Element_,
   type _OWN_Element_,
-  type _Count_Element_
+  type _Count_Element_,
+  type _Binds_Slot_
 }
 
-// a language's variants, its fragments, its bases and its axes
+// a language's variants, its fragments, its bases, its axes and its orders
 interface _Description_Language_ {
   variant$: Array<_Variant_Description_>
   fragment$: Array<_Fragment_Description_>
   base$: Array<_Base_Description_>
   axis$: Array<_Axis_Description_>
+  order$: Array<_Order_Description_>
 }
 
 // a variant: its name in its language; the fragments it takes, by name, the
@@ -107,6 +115,23 @@ interface _Axis_Description_ {
   ]
   unwritten: _Meant_Unwritten_
 }
+
+// an order: how tight a base's variants bind, a level at a time, the
+// tightest first, each level one name or more, a variant or a base, that
+// bind alike. A variant under the base in no level binds tightest of all: it
+// starts and ends with tokens of its own, a name, a call's ( and ) round it
+interface _Order_Description_ {
+  base: string
+  level$: [
+    _Level_Order_,
+    ...Array<_Level_Order_>
+  ]
+}
+
+type _Level_Order_ = [
+  string,
+  ...Array<string>
+]
 
 // what an axis means where none of its options is written: none of them,
 // static unwritten not static; or one, an access word unwritten public
@@ -168,8 +193,8 @@ interface _CONTENT_Element_ {
   count: _Count_Element_
 }
 
-// a node in a slot, by its label; and what may fill it, each a variant or a
-// base
+// a node in a slot, by its label; what may fill it, each a variant or a base;
+// and how tight that has to bind
 interface _SLOT_Element_ {
   kind: "SLOT"
   label: string
@@ -177,6 +202,7 @@ interface _SLOT_Element_ {
     string,
     ...Array<string>
   ]
+  binds: _Binds_Slot_
   count: _Count_Element_
 }
 
@@ -242,6 +268,13 @@ interface _FRAGMENT_Element_<Element> {
 interface _OWN_Element_ {
   kind: "OWN"
 }
+
+// how tight what fills a slot binds, beside the node the slot's in: any way;
+// as tight or tighter; or tighter only
+type _Binds_Slot_ =
+  | "ANY"
+  | "AS_TIGHT"
+  | "TIGHTER"
 
 // exactly once; none or once; none or more; once or more
 type _Count_Element_ =

@@ -61,18 +61,17 @@ describe("against the archive's", () => {
     }
   }
 
-  // an element as the slate has it, but for what fills its slots, which the
-  // archive never said, and what its tokens' patterns are, said here closer
+  // an element as the slate has it, but for what fills its slots and how
+  // tight that binds, which the archive never said, and what its tokens' patterns are, said here closer
   function unfilled(element: _Element_Expanded_): unknown {
     switch (element.kind) {
       case "CONTENT":
       case "SYNTAX_PATTERN":
         return { kind: element.kind, count: element.count }
       case "SLOT":
-      case "SHARED": {
-        const { fill$: _, ...rest } = element
-        return rest
-      }
+        return { kind: "SLOT", label: element.label, count: element.count }
+      case "SHARED":
+        return { kind: "SHARED", label$: element.label$, count: element.count }
       case "GROUP":
         return { ...element, element$: element.element$.map(unfilled) }
       case "CHOICE":
@@ -170,6 +169,87 @@ describe("what fills each slot", () => {
     expect(admitted$.has("ConstDeclaration.name: BindingIdentifier")).toBe(true)
     expect(admitted$.has("ConstDeclaration.name: IdentifierReference")).toBe(false)
     expect(admitted$.has("PropertyAccess.name: IdentifierReference")).toBe(false)
+  })
+})
+
+describe("how tight what fills a slot binds", () => {
+  const [order] = DESCRIPTION.order$
+  const ordered$ = under(order!.base)
+
+  // how tight a variant binds: its level, the tightest first, those in none
+  // tightest of all
+  const levelOf = (variant: string) => 1 + order!.level$.findIndex((level) => level.flatMap(under).includes(variant))
+
+  const BOUND: Record<"ANY" | "AS_TIGHT" | "TIGHTER", (fill: number, own: number) => boolean> = {
+    ANY: () => true,
+    AS_TIGHT: (fill, own) => fill <= own,
+    TIGHTER: (fill, own) => fill < own
+  }
+
+  function slot$Of(element: _Element_Expanded_): Array<_Element_Expanded_ & { kind: "SLOT" }> {
+    switch (element.kind) {
+      case "SLOT":
+        return [element]
+      case "GROUP":
+        return element.element$.flatMap(slot$Of)
+      case "CHOICE":
+        return element.option$.flatMap(slot$Of)
+      default:
+        return []
+    }
+  }
+
+  // whether what fills a variant's slot may be of a variant with no ( ) round
+  // it, by how tight it binds
+  function holds(variant: string, label: string, fill: string): boolean {
+    return !ordered$.includes(fill) || template$.get(variant)!.flatMap(slot$Of).filter((slot) => slot.label === label).every(({ binds }) => BOUND[binds](levelOf(fill), levelOf(variant)))
+  }
+
+  test("an order's levels are each of variants under its base, none in two", () => {
+    const leveled$ = order!.level$.flatMap((level) => level.flatMap(under))
+    expect(leveled$.filter((variant, index) => !ordered$.includes(variant) || leveled$.indexOf(variant) !== index)).toEqual([])
+  })
+
+  // a + b * c is read two ways where one's missing
+  test("a variant starting or ending with an expression has a level, and the one it starts with is bound", () => {
+    const edge$ = ordered$.flatMap((variant) => [template$.get(variant)!.at(0)!, template$.get(variant)!.at(-1)!].map((element, index) => ({ variant, element, index })))
+      .filter(({ element }) => element.kind === "SLOT" && element.fill$.includes(order!.base))
+    expect(edge$.length).toBeGreaterThan(0)
+    expect(edge$.filter(({ variant, element, index }) => levelOf(variant) === 0 || (index === 0 && element.kind === "SLOT" && element.binds === "ANY"))).toEqual([])
+  })
+
+  test("the operators group as the language has them", () => {
+    // a * b + c, a + b * c: the * inside the +, never the + inside the *
+    expect(holds("PlusExpression", "left", "AsteriskExpression")).toBe(true)
+    expect(holds("PlusExpression", "right", "AsteriskExpression")).toBe(true)
+    expect(holds("AsteriskExpression", "left", "PlusExpression")).toBe(false)
+    expect(holds("AsteriskExpression", "right", "PlusExpression")).toBe(false)
+    // a + b + c, a * b / c: from the left
+    expect(holds("PlusExpression", "left", "PlusExpression")).toBe(true)
+    expect(holds("PlusExpression", "right", "PlusExpression")).toBe(false)
+    expect(holds("SlashExpression", "left", "AsteriskExpression")).toBe(true)
+    expect(holds("SlashExpression", "right", "AsteriskExpression")).toBe(false)
+    // a && b ? c : d; a ? b : c ? d : e, from the right
+    expect(holds("ConditionalExpression", "condition", "AmpersandAmpersandExpression")).toBe(true)
+    expect(holds("AmpersandAmpersandExpression", "right", "ConditionalExpression")).toBe(false)
+    expect(holds("ConditionalExpression", "condition", "ConditionalExpression")).toBe(false)
+    expect(holds("ConditionalExpression", "whenFalse", "ConditionalExpression")).toBe(true)
+    // a = b = c, from the right; a = b && c
+    expect(holds("EqualsExpression", "value", "EqualsExpression")).toBe(true)
+    expect(holds("AmpersandAmpersandExpression", "left", "EqualsExpression")).toBe(false)
+    expect(holds("ConditionalExpression", "condition", "EqualsExpression")).toBe(false)
+    // a.b().c(), a chain; a + b(), the call b's alone
+    expect(holds("CallExpression", "callee", "AccessExpression")).toBe(true)
+    expect(holds("AccessExpression", "object", "CallExpression")).toBe(true)
+    expect(holds("CallExpression", "callee", "PlusExpression")).toBe(false)
+    // anything, with ( ) round it
+    expect(holds("AsteriskExpression", "right", "ParenthesizedExpression")).toBe(true)
+    expect(holds("CallExpression", "callee", "ParenthesizedExpression")).toBe(true)
+  })
+
+  test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is as tight as its slot asks, in %s", (_file, read$) => {
+    const held$Of = (node: _Node_Case_): Array<[string, string, string]> => node.part$.flatMap(({ label, node: held }): Array<[string, string, string]> => held === undefined ? [] : [...(label === undefined ? [] : [[node.variant, label, held.variant] as [string, string, string]]), ...held$Of(held)])
+    expect(read$.flatMap(({ tree }) => held$Of(tree)).filter((held) => !holds(...held))).toEqual([])
   })
 })
 
