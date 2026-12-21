@@ -253,5 +253,15 @@ const STANDING__TYPESCRIPT: Array<_Standing_Description_> = [
   settled("readonly", "q6p1e9dw", "i4xl2e0z", "l6l1h3hw", "qlg82h3w", "ef0mx3bc", "kh8r2xds", "kd51nhw0", "w3fw1ru5"),
   settled("optional", "1vfdo2sb", "frs40ur2", "59wjepmz"),
   settled("definite", "1vfdo2sb", "frs40ur2", "59wjepmz", "vlmoj8oe", "i69pdvmz", "kxs3uq1x"),
-  settled("override", "1vfdo2sb", "frs40ur2", "59wjepmz", "vlmoj8oe", "i69pdvmz", "kxs3uq1x")
+  settled("override", "1vfdo2sb", "frs40ur2", "59wjepmz", "vlmoj8oe", "i69pdvmz", "kxs3uq1x"),
+  settled("region SourceFile", "yzy0agjy", "0tb8lqj8", "dzcacjz7", "qiy8t3jh", "m54q1xoc", "o34pafar", "8pgc4gpt"),
+  settled("region Block", "yzy0agjy", "0tb8lqj8", "dzcacjz7", "qiy8t3jh", "m54q1xoc"),
+  settled("region FunctionDeclaration", "qiy8t3jh", "m54q1xoc"),
+  settled("declaration ConstDeclaration name", "yzy0agjy"),
+  settled("declaration LetDeclaration name", "dzcacjz7"),
+  settled("declaration VarDeclaration name", "0tb8lqj8"),
+  settled("declaration FunctionDeclaration name", "qiy8t3jh", "m54q1xoc"),
+  settled("declaration FunctionDeclaration parameters", "qiy8t3jh", "m54q1xoc"),
+  settled("declaration ImportDeclaration imports", "o34pafar", "8pgc4gpt"),
+  settled("use IdentifierReference", "yzy0agjy", "0tb8lqj8", "dzcacjz7", "qiy8t3jh", "m54q1xoc", "o34pafar", "8pgc4gpt")
 ]

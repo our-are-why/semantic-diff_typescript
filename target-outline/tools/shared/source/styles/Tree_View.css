@@ -183,6 +183,28 @@
   font-size: 12px;
 }
 
+/* what each name used names, under the snippet, a row a name */
+.names-tree {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.namesTable-tree {
+  border-collapse: collapse;
+}
+
+.namesTable-tree td {
+  padding: 1px 2ch 1px 0;
+}
+
+.nameLine-tree {
+  color: #8a8a8a;
+}
+
+.nameText-tree {
+  font-weight: 700;
+}
+
 .descriptionTitle-tree {
   margin: 0 0 6px;
   font-size: 11px;

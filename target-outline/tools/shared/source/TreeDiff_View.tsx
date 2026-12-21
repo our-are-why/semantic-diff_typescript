@@ -19,6 +19,7 @@ import {
 } from "./loadCase_Tree.ts"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
 import { binding$Of, bindingLineOf } from "./binding.ts"
+import { Names_View } from "./Names_View.tsx"
 import { drawnKindOf, variantChangeLineOf, relationLineOf, type _Hover_View_, type _Look_Diff_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
 import "./styles/TreeDiff_View.css"
@@ -31,7 +32,7 @@ const SIDE_NAME: Record<_Which_Side_, string> = {
 }
 
 // a tree diff: each name on each side with what it names, if the
-// description says; its diffs drawn on the two snippets as a snippet diff draws
+// description says, listed under the snippets and on its box; its diffs drawn on the two snippets as a snippet diff draws
 // them, each run the stretch of text from its first part to its last, each
 // place a notch, and listed under them; and under those, the two trees side
 // by side, every part a diff takes marked with the diff's number and kind,
@@ -56,6 +57,11 @@ function TreeDiff_View({
     <>
       <Pair_Snippet case_SemanticDiff={placed.snippetDiff} look$={placed.look$__Snippet} hover={hover} setHover={setHover} />
       <Diffs_View diff$={placed.snippetDiff.diff$_target} look$={placed.look$__Snippet} hover={hover} setHover={setHover} />
+      {description === undefined ? null : (
+        <div class="sides-treeDiff">
+          {SIDE$.map((side) => <Names_View node$={flat(placed.side[side].root)} binding$={binding$Of(placed.side[side].root, description)} snippet={placed.side[side].snippet} title={`${SIDE_NAME[side]}'s names`} />)}
+        </div>
+      )}
       <div class="sides-treeDiff" onMouseLeave={() => setHover({ kind: "NONE" })}>
         {SIDE$.map((side) => (
           <section class="side-treeDiff" aria-label={`${SIDE_NAME[side]}'s tree`}>

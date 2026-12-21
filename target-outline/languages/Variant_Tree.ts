@@ -54,7 +54,7 @@ interface _Standing_Description_ {
   standing: _Standing_
 }
 
-// settled in the variant rounds, by the cases whose frames settled it, as
+// settled in the variant or tree rounds, by the cases whose frames settled it, as
 // the triangle judged or among the entries its sketch proposed; carried over
 // from the earlier tree rounds, not yet judged as a triangle; or stale,
 // something decided since contradicting it, and why

@@ -323,8 +323,25 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { axis: "override", option$: ["OverrideKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
   token$: [],
-  region$: [],
-  declaration$: [],
-  use$: [],
+  // what names name, values, TypeScript trees round 25: the file, a block and a function each a region; const and let
+  // into the nearest region, var into the nearest function or the file, a function's name into the region round it,
+  // its parameters into its own, an import's local names into the file, as a value and a type; a name used looked up
+  // among values. The other functions, arrows, methods, classes, loops, and types named, rounds to come
+  region$: [
+    { variant: "SourceFile" },
+    { variant: "Block" },
+    { variant: "FunctionDeclaration" }
+  ],
+  declaration$: [
+    { variant: "ConstDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
+    { variant: "LetDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
+    { variant: "VarDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST_OF", region$: ["FunctionDeclaration", "SourceFile"] }, namespace$: ["VALUE"] },
+    { variant: "FunctionDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
+    { variant: "FunctionDeclaration", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
+    { variant: "ImportDeclaration", label: "imports", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] }
+  ],
+  use$: [
+    { variant: "IdentifierReference", namespace: "VALUE" }
+  ],
   standing$: STANDING__TYPESCRIPT
 }

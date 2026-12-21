@@ -6,7 +6,7 @@
 
 import { describe, expect, test } from "bun:test"
 import { binding$Of, bindingLineOf } from "../source/binding.ts"
-import { describedOf, entryProblem$Of, placedOf, proposedOf, standingLineOf, NOTHING_PROPOSED, type _Placed_Node_ } from "../source/loadCase_Tree.ts"
+import { describedOf, descriptionOf, entryProblem$Of, placedOf, proposedOf, removalProblem$Of, standingLineOf, NOTHING_PROPOSED, type _Placed_Node_ } from "../source/loadCase_Tree.ts"
 import { says, slot, syntax, zeroOrMore } from "../../../languages/templates.ts"
 import type { _Entries_Description_, _Proposal_Description_ } from "../../../languages/Variant_Tree.ts"
 import type { _Node_Tree_ } from "../../../languages/Case_Tree.ts"
@@ -156,13 +156,37 @@ describe("the entries for names", () => {
     expect(problem$).toEqual(["proposed.declaration$[0].into.kind: \"BELOW\" is none of OWN, NEAREST, NEAREST_OF", "proposed.declaration$[0].name$: empty, not one"])
   })
 
-  test("a sketch's drawn in place of its language's, said proposed here", () => {
+  test("a sketch's drawn in place of its language's of the same variant, beside the rest, said proposed here", () => {
     const described = describedOf({ language: "TYPESCRIPT", proposed: PROPOSED })!
-    expect(described.region$).toEqual(TOY.region$)
-    expect(described.declaration$).toEqual(TOY.declaration$)
-    expect(described.use$).toEqual(TOY.use$)
+    const language = descriptionOf("TYPESCRIPT")!
+    expect(described.region$).toEqual([...language.region$.filter((each) => !TOY.region$.some((brought) => brought.variant === each.variant)), ...TOY.region$])
+    expect(described.declaration$).toEqual([...language.declaration$.filter((each) => !TOY.declaration$.some((brought) => brought.variant === each.variant && brought.label === each.label)), ...TOY.declaration$])
+    expect(described.use$).toEqual([...language.use$.filter((each) => !TOY.use$.some((brought) => brought.variant === each.variant)), ...TOY.use$])
     expect(standingLineOf(described, PROPOSED, "region Block")).toBe("proposed here")
     expect(standingLineOf(described, PROPOSED, "declaration Function parameters")).toBe("proposed here")
     expect(standingLineOf(described, NOTHING_PROPOSED, "use Ref")).toBe("no standing")
+  })
+
+  test("of a variant brought in its language's place stay, the variant being the same; of one taken out go with it", () => {
+    const language = descriptionOf("TYPESCRIPT")!
+    const fn = language.variant$.find((each) => each.variant === "FunctionDeclaration")!
+    const kept = describedOf({ language: "TYPESCRIPT", proposed: { ...NOTHING_PROPOSED, variant$: [fn] } })!
+    expect(kept.region$.some((each) => each.variant === "FunctionDeclaration")).toBe(true)
+    expect(kept.declaration$.filter((each) => each.variant === "FunctionDeclaration").map((each) => each.label)).toEqual(["name", "parameters"])
+    const gone = describedOf({ language: "TYPESCRIPT", proposed: { ...NOTHING_PROPOSED, removed$: ["FunctionDeclaration"] } })!
+    expect(gone.region$.some((each) => each.variant === "FunctionDeclaration")).toBe(false)
+    expect(gone.declaration$.some((each) => each.variant === "FunctionDeclaration")).toBe(false)
+  })
+
+  test("one taken out by its name goes, the rest staying; a name its language hasn't, or one brought too, a problem", () => {
+    const proposed = { ...NOTHING_PROPOSED, removed$: ["declaration ImportDeclaration imports"] }
+    const described = describedOf({ language: "TYPESCRIPT", proposed })!
+    expect(described.declaration$.some((each) => each.variant === "ImportDeclaration")).toBe(false)
+    expect(described.declaration$.length).toBe(descriptionOf("TYPESCRIPT")!.declaration$.length - 1)
+    expect(removalProblem$Of({ language: "TYPESCRIPT", proposed })).toEqual([])
+    expect(removalProblem$Of({ language: "TYPESCRIPT", proposed: { ...NOTHING_PROPOSED, removed$: ["region Loop"] } })).toEqual(["taken out: region Loop, which TYPESCRIPT's description hasn't"])
+    const problem$: Array<string> = []
+    proposedOf({ variant$: [], base$: [], axis$: [], token$: [], region$: [{ variant: "Block" }], removed$: ["region Block"] }, "proposed", problem$)
+    expect(problem$).toEqual(["proposed.removed$: region Block taken out and brought both"])
   })
 })

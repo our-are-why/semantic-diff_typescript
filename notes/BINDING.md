@@ -185,7 +185,14 @@ their own. Prose: none.
 
 1. **A use's namespace by its place:** an IdentifierReference in a type's
    position looked up among types.
-2. **Seen only after its declaration,** for a language that needs it.
+2. **Seen only after its declaration,** for a language that needs it. In
+   TypeScript, which name a name names is its region's all through, its
+   declaration above it or below. What differs is when the binding has a
+   value: a function's is hoisted, there from the region's start, so a call
+   above the function runs; a const's or a let's isn't, read above its line
+   it throws, the temporal dead zone. Trees round 25: a function called
+   above it, yay, the user then, "its about hoisting"; a const used above its
+   line, maybe. Whether the trees say so, and how, open.
 3. **Several declarations, one binding:** TypeScript's declaration merging,
    a function's overloads.
 4. **Imports and exports:** `import { a as b }` declares `b`; `export { a }`
@@ -196,9 +203,13 @@ their own. Prose: none.
    link labels folding case and space.
 7. **Drawn,** in the tools: each name's box says what it names, declared
    here, the line its declaration is on, or free, resolved within its side
-   as above (`tools/shared/source/binding.ts`); the description lists the
-   regions, declarations and uses for the tree's variants. Pairing across
-   the sides isn't drawn yet.
+   as above (`tools/shared/source/binding.ts`), and under the snippet a list,
+   a row a name used, its line and what it names, read without searching
+   the tree; the description lists the regions, declarations and uses for
+   the tree's variants. A sketch brings entries in place of its language's,
+   a variant brought keeping its own, and takes one out by its name,
+   `declaration ImportDeclaration imports`. Pairing across the sides isn't
+   drawn yet.
 
 ## How it's judged
 

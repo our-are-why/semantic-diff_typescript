@@ -17,6 +17,7 @@ import {
 } from "./loadCase_Tree.ts"
 import { notationOf, axis$Of__Template } from "./template.ts"
 import { binding$Of, bindingLineOf, type _Binding_ } from "./binding.ts"
+import { Names_View } from "./Names_View.tsx"
 import type { _Description_Language_ } from "../../../languages/Variant_Tree.ts"
 import type { _Hover_View_ } from "./kinds.ts"
 import "./styles/Tree_View.css"
@@ -24,7 +25,8 @@ import "./styles/Tree_View.css"
 export { Tree_View, baseLineOf }
 
 // a tree drawn over its snippet: each token outlined in the snippet, its
-// outline as dark as its text is free; and under it every node a box, the
+// outline as dark as its text is free; under it, what each name used names,
+// if the description says; and under that every node a box, the
 // same rows in every box: the label of the slot it fills, or the axis of the
 // attribute it is, the root neither; its variant; the bases it's under, if
 // any; what it names, a name declared or used, if the description says; and
@@ -69,6 +71,7 @@ function Tree_View({
   return (
     <div class="container-tree">
       <Snippet_View text={drawn.snippet} placed$={placed$} notched$={[]} hover={hover} setHover={setHover} />
+      <Names_View node$={node$} binding$={binding$} snippet={drawn.snippet} title="names" />
       {outline === "SHOWN"
         ? boxes
         : (

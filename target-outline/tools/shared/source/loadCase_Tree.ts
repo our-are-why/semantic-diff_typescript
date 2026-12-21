@@ -475,12 +475,14 @@ function descriptionOf(language: _Language_Case_): _Description_Language_ | unde
 // as BinaryExpression made a base over each operator's variant. Axes have
 // names of their own; a token rule stands in place of its kind's; a region, a
 // declaration or a use in place of its variant's, a declaration of its
-// slot's, and one of a variant brought or taken out goes with it
-// each name a sketch takes out one its language's description has
+// slot's; one taken out by its name goes, and so does every one of a variant
+// taken out, while a variant brought in its place keeps its language's
+// each name a sketch takes out one its language's description has, a
+// region's, a declaration's or a use's by its name too
 function removalProblem$Of(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): Array<string> {
   const description = descriptionOf(drawn.language)
   if (description === undefined) return []
-  const name$ = [...description.variant$.map((each) => each.variant), ...description.base$.map((each) => each.base), ...description.axis$.map((each) => each.axis)]
+  const name$ = entryName$Of(description)
   return drawn.proposed.removed$.filter((name) => !name$.includes(name)).map((name) => `taken out: ${name}, which ${drawn.language}'s description hasn't`)
 }
 
@@ -488,6 +490,7 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
   const description = descriptionOf(drawn.language)
   if (description === undefined) return undefined
   const kind$ = new Set([...drawn.proposed.variant$.map((each) => each.variant), ...drawn.proposed.base$.map((each) => each.base), ...drawn.proposed.removed$])
+  const out$ = new Set(drawn.proposed.removed$)
   const axis$ = new Set([...drawn.proposed.axis$.map((each) => each.axis), ...drawn.proposed.removed$])
   return {
     language$: description.language$,
@@ -496,9 +499,9 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
     base$: [...description.base$.filter((each) => !kind$.has(each.base)), ...drawn.proposed.base$],
     axis$: [...description.axis$.filter((each) => !axis$.has(each.axis)), ...drawn.proposed.axis$],
     token$: [...description.token$.filter((each) => !drawn.proposed.token$.some((brought) => brought.kind === each.kind)), ...drawn.proposed.token$],
-    region$: [...description.region$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.region$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.region$],
-    declaration$: [...description.declaration$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.declaration$.some((brought) => brought.variant === each.variant && brought.label === each.label)), ...drawn.proposed.declaration$],
-    use$: [...description.use$.filter((each) => !kind$.has(each.variant) && !drawn.proposed.use$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.use$]
+    region$: [...description.region$.filter((each) => !out$.has(each.variant) && !out$.has(`region ${each.variant}`) && !drawn.proposed.region$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.region$],
+    declaration$: [...description.declaration$.filter((each) => !out$.has(each.variant) && !out$.has(`declaration ${each.variant} ${each.label}`) && !drawn.proposed.declaration$.some((brought) => brought.variant === each.variant && brought.label === each.label)), ...drawn.proposed.declaration$],
+    use$: [...description.use$.filter((each) => !out$.has(each.variant) && !out$.has(`use ${each.variant}`) && !drawn.proposed.use$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.use$]
   }
 }
 
@@ -515,12 +518,7 @@ const COUNT$: Array<_Count_Element_> = [
 function proposedOf(value: unknown, where: string, problem$: Array<string>): _Proposal_Description_ {
   const record = recordOf(value, where, problem$)
   const removed$ = arrayOf(record["removed$"], `${where}.removed$`, problem$).map((each, index) => nameOf(each, `${where}.removed$[${index}]`, problem$))
-  const brought$ = [...arrayOf(record["variant$"], "", []), ...arrayOf(record["base$"], "", []), ...arrayOf(record["axis$"], "", [])].map((each) => {
-    const entry = typeof each === "object" && each !== null ? each as Record<string, unknown> : {}
-    return entry["variant"] ?? entry["base"] ?? entry["axis"]
-  })
-  removed$.filter((name) => brought$.includes(name)).forEach((name) => problem$.push(`${where}.removed$: ${name} taken out and brought both`))
-  return {
+  const proposed: _Proposal_Description_ = {
     removed$,
     variant$: template$Of(record["variant$"], `${where}.variant$`, problem$),
     base$: arrayOf(record["base$"], `${where}.base$`, problem$).map((each, index) => baseOf(each, `${where}.base$[${index}]`, problem$)),
@@ -530,6 +528,9 @@ function proposedOf(value: unknown, where: string, problem$: Array<string>): _Pr
     declaration$: bindingEntry$Of(record["declaration$"], `${where}.declaration$`, problem$).map((each, index) => declarationOf(each, `${where}.declaration$[${index}]`, problem$)),
     use$: bindingEntry$Of(record["use$"], `${where}.use$`, problem$).map((each, index) => useOf(each, `${where}.use$[${index}]`, problem$))
   }
+  const brought$ = entryName$Of(proposed)
+  removed$.filter((name) => brought$.includes(name)).forEach((name) => problem$.push(`${where}.removed$: ${name} taken out and brought both`))
+  return proposed
 }
 
 // a sketch's regions, declarations or uses: none where it brings none, a
