@@ -11,6 +11,7 @@ import {
   fieldOf__Place,
   baseChainOf,
   standingLineOf,
+  useNameOf,
   NOTHING_PROPOSED,
   type _Drawn_Tree_,
   type _Placed_Node_
@@ -230,7 +231,7 @@ function Description_View({
         <dl class="templates-tree">
           {use$.map((use) => [
             <dt class="templateVariant-tree">{use.variant}</dt>,
-            <dd class="template-tree">uses a name, looked up in {use.namespace}{standingOf(`use ${use.variant}`)}</dd>
+            <dd class="template-tree">uses a name{use.place.kind === "SLOT" ? ` in ${use.place.variant}'s ${use.place.label}` : ""}, looked up in {use.namespace}{standingOf(useNameOf(use))}</dd>
           ])}
         </dl>
       ]}

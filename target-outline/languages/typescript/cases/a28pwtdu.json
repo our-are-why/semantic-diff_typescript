@@ -1,0 +1,269 @@
+{
+  "title": "An interface, named as a type",
+  "description": "Job in job: Job, the parameter's type",
+  "language": "TYPESCRIPT",
+  "snippet": "interface Job {\n  id: number;\n}\nfunction run(job: Job) {}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "InterfaceDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                9
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "InterfaceBody",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      15
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "PropertySignature",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  18,
+                                  20
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            20,
+                            21
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "NumberKeyword",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  22,
+                                  28
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            28,
+                            29
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      30,
+                      31
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "FunctionDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                32,
+                40
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      41,
+                      44
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "parameters",
+              "node": {
+                "variant": "ParameterList",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      44,
+                      45
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "items",
+                    "node": {
+                      "variant": "Parameter",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "BindingIdentifier",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  45,
+                                  48
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            48,
+                            49
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "TypeReference",
+                            "part$": [
+                              {
+                                "kind": "SLOT",
+                                "label": "name",
+                                "node": {
+                                  "variant": "IdentifierReference",
+                                  "part$": [
+                                    {
+                                      "kind": "REFERENCE",
+                                      "span": [
+                                        50,
+                                        53
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      53,
+                      54
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "Block",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      55,
+                      56
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      56,
+                      57
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

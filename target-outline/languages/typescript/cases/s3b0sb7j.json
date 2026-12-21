@@ -1,0 +1,176 @@
+{
+  "title": "A type alias used above its line",
+  "description": "Size in let size: Size, above the alias",
+  "language": "TYPESCRIPT",
+  "snippet": "let size: Size = 0;\ntype Size = number;\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "LetDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                3
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      4,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                8,
+                9
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "type",
+              "node": {
+                "variant": "TypeReference",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "name",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            10,
+                            14
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                15,
+                16
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "NumericLiteral",
+                "part$": [
+                  {
+                    "kind": "LITERAL",
+                    "span": [
+                      17,
+                      18
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                18,
+                19
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "TypeAliasDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                20,
+                24
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      25,
+                      29
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                30,
+                31
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "type",
+              "node": {
+                "variant": "NumberKeyword",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      32,
+                      38
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                38,
+                39
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

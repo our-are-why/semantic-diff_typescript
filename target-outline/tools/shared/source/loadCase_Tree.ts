@@ -18,6 +18,7 @@ import type {
   _Region_Description_,
   _Declaration_Description_,
   _Use_Description_,
+  _Place_Use_,
   _Element_Template_,
   _Count_Element_,
   _Says_Element_
@@ -42,6 +43,7 @@ export {
   tokenProblemOf,
   standingLineOf,
   entryName$Of,
+  useNameOf,
   label$Of,
   NOTHING_PROPOSED,
   recordOf,
@@ -396,7 +398,7 @@ function bindingProblem$Of(description: _Entries_Description_): Array<string> {
   const twice = (name$: Array<string>, what: string) => name$.forEach((name, index) => { if (name$.indexOf(name) !== index) problem$.push(`${what} ${name}: described twice`) })
   twice(region$, "region")
   twice(description.declaration$.map((each) => `${each.variant} ${each.label}`), "declaration")
-  twice(description.use$.map((each) => each.variant), "use")
+  twice(description.use$.map((each) => useNameOf(each).slice("use ".length)), "use")
   region$.forEach((variant) => described(variant, `region ${variant}`))
   description.declaration$.forEach((declaration) => {
     const what = `declaration ${declaration.variant} ${declaration.label}`
@@ -409,8 +411,15 @@ function bindingProblem$Of(description: _Entries_Description_): Array<string> {
   })
   const namespace$ = new Set(description.declaration$.flatMap((each) => each.namespace$))
   description.use$.forEach((use) => {
-    described(use.variant, `use ${use.variant}`)
-    if (!namespace$.has(use.namespace)) problem$.push(`use ${use.variant}: namespace ${use.namespace}, which no declaration declares into`)
+    const what = useNameOf(use)
+    described(use.variant, what)
+    const place = use.place
+    if (place.kind === "SLOT") {
+      described(place.variant, `${what}, its place`)
+      const template = description.variant$.find((each) => each.variant === place.variant)?.template
+      if (template !== undefined && !label$Of__Template(template).has(place.label)) problem$.push(`${what}: no slot ${place.label} in ${place.variant}'s template`)
+    }
+    if (!namespace$.has(use.namespace)) problem$.push(`${what}: namespace ${use.namespace}, which no declaration declares into`)
   })
   return problem$
 }
@@ -425,8 +434,13 @@ function entryName$Of(entries: _Entries_Description_): Array<string> {
     ...entries.axis$.map((each) => each.axis),
     ...entries.region$.map((each) => `region ${each.variant}`),
     ...entries.declaration$.map((each) => `declaration ${each.variant} ${each.label}`),
-    ...entries.use$.map((each) => `use ${each.variant}`)
+    ...entries.use$.map(useNameOf)
   ]
+}
+
+// a use's name: its variant's, and where it's used, if only in one place
+function useNameOf(use: _Use_Description_): string {
+  return use.place.kind === "ANYWHERE" ? `use ${use.variant}` : `use ${use.variant} in ${use.place.variant} ${use.place.label}`
 }
 
 // where an entry a drawing shows stands, in words: proposed here, where the
@@ -501,7 +515,7 @@ function describedOf(drawn: Pick<_Drawn_Tree_, "language" | "proposed">): _Descr
     token$: [...description.token$.filter((each) => !drawn.proposed.token$.some((brought) => brought.kind === each.kind)), ...drawn.proposed.token$],
     region$: [...description.region$.filter((each) => !out$.has(each.variant) && !out$.has(`region ${each.variant}`) && !drawn.proposed.region$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.region$],
     declaration$: [...description.declaration$.filter((each) => !out$.has(each.variant) && !out$.has(`declaration ${each.variant} ${each.label}`) && !drawn.proposed.declaration$.some((brought) => brought.variant === each.variant && brought.label === each.label)), ...drawn.proposed.declaration$],
-    use$: [...description.use$.filter((each) => !out$.has(each.variant) && !out$.has(`use ${each.variant}`) && !drawn.proposed.use$.some((brought) => brought.variant === each.variant)), ...drawn.proposed.use$]
+    use$: [...description.use$.filter((each) => !out$.has(each.variant) && !out$.has(useNameOf(each)) && !drawn.proposed.use$.some((brought) => useNameOf(brought) === useNameOf(each))), ...drawn.proposed.use$]
   }
 }
 
@@ -567,10 +581,15 @@ function declarationOf(value: unknown, where: string, problem$: Array<string>): 
   }
 }
 
-// a use: its variant, and the namespace it's looked up in
+// a use: its variant; its place, anywhere where a sketch written before
+// places were says none, or a slot of a variant; the namespace it's looked
+// up in
 function useOf(value: unknown, where: string, problem$: Array<string>): _Use_Description_ {
   const record = recordOf(value, where, problem$)
-  return { variant: nameOf(record["variant"], `${where}.variant`, problem$), namespace: nameOf(record["namespace"], `${where}.namespace`, problem$) }
+  const placed = record["place"] === undefined ? { kind: "ANYWHERE" } : recordOf(record["place"], `${where}.place`, problem$)
+  if (placed["kind"] !== "ANYWHERE" && placed["kind"] !== "SLOT") problem$.push(`${where}.place.kind: ${JSON.stringify(placed["kind"])} is neither ANYWHERE nor SLOT`)
+  const place: _Place_Use_ = placed["kind"] === "SLOT" ? { kind: "SLOT", variant: nameOf(placed["variant"], `${where}.place.variant`, problem$), label: nameOf(placed["label"], `${where}.place.label`, problem$) } : { kind: "ANYWHERE" }
+  return { variant: nameOf(record["variant"], `${where}.variant`, problem$), place, namespace: nameOf(record["namespace"], `${where}.namespace`, problem$) }
 }
 
 // a token rule: its kind, one a node says; its rule in words; its pattern

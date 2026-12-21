@@ -273,5 +273,9 @@ const STANDING__TYPESCRIPT: Array<_Standing_Description_> = [
   settled("declaration ClassMethod parameters", "fnmydgmk"),
   settled("declaration ForConstDeclaration name", "9gmio3qp"),
   settled("declaration ClassDeclaration name", "fnmydgmk", "6um7trz6"),
-  settled("use IdentifierReference", "yzy0agjy", "0tb8lqj8", "dzcacjz7", "qiy8t3jh", "m54q1xoc", "o34pafar", "8pgc4gpt")
+  settled("declaration InterfaceDeclaration name", "a28pwtdu"),
+  settled("declaration TypeAliasDeclaration name", "wb732f9y", "s3b0sb7j"),
+  settled("declaration FunctionDeclaration typeParameters", "a28pwtdu", "jijpg6fr"),
+  settled("use IdentifierReference", "yzy0agjy", "0tb8lqj8", "dzcacjz7", "qiy8t3jh", "m54q1xoc", "o34pafar", "8pgc4gpt"),
+  settled("use IdentifierReference in TypeReference name", "a28pwtdu", "wb732f9y", "jijpg6fr", "s3b0sb7j", "x0ljt8ks")
 ]

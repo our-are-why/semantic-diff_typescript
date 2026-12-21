@@ -23,6 +23,7 @@ export {
   type _Declaration_Description_,
   type _Into_Declaration_,
   type _Use_Description_,
+  type _Place_Use_,
   type _Standing_Description_,
   type _Standing_,
   type _Element_Template_,
@@ -112,12 +113,20 @@ type _Into_Declaration_ =
   | { kind: "NEAREST" }
   | { kind: "NEAREST_OF", region$: [string, ...Array<string>] }
 
-// a variant whose nodes use a name, its text, and the namespace it's looked
-// up in
+// a variant whose nodes use a name, its text; where: anywhere it's used, or
+// only filling a slot of a variant, there in place of the use anywhere; and
+// the namespace it's looked up in there
 interface _Use_Description_ {
   variant: string
+  place: _Place_Use_
   namespace: string
 }
+
+// where a use is: anywhere; or filling the slot of that label in a node of
+// that variant, a type reference's name
+type _Place_Use_ =
+  | { kind: "ANYWHERE" }
+  | { kind: "SLOT", variant: string, label: string }
 
 // what a sketch proposes of a language's description: entries of its own, and
 // the names of the language's variants, bases and axes it takes out, as a

@@ -4,7 +4,7 @@
 // declaration of its text in its namespace; or none, a free name. Within one
 // side of a change; pairing across the two is another step's.
 
-import type { _Entries_Description_, _Declaration_Description_ } from "../../../languages/Variant_Tree.ts"
+import type { _Entries_Description_, _Declaration_Description_, _Use_Description_ } from "../../../languages/Variant_Tree.ts"
 import { holdsNode, type _Placed_Node_ } from "./loadCase_Tree.ts"
 
 export { binding$Of, bindingLineOf, type _Binding_ }
@@ -25,7 +25,8 @@ interface _Declared_ {
 }
 
 // each node's binding, by its index: every name a declaration declares, and
-// every use; a node neither has none. A declaration is seen anywhere in its
+// every use, looked up where it is, a use placed in the slot it fills in
+// place of the use anywhere; a node neither has none. A declaration is seen anywhere in its
 // region, before it or after; names match by their text, the same or not;
 // the same text declared twice in a region, the first declaration names it
 function binding$Of(root: _Placed_Node_, description: _Entries_Description_): Map<number, _Binding_> {
@@ -49,7 +50,9 @@ function binding$Of(root: _Placed_Node_, description: _Entries_Description_): Ma
     }
   }
   for (const node of node$) {
-    const use = description.use$.find((each) => each.variant === node.variant)
+    const parentOf = parent.get(node.index)
+    const fills = (place: _Use_Description_["place"]) => place.kind === "SLOT" && parentOf?.variant === place.variant && ((node.place.kind === "SLOT" && node.place.label === place.label) || (node.place.kind === "SHARED" && node.place.label$.includes(place.label)))
+    const use = description.use$.find((each) => each.variant === node.variant && fills(each.place)) ?? description.use$.find((each) => each.variant === node.variant && each.place.kind === "ANYWHERE")
     if (use === undefined || binding$.has(node.index)) continue
     const found = above(node).filter(isRegion).map((region) => (declared.get(region.index) ?? []).find((each) => each.text === node.text && each.namespace$.includes(use.namespace))).find((each) => each !== undefined)
     binding$.set(node.index, found === undefined ? { kind: "FREE" } : { kind: "NAMES", index: found.index })

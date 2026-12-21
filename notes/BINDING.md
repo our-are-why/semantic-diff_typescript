@@ -116,6 +116,14 @@ TypeScript's, sketched, not its entries:
 
 ## Resolving, within a side
 
+A binding points a name at its declaration, and says nothing more of what
+the name is: that's the declaration's to say, an interface a type, a const a
+value. An import's is another module's, unknown here, so an import declares
+its names as both, and a name used finds it wherever it's used. Trees round
+27, an imported type, maybe: "how do we know job is a type in A"; it isn't
+known, and the binding doesn't claim it, the user then: "when binding it
+points ot declaration".
+
 From a use's node up through the regions round it, the first region holding
 a declaration of its text in its namespace names it. None does: it's free,
 a free name, known by its text.
@@ -184,7 +192,11 @@ their own. Prose: none.
 ## Open
 
 1. **A use's namespace by its place:** an IdentifierReference in a type's
-   position looked up among types.
+   position looked up among types. In the format: a use's place, anywhere,
+   or filling a slot of a variant, `{ variant: "IdentifierReference",
+   place: { kind: "SLOT", variant: "TypeReference", label: "name" },
+   namespace: "TYPE" }`, there in place of the use anywhere; trees round
+   27 to judge it.
 2. **Seen only after its declaration,** for a language that needs it. In
    TypeScript, which name a name names is its region's all through, its
    declaration above it or below. What differs is when the binding has a

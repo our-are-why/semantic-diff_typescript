@@ -323,12 +323,13 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { axis: "override", option$: ["OverrideKeyword"], unwritten: { kind: "NO_OPTION" } }
   ],
   token$: [],
-  // what names name, values, TypeScript trees rounds 25 and 26: the file, a block, every kind of function, an arrow, a
-  // method and a for-of each a region; const and let into the nearest region, var into the nearest function of any
-  // kind or the file; a function's name into the region round it, its parameters into its own; a for-of's const the
-  // loop's; a class's name into the region round it as a value and a type, a method's name a member, declaring
-  // nothing; an import's local names into the file, as a value and a type; a name used looked up among values.
-  // Generators, an object's methods, accessors, other loops, catch, and types named, rounds to come
+  // what names name, TypeScript trees rounds 25 to 27: the file, a block, every kind of function, an arrow, a method
+  // and a for-of each a region; const and let into the nearest region, var into the nearest function of any kind or
+  // the file; a function's name into the region round it, its parameters into its own, its type parameters too, as
+  // types; a for-of's const the loop's; a class's name into the region round it as a value and a type, a method's
+  // name a member, declaring nothing; an interface's and a type alias's name a type; an import's local names into the
+  // file, as a value and a type; a name used looked up among values, filling a type reference's name among types.
+  // Generators, an object's methods, accessors, other loops, catch, rounds to come
   region$: [
     { variant: "SourceFile" },
     { variant: "Block" },
@@ -350,10 +351,14 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "AsyncFunctionDeclaration", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
     { variant: "ClassMethod", label: "parameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
     { variant: "ForConstDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE"] },
-    { variant: "ClassDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] }
+    { variant: "ClassDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["VALUE", "TYPE"] },
+    { variant: "InterfaceDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["TYPE"] },
+    { variant: "TypeAliasDeclaration", label: "name", name$: ["BindingIdentifier"], into: { kind: "NEAREST" }, namespace$: ["TYPE"] },
+    { variant: "FunctionDeclaration", label: "typeParameters", name$: ["BindingIdentifier"], into: { kind: "OWN" }, namespace$: ["TYPE"] }
   ],
   use$: [
-    { variant: "IdentifierReference", namespace: "VALUE" }
+    { variant: "IdentifierReference", place: { kind: "ANYWHERE" }, namespace: "VALUE" },
+    { variant: "IdentifierReference", place: { kind: "SLOT", variant: "TypeReference", label: "name" }, namespace: "TYPE" }
   ],
   standing$: STANDING__TYPESCRIPT
 }

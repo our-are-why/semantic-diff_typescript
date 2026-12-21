@@ -13,7 +13,8 @@ import type { _Node_Tree_ } from "../../../languages/Case_Tree.ts"
 
 // a file of statements; a block; let and var, each a name and a value; a
 // function, its name, its parameters and its body; say, a value used; an
-// alias, a type declared; type, a name used among types
+// alias, a type declared; type, a name used among types; typed, a name, a
+// type and a value, a name used in its type looked up among types
 const TOY: _Entries_Description_ = {
   variant$: [
     { variant: "File", template: [zeroOrMore(slot("statements"))] },
@@ -24,6 +25,7 @@ const TOY: _Entries_Description_ = {
     { variant: "Say", template: [syntax("say"), slot("value"), syntax(";")] },
     { variant: "Alias", template: [syntax("alias"), slot("name"), syntax(";")] },
     { variant: "Type", template: [syntax("type"), slot("value"), syntax(";")] },
+    { variant: "Typed", template: [syntax("typed"), slot("name"), syntax(":"), slot("type"), syntax("="), slot("value"), syntax(";")] },
     { variant: "Name", template: [says("NAME")] },
     { variant: "Ref", template: [says("REFERENCE")] },
     { variant: "TypeRef", template: [says("REFERENCE")] },
@@ -40,7 +42,7 @@ const TOY: _Entries_Description_ = {
     { variant: "Function", label: "parameters", name$: ["Name"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
     { variant: "Alias", label: "name", name$: ["Name"], into: { kind: "NEAREST" }, namespace$: ["TYPE"] }
   ],
-  use$: [{ variant: "Ref", namespace: "VALUE" }, { variant: "TypeRef", namespace: "TYPE" }]
+  use$: [{ variant: "Ref", place: { kind: "ANYWHERE" }, namespace: "VALUE" }, { variant: "TypeRef", place: { kind: "ANYWHERE" }, namespace: "TYPE" }, { variant: "Ref", place: { kind: "SLOT", variant: "Typed", label: "type" }, namespace: "TYPE" }]
 }
 const PROPOSED: _Proposal_Description_ = { ...TOY, removed$: [] }
 
@@ -106,6 +108,20 @@ describe("a name used", () => {
   })
 })
 
+describe("a name used in a place of its own", () => {
+  test("is looked up in its place's namespace, the same text used elsewhere in its own", () => {
+    const typed = node("Typed", syn("typed"), at("name", name("count")), syn(":"), at("type", ref("Size")), syn("="), at("value", ref("Size")), syn(";"))
+    const snippet = "alias Size;\nlet Size = 0;\ntyped count: Size = Size;\n"
+    expect(named(snippet, file(node("Alias", syn("alias"), at("name", name("Size")), syn(";")), declared("let", "Size", "0"), typed))).toEqual(["Size: declared here", "Size: declared here", "Size: declared line 1", "Size: declared line 2"])
+  })
+
+  test("written in a sketch before places were is used anywhere", () => {
+    const problem$: Array<string> = []
+    expect(proposedOf({ variant$: [], base$: [], axis$: [], token$: [], removed$: [], use$: [{ variant: "Ref", namespace: "VALUE" }] }, "proposed", problem$).use$).toEqual([{ variant: "Ref", place: { kind: "ANYWHERE" }, namespace: "VALUE" }])
+    expect(problem$).toEqual([])
+  })
+})
+
 describe("a declaration", () => {
   test("into the nearest of the regions named goes past a block; into the nearest, not", () => {
     expect(named("{\n  var count = 0;\n}\nsay count;\n", file(block(declared("var", "count", "0")), say("count")))).toEqual(["count: declared here", "count: declared line 2"])
@@ -135,15 +151,17 @@ describe("the entries for names", () => {
         { variant: "Say", label: "value", name$: ["Name"], into: { kind: "OWN" }, namespace$: ["VALUE"] },
         { variant: "Var", label: "value", name$: ["Label"], into: { kind: "NEAREST_OF", region$: ["Say"] }, namespace$: ["VALUE"] }
       ],
-      use$: [...TOY.use$, { variant: "Number", namespace: "LABEL" }]
+      use$: [...TOY.use$, { variant: "Number", place: { kind: "ANYWHERE" }, namespace: "LABEL" }, { variant: "Ref", place: { kind: "SLOT", variant: "Say", label: "type" }, namespace: "VALUE" }, { variant: "Ref", place: { kind: "SLOT", variant: "Typed", label: "type" }, namespace: "TYPE" }]
     })).toEqual([
       "region Block: described twice",
+      "use Ref in Typed type: described twice",
       "region Loop: Loop, a variant not described",
       "declaration Let binding: no slot binding in Let's template",
       "declaration Say value: into its own region, but Say opens none",
       "declaration Var value, a name: Label, a variant not described",
       "declaration Var value: into the nearest Say, which opens no region",
-      "use Number: namespace LABEL, which no declaration declares into"
+      "use Number: namespace LABEL, which no declaration declares into",
+      "use Ref in Say type: no slot type in Say's template"
     ])
   })
 
@@ -172,7 +190,8 @@ describe("the entries for names", () => {
     const fn = language.variant$.find((each) => each.variant === "FunctionDeclaration")!
     const kept = describedOf({ language: "TYPESCRIPT", proposed: { ...NOTHING_PROPOSED, variant$: [fn] } })!
     expect(kept.region$.some((each) => each.variant === "FunctionDeclaration")).toBe(true)
-    expect(kept.declaration$.filter((each) => each.variant === "FunctionDeclaration").map((each) => each.label)).toEqual(["name", "parameters"])
+    expect(kept.declaration$.filter((each) => each.variant === "FunctionDeclaration")).toEqual(language.declaration$.filter((each) => each.variant === "FunctionDeclaration"))
+    expect(kept.declaration$.some((each) => each.variant === "FunctionDeclaration")).toBe(true)
     const gone = describedOf({ language: "TYPESCRIPT", proposed: { ...NOTHING_PROPOSED, removed$: ["FunctionDeclaration"] } })!
     expect(gone.region$.some((each) => each.variant === "FunctionDeclaration")).toBe(false)
     expect(gone.declaration$.some((each) => each.variant === "FunctionDeclaration")).toBe(false)
