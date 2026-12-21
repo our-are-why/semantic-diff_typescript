@@ -169,7 +169,42 @@ replace covering them; a nesting's new parts, .filter(f) round items,
 covered by the node replace or listed; whether a node replace with nothing
 kept names its token as a driver, as true made false might.
 
-## Two layers: the facts, and informed by them
+## Two layers, renamed: structural and semantic
+
+Since 2026-12-21, after facts round 7 and the talk on its free names: the
+facts layer is the **structural** layer, `target-outline/tree-diff/structural/`,
+and the informed layer the **semantic**, `target-outline/tree-diff/semantic/`.
+The user: "should the intial layer just be red/green mechanical granular
+precise ast strucutural changes... without semantic inference.... maybe
+layer 1 should be 'mechanical' or 'structural' and layer 2 can be
+'semantic'", and of "facts", "it implies 'informed' layer isnt fact based".
+
+- **The structural layer, two rules.** A node of the same kind in the same
+  place is kept; the text changed inside a kept node is taken out and put in.
+  Nothing about names, values or meaning: no binding, nothing "established"
+  elsewhere. A node's parts line up as a list: identical parts anchor, in
+  order, two trading places anchoring neither; between anchors, parts pair
+  first with first, the same kind kept, the extra taken out or put in
+  (structural round 9, twice made three times: twice kept as three, times
+  put in). Structural rounds 8 and 9 judged the twenty-three settled cases
+  the rules drew otherwise again: every settled structural case now agrees
+  with them, two sentences swapped, maybe, being reconciled.
+- **The semantic layer** reads both trees and the structural changes and is
+  free to group them otherwise: two respelled operands one swap, a respelled
+  name a rename or a retarget, a respelled literal a changed value.
+- **The contract,** in place of "the informed layer never touches what the
+  facts kept": both layers describe the same changed text, grouped
+  differently; a semantic record covers text the structural layer has
+  changed, no more, no less.
+
+Settled structural cases the two rules draw otherwise, a literal, a word, a
+link, code, a retarget, a call whose parts all changed, operands swapped in
+their slots, are judged again. Facts round 8, arguing "established", was
+withdrawn half judged; its verdicts kept for the semantic layer. Below, the
+facts and the informed are these two layers under their old names, and the
+old contract.
+
+## Two layers: the facts, and informed by them (the old names)
 
 After tree diff round 21 the user wondered whether a move is "a downstream
 inferrence thing", remove and insert "a safer fallback than accidentally
@@ -188,7 +223,7 @@ should make the coarse layer... only insert and remove", then "the first
 layer of diffs are remove and inserts only", and the facts were cleared to
 be judged again from round 1: "clear and rejudge".
 
-**The facts,** `target-outline/tree-diff/facts/`: what's kept and what
+**The facts,** now `target-outline/tree-diff/structural/`: what's kept and what
 isn't. Runs taken out and runs put in, no record saying what became what.
 
 - **Kept,** proposed: a node of the same variant in the same place, a slot
@@ -202,7 +237,7 @@ isn't. Runs taken out and runs put in, no record saying what became what.
   taken out and put in whole, proposed: whether it's the same name renamed
   or a use made to name another binding is a pairing, the informed layer's.
 
-**The informed,** `target-outline/tree-diff/informed/`: on the facts, every
+**The informed,** now `target-outline/tree-diff/semantic/`: on the facts, every
 pairing, each with the changes inside it.
 
 - **A token replace,** a removal and an insert at one place, its node the

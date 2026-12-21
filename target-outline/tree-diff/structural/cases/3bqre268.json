@@ -1,9 +1,9 @@
 {
-  "title": "A use made to point at another const",
-  "description": "save(draft) made save(final), both declared above",
+  "title": "A use switched to another variable",
+  "description": "print(total) made print(sum), both declared",
   "language": "TYPESCRIPT",
   "original": {
-    "snippet": "const draft = load();\nconst final = load();\nsave(draft);\n",
+    "snippet": "const total = 1;\nconst sum = 2;\nprint(total);\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -49,48 +49,14 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "CallExpression",
+                  "variant": "NumericLiteral",
                   "part$": [
                     {
-                      "kind": "SLOT",
-                      "label": "callee",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              14,
-                              18
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "arguments",
-                      "node": {
-                        "variant": "ArgumentList",
-                        "part$": [
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              18,
-                              19
-                            ],
-                            "freedom": "FIXED"
-                          },
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              19,
-                              20
-                            ],
-                            "freedom": "FIXED"
-                          }
-                        ]
-                      }
+                      "kind": "LITERAL",
+                      "span": [
+                        14,
+                        15
+                      ]
                     }
                   ]
                 }
@@ -98,8 +64,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  20,
-                  21
+                  15,
+                  16
                 ],
                 "freedom": "FIXED"
               }
@@ -115,8 +81,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  22,
-                  27
+                  17,
+                  22
                 ],
                 "freedom": "FIXED"
               },
@@ -129,8 +95,8 @@
                     {
                       "kind": "NAME",
                       "span": [
-                        28,
-                        33
+                        23,
+                        26
                       ]
                     }
                   ]
@@ -139,8 +105,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  34,
-                  35
+                  27,
+                  28
                 ],
                 "freedom": "FIXED"
               },
@@ -148,48 +114,14 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "CallExpression",
+                  "variant": "NumericLiteral",
                   "part$": [
                     {
-                      "kind": "SLOT",
-                      "label": "callee",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              36,
-                              40
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "arguments",
-                      "node": {
-                        "variant": "ArgumentList",
-                        "part$": [
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              40,
-                              41
-                            ],
-                            "freedom": "FIXED"
-                          },
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              41,
-                              42
-                            ],
-                            "freedom": "FIXED"
-                          }
-                        ]
-                      }
+                      "kind": "LITERAL",
+                      "span": [
+                        29,
+                        30
+                      ]
                     }
                   ]
                 }
@@ -197,8 +129,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  42,
-                  43
+                  30,
+                  31
                 ],
                 "freedom": "FIXED"
               }
@@ -226,8 +158,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              44,
-                              48
+                              32,
+                              37
                             ]
                           }
                         ]
@@ -242,8 +174,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              48,
-                              49
+                              37,
+                              38
                             ],
                             "freedom": "FIXED"
                           },
@@ -256,8 +188,8 @@
                                 {
                                   "kind": "REFERENCE",
                                   "span": [
-                                    49,
-                                    54
+                                    38,
+                                    43
                                   ]
                                 }
                               ]
@@ -266,8 +198,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              54,
-                              55
+                              43,
+                              44
                             ],
                             "freedom": "FIXED"
                           }
@@ -280,8 +212,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  55,
-                  56
+                  44,
+                  45
                 ],
                 "freedom": "FIXED"
               }
@@ -292,7 +224,7 @@
     }
   },
   "proposal": {
-    "snippet": "const draft = load();\nconst final = load();\nsave(final);\n",
+    "snippet": "const total = 1;\nconst sum = 2;\nprint(sum);\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -338,48 +270,14 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "CallExpression",
+                  "variant": "NumericLiteral",
                   "part$": [
                     {
-                      "kind": "SLOT",
-                      "label": "callee",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              14,
-                              18
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "arguments",
-                      "node": {
-                        "variant": "ArgumentList",
-                        "part$": [
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              18,
-                              19
-                            ],
-                            "freedom": "FIXED"
-                          },
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              19,
-                              20
-                            ],
-                            "freedom": "FIXED"
-                          }
-                        ]
-                      }
+                      "kind": "LITERAL",
+                      "span": [
+                        14,
+                        15
+                      ]
                     }
                   ]
                 }
@@ -387,8 +285,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  20,
-                  21
+                  15,
+                  16
                 ],
                 "freedom": "FIXED"
               }
@@ -404,8 +302,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  22,
-                  27
+                  17,
+                  22
                 ],
                 "freedom": "FIXED"
               },
@@ -418,8 +316,8 @@
                     {
                       "kind": "NAME",
                       "span": [
-                        28,
-                        33
+                        23,
+                        26
                       ]
                     }
                   ]
@@ -428,8 +326,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  34,
-                  35
+                  27,
+                  28
                 ],
                 "freedom": "FIXED"
               },
@@ -437,48 +335,14 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "CallExpression",
+                  "variant": "NumericLiteral",
                   "part$": [
                     {
-                      "kind": "SLOT",
-                      "label": "callee",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              36,
-                              40
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "arguments",
-                      "node": {
-                        "variant": "ArgumentList",
-                        "part$": [
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              40,
-                              41
-                            ],
-                            "freedom": "FIXED"
-                          },
-                          {
-                            "kind": "SYNTAX",
-                            "span": [
-                              41,
-                              42
-                            ],
-                            "freedom": "FIXED"
-                          }
-                        ]
-                      }
+                      "kind": "LITERAL",
+                      "span": [
+                        29,
+                        30
+                      ]
                     }
                   ]
                 }
@@ -486,8 +350,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  42,
-                  43
+                  30,
+                  31
                 ],
                 "freedom": "FIXED"
               }
@@ -515,8 +379,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              44,
-                              48
+                              32,
+                              37
                             ]
                           }
                         ]
@@ -531,8 +395,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              48,
-                              49
+                              37,
+                              38
                             ],
                             "freedom": "FIXED"
                           },
@@ -545,8 +409,8 @@
                                 {
                                   "kind": "REFERENCE",
                                   "span": [
-                                    49,
-                                    54
+                                    38,
+                                    41
                                   ]
                                 }
                               ]
@@ -555,8 +419,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              54,
-                              55
+                              41,
+                              42
                             ],
                             "freedom": "FIXED"
                           }
@@ -569,8 +433,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  55,
-                  56
+                  42,
+                  43
                 ],
                 "freedom": "FIXED"
               }
@@ -587,20 +451,22 @@
         "node": [
           2,
           0,
+          1,
           1
         ],
         "part": [
-          1,
-          2
+          0,
+          1
         ]
       },
       "place_proposal": {
         "node": [
           2,
           0,
+          1,
           1
         ],
-        "before": 1
+        "before": 0
       }
     },
     {
@@ -609,19 +475,21 @@
         "node": [
           2,
           0,
+          1,
           1
         ],
-        "before": 1
+        "before": 0
       },
       "run_proposal": {
         "node": [
           2,
           0,
+          1,
           1
         ],
         "part": [
-          1,
-          2
+          0,
+          1
         ]
       }
     }

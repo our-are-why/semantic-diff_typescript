@@ -153,35 +153,39 @@
       "kind": "REMOVE",
       "run_original": {
         "node": [
-          0
+          0,
+          3
         ],
         "part": [
-          3,
-          4
+          0,
+          1
         ]
       },
       "place_proposal": {
         "node": [
-          0
+          0,
+          3
         ],
-        "before": 3
+        "before": 0
       }
     },
     {
       "kind": "INSERT",
       "place_original": {
         "node": [
-          0
+          0,
+          3
         ],
-        "before": 3
+        "before": 0
       },
       "run_proposal": {
         "node": [
-          0
+          0,
+          3
         ],
         "part": [
-          3,
-          4
+          0,
+          1
         ]
       }
     }

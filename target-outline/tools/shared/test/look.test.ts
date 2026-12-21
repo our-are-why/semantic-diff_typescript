@@ -169,16 +169,16 @@ describe("a tree diff's looks", () => {
     expect(placed("say c + b;", replace([]))).toEqual(["diff$[0]: both nodes are Say and nothing moved up or down: the change belongs inside the node"])
   })
 
-  test("a facts case takes removals and inserts only, every pairing the informed layer's; an informed case takes them all", () => {
+  test("a structural case takes removals and inserts only, every pairing the semantic layer's; a semantic case takes them all", () => {
     const move = { kind: "MOVE", run_original: run([0], 0), run_proposal: run([0], 0) }
     const token = { kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }
     const replace = { kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [], moved$: [] }
     const insert = { kind: "INSERT", place_original: { node: [0], before: 1 }, run_proposal: run([0], 1) }
-    const facts: Array<string> = [], informed: Array<string> = []
-    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", facts, "FACTS").map((diff) => diff.kind)).toEqual(["INSERT"])
-    expect(facts).toEqual(["diff$[0].kind: a MOVE, the informed layer's, not a fact", "diff$[1].kind: a TOKEN_REPLACE, the informed layer's, not a fact", "diff$[2].kind: a NODE_REPLACE, the informed layer's, not a fact"])
-    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", informed, "INFORMED").map((diff) => diff.kind)).toEqual(["MOVE", "TOKEN_REPLACE", "NODE_REPLACE", "INSERT"])
-    expect(informed).toEqual([])
+    const structural: Array<string> = [], semantic: Array<string> = []
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", structural, "STRUCTURAL").map((diff) => diff.kind)).toEqual(["INSERT"])
+    expect(structural).toEqual(["diff$[0].kind: a MOVE, the semantic layer's, not a structural one", "diff$[1].kind: a TOKEN_REPLACE, the semantic layer's, not a structural one", "diff$[2].kind: a NODE_REPLACE, the semantic layer's, not a structural one"])
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", semantic, "SEMANTIC").map((diff) => diff.kind)).toEqual(["MOVE", "TOKEN_REPLACE", "NODE_REPLACE", "INSERT"])
+    expect(semantic).toEqual([])
   })
 
   test("a rewrap between nodes of one variant is a change of its own", () => {

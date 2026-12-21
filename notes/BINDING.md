@@ -148,7 +148,16 @@ Proposed, two rules, the first first.
 Regions pair as the facts keep their nodes. Free names pair by their text,
 what's outside the snippet being the same on both sides.
 
-## What the facts do with it
+## What the structural layer does with it: nothing
+
+Since 2026-12-21 (TREE_DIFF.md, the layers renamed): the structural layer
+reads no names. A name is a node like any other, kept by its kind and place,
+its text, changed, taken out and put in. Renames, retargets, free names,
+names newly hidden or left behind, "established", all the semantic layer's.
+What follows was written for the facts layer, the structural under its old
+name; it stands as what the semantic layer reads.
+
+## What the facts do with it (the old names)
 
 - **A declared name:** kept by its place, as any node; its token taken out
   and put in where it's renamed.

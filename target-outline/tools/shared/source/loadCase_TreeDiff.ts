@@ -1,7 +1,7 @@
 import type {
   _Case_TreeDiff_,
   _Layer_TreeDiff_,
-  _Kind_Facts_TreeDiff_,
+  _Kind_Structural_TreeDiff_,
   _Side_TreeDiff_,
   _Diff_TreeDiff_,
   _Kind_TreeDiff_,
@@ -95,23 +95,23 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "PAIR"
 ]
 
-// the kinds the facts take: what's taken out and what's put in
-const KIND$__Facts: Array<_Kind_Facts_TreeDiff_> = [
+// the kinds the structural layer takes: what's taken out and what's put in
+const KIND$__Structural: Array<_Kind_Structural_TreeDiff_> = [
   "INSERT",
   "REMOVE"
 ]
 
-// the kinds each layer's records may be: the facts', and every kind for the
-// informed, on the facts
+// the kinds each layer's records may be: the structural layer's, and every
+// kind for the semantic
 const KIND$__Layer: Record<_Layer_TreeDiff_, Array<_Kind_TreeDiff_>> = {
-  FACTS: KIND$__Facts,
-  INFORMED: KIND$__TreeDiff
+  STRUCTURAL: KIND$__Structural,
+  SEMANTIC: KIND$__TreeDiff
 }
 
 // the layer a tree diff target's kind reads its cases at
-const LAYER__Kind: Record<"TREE_DIFF_FACTS" | "TREE_DIFF_INFORMED", _Layer_TreeDiff_> = {
-  TREE_DIFF_FACTS: "FACTS",
-  TREE_DIFF_INFORMED: "INFORMED"
+const LAYER__Kind: Record<"TREE_DIFF_STRUCTURAL" | "TREE_DIFF_SEMANTIC", _Layer_TreeDiff_> = {
+  TREE_DIFF_STRUCTURAL: "STRUCTURAL",
+  TREE_DIFF_SEMANTIC: "SEMANTIC"
 }
 
 // a part a diff takes: the diff, by its index, its kind, and whether the
@@ -214,7 +214,7 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     }
     const kind = record["kind"]
     if (KIND$__TreeDiff.includes(kind as _Kind_TreeDiff_) && !KIND$__Layer[layer].includes(kind as _Kind_TreeDiff_)) {
-      problem$.push(`${at}.kind: a ${kind}, the informed layer's, not a fact`)
+      problem$.push(`${at}.kind: a ${kind}, the semantic layer's, not a structural one`)
       return []
     }
     if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]

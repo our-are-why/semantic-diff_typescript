@@ -75,7 +75,17 @@ These are the informed target's, as every case settled before the split is.
   18 and 19).
 - **Two pieces trading places:** a pair of two moves (round 20).
 
-## What the facts keep, what the informed layer pairs
+## What the structural layer keeps, what the semantic layer pairs
+
+Renamed 2026-12-21 (TREE_DIFF.md): the facts layer is the structural, the
+informed the semantic. The structural layer keeps a node of the same kind in
+the same place and takes the text changed inside it out and in, nothing
+more; the semantic layer reads both trees and may group the structural
+changes otherwise, both describing the same changed text. Below, under the
+old names and the old contract, "kept" was to be what no reading contests;
+the structural layer now keeps by kind and place alone.
+
+## What the facts keep, what the informed layer pairs (the old names)
 
 Tree diffs are two layers, each a target, as TREE_DIFF.md's two layers say.
 

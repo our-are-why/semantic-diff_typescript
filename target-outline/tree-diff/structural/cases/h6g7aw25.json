@@ -1,9 +1,9 @@
 {
-  "title": "A link changed",
-  "description": "the link's retry made retries",
-  "language": "TYPESCRIPT",
+  "title": "Code in a sentence changed",
+  "description": "save() made load(), in its backticks",
+  "language": "JAVASCRIPT",
   "original": {
-    "snippet": "// Retries once. https://example.com/retry\nretry(job);\n",
+    "snippet": "// Calls `save()` first.\nsave(draft);\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -49,8 +49,40 @@
                                         "kind": "WORD",
                                         "span": [
                                           3,
-                                          10
+                                          8
                                         ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "sources",
+                                  "node": {
+                                    "variant": "Source",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          9,
+                                          10
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "LITERAL",
+                                        "span": [
+                                          10,
+                                          16
+                                        ]
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          16,
+                                          17
+                                        ],
+                                        "freedom": "FIXED"
                                       }
                                     ]
                                   }
@@ -64,8 +96,8 @@
                                       {
                                         "kind": "WORD",
                                         "span": [
-                                          11,
-                                          15
+                                          18,
+                                          23
                                         ]
                                       }
                                     ]
@@ -80,29 +112,13 @@
                                       {
                                         "kind": "SYNTAX",
                                         "span": [
-                                          15,
-                                          16
+                                          23,
+                                          24
                                         ],
                                         "freedom": "CHOSEN"
                                       }
                                     ]
                                   }
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "kind": "SLOT",
-                            "label": "sources",
-                            "node": {
-                              "variant": "Source",
-                              "part$": [
-                                {
-                                  "kind": "LITERAL",
-                                  "span": [
-                                    17,
-                                    42
-                                  ]
                                 }
                               ]
                             }
@@ -128,8 +144,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              43,
-                              48
+                              25,
+                              29
                             ]
                           }
                         ]
@@ -144,8 +160,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              48,
-                              49
+                              29,
+                              30
                             ],
                             "freedom": "FIXED"
                           },
@@ -158,8 +174,8 @@
                                 {
                                   "kind": "REFERENCE",
                                   "span": [
-                                    49,
-                                    52
+                                    30,
+                                    35
                                   ]
                                 }
                               ]
@@ -168,8 +184,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              52,
-                              53
+                              35,
+                              36
                             ],
                             "freedom": "FIXED"
                           }
@@ -182,8 +198,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  53,
-                  54
+                  36,
+                  37
                 ],
                 "freedom": "FIXED"
               }
@@ -194,7 +210,7 @@
     }
   },
   "proposal": {
-    "snippet": "// Retries once. https://example.com/retries\nretry(job);\n",
+    "snippet": "// Calls `load()` first.\nsave(draft);\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -240,8 +256,40 @@
                                         "kind": "WORD",
                                         "span": [
                                           3,
-                                          10
+                                          8
                                         ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "sources",
+                                  "node": {
+                                    "variant": "Source",
+                                    "part$": [
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          9,
+                                          10
+                                        ],
+                                        "freedom": "FIXED"
+                                      },
+                                      {
+                                        "kind": "LITERAL",
+                                        "span": [
+                                          10,
+                                          16
+                                        ]
+                                      },
+                                      {
+                                        "kind": "SYNTAX",
+                                        "span": [
+                                          16,
+                                          17
+                                        ],
+                                        "freedom": "FIXED"
                                       }
                                     ]
                                   }
@@ -255,8 +303,8 @@
                                       {
                                         "kind": "WORD",
                                         "span": [
-                                          11,
-                                          15
+                                          18,
+                                          23
                                         ]
                                       }
                                     ]
@@ -271,29 +319,13 @@
                                       {
                                         "kind": "SYNTAX",
                                         "span": [
-                                          15,
-                                          16
+                                          23,
+                                          24
                                         ],
                                         "freedom": "CHOSEN"
                                       }
                                     ]
                                   }
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "kind": "SLOT",
-                            "label": "sources",
-                            "node": {
-                              "variant": "Source",
-                              "part$": [
-                                {
-                                  "kind": "LITERAL",
-                                  "span": [
-                                    17,
-                                    44
-                                  ]
                                 }
                               ]
                             }
@@ -319,8 +351,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              45,
-                              50
+                              25,
+                              29
                             ]
                           }
                         ]
@@ -335,8 +367,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              50,
-                              51
+                              29,
+                              30
                             ],
                             "freedom": "FIXED"
                           },
@@ -349,8 +381,8 @@
                                 {
                                   "kind": "REFERENCE",
                                   "span": [
-                                    51,
-                                    54
+                                    30,
+                                    35
                                   ]
                                 }
                               ]
@@ -359,8 +391,8 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              54,
-                              55
+                              35,
+                              36
                             ],
                             "freedom": "FIXED"
                           }
@@ -373,8 +405,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  55,
-                  56
+                  36,
+                  37
                 ],
                 "freedom": "FIXED"
               }
@@ -391,6 +423,8 @@
         "node": [
           0,
           0,
+          1,
+          0,
           1
         ],
         "part": [
@@ -401,6 +435,8 @@
       "place_proposal": {
         "node": [
           0,
+          0,
+          1,
           0,
           1
         ],
@@ -413,6 +449,8 @@
         "node": [
           0,
           0,
+          1,
+          0,
           1
         ],
         "before": 1
@@ -420,6 +458,8 @@
       "run_proposal": {
         "node": [
           0,
+          0,
+          1,
           0,
           1
         ],

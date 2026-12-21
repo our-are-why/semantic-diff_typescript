@@ -1,9 +1,9 @@
 {
-  "title": "Two elements trading places",
-  "description": "second and third swapped in the array",
-  "language": "TYPESCRIPT",
+  "title": "Factors swapped",
+  "description": "width * height written height * width",
+  "language": "JAVASCRIPT",
   "original": {
-    "snippet": "const order = [first, second, third];\n",
+    "snippet": "const area = width * height;\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -31,7 +31,7 @@
                       "kind": "NAME",
                       "span": [
                         6,
-                        11
+                        10
                       ]
                     }
                   ]
@@ -40,8 +40,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  12,
-                  13
+                  11,
+                  12
                 ],
                 "freedom": "FIXED"
               },
@@ -49,27 +49,19 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "ArrayLiteralExpression",
+                  "variant": "AsteriskExpression",
                   "part$": [
                     {
-                      "kind": "SYNTAX",
-                      "span": [
-                        14,
-                        15
-                      ],
-                      "freedom": "FIXED"
-                    },
-                    {
                       "kind": "SLOT",
-                      "label": "elements",
+                      "label": "left",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              15,
-                              20
+                              13,
+                              18
                             ]
                           }
                         ]
@@ -78,58 +70,26 @@
                     {
                       "kind": "SYNTAX",
                       "span": [
-                        20,
-                        21
+                        19,
+                        20
                       ],
                       "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
-                      "label": "elements",
+                      "label": "right",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              22,
-                              28
+                              21,
+                              27
                             ]
                           }
                         ]
                       }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        28,
-                        29
-                      ],
-                      "freedom": "FIXED"
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "elements",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              30,
-                              35
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        35,
-                        36
-                      ],
-                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -137,8 +97,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  36,
-                  37
+                  27,
+                  28
                 ],
                 "freedom": "FIXED"
               }
@@ -149,7 +109,7 @@
     }
   },
   "proposal": {
-    "snippet": "const order = [first, third, second];\n",
+    "snippet": "const area = height * width;\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -177,7 +137,7 @@
                       "kind": "NAME",
                       "span": [
                         6,
-                        11
+                        10
                       ]
                     }
                   ]
@@ -186,8 +146,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  12,
-                  13
+                  11,
+                  12
                 ],
                 "freedom": "FIXED"
               },
@@ -195,27 +155,19 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "ArrayLiteralExpression",
+                  "variant": "AsteriskExpression",
                   "part$": [
                     {
-                      "kind": "SYNTAX",
-                      "span": [
-                        14,
-                        15
-                      ],
-                      "freedom": "FIXED"
-                    },
-                    {
                       "kind": "SLOT",
-                      "label": "elements",
+                      "label": "left",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              15,
-                              20
+                              13,
+                              19
                             ]
                           }
                         ]
@@ -231,7 +183,7 @@
                     },
                     {
                       "kind": "SLOT",
-                      "label": "elements",
+                      "label": "right",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
@@ -244,38 +196,6 @@
                           }
                         ]
                       }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        27,
-                        28
-                      ],
-                      "freedom": "FIXED"
-                    },
-                    {
-                      "kind": "SLOT",
-                      "label": "elements",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              29,
-                              35
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "kind": "SYNTAX",
-                      "span": [
-                        35,
-                        36
-                      ],
-                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -283,8 +203,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  36,
-                  37
+                  27,
+                  28
                 ],
                 "freedom": "FIXED"
               }
@@ -300,19 +220,43 @@
       "run_original": {
         "node": [
           0,
-          3
+          3,
+          0
         ],
         "part": [
-          3,
-          4
+          0,
+          1
         ]
       },
       "place_proposal": {
         "node": [
           0,
-          3
+          3,
+          0
         ],
-        "before": 3
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          0
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
       }
     },
     {
@@ -320,39 +264,21 @@
       "run_original": {
         "node": [
           0,
-          3
+          3,
+          2
         ],
         "part": [
-          5,
-          6
+          0,
+          1
         ]
       },
       "place_proposal": {
         "node": [
           0,
-          3
-        ],
-        "before": 5
-      }
-    },
-    {
-      "kind": "INSERT",
-      "place_original": {
-        "node": [
-          0,
-          3
-        ],
-        "before": 3
-      },
-      "run_proposal": {
-        "node": [
-          0,
-          3
-        ],
-        "part": [
           3,
-          4
-        ]
+          2
+        ],
+        "before": 0
       }
     },
     {
@@ -360,18 +286,20 @@
       "place_original": {
         "node": [
           0,
-          3
+          3,
+          2
         ],
-        "before": 5
+        "before": 0
       },
       "run_proposal": {
         "node": [
           0,
-          3
+          3,
+          2
         ],
         "part": [
-          5,
-          6
+          0,
+          1
         ]
       }
     }

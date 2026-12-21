@@ -1,9 +1,9 @@
 {
-  "title": "Two sentences swapped",
-  "description": "Loads the file. and Retries once. trade places",
+  "title": "A word in a comment changed",
+  "description": "draft made file, in the comment above",
   "language": "JAVASCRIPT",
   "original": {
-    "snippet": "// Loads the file. Retries once.\nload(file);\n",
+    "snippet": "// The draft to save.\nconst draft = load();\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -11,7 +11,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "ExpressionStatement",
+            "variant": "ConstDeclaration",
             "part$": [
               {
                 "kind": "SLOT",
@@ -49,7 +49,7 @@
                                         "kind": "WORD",
                                         "span": [
                                           3,
-                                          8
+                                          6
                                         ]
                                       }
                                     ]
@@ -64,7 +64,7 @@
                                       {
                                         "kind": "WORD",
                                         "span": [
-                                          9,
+                                          7,
                                           12
                                         ]
                                       }
@@ -81,49 +81,7 @@
                                         "kind": "WORD",
                                         "span": [
                                           13,
-                                          17
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "kind": "SLOT",
-                                  "label": "marks",
-                                  "node": {
-                                    "variant": "Punctuation",
-                                    "part$": [
-                                      {
-                                        "kind": "SYNTAX",
-                                        "span": [
-                                          17,
-                                          18
-                                        ],
-                                        "freedom": "CHOSEN"
-                                      }
-                                    ]
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "kind": "SLOT",
-                            "label": "sentences",
-                            "node": {
-                              "variant": "Sentence",
-                              "part$": [
-                                {
-                                  "kind": "SLOT",
-                                  "label": "words",
-                                  "node": {
-                                    "variant": "Word",
-                                    "part$": [
-                                      {
-                                        "kind": "WORD",
-                                        "span": [
-                                          19,
-                                          26
+                                          15
                                         ]
                                       }
                                     ]
@@ -138,8 +96,8 @@
                                       {
                                         "kind": "WORD",
                                         "span": [
-                                          27,
-                                          31
+                                          16,
+                                          20
                                         ]
                                       }
                                     ]
@@ -154,8 +112,8 @@
                                       {
                                         "kind": "SYNTAX",
                                         "span": [
-                                          31,
-                                          32
+                                          20,
+                                          21
                                         ],
                                         "freedom": "CHOSEN"
                                       }
@@ -172,8 +130,40 @@
                 }
               },
               {
+                "kind": "SYNTAX",
+                "span": [
+                  22,
+                  27
+                ],
+                "freedom": "FIXED"
+              },
+              {
                 "kind": "SLOT",
-                "label": "expression",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        28,
+                        33
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  34,
+                  35
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
                 "node": {
                   "variant": "CallExpression",
                   "part$": [
@@ -186,8 +176,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              33,
-                              37
+                              36,
+                              40
                             ]
                           }
                         ]
@@ -202,32 +192,16 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              37,
-                              38
+                              40,
+                              41
                             ],
                             "freedom": "FIXED"
                           },
                           {
-                            "kind": "SLOT",
-                            "label": "items",
-                            "node": {
-                              "variant": "IdentifierReference",
-                              "part$": [
-                                {
-                                  "kind": "REFERENCE",
-                                  "span": [
-                                    38,
-                                    42
-                                  ]
-                                }
-                              ]
-                            }
-                          },
-                          {
                             "kind": "SYNTAX",
                             "span": [
-                              42,
-                              43
+                              41,
+                              42
                             ],
                             "freedom": "FIXED"
                           }
@@ -240,8 +214,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  43,
-                  44
+                  42,
+                  43
                 ],
                 "freedom": "FIXED"
               }
@@ -252,7 +226,7 @@
     }
   },
   "proposal": {
-    "snippet": "// Retries once. Loads the file.\nload(file);\n",
+    "snippet": "// The file to save.\nconst draft = load();\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -260,7 +234,7 @@
           "kind": "SLOT",
           "label": "statements",
           "node": {
-            "variant": "ExpressionStatement",
+            "variant": "ConstDeclaration",
             "part$": [
               {
                 "kind": "SLOT",
@@ -298,7 +272,7 @@
                                         "kind": "WORD",
                                         "span": [
                                           3,
-                                          10
+                                          6
                                         ]
                                       }
                                     ]
@@ -313,8 +287,8 @@
                                       {
                                         "kind": "WORD",
                                         "span": [
-                                          11,
-                                          15
+                                          7,
+                                          11
                                         ]
                                       }
                                     ]
@@ -322,73 +296,31 @@
                                 },
                                 {
                                   "kind": "SLOT",
-                                  "label": "marks",
+                                  "label": "words",
                                   "node": {
-                                    "variant": "Punctuation",
+                                    "variant": "Word",
                                     "part$": [
                                       {
-                                        "kind": "SYNTAX",
+                                        "kind": "WORD",
+                                        "span": [
+                                          12,
+                                          14
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "kind": "SLOT",
+                                  "label": "words",
+                                  "node": {
+                                    "variant": "Word",
+                                    "part$": [
+                                      {
+                                        "kind": "WORD",
                                         "span": [
                                           15,
-                                          16
-                                        ],
-                                        "freedom": "CHOSEN"
-                                      }
-                                    ]
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "kind": "SLOT",
-                            "label": "sentences",
-                            "node": {
-                              "variant": "Sentence",
-                              "part$": [
-                                {
-                                  "kind": "SLOT",
-                                  "label": "words",
-                                  "node": {
-                                    "variant": "Word",
-                                    "part$": [
-                                      {
-                                        "kind": "WORD",
-                                        "span": [
-                                          17,
-                                          22
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "kind": "SLOT",
-                                  "label": "words",
-                                  "node": {
-                                    "variant": "Word",
-                                    "part$": [
-                                      {
-                                        "kind": "WORD",
-                                        "span": [
-                                          23,
-                                          26
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "kind": "SLOT",
-                                  "label": "words",
-                                  "node": {
-                                    "variant": "Word",
-                                    "part$": [
-                                      {
-                                        "kind": "WORD",
-                                        "span": [
-                                          27,
-                                          31
+                                          19
                                         ]
                                       }
                                     ]
@@ -403,8 +335,8 @@
                                       {
                                         "kind": "SYNTAX",
                                         "span": [
-                                          31,
-                                          32
+                                          19,
+                                          20
                                         ],
                                         "freedom": "CHOSEN"
                                       }
@@ -421,8 +353,40 @@
                 }
               },
               {
+                "kind": "SYNTAX",
+                "span": [
+                  21,
+                  26
+                ],
+                "freedom": "FIXED"
+              },
+              {
                 "kind": "SLOT",
-                "label": "expression",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        27,
+                        32
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  33,
+                  34
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
                 "node": {
                   "variant": "CallExpression",
                   "part$": [
@@ -435,8 +399,8 @@
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              33,
-                              37
+                              35,
+                              39
                             ]
                           }
                         ]
@@ -451,32 +415,16 @@
                           {
                             "kind": "SYNTAX",
                             "span": [
-                              37,
-                              38
+                              39,
+                              40
                             ],
                             "freedom": "FIXED"
                           },
                           {
-                            "kind": "SLOT",
-                            "label": "items",
-                            "node": {
-                              "variant": "IdentifierReference",
-                              "part$": [
-                                {
-                                  "kind": "REFERENCE",
-                                  "span": [
-                                    38,
-                                    42
-                                  ]
-                                }
-                              ]
-                            }
-                          },
-                          {
                             "kind": "SYNTAX",
                             "span": [
-                              42,
-                              43
+                              40,
+                              41
                             ],
                             "freedom": "FIXED"
                           }
@@ -489,8 +437,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  43,
-                  44
+                  41,
+                  42
                 ],
                 "freedom": "FIXED"
               }
@@ -507,6 +455,8 @@
         "node": [
           0,
           0,
+          1,
+          0,
           1
         ],
         "part": [
@@ -518,31 +468,11 @@
         "node": [
           0,
           0,
+          1,
+          0,
           1
         ],
         "before": 0
-      }
-    },
-    {
-      "kind": "REMOVE",
-      "run_original": {
-        "node": [
-          0,
-          0,
-          1
-        ],
-        "part": [
-          1,
-          2
-        ]
-      },
-      "place_proposal": {
-        "node": [
-          0,
-          0,
-          1
-        ],
-        "before": 1
       }
     },
     {
@@ -550,6 +480,8 @@
       "place_original": {
         "node": [
           0,
+          0,
+          1,
           0,
           1
         ],
@@ -559,33 +491,13 @@
         "node": [
           0,
           0,
-          1
-        ],
-        "part": [
-          0,
-          1
-        ]
-      }
-    },
-    {
-      "kind": "INSERT",
-      "place_original": {
-        "node": [
-          0,
-          0,
-          1
-        ],
-        "before": 1
-      },
-      "run_proposal": {
-        "node": [
-          0,
-          0,
-          1
-        ],
-        "part": [
           1,
-          2
+          0,
+          1
+        ],
+        "part": [
+          0,
+          1
         ]
       }
     }

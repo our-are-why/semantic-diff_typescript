@@ -6,14 +6,18 @@
 // takes is the same before and after. Shared by every language, as the
 // trees are. The respaces aren't here: whitespace has no place in a tree yet.
 //
-// Two layers, each a target of its own. The facts: what's kept and what
-// isn't, runs taken out and runs put in, no record saying what became what.
-// The informed, on the facts: every pairing, a token or a node replaced, a
-// rename, a retarget, a move, a copy, a swap, a wrap, each with the changes
-// inside it; pairing what the facts took out with what they put in, or
-// reading finer inside it, never touching what the facts kept. A facts case
-// holds removals and inserts only; read as an informed one, it leaves the
-// facts as they are.
+// Two layers, each a target of its own. The structural: the tree's changes
+// as they are, no meaning read into them; a node of the same kind in the
+// same place kept, the text changed inside it taken out and put in, runs
+// taken out and runs put in, no record saying what became what. The
+// semantic: what the changes mean, every pairing, a token or a node
+// replaced, a rename, a retarget, a move, a copy, a swap, a wrap, each with
+// the changes inside it; read from both trees and the structural changes,
+// free to group them otherwise, two respelled operands one swap. Both
+// describe the same changed text, grouped differently: a semantic record
+// covers text the structural layer has changed, no more, no less. A
+// structural case holds removals and inserts only; read as a semantic one,
+// it leaves them as they are.
 
 import type {
   _Language_Case_,
@@ -23,8 +27,8 @@ import type {
 export {
   type _Case_TreeDiff_,
   type _Layer_TreeDiff_,
-  type _Diff_Facts_TreeDiff_,
-  type _Kind_Facts_TreeDiff_,
+  type _Diff_Structural_TreeDiff_,
+  type _Kind_Structural_TreeDiff_,
   type _Side_TreeDiff_,
   type _Diff_TreeDiff_,
   type _Kind_TreeDiff_,
@@ -61,8 +65,8 @@ interface _Case_TreeDiff_ {
 
 // which of the two a target's cases are read at
 type _Layer_TreeDiff_ =
-  | "FACTS"
-  | "INFORMED"
+  | "STRUCTURAL"
+  | "SEMANTIC"
 
 // a snippet and the tree it's read as, as a tree case has them
 interface _Side_TreeDiff_ {
@@ -86,13 +90,13 @@ type _Diff_TreeDiff_ =
 
 type _Kind_TreeDiff_ = _Diff_TreeDiff_["kind"]
 
-// a diff as the facts have it: a run taken out, or a run put in; every
-// other kind the informed layer's, an informed case taking them all
-type _Diff_Facts_TreeDiff_ =
+// a diff as the structural layer has it: a run taken out, or a run put in;
+// every other kind the semantic layer's, a semantic case taking them all
+type _Diff_Structural_TreeDiff_ =
   | _INSERT_TreeDiff_
   | _REMOVE_TreeDiff_
 
-type _Kind_Facts_TreeDiff_ = _Diff_Facts_TreeDiff_["kind"]
+type _Kind_Structural_TreeDiff_ = _Diff_Structural_TreeDiff_["kind"]
 
 // a run of the original written as a run of the proposal in its place
 interface _REPLACE_TreeDiff_ extends

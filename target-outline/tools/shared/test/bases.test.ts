@@ -235,10 +235,10 @@ describe("what's settled", () => {
 
   test("every settled tree diff case fits its description, each read at its layer", async () => {
     const file$ = [
-      ...(await Array.fromAsync(new Bun.Glob("target-outline/tree-diff/facts/cases/*.json").scan(ROOT))).map((file) => ({ file, layer: "FACTS" as const })),
-      ...(await Array.fromAsync(new Bun.Glob("target-outline/tree-diff/informed/cases/*.json").scan(ROOT))).map((file) => ({ file, layer: "INFORMED" as const }))
+      ...(await Array.fromAsync(new Bun.Glob("target-outline/tree-diff/structural/cases/*.json").scan(ROOT))).map((file) => ({ file, layer: "STRUCTURAL" as const })),
+      ...(await Array.fromAsync(new Bun.Glob("target-outline/tree-diff/semantic/cases/*.json").scan(ROOT))).map((file) => ({ file, layer: "SEMANTIC" as const }))
     ]
-    expect(file$.filter((each) => each.layer === "INFORMED").length).toBeGreaterThan(0)
+    expect(file$.filter((each) => each.layer === "SEMANTIC").length).toBeGreaterThan(0)
     for (const { file, layer } of file$) {
       const loaded = loadCase_TreeDiff({ id: file, text: await Bun.file(ROOT + file).text() }, layer)
       expect({ file, kind: loaded.kind, problem$: loaded.problem$ }).toEqual({ file, kind: "PARSED", problem$: [] })

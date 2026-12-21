@@ -1,9 +1,9 @@
 {
-  "title": "Factors swapped",
-  "description": "width * height written height * width",
-  "language": "JAVASCRIPT",
+  "title": "Two elements trading places",
+  "description": "second and third swapped in the array",
+  "language": "TYPESCRIPT",
   "original": {
-    "snippet": "const area = width * height;\n",
+    "snippet": "const order = [first, second, third];\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -31,7 +31,7 @@
                       "kind": "NAME",
                       "span": [
                         6,
-                        10
+                        11
                       ]
                     }
                   ]
@@ -40,8 +40,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  11,
-                  12
+                  12,
+                  13
                 ],
                 "freedom": "FIXED"
               },
@@ -49,125 +49,27 @@
                 "kind": "SLOT",
                 "label": "value",
                 "node": {
-                  "variant": "AsteriskExpression",
+                  "variant": "ArrayLiteralExpression",
                   "part$": [
-                    {
-                      "kind": "SLOT",
-                      "label": "left",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              13,
-                              18
-                            ]
-                          }
-                        ]
-                      }
-                    },
                     {
                       "kind": "SYNTAX",
                       "span": [
-                        19,
-                        20
+                        14,
+                        15
                       ],
                       "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
-                      "label": "right",
+                      "label": "elements",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
                           {
                             "kind": "REFERENCE",
                             "span": [
-                              21,
-                              27
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "kind": "SYNTAX",
-                "span": [
-                  27,
-                  28
-                ],
-                "freedom": "FIXED"
-              }
-            ]
-          }
-        }
-      ]
-    }
-  },
-  "proposal": {
-    "snippet": "const area = height * width;\n",
-    "tree": {
-      "variant": "SourceFile",
-      "part$": [
-        {
-          "kind": "SLOT",
-          "label": "statements",
-          "node": {
-            "variant": "ConstDeclaration",
-            "part$": [
-              {
-                "kind": "SYNTAX",
-                "span": [
-                  0,
-                  5
-                ],
-                "freedom": "FIXED"
-              },
-              {
-                "kind": "SLOT",
-                "label": "name",
-                "node": {
-                  "variant": "BindingIdentifier",
-                  "part$": [
-                    {
-                      "kind": "NAME",
-                      "span": [
-                        6,
-                        10
-                      ]
-                    }
-                  ]
-                }
-              },
-              {
-                "kind": "SYNTAX",
-                "span": [
-                  11,
-                  12
-                ],
-                "freedom": "FIXED"
-              },
-              {
-                "kind": "SLOT",
-                "label": "value",
-                "node": {
-                  "variant": "AsteriskExpression",
-                  "part$": [
-                    {
-                      "kind": "SLOT",
-                      "label": "left",
-                      "node": {
-                        "variant": "IdentifierReference",
-                        "part$": [
-                          {
-                            "kind": "REFERENCE",
-                            "span": [
-                              13,
-                              19
+                              15,
+                              20
                             ]
                           }
                         ]
@@ -183,7 +85,153 @@
                     },
                     {
                       "kind": "SLOT",
-                      "label": "right",
+                      "label": "elements",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              22,
+                              28
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        28,
+                        29
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "elements",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              30,
+                              35
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        35,
+                        36
+                      ],
+                      "freedom": "FIXED"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  36,
+                  37
+                ],
+                "freedom": "FIXED"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "const order = [first, third, second];\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ConstDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  0,
+                  5
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "span": [
+                  12,
+                  13
+                ],
+                "freedom": "FIXED"
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "ArrayLiteralExpression",
+                  "part$": [
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        14,
+                        15
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "elements",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              15,
+                              20
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        20,
+                        21
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "elements",
                       "node": {
                         "variant": "IdentifierReference",
                         "part$": [
@@ -196,6 +244,38 @@
                           }
                         ]
                       }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        27,
+                        28
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "elements",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              29,
+                              35
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        35,
+                        36
+                      ],
+                      "freedom": "FIXED"
                     }
                   ]
                 }
@@ -203,8 +283,8 @@
               {
                 "kind": "SYNTAX",
                 "span": [
-                  27,
-                  28
+                  36,
+                  37
                 ],
                 "freedom": "FIXED"
               }
@@ -220,6 +300,7 @@
       "run_original": {
         "node": [
           0,
+          3,
           3
         ],
         "part": [
@@ -230,6 +311,7 @@
       "place_proposal": {
         "node": [
           0,
+          3,
           3
         ],
         "before": 0
@@ -240,6 +322,7 @@
       "place_original": {
         "node": [
           0,
+          3,
           3
         ],
         "before": 0
@@ -247,6 +330,7 @@
       "run_proposal": {
         "node": [
           0,
+          3,
           3
         ],
         "part": [
@@ -260,19 +344,21 @@
       "run_original": {
         "node": [
           0,
-          3
+          3,
+          5
         ],
         "part": [
-          2,
-          3
+          0,
+          1
         ]
       },
       "place_proposal": {
         "node": [
           0,
-          3
+          3,
+          5
         ],
-        "before": 2
+        "before": 0
       }
     },
     {
@@ -280,18 +366,20 @@
       "place_original": {
         "node": [
           0,
-          3
+          3,
+          5
         ],
-        "before": 2
+        "before": 0
       },
       "run_proposal": {
         "node": [
           0,
-          3
+          3,
+          5
         ],
         "part": [
-          2,
-          3
+          0,
+          1
         ]
       }
     }
