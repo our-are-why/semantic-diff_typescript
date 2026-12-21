@@ -9,16 +9,22 @@
 //   is never written whole. It's the variant's own elements, its own$,
 //   inside the fragments it takes, its take$, the first listed outermost; and
 //   those inside the fragments its bases take, the nearest base's innermost.
-// - A fragment with an OWN element among its own$ is taken, wrapping its
-//   taker: whatever takes it goes where its OWN is. One without is placed,
-//   by name, among another's own$. Either way it stands for its own
-//   template, made the same way, its own$ inside the fragments it takes.
+// - A fragment is placed, by name, among another's own$, with what goes
+//   inside it, or taken, what goes inside it then all of its taker. Either
+//   way what's inside goes where its OWN elements are, at each of them; one
+//   without an OWN has nothing inside it, and is only placed. It stands for
+//   its own template, made the same way, its own$ inside the fragments it
+//   takes.
 // - A fragment is never inside itself, directly or through others. Each
 //   name, a variant's, a fragment's, a base's, an axis's, is given once.
 // - A template's elements give a node's parts: a SYNTAX element of one text
 //   gives a FIXED token, of more, or a SYNTAX_PATTERN element, a CHOSEN one;
 //   a CONTENT element a CONTENT token; a SLOT, SHARED or ATTRIBUTE element a
 //   holder of its own kind (Part.ts).
+// - A slot says what may fill it, its fill$, each a variant, or a base, any
+//   variant under it; an attribute's axis says the same of it by its
+//   options. What may is the language's to say, as far as the description
+//   has it: its syntax only, never what a name refers to or a type allows.
 // - Which languages are read by a description is its reader's to say:
 //   TypeScript's reads TypeScript and JavaScript alike.
 
@@ -31,6 +37,7 @@ export {
   type _Meant_Unwritten_,
   type _Element_Template_,
   type _Element_Fragment_,
+  type _Element_Leaf_,
   type _SYNTAX_Element_,
   type _SYNTAX_PATTERN_Element_,
   type _CONTENT_Element_,
@@ -63,7 +70,7 @@ interface _Variant_Description_ {
 
 // a fragment: a piece of template no node is of, by its name; the fragments
 // it takes, by name, the first outermost; and its own elements, in order,
-// an OWN among them making it one that's taken
+// an OWN among them, or inside one of them, wherever what's inside it goes
 interface _Fragment_Description_ {
   fragment: string
   take$: Array<string>
@@ -76,7 +83,8 @@ interface _Fragment_Description_ {
 // a base: a grouping no node is of, by its name; its members, each a variant
 // or a base, none a member of two bases, so the bases are a tree; and the
 // fragments it takes for every variant under it, by name, the first
-// outermost. A base that takes none only groups its members
+// outermost. A base that takes none only groups its members, for the slots
+// any of them may fill
 interface _Base_Description_ {
   base: string
   member$: [
@@ -105,22 +113,28 @@ type _Meant_Unwritten_ =
 
 // an element of a template, each as often as its count says
 type _Element_Template_ =
+  | _Element_Leaf_
+  | _GROUP_Element_<_Element_Template_>
+  | _CHOICE_Element_<_Element_Template_>
+  | _FRAGMENT_Element_<_Element_Template_>
+
+// an element of a fragment: any of a template's, or where what's inside the
+// fragment goes, at any depth
+type _Element_Fragment_ =
+  | _Element_Leaf_
+  | _GROUP_Element_<_Element_Fragment_>
+  | _CHOICE_Element_<_Element_Fragment_>
+  | _FRAGMENT_Element_<_Element_Fragment_>
+  | _OWN_Element_
+
+// an element with no elements in it
+type _Element_Leaf_ =
   | _SYNTAX_Element_
   | _SYNTAX_PATTERN_Element_
   | _CONTENT_Element_
   | _SLOT_Element_
   | _SHARED_Element_
   | _ATTRIBUTE_Element_
-  | _GROUP_Element_
-  | _CHOICE_Element_
-  | _FRAGMENT_Element_
-
-// an element of a fragment's own$: any of a template's, or, once at most,
-// where its taker goes; only among its own$ themselves, never inside a
-// group or a choice
-type _Element_Fragment_ =
-  | _Element_Template_
-  | _OWN_Element_
 
 // a syntax token, its text one of these: one, fixed, const; more, chosen,
 // ' or "
@@ -148,18 +162,28 @@ interface _CONTENT_Element_ {
   count: _Count_Element_
 }
 
-// a node in a slot, by its label
+// a node in a slot, by its label; and what may fill it, each a variant or a
+// base
 interface _SLOT_Element_ {
   kind: "SLOT"
   label: string
+  fill$: [
+    string,
+    ...Array<string>
+  ]
   count: _Count_Element_
 }
 
-// a node filling two or more slots at once, by their labels
+// a node filling two or more slots at once, by their labels; and what may
+// fill them all, each a variant or a base
 interface _SHARED_Element_ {
   kind: "SHARED"
   label$: [
     string,
+    string,
+    ...Array<string>
+  ]
+  fill$: [
     string,
     ...Array<string>
   ]
@@ -176,38 +200,39 @@ interface _ATTRIBUTE_Element_ {
 
 // elements together, one after another, as often as the group's count says:
 // a parameter's : and its type, a comma and the item after it
-interface _GROUP_Element_ {
+interface _GROUP_Element_<Element> {
   kind: "GROUP"
   element$: [
-    _Element_Template_,
-    _Element_Template_,
-    ...Array<_Element_Template_>
+    Element,
+    Element,
+    ...Array<Element>
   ]
   count: _Count_Element_
 }
 
 // one of its options each time, as often as the choice's count says: a
 // file's statements and comments, in any order
-interface _CHOICE_Element_ {
+interface _CHOICE_Element_<Element> {
   kind: "CHOICE"
   option$: [
-    _Element_Template_,
-    _Element_Template_,
-    ...Array<_Element_Template_>
+    Element,
+    Element,
+    ...Array<Element>
   ]
   count: _Count_Element_
 }
 
-// a fragment placed, by its name, one without an OWN: its template in this
-// element's place, as often as the count says
-interface _FRAGMENT_Element_ {
+// a fragment placed, by its name, and what goes inside it, where its OWN
+// elements are, nothing where it has none: its template in this element's
+// place, as often as the count says
+interface _FRAGMENT_Element_<Element> {
   kind: "FRAGMENT"
   fragment: string
+  inside$: Array<Element>
   count: _Count_Element_
 }
 
-// where a fragment's taker goes: the taker's own template, inside this
-// fragment's
+// where what's inside a fragment goes: what it's placed with, or its taker
 interface _OWN_Element_ {
   kind: "OWN"
 }

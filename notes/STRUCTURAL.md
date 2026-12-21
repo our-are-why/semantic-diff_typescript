@@ -28,9 +28,10 @@ untouched: the judge and the gallery still run from there.
   A template's elements each have a count; the archive's SAYS is CONTENT,
   with no kinds. Nothing in a template is written twice: a fragment, a
   piece of template no node is of, is placed by name among another's own
-  elements, or, with an OWN spot, taken, wrapping its taker; fragments
-  place and take other fragments, so a core like a signature comes in
-  configurations, and wrappers in bundles. A variant's template is its own
+  elements, with what goes inside it where its OWN spots are, a list round
+  its items; or taken, all of its taker then inside it. Fragments place and
+  take other fragments, so a core like a signature comes in configurations,
+  and wrappers in bundles. A variant's template is its own
   elements, its own$, inside what it takes, its take$, and what its bases
   take. Bases group variants by what they are, a
   tree, each taking fragments for every variant under it. The variants take
@@ -40,13 +41,21 @@ untouched: the judge and the gallery still run from there.
   of element; what they give is the element itself.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
-  Fifty-nine variants, the fifty-one the settled cases use and the eight
-  words of their attributes; twelve fragments; two bases, those that take a
-  fragment; six axes. The other variants stay in the archive until a case
-  needs them, the bases that only group until something reads them.
+  Sixty-five variants, the fifty-one the settled cases use, the eight words
+  of their attributes and the six only their slots need; eleven fragments;
+  six bases, those that take a fragment or that a slot names; six axes. The
+  other variants stay in the archive until a case needs them, the other
+  bases until something reads them.
+- **Each slot says what may fill it**, one or more variants or bases,
+  `value` any Expression, `body` a ClassBody, as the archive's
+  `VARIANT_BASES.md` designed it. What may is the specification's to say,
+  not a round's, as far as the variants here go; a round judges how a thing
+  is drawn, which node it is. Syntax only: not whether a name is declared
+  or a value is of its type. By their test, all sixty-two cases' trees keep
+  to it.
 - `tree/expand.ts`: a variant's template written out whole, no fragment,
   take or base left in it, for whatever reads templates. By its test, each
-  of the fifty-nine expands to the archive's template, so no tree changes.
+  of the sixty-five expands to the archive's template, so no tree changes.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
@@ -108,6 +117,13 @@ Nothing about names, values or meaning. Every settled case agrees with rules
 
 ## Open
 
+0. **For the parser, TypeScript's description reading a snippet itself:** the
+   text a name, a number or a word may have; which operator binds tighter;
+   the rules no template says, a line break ending a statement, a `<`. A
+   snippet is always valid code; the compiler says so, in the tests only.
+   Where a comment may go is the specification's; which node holds it, or
+   whether it stands on its own, is judged, and said variant by variant.
+   Not judged yet: a property named by a string or a number.
 1. **Another kind, the same shape:** `async` put on a function, `+` made
    `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
    only the word marked. Structural round 11, waiting to be judged, in the

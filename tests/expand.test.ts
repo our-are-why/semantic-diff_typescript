@@ -4,7 +4,7 @@
 
 import { describe, expect, test } from "bun:test"
 import { expandVariant } from "../tree/expand.ts"
-import { choice, fragment, group, own, slot, syntax, zeroOrMore, zeroOrOne, oneOrMore } from "../tree/templates.ts"
+import { choice, fragment, group, own, slot as slotOf, syntax, zeroOrMore, zeroOrOne, oneOrMore } from "../tree/templates.ts"
 import type { _Description_Language_, _Element_Template_, _Fragment_Description_ } from "../tree/Description.ts"
 
 // a variant V expanded, in a description of the fragments and bases given:
@@ -20,9 +20,13 @@ function brackets(name: string, open: string, close: string, take$: Array<string
   return { fragment: name, take$, own$: [syntax(open), own(), syntax(close)] }
 }
 
+// a slot, what fills it all one here
+const slot = (label: string) => slotOf(label, "Any")
+
 const ROUND = brackets("Round", "(", ")")
 const SQUARE = brackets("Square", "[", "]")
 const CURLY = brackets("Curly", "{", "}")
+const LISTED: _Fragment_Description_ = { fragment: "Listed", take$: [], own$: [own(), zeroOrMore(group(syntax(","), own()))] }
 const ANNOTATION: _Fragment_Description_ = { fragment: "Annotation", take$: [], own$: [syntax(":"), slot("type")] }
 
 describe("what a variant takes", () => {
@@ -81,6 +85,16 @@ describe("a fragment placed", () => {
       fragment$: [ANNOTATION, { fragment: "Typed", take$: [], own$: [slot("name"), fragment("Annotation")] }],
       own$: [zeroOrMore(group(syntax(","), fragment("Typed")))]
     })).toEqual([zeroOrMore(group(syntax(","), slot("name"), syntax(":"), slot("type")))])
+  })
+
+  test("puts what it's placed with where its OWN is, at each of them, in a group too", () => {
+    expect(expanded({ fragment$: [LISTED], own$: [syntax("("), fragment("Listed", slot("name"), slot("value")), syntax(")")] }))
+      .toEqual([syntax("("), slot("name"), slot("value"), zeroOrMore(group(syntax(","), slot("name"), slot("value"))), syntax(")")])
+  })
+
+  test("inside another fragment is given that one's inside where it asks for it", () => {
+    expect(expanded({ fragment$: [ROUND, LISTED, { fragment: "Call", take$: [], own$: [slot("callee"), fragment("Round", fragment("Listed", own()))] }], own$: [fragment("Call", slot("item"))] }))
+      .toEqual([slot("callee"), syntax("("), slot("item"), zeroOrMore(group(syntax(","), slot("item"))), syntax(")")])
   })
 
   test("goes inside what it takes", () => {

@@ -1,10 +1,14 @@
 // Helpers for writing a language's description (Description.ts), one for each
-// kind of element, once unless a count's put round it: slot("name"),
-// zeroOrOne(syntax(";")). They only shorten the writing: what they give is
-// the element itself, plain data.
+// kind of element, once unless a count's put round it: syntax("const"),
+// zeroOrOne(slot("type", "Type")). They only shorten the writing: what they
+// give is the element itself, plain data.
 
 import {
   type _Element_Template_,
+  type _Element_Fragment_,
+  type _GROUP_Element_,
+  type _CHOICE_Element_,
+  type _FRAGMENT_Element_,
   type _OWN_Element_
 } from "./Description.ts"
 
@@ -24,6 +28,9 @@ export {
   oneOrMore
 }
 
+// an element with a count: any but an OWN
+type _Element_Counted_ = Exclude<_Element_Fragment_, _OWN_Element_>
+
 // one text, fixed; more, chosen among
 function syntax(text: string, ...more: Array<string>): _Element_Template_ {
   return { kind: "SYNTAX", text$: [text, ...more], count: "ONE" }
@@ -37,44 +44,54 @@ function content(): _Element_Template_ {
   return { kind: "CONTENT", count: "ONE" }
 }
 
-function slot(label: string): _Element_Template_ {
-  return { kind: "SLOT", label, count: "ONE" }
+// a slot, by its label, and what may fill it, each a variant or a base
+function slot(label: string, fill: string, ...more: Array<string>): _Element_Template_ {
+  return { kind: "SLOT", label, fill$: [fill, ...more], count: "ONE" }
 }
 
-function shared(first: string, second: string, ...more: Array<string>): _Element_Template_ {
-  return { kind: "SHARED", label$: [first, second, ...more], count: "ONE" }
+// slots one node fills, by their labels, and what may fill them
+function shared(label$: [string, string, ...Array<string>], fill: string, ...more: Array<string>): _Element_Template_ {
+  return { kind: "SHARED", label$, fill$: [fill, ...more], count: "ONE" }
 }
 
 function attribute(axis: string): _Element_Template_ {
   return { kind: "ATTRIBUTE", axis, count: "ONE" }
 }
 
-function group(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _Element_Template_ {
+// a group, a choice and a placed fragment hold a template's elements, or, an
+// OWN at any depth among them, a fragment's, and are then only a fragment's
+function group(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _GROUP_Element_<_Element_Template_>
+function group(first: _Element_Fragment_, second: _Element_Fragment_, ...more: Array<_Element_Fragment_>): _GROUP_Element_<_Element_Fragment_>
+function group(first: _Element_Fragment_, second: _Element_Fragment_, ...more: Array<_Element_Fragment_>): _GROUP_Element_<_Element_Fragment_> {
   return { kind: "GROUP", element$: [first, second, ...more], count: "ONE" }
 }
 
-function choice(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _Element_Template_ {
+function choice(first: _Element_Template_, second: _Element_Template_, ...more: Array<_Element_Template_>): _CHOICE_Element_<_Element_Template_>
+function choice(first: _Element_Fragment_, second: _Element_Fragment_, ...more: Array<_Element_Fragment_>): _CHOICE_Element_<_Element_Fragment_>
+function choice(first: _Element_Fragment_, second: _Element_Fragment_, ...more: Array<_Element_Fragment_>): _CHOICE_Element_<_Element_Fragment_> {
   return { kind: "CHOICE", option$: [first, second, ...more], count: "ONE" }
 }
 
-// a fragment placed, by its name
-function fragment(name: string): _Element_Template_ {
-  return { kind: "FRAGMENT", fragment: name, count: "ONE" }
+// a fragment placed, by its name, and what goes inside it
+function fragment(name: string, ...inside$: Array<_Element_Template_>): _FRAGMENT_Element_<_Element_Template_>
+function fragment(name: string, ...inside$: Array<_Element_Fragment_>): _FRAGMENT_Element_<_Element_Fragment_>
+function fragment(name: string, ...inside$: Array<_Element_Fragment_>): _FRAGMENT_Element_<_Element_Fragment_> {
+  return { kind: "FRAGMENT", fragment: name, inside$, count: "ONE" }
 }
 
-// where a fragment's taker goes, no count of its own
+// where what's inside a fragment goes, no count of its own
 function own(): _OWN_Element_ {
   return { kind: "OWN" }
 }
 
-function zeroOrOne(element: _Element_Template_): _Element_Template_ {
+function zeroOrOne<Element extends _Element_Counted_>(element: Element): Element {
   return { ...element, count: "ZERO_OR_ONE" }
 }
 
-function zeroOrMore(element: _Element_Template_): _Element_Template_ {
+function zeroOrMore<Element extends _Element_Counted_>(element: Element): Element {
   return { ...element, count: "ZERO_OR_MORE" }
 }
 
-function oneOrMore(element: _Element_Template_): _Element_Template_ {
+function oneOrMore<Element extends _Element_Counted_>(element: Element): Element {
   return { ...element, count: "ONE_OR_MORE" }
 }

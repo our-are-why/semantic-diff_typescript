@@ -1,11 +1,15 @@
 // TypeScript's description, in the terms of tree/Description.ts, reading
-// JavaScript too: the variants the settled structural cases use, and the
-// words of their attributes. Others come in as cases need them.
+// JavaScript too: the variants the settled structural cases use, the words
+// of their attributes, and the variants only their slots need. Others come
+// in as cases need them.
 //
 // - A variant's named as the compiler, the specification or ESTree names it
 //   where one of them has the same thing, and by us where none does.
-// - A base is here only where it takes a fragment for its members; one that
-//   would only group them waits until something reads it.
+// - What may fill a slot is the specification's to say, and for a type the
+//   compiler's, as far as the variants here go: what else may, a method in
+//   an object, comes in with its variant.
+// - A base is here only where it takes a fragment for its members or a slot
+//   may be filled by any of them; others wait until something reads them.
 
 import { type _Description_Language_ } from "../../tree/Description.ts"
 import {
@@ -28,20 +32,20 @@ export { TYPESCRIPT__Description_Language }
 
 const TYPESCRIPT__Description_Language: _Description_Language_ = {
   fragment$: [
-    // Taken, wrapping their taker
+    // Taken, round the whole of what takes them
 
     // the comments held by a statement, before it and after it
     {
       fragment: "Trivia",
       take$: [],
-      own$: [zeroOrMore(slot("leadingTrivia")), own(), zeroOrMore(slot("trailingTrivia"))]
+      own$: [zeroOrMore(slot("leadingTrivia", "SingleLineComment")), own(), zeroOrMore(slot("trailingTrivia", "SingleLineComment"))]
     },
     // a class's or a member's decorators, before everything else of it, a
     // class's export too
     {
       fragment: "Decorated",
       take$: [],
-      own$: [zeroOrMore(slot("decorators")), own()]
+      own$: [zeroOrMore(slot("decorators", "Decorator")), own()]
     },
     // a declaration another module can reach, export an attribute of it
     {
@@ -49,78 +53,74 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [zeroOrOne(attribute("export")), own()]
     },
-    // two operands, the operator between them its taker's
+    // two operands, the operator between them inside
     {
       fragment: "Binary",
       take$: [],
-      own$: [slot("left"), own(), slot("right")]
+      own$: [slot("left", "Expression"), own(), slot("right", "Expression")]
     },
-    // a target written and a value read, the operator between them its
-    // taker's
+    // a target written and a value read, the operator between them inside
     {
       fragment: "Assignment",
       take$: [],
-      own$: [slot("target"), own(), slot("value")]
+      own$: [slot("target", "IdentifierReference", "AccessExpression"), own(), slot("value", "Expression")]
     },
 
-    // Placed, by name
+    // Placed, where they come
 
     // a name's type
     {
       fragment: "Annotation",
       take$: [],
-      own$: [syntax(":"), slot("type")]
+      own$: [syntax(":"), slot("type", "Type")]
     },
     // a declared name's first value, the specification's term, its = included
     {
       fragment: "Initializer",
       take$: [],
-      own$: [syntax("="), slot("value")]
+      own$: [syntax("="), slot("value", "Expression")]
     },
     // what a function takes and gives back
     {
       fragment: "Signature",
       take$: [],
       own$: [
-        zeroOrOne(slot("typeParameters")),
-        slot("parameters"),
-        zeroOrOne(group(syntax(":"), slot("returnType")))
+        zeroOrOne(slot("typeParameters", "TypeParameterList")),
+        slot("parameters", "ParameterList"),
+        zeroOrOne(group(syntax(":"), slot("returnType", "Type")))
       ]
     },
     {
       fragment: "WithBody",
       take$: [],
-      own$: [fragment("Signature"), slot("body")]
+      own$: [fragment("Signature"), slot("body", "Block")]
     },
-    // a type declared with a body, after its keyword: a class, an interface
+    // what's inside, once or more, a comma between each two and one after the
+    // last allowed: whatever a list holds, its brackets round it
     {
-      fragment: "NamedBody",
+      fragment: "Listed",
       take$: [],
-      own$: [slot("name"), zeroOrOne(slot("typeParameters")), slot("body")]
+      own$: [own(), zeroOrMore(group(syntax(","), own())), zeroOrOne(syntax(","))]
     },
-    // a list's items, none or more, a comma between each two and one after
-    // the last allowed; the brackets round them whoever's placing it
+    // a condition and what it decides, a branch's, on its own or after else
     {
-      fragment: "Items",
+      fragment: "If",
       take$: [],
-      own$: [
-        zeroOrOne(group(
-          slot("items"),
-          zeroOrMore(group(syntax(","), slot("items"))),
-          zeroOrOne(syntax(","))
-        ))
-      ]
-    },
-    // a class's or an interface's members, its braces included
-    {
-      fragment: "Members",
-      take$: [],
-      own$: [syntax("{"), zeroOrMore(slot("members")), syntax("}")]
+      own$: [syntax("if"), syntax("("), slot("condition", "Expression"), syntax(")"), slot("body", "Statement")]
     }
   ],
 
   variant$: [
-    { variant: "SourceFile", take$: [], own$: [zeroOrMore(choice(slot("statements"), slot("comments")))] },
+    {
+      variant: "SourceFile",
+      take$: [],
+      own$: [
+        zeroOrMore(choice(
+          slot("statements", "Statement", "Declaration", "ImportDeclaration", "ExportDefaultExpression"),
+          slot("comments", "SingleLineComment")
+        ))
+      ]
+    },
 
     // Imports and exports
 
@@ -131,21 +131,27 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       own$: [
         syntax("import"),
         choice(
-          group(slot("default"), zeroOrOne(group(syntax(","), slot("imports")))),
-          slot("imports")
+          group(slot("default", "ImportDefaultSpecifier"), zeroOrOne(group(syntax(","), slot("imports", "NamedImports")))),
+          slot("imports", "NamedImports")
         ),
         syntax("from"),
-        slot("module"),
+        slot("module", "StringLiteral"),
         zeroOrOne(syntax(";"))
       ]
     },
-    { variant: "NamedImports", take$: [], own$: [syntax("{"), fragment("Items"), syntax("}")] },
+    // the default's name, declared here
+    { variant: "ImportDefaultSpecifier", take$: [], own$: [slot("local", "BindingIdentifier")] },
+    {
+      variant: "NamedImports",
+      take$: [],
+      own$: [syntax("{"), zeroOrOne(fragment("Listed", slot("items", "ShorthandImportSpecifier"))), syntax("}")]
+    },
     // the module's name for it and the name declared here, written once
-    { variant: "ShorthandImportSpecifier", take$: [], own$: [shared("imported", "local")] },
+    { variant: "ShorthandImportSpecifier", take$: [], own$: [shared(["imported", "local"], "BindingIdentifier")] },
     {
       variant: "ExportDefaultExpression",
       take$: [],
-      own$: [syntax("export"), syntax("default"), slot("expression"), zeroOrOne(syntax(";"))]
+      own$: [syntax("export"), syntax("default"), slot("expression", "Expression"), zeroOrOne(syntax(";"))]
     },
 
     // Declarations
@@ -156,7 +162,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: ["Trivia", "Exported"],
       own$: [
         syntax("const"),
-        slot("name"),
+        slot("name", "BindingIdentifier"),
         zeroOrOne(fragment("Annotation")),
         fragment("Initializer"),
         zeroOrOne(syntax(";"))
@@ -167,7 +173,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: ["Trivia", "Exported"],
       own$: [
         syntax("let"),
-        slot("name"),
+        slot("name", "BindingIdentifier"),
         zeroOrOne(fragment("Annotation")),
         zeroOrOne(fragment("Initializer")),
         zeroOrOne(syntax(";"))
@@ -176,24 +182,56 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "FunctionDeclaration",
       take$: ["Exported"],
-      own$: [syntax("function"), slot("name"), fragment("WithBody")]
+      own$: [syntax("function"), slot("name", "BindingIdentifier"), fragment("WithBody")]
     },
     {
       variant: "ClassDeclaration",
       take$: ["Decorated", "Exported"],
-      own$: [syntax("class"), fragment("NamedBody")]
+      own$: [
+        syntax("class"),
+        slot("name", "BindingIdentifier"),
+        zeroOrOne(slot("typeParameters", "TypeParameterList")),
+        slot("body", "ClassBody")
+      ]
     },
     {
       variant: "InterfaceDeclaration",
       take$: ["Exported"],
-      own$: [syntax("interface"), fragment("NamedBody")]
+      own$: [
+        syntax("interface"),
+        slot("name", "BindingIdentifier"),
+        zeroOrOne(slot("typeParameters", "TypeParameterList")),
+        slot("body", "InterfaceBody")
+      ]
+    },
+    {
+      variant: "Decorator",
+      take$: [],
+      own$: [syntax("@"), slot("expression", "IdentifierReference", "AccessExpression", "CallExpression")]
+    },
+    // a declaration's type parameters, one at least
+    {
+      variant: "TypeParameterList",
+      take$: [],
+      own$: [syntax("<"), fragment("Listed", slot("items", "TypeParameter")), syntax(">")]
+    },
+    // a name declared, what it has to extend, and what it is where none's
+    // given
+    {
+      variant: "TypeParameter",
+      take$: [],
+      own$: [
+        slot("name", "BindingIdentifier"),
+        zeroOrOne(group(syntax("extends"), slot("constraint", "Type"))),
+        zeroOrOne(group(syntax("="), slot("default", "Type")))
+      ]
     },
 
     // The insides of a class, an interface and a function's parentheses
 
     // both bodies ours: the compiler holds the members on the declaration
-    { variant: "ClassBody", take$: [], own$: [fragment("Members")] },
-    { variant: "InterfaceBody", take$: [], own$: [fragment("Members")] },
+    { variant: "ClassBody", take$: [], own$: [syntax("{"), zeroOrMore(slot("members", "ClassMethod")), syntax("}")] },
+    { variant: "InterfaceBody", take$: [], own$: [syntax("{"), zeroOrMore(slot("members", "PropertySignature")), syntax("}")] },
     {
       variant: "ClassMethod",
       take$: ["Decorated"],
@@ -201,7 +239,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         zeroOrOne(attribute("access")),
         zeroOrOne(attribute("static")),
         zeroOrOne(attribute("override")),
-        slot("name"),
+        slot("name", "IdentifierName"),
         fragment("WithBody")
       ]
     },
@@ -210,23 +248,27 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [
         zeroOrOne(attribute("readonly")),
-        slot("name"),
+        slot("name", "IdentifierName"),
         zeroOrOne(attribute("optional")),
         fragment("Annotation"),
         zeroOrOne(syntax(";", ","))
       ]
     },
-    { variant: "ParameterList", take$: [], own$: [syntax("("), fragment("Items"), syntax(")")] },
+    {
+      variant: "ParameterList",
+      take$: [],
+      own$: [syntax("("), zeroOrOne(fragment("Listed", slot("items", "Parameter"))), syntax(")")]
+    },
     // ? or a default, never both; its default a slot of its own, not
     // Initializer's value: it's used only where the caller gives none
     {
       variant: "Parameter",
       take$: [],
       own$: [
-        slot("name"),
+        slot("name", "BindingIdentifier"),
         choice(
           group(attribute("optional"), zeroOrOne(fragment("Annotation"))),
-          group(zeroOrOne(fragment("Annotation")), zeroOrOne(group(syntax("="), slot("default"))))
+          group(zeroOrOne(fragment("Annotation")), zeroOrOne(group(syntax("="), slot("default", "Expression"))))
         )
       ]
     },
@@ -249,38 +291,44 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
 
     // Statements
 
-    { variant: "Block", take$: [], own$: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
+    {
+      variant: "Block",
+      take$: [],
+      own$: [syntax("{"), zeroOrMore(slot("statements", "Statement", "Declaration")), syntax("}")]
+    },
     {
       variant: "ReturnStatement",
       take$: ["Trivia"],
-      own$: [syntax("return"), zeroOrOne(slot("expression")), zeroOrOne(syntax(";"))]
+      own$: [syntax("return"), zeroOrOne(slot("expression", "Expression")), zeroOrOne(syntax(";"))]
     },
-    { variant: "ExpressionStatement", take$: ["Trivia"], own$: [slot("expression"), zeroOrOne(syntax(";"))] },
+    { variant: "ExpressionStatement", take$: ["Trivia"], own$: [slot("expression", "Expression"), zeroOrOne(syntax(";"))] },
     // an if with its else ifs and its else, ours, side by side by what each
     // is: the compiler nests each else if in the one before
     {
       variant: "ConditionalBlock",
       take$: [],
-      own$: [slot("if"), zeroOrMore(slot("elseIf")), zeroOrOne(slot("else"))]
+      own$: [slot("if", "IfBlock"), zeroOrMore(slot("elseIf", "ElseIfBlock")), zeroOrOne(slot("else", "ElseBlock"))]
     },
-    {
-      variant: "IfBlock",
-      take$: [],
-      own$: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")]
-    },
+    { variant: "IfBlock", take$: [], own$: [fragment("If")] },
+    { variant: "ElseIfBlock", take$: [], own$: [syntax("else"), fragment("If")] },
+    { variant: "ElseBlock", take$: [], own$: [syntax("else"), slot("body", "Statement")] },
 
     // Expressions
 
     // a chain nested to the left, each access an object and one step into it
-    { variant: "AccessExpression", take$: [], own$: [slot("object"), slot("member")] },
-    { variant: "PropertyAccess", take$: [], own$: [syntax("."), slot("name")] },
-    { variant: "CallExpression", take$: [], own$: [slot("callee"), slot("arguments")] },
-    { variant: "ArgumentList", take$: [], own$: [syntax("("), fragment("Items"), syntax(")")] },
-    { variant: "SpreadElement", take$: [], own$: [syntax("..."), slot("expression")] },
+    { variant: "AccessExpression", take$: [], own$: [slot("object", "Expression"), slot("member", "PropertyAccess")] },
+    { variant: "PropertyAccess", take$: [], own$: [syntax("."), slot("name", "IdentifierName")] },
+    { variant: "CallExpression", take$: [], own$: [slot("callee", "Expression"), slot("arguments", "ArgumentList")] },
+    {
+      variant: "ArgumentList",
+      take$: [],
+      own$: [syntax("("), zeroOrOne(fragment("Listed", slot("items", "Expression", "SpreadElement"))), syntax(")")]
+    },
+    { variant: "SpreadElement", take$: [], own$: [syntax("..."), slot("expression", "Expression")] },
     {
       variant: "ConditionalExpression",
       take$: [],
-      own$: [slot("condition"), syntax("?"), slot("whenTrue"), syntax(":"), slot("whenFalse")]
+      own$: [slot("condition", "Expression"), syntax("?"), slot("whenTrue", "Expression"), syntax(":"), slot("whenFalse", "Expression")]
     },
     // each operator its own variant, named by its token, its operands from
     // its base, BinaryExpression
@@ -291,35 +339,21 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     // the same, its target and value from AssignmentExpression
     { variant: "EqualsExpression", take$: [], own$: [syntax("=")] },
     { variant: "PlusEqualsExpression", take$: [], own$: [syntax("+=")] },
-    // both lists as Items has them, but for their labels, elements and
-    // properties, so each written out
     {
       variant: "ArrayLiteralExpression",
       take$: [],
-      own$: [
-        syntax("["),
-        zeroOrOne(group(
-          slot("elements"),
-          zeroOrMore(group(syntax(","), slot("elements"))),
-          zeroOrOne(syntax(","))
-        )),
-        syntax("]")
-      ]
+      own$: [syntax("["), zeroOrOne(fragment("Listed", slot("elements", "Expression", "SpreadElement"))), syntax("]")]
     },
     {
       variant: "ObjectLiteralExpression",
       take$: [],
-      own$: [
-        syntax("{"),
-        zeroOrOne(group(
-          slot("properties"),
-          zeroOrMore(group(syntax(","), slot("properties"))),
-          zeroOrOne(syntax(","))
-        )),
-        syntax("}")
-      ]
+      own$: [syntax("{"), zeroOrOne(fragment("Listed", slot("properties", "PropertyAssignment"))), syntax("}")]
     },
-    { variant: "PropertyAssignment", take$: [], own$: [slot("name"), syntax(":"), slot("value")] },
+    {
+      variant: "PropertyAssignment",
+      take$: [],
+      own$: [slot("name", "IdentifierName"), syntax(":"), slot("value", "Expression")]
+    },
 
     // Names, by what each does: declares, refers to what's declared, or
     // names a member
@@ -339,23 +373,23 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [
         choice(
-          group(syntax("\""), zeroOrOne(slot("text")), syntax("\"")),
-          group(syntax("'"), zeroOrOne(slot("text")), syntax("'"))
+          group(syntax("\""), zeroOrOne(slot("text", "Prose")), syntax("\"")),
+          group(syntax("'"), zeroOrOne(slot("text", "Prose")), syntax("'"))
         )
       ]
     },
 
     // Comments, and the prose in them and in strings
 
-    { variant: "SingleLineComment", take$: [], own$: [syntax("//"), zeroOrOne(slot("text"))] },
+    { variant: "SingleLineComment", take$: [], own$: [syntax("//"), zeroOrOne(slot("text", "Prose"))] },
     // its sentences, and beside them what's written in it that isn't
     // language, a link
-    { variant: "Prose", take$: [], own$: [oneOrMore(choice(slot("sentences"), slot("sources")))] },
+    { variant: "Prose", take$: [], own$: [oneOrMore(choice(slot("sentences", "Sentence"), slot("sources", "Source")))] },
     // a mark at its end or not
     {
       variant: "Sentence",
       take$: [],
-      own$: [oneOrMore(choice(slot("words"), slot("marks"), slot("symbols"), slot("sources")))]
+      own$: [oneOrMore(choice(slot("words", "Word"), slot("marks", "Punctuation"), slot("symbols", "Symbol"), slot("sources", "Source")))]
     },
     // a mark inside a word, Don't, read-only, is the word's spelling
     { variant: "Word", take$: [], own$: [content()] },
@@ -372,6 +406,24 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
   ],
 
   base$: [
+    // what gives a value, or could
+    {
+      base: "Expression",
+      member$: [
+        "IdentifierReference",
+        "NumericLiteral",
+        "StringLiteral",
+        "NullLiteral",
+        "ArrayLiteralExpression",
+        "ObjectLiteralExpression",
+        "AccessExpression",
+        "CallExpression",
+        "ConditionalExpression",
+        "BinaryExpression",
+        "AssignmentExpression"
+      ],
+      take$: []
+    },
     {
       base: "BinaryExpression",
       member$: ["AsteriskExpression", "SlashExpression", "PlusExpression", "AmpersandAmpersandExpression"],
@@ -381,7 +433,26 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       base: "AssignmentExpression",
       member$: ["EqualsExpression", "PlusEqualsExpression"],
       take$: ["Assignment"]
-    }
+    },
+    // the specification's two, which a block holds either of, a branch's
+    // body only a statement
+    {
+      base: "Statement",
+      member$: ["Block", "ExpressionStatement", "ReturnStatement", "ConditionalBlock"],
+      take$: []
+    },
+    {
+      base: "Declaration",
+      member$: [
+        "ConstDeclaration",
+        "LetDeclaration",
+        "FunctionDeclaration",
+        "ClassDeclaration",
+        "InterfaceDeclaration"
+      ],
+      take$: []
+    },
+    { base: "Type", member$: ["NumberKeyword", "StringKeyword"], take$: [] }
   ],
 
   axis$: [

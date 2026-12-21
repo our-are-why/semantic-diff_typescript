@@ -19,12 +19,7 @@ import {
   type _Fragment_Description_,
   type _Base_Description_,
   type _Element_Fragment_,
-  type _SYNTAX_Element_,
-  type _SYNTAX_PATTERN_Element_,
-  type _CONTENT_Element_,
-  type _SLOT_Element_,
-  type _SHARED_Element_,
-  type _ATTRIBUTE_Element_,
+  type _Element_Leaf_,
   type _Count_Element_
 } from "./Description.ts"
 
@@ -37,12 +32,7 @@ export {
 
 // an element of a template written out: any of a template's but a fragment
 type _Element_Expanded_ =
-  | _SYNTAX_Element_
-  | _SYNTAX_PATTERN_Element_
-  | _CONTENT_Element_
-  | _SLOT_Element_
-  | _SHARED_Element_
-  | _ATTRIBUTE_Element_
+  | _Element_Leaf_
   | _GROUP_Expanded_
   | _CHOICE_Expanded_
 
@@ -58,12 +48,11 @@ interface _CHOICE_Expanded_ {
   count: _Count_Element_
 }
 
-// what an element's written out in: the description, and the taker of the
-// fragment it's in, what goes where its OWN is, nothing where nothing takes
-// it
+// what an element's written out in: the description, and what's inside the
+// fragment it's in, what goes where its OWN is
 interface _Within_ {
   description: _Description_Language_
-  taker: Array<_Element_Expanded_>
+  inside$: Array<_Element_Expanded_>
 }
 
 // an element of one kind
@@ -86,8 +75,8 @@ const EXPANDED__By_Kind: _By_Kind_ = {
   ATTRIBUTE: itself,
   GROUP: (within, { element$, count }) => REPEATED__By_Count[count](expandSequence(within, element$)),
   CHOICE: (within, choice) => [{ ...choice, option$: choice.option$.map((option) => asOne("ONE", expandElement(within, option))) }],
-  FRAGMENT: ({ description }, { fragment, count }) => REPEATED__By_Count[count](expandFragment(description, fragment, [])),
-  OWN: ({ taker }) => taker
+  FRAGMENT: (within, { fragment, inside$, count }) => REPEATED__By_Count[count](expandFragment(within.description, fragment, expandSequence(within, inside$))),
+  OWN: ({ inside$ }) => inside$
 }
 
 // elements together, as often as each count says: once, only themselves
@@ -109,9 +98,9 @@ const COMPOSED__By_Count: _By_Count_<_By_Count_<_Count_Element_>> = {
 }
 
 function expandVariant(description: _Description_Language_, variant: _Variant_Description_): Array<_Element_Expanded_> {
-  const own$ = expandSequence({ description, taker: [] }, variant.own$)
+  const own$ = expandSequence({ description, inside$: [] }, variant.own$)
   return base$Of(description, variant.variant).reduce(
-    (inside, base) => wrap(description, base.take$, inside),
+    (inside$, base) => wrap(description, base.take$, inside$),
     wrap(description, variant.take$, own$)
   )
 }
@@ -124,14 +113,14 @@ function base$Of(description: _Description_Language_, member: string): Array<_Ba
 }
 
 // a template inside the fragments taken, the first outermost
-function wrap(description: _Description_Language_, take$: Array<string>, inside: Array<_Element_Expanded_>): Array<_Element_Expanded_> {
-  return take$.reduceRight((taker, name) => expandFragment(description, name, taker), inside)
+function wrap(description: _Description_Language_, take$: Array<string>, inside$: Array<_Element_Expanded_>): Array<_Element_Expanded_> {
+  return take$.reduceRight((wrapped$, name) => expandFragment(description, name, wrapped$), inside$)
 }
 
-// a fragment's template, by its name, round its taker
-function expandFragment(description: _Description_Language_, name: string, taker: Array<_Element_Expanded_>): Array<_Element_Expanded_> {
+// a fragment's template, by its name, round what's inside it
+function expandFragment(description: _Description_Language_, name: string, inside$: Array<_Element_Expanded_>): Array<_Element_Expanded_> {
   const { take$, own$ } = fragmentOf(description, name)
-  return wrap(description, take$, expandSequence({ description, taker }, own$))
+  return wrap(description, take$, expandSequence({ description, inside$ }, own$))
 }
 
 function fragmentOf(description: _Description_Language_, name: string): _Fragment_Description_ {
