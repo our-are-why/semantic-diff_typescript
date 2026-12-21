@@ -1,0 +1,270 @@
+{
+  "title": "A comment after an interface's member",
+  "description": "// Never reused., at the end of id: number;",
+  "language": "TYPESCRIPT",
+  "snippet": "interface Job {\n  id: number; // Never reused.\n  name: string;\n}\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "InterfaceDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                9
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "body",
+              "node": {
+                "variant": "InterfaceBody",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      14,
+                      15
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "PropertySignature",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  18,
+                                  20
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            20,
+                            21
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "NumberKeyword",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  22,
+                                  28
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            28,
+                            29
+                          ],
+                          "freedom": "CHOSEN"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "trailingTrivia",
+                          "node": {
+                            "variant": "SingleLineComment",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  30,
+                                  32
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "text",
+                                "node": {
+                                  "variant": "Prose",
+                                  "part$": [
+                                    {
+                                      "kind": "SLOT",
+                                      "label": "sentences",
+                                      "node": {
+                                        "variant": "Sentence",
+                                        "part$": [
+                                          {
+                                            "kind": "SLOT",
+                                            "label": "words",
+                                            "node": {
+                                              "variant": "Word",
+                                              "part$": [
+                                                {
+                                                  "kind": "WORD",
+                                                  "span": [
+                                                    33,
+                                                    38
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "kind": "SLOT",
+                                            "label": "words",
+                                            "node": {
+                                              "variant": "Word",
+                                              "part$": [
+                                                {
+                                                  "kind": "WORD",
+                                                  "span": [
+                                                    39,
+                                                    45
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "kind": "SLOT",
+                                            "label": "marks",
+                                            "node": {
+                                              "variant": "Punctuation",
+                                              "part$": [
+                                                {
+                                                  "kind": "SYNTAX",
+                                                  "span": [
+                                                    45,
+                                                    46
+                                                  ],
+                                                  "freedom": "CHOSEN"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "members",
+                    "node": {
+                      "variant": "PropertySignature",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  49,
+                                  53
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            53,
+                            54
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "type",
+                          "node": {
+                            "variant": "StringKeyword",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  55,
+                                  61
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            61,
+                            62
+                          ],
+                          "freedom": "CHOSEN"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      63,
+                      64
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

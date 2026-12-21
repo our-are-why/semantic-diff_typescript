@@ -46,6 +46,10 @@ const RESERVED$__Word = [
   "return", "super", "switch", "this", "throw", "true", "try", "typeof", "var", "void", "while", "with"
 ]
 
+// a property's name between quotes, one with no space in it and no escape
+const NAME_IN_DOUBLE__Pattern = String.raw`[^\s"\\]+`
+const NAME_IN_SINGLE__Pattern = String.raw`[^\s'\\]+`
+
 // a number, the specification's: hexadecimal, octal, binary or decimal, _
 // between two digits; a bigint, 10n, is another kind of value, not here yet
 const NUMBER__Pattern = [
@@ -55,10 +59,33 @@ const NUMBER__Pattern = [
   String.raw`(?:(?:0|[1-9](?:_?\d)*)(?:\.(?:\d(?:_?\d)*)?)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?`
 ].join("|")
 
-// a word in prose: letters and digits of any script, with the marks that
-// combine with them, joined inside by an apostrophe, straight or curly, or a
-// hyphen
-const WORD__Pattern = String.raw`[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’\-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*`
+// a word in prose, by Unicode's rule for words, UAX #29: letters and digits
+// of any script, with what combines with them, joined by _, by an
+// apostrophe, straight or curly, by a full stop between two letters, and by
+// a full stop or a comma between two digits. Two things more than Unicode's:
+// a hyphen joins, read-only; and letters each with its full stop, e.g., U.S.,
+// are a word to the last of them
+const RUN__Pattern = String.raw`[\p{L}\p{N}][\p{L}\p{N}\p{M}\u200c\u200d]*`
+const JOIN__Pattern = String.raw`_+|['’\-]|(?<=\p{L}\p{M}*)\.(?=\p{L})|(?<=\p{N})[.,](?=\p{N})`
+const WORD__Pattern = [
+  String.raw`(?:\p{L}\.){2,}(?![\p{L}\p{N}])`,
+  String.raw`_*${RUN__Pattern}(?:(?:${JOIN__Pattern})${RUN__Pattern})*_*`
+].join("|")
+
+// a mark and a symbol, any of Unicode's, each whole as a reader sees it, never
+// a part: with what combines with it, an emoji its colour and what's joined
+// to it, 👍🏽, 👩‍🚀, a flag its two letters
+const MARK__Pattern = String.raw`\p{P}\p{M}*`
+const PICTURE__Pattern = String.raw`\p{Extended_Pictographic}[\p{M}\p{Emoji_Modifier}\u{e0020}-\u{e007f}]*`
+const SYMBOL__Pattern = [
+  String.raw`(?=\p{S})${PICTURE__Pattern}(?:\u200d${PICTURE__Pattern})*`,
+  String.raw`\p{Regional_Indicator}{2}`,
+  String.raw`\p{S}\p{M}*`
+].join("|")
+
+// a character written with \ and what stands for it, \n, \u00e9, its \ with
+// it, where the specification's EscapeSequence is what's after it
+const ESCAPE_STRING__Pattern = String.raw`\\(?:u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x[\da-fA-F]{2}|[^ux\s])`
 
 // a link in prose, up to the mark that ends its sentence or closes round it;
 // and code in backticks, \x60
@@ -69,11 +96,12 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
   fragment$: [
     // Taken, round the whole of what takes them
 
-    // the comments held by a statement, before it and after it
+    // the comments that are a thing's own, as TypeScript's compiler has them:
+    // directly above it, or after it on the line it ends on
     {
       fragment: "Trivia",
       take$: [],
-      own$: [zeroOrMore(slot("leadingTrivia", "SingleLineComment")), own(), zeroOrMore(slot("trailingTrivia", "SingleLineComment"))]
+      own$: [zeroOrMore(slot("leadingTrivia", "Comment")), own(), zeroOrMore(slot("trailingTrivia", "Comment"))]
     },
     // a class's or a member's decorators, before everything else of it, a
     // class's export too
@@ -137,6 +165,21 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [own(), zeroOrMore(group(syntax(","), own())), zeroOrOne(syntax(","))]
     },
+    // the same, the list's own comments where they lie among what it holds:
+    // what's after a comma on its line is the list's, as the comma is
+    {
+      fragment: "ListedCommented",
+      take$: [],
+      own$: [
+        zeroOrMore(slot("comments", "Comment")),
+        zeroOrOne(group(
+          own(),
+          zeroOrMore(slot("comments", "Comment")),
+          zeroOrMore(group(syntax(","), zeroOrMore(slot("comments", "Comment")), own(), zeroOrMore(slot("comments", "Comment")))),
+          zeroOrOne(group(syntax(","), zeroOrMore(slot("comments", "Comment"))))
+        ))
+      ]
+    },
     // a name a variable can have
     {
       fragment: "Identifier",
@@ -158,7 +201,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       own$: [
         zeroOrMore(choice(
           slot("statements", "Statement", "Declaration", "ImportDeclaration", "ExportDefaultExpression"),
-          slot("comments", "SingleLineComment")
+          slot("comments", "Comment")
         ))
       ]
     },
@@ -222,12 +265,12 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     },
     {
       variant: "FunctionDeclaration",
-      take$: ["Exported"],
+      take$: ["Trivia", "Exported"],
       own$: [syntax("function"), slot("name", "BindingIdentifier"), fragment("WithBody")]
     },
     {
       variant: "ClassDeclaration",
-      take$: ["Decorated", "Exported"],
+      take$: ["Trivia", "Decorated", "Exported"],
       own$: [
         syntax("class"),
         slot("name", "BindingIdentifier"),
@@ -237,7 +280,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     },
     {
       variant: "InterfaceDeclaration",
-      take$: ["Exported"],
+      take$: ["Trivia", "Exported"],
       own$: [
         syntax("interface"),
         slot("name", "BindingIdentifier"),
@@ -275,21 +318,21 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     { variant: "InterfaceBody", take$: [], own$: [syntax("{"), zeroOrMore(slot("members", "PropertySignature")), syntax("}")] },
     {
       variant: "ClassMethod",
-      take$: ["Decorated"],
+      take$: ["Trivia", "Decorated"],
       own$: [
         zeroOrOne(attribute("access")),
         zeroOrOne(attribute("static")),
         zeroOrOne(attribute("override")),
-        slot("name", "IdentifierName"),
+        slot("name", "PropertyName"),
         fragment("WithBody")
       ]
     },
     {
       variant: "PropertySignature",
-      take$: [],
+      take$: ["Trivia"],
       own$: [
         zeroOrOne(attribute("readonly")),
-        slot("name", "IdentifierName"),
+        slot("name", "PropertyName"),
         zeroOrOne(attribute("optional")),
         fragment("Annotation"),
         zeroOrOne(syntax(";", ","))
@@ -332,10 +375,16 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
 
     // Statements
 
+    // its statements, and beside them the comments that are its own: with a
+    // blank line under them, or on the line its { is on
     {
       variant: "Block",
       take$: [],
-      own$: [syntax("{"), zeroOrMore(slot("statements", "Statement", "Declaration")), syntax("}")]
+      own$: [
+        syntax("{"),
+        zeroOrMore(choice(slot("statements", "Statement", "Declaration"), slot("comments", "Comment"))),
+        syntax("}")
+      ]
     },
     {
       variant: "ReturnStatement",
@@ -347,7 +396,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     // is: the compiler nests each else if in the one before
     {
       variant: "ConditionalBlock",
-      take$: [],
+      take$: ["Trivia"],
       own$: [slot("if", "IfBlock"), zeroOrMore(slot("elseIf", "ElseIfBlock")), zeroOrOne(slot("else", "ElseBlock"))]
     },
     { variant: "IfBlock", take$: [], own$: [fragment("If")] },
@@ -363,7 +412,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "ArgumentList",
       take$: [],
-      own$: [syntax("("), zeroOrOne(fragment("Listed", slot("items", "Expression", "SpreadElement"))), syntax(")")]
+      own$: [syntax("("), fragment("ListedCommented", slot("items", "Expression", "SpreadElement")), syntax(")")]
     },
     { variant: "SpreadElement", take$: [], own$: [syntax("..."), slot("expression", "Expression")] },
     {
@@ -388,12 +437,12 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "ObjectLiteralExpression",
       take$: [],
-      own$: [syntax("{"), zeroOrOne(fragment("Listed", slot("properties", "PropertyAssignment"))), syntax("}")]
+      own$: [syntax("{"), fragment("ListedCommented", slot("properties", "PropertyAssignment")), syntax("}")]
     },
     {
       variant: "PropertyAssignment",
-      take$: [],
-      own$: [slot("name", "IdentifierName"), syntax(":"), slot("value", "Expression")]
+      take$: ["Trivia"],
+      own$: [slot("name", "PropertyName"), syntax(":"), slot("value", "Expression")]
     },
 
     // Names, by what each does: declares, refers, or names a member, which
@@ -402,10 +451,24 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     { variant: "BindingIdentifier", take$: [], own$: [fragment("Identifier")] },
     { variant: "IdentifierReference", take$: [], own$: [fragment("Identifier")] },
     { variant: "IdentifierName", take$: [], own$: [content(NAME__Pattern)] },
+    // a property's name written as a string, "content-type": a string by how
+    // it's written, a name by its place, so ours, its text one name, no prose
+    {
+      variant: "StringPropertyName",
+      take$: [],
+      own$: [
+        choice(
+          group(syntax("\""), content(NAME_IN_DOUBLE__Pattern), syntax("\"")),
+          group(syntax("'"), content(NAME_IN_SINGLE__Pattern), syntax("'"))
+        )
+      ]
+    },
 
     // Literals
 
     { variant: "NumericLiteral", take$: [], own$: [content(NUMBER__Pattern)] },
+    { variant: "TrueLiteral", take$: [], own$: [syntax("true")] },
+    { variant: "FalseLiteral", take$: [], own$: [syntax("false")] },
     { variant: "NullLiteral", take$: [], own$: [syntax("null")] },
     // the same quote at both ends, so a choice of two forms, not two chosen
     // tokens
@@ -423,6 +486,7 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     // Comments, and the prose in them and in strings
 
     { variant: "SingleLineComment", take$: [], own$: [syntax("//"), zeroOrOne(slot("text", "Prose"))] },
+    { variant: "MultiLineComment", take$: [], own$: [syntax("/*"), zeroOrOne(slot("text", "Prose")), syntax("*/")] },
     // its sentences, and beside them what's written in it that isn't
     // language, a link
     { variant: "Prose", take$: [], own$: [oneOrMore(choice(slot("sentences", "Sentence"), slot("sources", "Source")))] },
@@ -430,19 +494,29 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     {
       variant: "Sentence",
       take$: [],
-      own$: [oneOrMore(choice(slot("words", "Word"), slot("marks", "Punctuation"), slot("symbols", "Symbol"), slot("sources", "Source")))]
+      own$: [
+        oneOrMore(choice(
+          slot("words", "Word"),
+          slot("marks", "Punctuation"),
+          slot("symbols", "Symbol"),
+          slot("sources", "Source"),
+          slot("escapes", "EscapeSequence")
+        ))
+      ]
     },
-    // a mark inside a word, Don't, read-only, is the word's spelling
+    // a mark inside a word, Don't, read-only, config.json, is the word's
+    // spelling
     { variant: "Word", take$: [], own$: [content(WORD__Pattern)] },
     // any mark of Unicode's, and any symbol, + © an emoji: which one it is,
     // its text
-    { variant: "Punctuation", take$: [], own$: [syntaxPattern("\\p{P}")] },
-    { variant: "Symbol", take$: [], own$: [syntaxPattern("\\p{S}")] },
-    // a link on its own, or code in backticks
+    { variant: "Punctuation", take$: [], own$: [syntaxPattern(MARK__Pattern)] },
+    { variant: "Symbol", take$: [], own$: [syntaxPattern(SYMBOL__Pattern)] },
+    { variant: "EscapeSequence", take$: [], own$: [syntaxPattern(ESCAPE_STRING__Pattern)] },
+    // a link on its own, or code in backticks, a token each side of a space
     {
       variant: "Source",
       take$: [],
-      own$: [choice(content(LINK__Pattern), group(syntax("`"), content(CODE__Pattern), syntax("`")))]
+      own$: [choice(content(LINK__Pattern), group(syntax("`"), oneOrMore(content(CODE__Pattern)), syntax("`")))]
     }
   ],
 
@@ -454,6 +528,8 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         "IdentifierReference",
         "NumericLiteral",
         "StringLiteral",
+        "TrueLiteral",
+        "FalseLiteral",
         "NullLiteral",
         "ArrayLiteralExpression",
         "ObjectLiteralExpression",
@@ -493,7 +569,10 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       ],
       take$: []
     },
-    { base: "Type", member$: ["NumberKeyword", "StringKeyword"], take$: [] }
+    { base: "Type", member$: ["NumberKeyword", "StringKeyword"], take$: [] },
+    { base: "Comment", member$: ["SingleLineComment", "MultiLineComment"], take$: [] },
+    // the specification's: what a property, a method or a member is named by
+    { base: "PropertyName", member$: ["IdentifierName", "StringPropertyName"], take$: [] }
   ],
 
   axis$: [

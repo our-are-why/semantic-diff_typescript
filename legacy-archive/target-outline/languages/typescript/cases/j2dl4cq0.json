@@ -1,0 +1,250 @@
+{
+  "title": "Code with a space, in backticks",
+  "description": "`bun test`, in a sentence",
+  "language": "JAVASCRIPT",
+  "snippet": "// Run `bun test` before a release.\nrelease(app);\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ExpressionStatement",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "leadingTrivia",
+              "node": {
+                "variant": "SingleLineComment",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      0,
+                      2
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "text",
+                    "node": {
+                      "variant": "Prose",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "sentences",
+                          "node": {
+                            "variant": "Sentence",
+                            "part$": [
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        3,
+                                        6
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "sources",
+                                "node": {
+                                  "variant": "Source",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        7,
+                                        8
+                                      ],
+                                      "freedom": "FIXED"
+                                    },
+                                    {
+                                      "kind": "LITERAL",
+                                      "span": [
+                                        8,
+                                        11
+                                      ]
+                                    },
+                                    {
+                                      "kind": "LITERAL",
+                                      "span": [
+                                        12,
+                                        16
+                                      ]
+                                    },
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        16,
+                                        17
+                                      ],
+                                      "freedom": "FIXED"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        18,
+                                        24
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        25,
+                                        26
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        27,
+                                        34
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "marks",
+                                "node": {
+                                  "variant": "Punctuation",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        34,
+                                        35
+                                      ],
+                                      "freedom": "CHOSEN"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "expression",
+              "node": {
+                "variant": "CallExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "callee",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            36,
+                            43
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "arguments",
+                    "node": {
+                      "variant": "ArgumentList",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            43,
+                            44
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "items",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  44,
+                                  47
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            47,
+                            48
+                          ],
+                          "freedom": "FIXED"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                48,
+                49
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

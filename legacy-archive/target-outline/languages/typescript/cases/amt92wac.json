@@ -1,0 +1,278 @@
+{
+  "title": "A comment after a property's comma, the property alone on its line",
+  "description": "// The default., at the end of port: 8080,",
+  "language": "TYPESCRIPT",
+  "snippet": "const server = {\n  port: 8080, // The default.\n  host: name\n};\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ConstDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      12
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                13,
+                14
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "ObjectLiteralExpression",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      15,
+                      16
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "properties",
+                    "node": {
+                      "variant": "PropertyAssignment",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  19,
+                                  23
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            23,
+                            24
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "value",
+                          "node": {
+                            "variant": "NumericLiteral",
+                            "part$": [
+                              {
+                                "kind": "LITERAL",
+                                "span": [
+                                  25,
+                                  29
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      29,
+                      30
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "comments",
+                    "node": {
+                      "variant": "SingleLineComment",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            31,
+                            33
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "text",
+                          "node": {
+                            "variant": "Prose",
+                            "part$": [
+                              {
+                                "kind": "SLOT",
+                                "label": "sentences",
+                                "node": {
+                                  "variant": "Sentence",
+                                  "part$": [
+                                    {
+                                      "kind": "SLOT",
+                                      "label": "words",
+                                      "node": {
+                                        "variant": "Word",
+                                        "part$": [
+                                          {
+                                            "kind": "WORD",
+                                            "span": [
+                                              34,
+                                              37
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "kind": "SLOT",
+                                      "label": "words",
+                                      "node": {
+                                        "variant": "Word",
+                                        "part$": [
+                                          {
+                                            "kind": "WORD",
+                                            "span": [
+                                              38,
+                                              45
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "kind": "SLOT",
+                                      "label": "marks",
+                                      "node": {
+                                        "variant": "Punctuation",
+                                        "part$": [
+                                          {
+                                            "kind": "SYNTAX",
+                                            "span": [
+                                              45,
+                                              46
+                                            ],
+                                            "freedom": "CHOSEN"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "properties",
+                    "node": {
+                      "variant": "PropertyAssignment",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "IdentifierName",
+                            "part$": [
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  49,
+                                  53
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            53,
+                            54
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "value",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  55,
+                                  59
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      60,
+                      61
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                61,
+                62
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": [
+    "maybe the comments just need to be apart of the object then"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "title": "A name with an underscore, in a comment",
+  "description": "retry_count, in a sentence",
+  "language": "JAVASCRIPT",
+  "snippet": "// Resets retry_count after a save.\nreset(job);\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ExpressionStatement",
+          "part$": [
+            {
+              "kind": "SLOT",
+              "label": "leadingTrivia",
+              "node": {
+                "variant": "SingleLineComment",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      0,
+                      2
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "text",
+                    "node": {
+                      "variant": "Prose",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "sentences",
+                          "node": {
+                            "variant": "Sentence",
+                            "part$": [
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        3,
+                                        9
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        10,
+                                        21
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        22,
+                                        27
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        28,
+                                        29
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "words",
+                                "node": {
+                                  "variant": "Word",
+                                  "part$": [
+                                    {
+                                      "kind": "WORD",
+                                      "span": [
+                                        30,
+                                        34
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "kind": "SLOT",
+                                "label": "marks",
+                                "node": {
+                                  "variant": "Punctuation",
+                                  "part$": [
+                                    {
+                                      "kind": "SYNTAX",
+                                      "span": [
+                                        34,
+                                        35
+                                      ],
+                                      "freedom": "CHOSEN"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SLOT",
+              "label": "expression",
+              "node": {
+                "variant": "CallExpression",
+                "part$": [
+                  {
+                    "kind": "SLOT",
+                    "label": "callee",
+                    "node": {
+                      "variant": "IdentifierReference",
+                      "part$": [
+                        {
+                          "kind": "REFERENCE",
+                          "span": [
+                            36,
+                            41
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "arguments",
+                    "node": {
+                      "variant": "ArgumentList",
+                      "part$": [
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            41,
+                            42
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "items",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  42,
+                                  45
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            45,
+                            46
+                          ],
+                          "freedom": "FIXED"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                46,
+                47
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

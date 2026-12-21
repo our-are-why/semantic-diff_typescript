@@ -50,6 +50,8 @@ describe("against the archive's", () => {
     switch (element.kind) {
       case "SAYS":
         return { kind: "CONTENT", count: element.count }
+      case "SYNTAX_PATTERN":
+        return { kind: "SYNTAX_PATTERN", count: element.count }
       case "GROUP":
         return { ...element, element$: element.element$.map(fromArchive) }
       case "CHOICE":
@@ -59,12 +61,13 @@ describe("against the archive's", () => {
     }
   }
 
-  // an element as the slate has it, but for what fills its slots and what
-  // its content may be, which the archive never said
+  // an element as the slate has it, but for what fills its slots, which the
+  // archive never said, and what its tokens' patterns are, said here closer
   function unfilled(element: _Element_Expanded_): unknown {
     switch (element.kind) {
       case "CONTENT":
-        return { kind: "CONTENT", count: element.count }
+      case "SYNTAX_PATTERN":
+        return { kind: element.kind, count: element.count }
       case "SLOT":
       case "SHARED": {
         const { fill$: _, ...rest } = element
@@ -120,8 +123,25 @@ interface _Node_Case_ {
   part$: Array<{ kind: string, span?: [number, number], label?: string, label$?: Array<string>, axis?: string, node?: _Node_Case_ }>
 }
 
-const ROOT = `${import.meta.dir}/../structural/cases`
-const file$ = [...new Glob("*.json").scanSync(ROOT)].sort()
+const variant$Of = (node: _Node_Case_): Array<string> => [node.variant, ...node.part$.flatMap(({ node: held }) => held === undefined ? [] : variant$Of(held))]
+
+// the settled trees: both of each structural case, and the archive's tree
+// cases, those of the variants here
+const ROOT = `${import.meta.dir}/..`
+const structural$ = await Promise.all([...new Glob("structural/cases/*.json").scanSync(ROOT)].sort().map(async (file) => {
+  const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
+  return { file, read$: [original, proposal] as Array<{ snippet: string, tree: _Node_Case_ }> }
+}))
+const archived$ = await Promise.all([...new Glob("legacy-archive/target-outline/languages/typescript/cases/*.json").scanSync(ROOT)].sort().map(async (file) => {
+  const { snippet, tree } = await Bun.file(`${ROOT}/${file}`).json()
+  return { file, read$: [{ snippet, tree }] as Array<{ snippet: string, tree: _Node_Case_ }> }
+}))
+const case$ = [...structural$, ...archived$.filter(({ read$ }) => read$.every(({ tree }) => variant$Of(tree).every((variant) => variant$.includes(variant))))]
+
+test("the settled trees held to it are every structural case's, and the archive's of the variants here, half of them", () => {
+  expect(structural$.length).toBe(62)
+  expect(case$.length - structural$.length).toBeGreaterThanOrEqual(archived$.length / 2)
+})
 
 describe("what fills each slot", () => {
   function filled$Of(node: _Node_Case_): Array<string> {
@@ -131,9 +151,8 @@ describe("what fills each slot", () => {
     ])
   }
 
-  test.each(file$)("is what its slot takes, in both trees of %s", async (file) => {
-    const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
-    const filled$ = [...filled$Of(original.tree), ...filled$Of(proposal.tree)]
+  test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is what its slot takes, in %s", (_file, read$) => {
+    const filled$ = read$.flatMap(({ tree }) => filled$Of(tree))
     expect(filled$.length).toBeGreaterThan(0)
     expect(filled$.filter((filled) => !admitted$.has(filled))).toEqual([])
   })
@@ -168,9 +187,11 @@ describe("what the writer's tokens may be", () => {
     }
   }
 
+  const whole = (pattern: string, text: string) => new RegExp(`^(?:${pattern})$`, "u").test(text)
+
   // whether a variant has a content token of the text
   function may(variant: string, text: string): boolean {
-    return template$.get(variant)!.flatMap(content$Of).some(({ pattern, except$ }) => new RegExp(`^(?:${pattern})$`, "u").test(text) && !except$.includes(text))
+    return template$.get(variant)!.flatMap(content$Of).some(({ pattern, except$ }) => whole(pattern, text) && !except$.includes(text))
   }
 
   // the texts of a tree's tokens the language doesn't decide, each with its
@@ -182,9 +203,8 @@ describe("what the writer's tokens may be", () => {
         : [])
   }
 
-  test.each(file$)("is what they are in both trees of %s", async (file) => {
-    const { original, proposal } = await Bun.file(`${ROOT}/${file}`).json()
-    const written$ = [original, proposal].flatMap(({ tree, snippet }) => written$Of(tree, [...snippet]))
+  test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is what they are in %s", (_file, read$) => {
+    const written$ = read$.flatMap(({ tree, snippet }) => written$Of(tree, [...snippet]))
     expect(written$.length).toBeGreaterThan(0)
     expect(written$.filter(([variant, text]) => !may(variant, text))).toEqual([])
   })
@@ -205,17 +225,42 @@ describe("what the writer's tokens may be", () => {
     refused("IdentifierReference", "default", "null", "true", "this")
   })
 
+  test("a property's name in quotes is one name, whatever's in it but a space or an escape", () => {
+    taken("StringPropertyName", "content-type", "default", "404", "a.b", "été")
+    refused("StringPropertyName", "", "a b", "a\\n")
+  })
+
   test("a number, however the specification has it written", () => {
     taken("NumericLiteral", "0", "10", "1_000_000", "0.9", ".5", "5.", "1e10", "1.5E-3", "0xFF", "0b1010", "0o17", "0xdead_beef")
     refused("NumericLiteral", "", ".", "1_", "_1", "1__0", "017", "08", "0x", "0b2", "1e", "10n", "-1", "1.2.3", "10px")
   })
 
-  test("a word: letters and digits of any script, an apostrophe or a hyphen only inside", () => {
-    taken("Word", "file", "Don't", "Don’t", "read-only", "state-of-the-art", "3", "2nd", "черновик", "e\u0301te\u0301")
-    refused("Word", "", "-", "'tis", "dogs'", "a--b", "a b", "file.", "load()", "🎉", "+")
+  test("a word: letters and digits of any script, what joins them only inside", () => {
+    taken("Word", "file", "Don't", "Don’t", "read-only", "state-of-the-art", "3", "2nd", "черновик", "e\u0301te\u0301", "می\u200cخواهم")
+    refused("Word", "", "-", "'tis", "dogs'", "a--b", "a b", "file.", "load()", "🎉", "+", "_")
     // a mark with no letter to combine with, as ❤ is followed by, where it had
     // been read as a word
     refused("Word", "\ufe0f", "\u0301", "a-\u0301")
+  })
+
+  test("a word is joined by _, by a full stop between letters, by one or a comma between digits", () => {
+    taken("Word", "retry_count", "config.json", "1.5", "1,000", "1,000.50")
+    refused("Word", "a,b", "1.", ".5", "1.,5", "a..b", "retry count")
+    // between a letter and a digit, Unicode's rule doesn't join
+    refused("Word", "file2.txt", "a.1")
+  })
+
+  test("letters each with its full stop are a word to the last of them", () => {
+    taken("Word", "e.g.", "i.e.", "U.S.", "U.S.A.")
+    refused("Word", "e.", "etc.", "e.g..")
+  })
+
+  test("a mark, a symbol and an escape are each whole, never a part, where 👍🏽 had been cut in two", () => {
+    const [mark, symbol, escape] = ["Punctuation", "Symbol", "EscapeSequence"].map((variant) => template$.get(variant)!.flatMap((element) => element.kind === "SYNTAX_PATTERN" ? [element.pattern] : [])[0]!)
+    const wrong = (pattern: string, taken$: Array<string>, refused$: Array<string>) => [...taken$.filter((text) => !whole(pattern, text)), ...refused$.filter((text) => whole(pattern, text))]
+    expect(wrong(mark!, [".", "—", "«", "。", "_"], ["", "..", "a", "+"])).toEqual([])
+    expect(wrong(symbol!, ["+", "©", "🎉", "👍🏽", "❤️", "👩‍🚀", "👨‍👩‍👧", "🇫🇷", "🏴󠁧󠁢󠁳󠁣󠁴󠁿"], ["", "++", "🎉🚀", "👍👍🏽", "a", "."])).toEqual([])
+    expect(wrong(escape!, ["\\n", "\\\"", "\\\\", "\\u00e9", "\\u{1f389}", "\\x41"], ["\\", "n", "\\nE", "\\u00e", "\\ "])).toEqual([])
   })
 
   test("a link stops before the mark that ends its sentence; code is what its backticks hold", () => {

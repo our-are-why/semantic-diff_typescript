@@ -1,0 +1,151 @@
+{
+  "title": "A property named by a string",
+  "description": "\"content-type\", the property's name",
+  "language": "JAVASCRIPT",
+  "snippet": "const headers = { \"content-type\": kind };\n",
+  "tree": {
+    "variant": "SourceFile",
+    "part$": [
+      {
+        "kind": "SLOT",
+        "label": "statements",
+        "node": {
+          "variant": "ConstDeclaration",
+          "part$": [
+            {
+              "kind": "SYNTAX",
+              "span": [
+                0,
+                5
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "name",
+              "node": {
+                "variant": "BindingIdentifier",
+                "part$": [
+                  {
+                    "kind": "NAME",
+                    "span": [
+                      6,
+                      13
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                14,
+                15
+              ],
+              "freedom": "FIXED"
+            },
+            {
+              "kind": "SLOT",
+              "label": "value",
+              "node": {
+                "variant": "ObjectLiteralExpression",
+                "part$": [
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      16,
+                      17
+                    ],
+                    "freedom": "FIXED"
+                  },
+                  {
+                    "kind": "SLOT",
+                    "label": "properties",
+                    "node": {
+                      "variant": "PropertyAssignment",
+                      "part$": [
+                        {
+                          "kind": "SLOT",
+                          "label": "name",
+                          "node": {
+                            "variant": "StringPropertyName",
+                            "part$": [
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  18,
+                                  19
+                                ],
+                                "freedom": "FIXED"
+                              },
+                              {
+                                "kind": "NAME",
+                                "span": [
+                                  19,
+                                  31
+                                ]
+                              },
+                              {
+                                "kind": "SYNTAX",
+                                "span": [
+                                  31,
+                                  32
+                                ],
+                                "freedom": "FIXED"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "SYNTAX",
+                          "span": [
+                            32,
+                            33
+                          ],
+                          "freedom": "FIXED"
+                        },
+                        {
+                          "kind": "SLOT",
+                          "label": "value",
+                          "node": {
+                            "variant": "IdentifierReference",
+                            "part$": [
+                              {
+                                "kind": "REFERENCE",
+                                "span": [
+                                  34,
+                                  38
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "SYNTAX",
+                    "span": [
+                      39,
+                      40
+                    ],
+                    "freedom": "FIXED"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "SYNTAX",
+              "span": [
+                40,
+                41
+              ],
+              "freedom": "FIXED"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note$": []
+}

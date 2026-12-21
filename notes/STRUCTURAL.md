@@ -41,9 +41,9 @@ untouched: the judge and the gallery still run from there.
   of element; what they give is the element itself.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
-  Sixty-five variants, the fifty-one the settled cases use, the eight words
-  of their attributes and the six only their slots need; twelve fragments;
-  six bases, those that take a fragment or that a slot names; six axes. The
+  Seventy variants, those the settled cases use, the words of their
+  attributes, and those only their slots need; thirteen fragments; eight
+  bases, those that take a fragment or that a slot names; six axes. The
   other variants stay in the archive until a case needs them, the other
   bases until something reads them.
 - **Each slot says what may fill it**, one or more variants or bases,
@@ -55,11 +55,15 @@ untouched: the judge and the gallery still run from there.
   to it.
 - **Each content token says what its text may be**, a pattern, and the texts
   it's never: a name the specification's, a variable's never a reserved
-  word; a number the specification's; a word letters and digits of any
-  script, joined inside by an apostrophe or a hyphen.
+  word; a number the specification's; a word Unicode's rule for words, and
+  two things more, a hyphen joining and `e.g.` one to its last full stop.
+- **A comment is held as TypeScript's compiler has it**, "stick with
+  typescript over prettier": after a token on its line, by what holds that
+  token; directly above a thing, by the thing; with a blank line under it,
+  on its own. Each variant says for itself which comments it holds.
 - `tree/expand.ts`: a variant's template written out whole, no fragment,
   take or base left in it, for whatever reads templates. By its test, each
-  of the sixty-five expands to the archive's template, so no tree changes.
+  one expands to the archive's template, so no tree changes.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
@@ -127,11 +131,9 @@ Nothing about names, values or meaning. Every settled case agrees with rules
    snippet is always valid code; the compiler says so, in the tests only.
    Where a comment may go is the specification's; which node holds it, or
    whether it stands on its own, is judged, and said variant by variant.
-   Not judged yet: a property named by a string or a number; and in prose,
-   `retry_count`, `1.5`, `e.g.` and `file.txt`, each now cut at its mark;
-   `\n` in a string; code in backticks with a space in it; an emoji of
-   several characters, 👍🏽 cut in two, ❤️ and 👨‍👩‍👧 not read whole, where no
-   visible character was to be cut.
+   Not decided yet: a comment above an import. Not judged yet: a comment in
+   an array, a parameter list or an import's names; a property named by a
+   number, or by a string with a space in it; a doc comment, `/** */`.
 1. **Another kind, the same shape:** `async` put on a function, `+` made
    `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
    only the word marked. Structural round 11, waiting to be judged, in the

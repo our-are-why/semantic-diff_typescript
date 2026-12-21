@@ -94,7 +94,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ExpressionStatement", template: [zeroOrMore(slot("leadingTrivia")), slot("expression"), zeroOrOne(syntax(";")), zeroOrMore(slot("trailingTrivia"))] },
     // the specification's four, async and * each an essence, under HoistableDeclaration, sharing name, parameters and
     // body; its return type after its parameters, as a parameter's type after its name
-    { variant: "FunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "FunctionDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("export")), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body"), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "AsyncFunctionDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "GeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AsyncGeneratorDeclaration", template: [zeroOrOne(attribute("export")), syntax("async"), syntax("function"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -111,7 +111,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // a class's members under ClassElement, sharing name, an access word and static attributes of each: its methods,
     // Babel's, decorators theirs as an object's are not, async and * essences as a function's, under
     // ClassMethodDefinition; get and set accessors, the compiler's, under AccessorDeclaration; its fields, readonly too
-    { variant: "ClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
+    { variant: "ClassMethod", template: [zeroOrMore(slot("leadingTrivia")), zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body"), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "AsyncClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("async"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "GeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
     { variant: "AsyncGeneratorClassMethod", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), syntax("async"), syntax("*"), slot("name"), zeroOrOne(slot("typeParameters")), slot("parameters"), zeroOrOne(group(syntax(":"), slot("returnType"))), slot("body")] },
@@ -138,16 +138,16 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "ExclamationToken", template: [syntax("!")] },
     { variant: "OverrideKeyword", template: [syntax("override")] },
     // a class, and an abstract one, only for extending, abstract an essence, under ClassDefinition
-    { variant: "ClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
+    { variant: "ClassDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body"), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "AbstractClassDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("export")), syntax("abstract"), syntax("class"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
     // a field: an override attribute; ! or ?, two axes, the choice saying they never meet, @definite with its type and
     // no value, or @optional, a type and a value each optional
     { variant: "PropertyDeclaration", template: [zeroOrMore(slot("decorators")), zeroOrOne(attribute("access")), zeroOrOne(attribute("static")), zeroOrOne(attribute("override")), zeroOrOne(attribute("readonly")), slot("name"), choice(group(attribute("definite"), syntax(":"), slot("type")), group(zeroOrOne(attribute("optional")), zeroOrOne(group(syntax(":"), slot("type"))), zeroOrOne(group(syntax("="), slot("value"))))), zeroOrOne(syntax(";"))] },
-    { variant: "InterfaceDeclaration", template: [zeroOrOne(attribute("export")), syntax("interface"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body")] },
+    { variant: "InterfaceDeclaration", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("export")), syntax("interface"), slot("name"), zeroOrOne(slot("typeParameters")), slot("body"), zeroOrMore(slot("trailingTrivia"))] },
     // ours, as ClassBody: the compiler holds the members on the declaration
     { variant: "InterfaceBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     // an interface's property: readonly and ? attributes, who may write it and whether it has to be there
-    { variant: "PropertySignature", template: [zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(attribute("optional")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ","))] },
+    { variant: "PropertySignature", template: [zeroOrMore(slot("leadingTrivia")), zeroOrOne(attribute("readonly")), slot("name"), zeroOrOne(attribute("optional")), syntax(":"), slot("type"), zeroOrOne(syntax(";", ",")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "ClassBody", template: [syntax("{"), zeroOrMore(slot("members")), syntax("}")] },
     { variant: "Decorator", template: [syntax("@"), slot("expression")] },
     { variant: "ExportKeyword", template: [syntax("export")] },
@@ -175,9 +175,10 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     { variant: "UnionType", template: [zeroOrOne(syntax("|")), slot("types"), oneOrMore(group(syntax("|"), slot("types")))] },
     // a keyword type a variant each, its word fixed, under the base KeywordType
     ...KEYWORD_TYPE.map(([text, variant]): _Variant_Description_ => ({ variant, template: [syntax(text)] })),
-    { variant: "Block", template: [syntax("{"), zeroOrMore(slot("statements")), syntax("}")] },
+    // its statements, and beside them the comments that are its own: with a blank line under them, or on its {'s line
+    { variant: "Block", template: [syntax("{"), zeroOrMore(choice(slot("statements"), slot("comments"))), syntax("}")] },
     // its branches by role: one if, else ifs, an else at most, last
-    { variant: "ConditionalBlock", template: [slot("if"), zeroOrMore(slot("elseIf")), zeroOrOne(slot("else"))] },
+    { variant: "ConditionalBlock", template: [zeroOrMore(slot("leadingTrivia")), slot("if"), zeroOrMore(slot("elseIf")), zeroOrOne(slot("else")), zeroOrMore(slot("trailingTrivia"))] },
     { variant: "IfBlock", template: [syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseIfBlock", template: [syntax("else"), syntax("if"), syntax("("), slot("condition"), syntax(")"), slot("body")] },
     { variant: "ElseBlock", template: [syntax("else"), slot("body")] },
@@ -218,13 +219,17 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // logical form a variant under its family
     { variant: "EqualsExpression", template: [slot("target"), syntax("="), slot("value")] },
     ...[...COMPOUND_ASSIGNMENT, ...LOGICAL_ASSIGNMENT].map(([text, variant]): _Variant_Description_ => ({ variant, template: [slot("target"), syntax(text), slot("value")] })),
-    { variant: "ArgumentList", template: [...listed("(", "items", ")")] },
+    // a comment inside a line among the arguments the list's own, where it lies
+    { variant: "ArgumentList", template: [syntax("("), zeroOrMore(slot("comments")), zeroOrOne(group(slot("items"), zeroOrMore(slot("comments")), zeroOrMore(group(syntax(","), zeroOrMore(slot("comments")), slot("items"), zeroOrMore(slot("comments")))), zeroOrOne(group(syntax(","), zeroOrMore(slot("comments")))))), syntax(")")] },
     // each binary operator a variant, its token fixed, under its family, on the base BinaryExpression, sharing left and
     // right
     ...BINARY.flatMap(([, operator$]) => operator$.map(([text, variant]): _Variant_Description_ => ({ variant, template: [slot("left"), syntax(text), slot("right")] }))),
     { variant: "ArrayLiteralExpression", template: [...listed("[", "elements", "]")] },
-    { variant: "ObjectLiteralExpression", template: [...listed("{", "properties", "}")] },
-    { variant: "PropertyAssignment", template: [slot("name"), syntax(":"), slot("value")] },
+    // its commas its own, and the comments after them, as an argument list's
+    { variant: "ObjectLiteralExpression", template: [syntax("{"), zeroOrMore(slot("comments")), zeroOrOne(group(slot("properties"), zeroOrMore(slot("comments")), zeroOrMore(group(syntax(","), zeroOrMore(slot("comments")), slot("properties"), zeroOrMore(slot("comments")))), zeroOrOne(group(syntax(","), zeroOrMore(slot("comments")))))), syntax("}")] },
+    { variant: "PropertyAssignment", template: [zeroOrMore(slot("leadingTrivia")), slot("name"), syntax(":"), slot("value"), zeroOrMore(slot("trailingTrivia"))] },
+    // a property's name written as a string, by its place a variant of its own, ours, its text one name, no prose
+    { variant: "StringPropertyName", template: [choice(group(syntax("\""), says("NAME"), syntax("\"")), group(syntax("'"), says("NAME"), syntax("'")))] },
     // a shorthand its own variant, its one node shared by name and value: made or undone, a replace of the property
     { variant: "ShorthandPropertyAssignment", template: [shared("name", "value")] },
     { variant: "ObjectBindingPattern", template: [...listed("{", "elements", "}")] },
@@ -236,6 +241,7 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // // and one prose child, as a string's: one variant, on a statement or on its own, the slot holding it saying
     // which
     { variant: "SingleLineComment", template: [syntax("//"), zeroOrOne(slot("text"))] },
+    { variant: "MultiLineComment", template: [syntax("/*"), zeroOrOne(slot("text")), syntax("*/")] },
     { variant: "BindingIdentifier", template: [says("NAME")] },
     { variant: "IdentifierReference", template: [says("REFERENCE")] },
     { variant: "IdentifierName", template: [says("NAME")] },
@@ -246,13 +252,15 @@ const DESCRIPTION__TYPESCRIPT: _Description_Language_ = {
     // it that isn't language, a link
     { variant: "Prose", template: [oneOrMore(choice(slot("sentences"), slot("sources")))] },
     // a sentence, nlcst's, a mark at its end or not: its words, marks, symbols and sources, each a node
-    { variant: "Sentence", template: [oneOrMore(choice(slot("words"), slot("marks"), slot("symbols"), slot("sources")))] },
+    { variant: "Sentence", template: [oneOrMore(choice(slot("words"), slot("marks"), slot("symbols"), slot("sources"), slot("escapes")))] },
+    // a character written with \ and what stands for it, \n, one token: the specification's EscapeSequence, its \ with it
+    { variant: "EscapeSequence", template: [syntaxPattern("\\\\(?:u\\{[0-9a-fA-F]+\\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[^ux])")] },
     // a mark, any of Unicode's punctuation, chosen: one variant, which mark it is its text
     { variant: "Punctuation", template: [syntaxPattern("\\p{P}")] },
     // a symbol, any of Unicode's symbols, + © an emoji, chosen
     { variant: "Symbol", template: [syntaxPattern("\\p{S}")] },
     // what's written into prose that isn't language, nlcst's source: a link bare, code in backticks
-    { variant: "Source", template: [choice(says("LITERAL"), group(syntax("`"), says("LITERAL"), syntax("`")))] },
+    { variant: "Source", template: [choice(says("LITERAL"), group(syntax("`"), oneOrMore(says("LITERAL")), syntax("`")))] },
     // true and false a variant each, the compiler's, under the base BooleanLiteral: the language's own words, the
     // meaning changed
     { variant: "TrueLiteral", template: [syntax("true")] },
