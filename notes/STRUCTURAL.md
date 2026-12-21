@@ -36,14 +36,25 @@ untouched: the judge and the gallery still run from there.
   tree, each taking fragments for every variant under it. The variants take
   the fragments, not the other way round, so each variant says what it's
   made of. Names, standing, token rules and proposals stay in the archive.
+- `tree/templates.ts`: helpers for writing a description, one for each kind
+  of element; what they give is the element itself.
+- `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
+  description, the second piece of snippet to tree, reading JavaScript too.
+  Fifty-nine variants, the fifty-one the settled cases use and the eight
+  words of their attributes; twelve fragments; two bases, those that take a
+  fragment; six axes. The other variants stay in the archive until a case
+  needs them, the bases that only group until something reads them.
+- `tree/expand.ts`: a variant's template written out whole, no fragment,
+  take or base left in it, for whatever reads templates. By its test, each
+  of the fifty-nine expands to the archive's template, so no tree changes.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
 
-What a tree is, a language's description and TypeScript's, and what a case
-is, come in piece by piece, with the user looking over each: "we will do
-that piece by piece with my oversight". Until then they're the archive's,
-`legacy-archive/target-outline/languages/` and `tree-diff/Case_TreeDiff.ts`.
+Everything comes in piece by piece, with the user looking over each: "we
+will do that piece by piece with my oversight". What isn't here yet is the
+archive's, `legacy-archive/target-outline/languages/` and
+`tree-diff/Case_TreeDiff.ts`.
 
 ## The path, to build
 
