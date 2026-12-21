@@ -10,6 +10,32 @@ untouched: the judge and the gallery still run from there.
 
 ## What's here
 
+- `tree/Node.ts`: a node, its kind and its parts in order; brought in
+  2026-12-21, the first piece.
+- `tree/Part.ts`: a node's parts, the second piece. Tokens are two kinds,
+  SYNTAX, its text the language's, fixed or chosen, and CONTENT, its text
+  the writer's; the archive's NAME, REFERENCE, LITERAL and WORD folded into
+  CONTENT, since each variant always held the same one and nothing read
+  them: what the content is, its node's variant says. Holders are SLOT,
+  SHARED and ATTRIBUTE, as in the archive.
+- `structural/Case_Structural.ts`: a structural case, the third piece. Two
+  snippets, TypeScript or JavaScript, their trees, and the diff, REMOVE and
+  INSERT only; the archive's other kinds are the semantic taxonomic
+  layer's. No record yet for a whitespace-only change. The sixty-two cases
+  are still in the archive's token kinds, to be rewritten.
+- `tree/Description.ts`: a language's description, the first piece of
+  snippet to tree. Variants, fragments, bases and the axes of attributes.
+  A template's elements each have a count; the archive's SAYS is CONTENT,
+  with no kinds. Nothing in a template is written twice: a fragment, a
+  piece of template no node is of, is placed by name among another's own
+  elements, or, with an OWN spot, taken, wrapping its taker; fragments
+  place and take other fragments, so a core like a signature comes in
+  configurations, and wrappers in bundles. A variant's template is its own
+  elements, its own$, inside what it takes, its take$, and what its bases
+  take. Bases group variants by what they are, a
+  tree, each taking fragments for every variant under it. The variants take
+  the fragments, not the other way round, so each variant says what it's
+  made of. Names, standing, token rules and proposals stay in the archive.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
@@ -38,8 +64,18 @@ that piece by piece with my oversight". Until then they're the archive's,
      taken out or put in;
    - the same delimiter between two items pairs as itself.
 
-Nothing about names, values or meaning. Every settled case agrees with these
-rules.
+4. Whitespace is never a token. The structural diff works out whitespace
+   changes from the tokens' spans: between two tokens kept on both sides,
+   the text between them, changed, is a whitespace change there; whitespace
+   beside a token taken out or put in is that change's. So no change is
+   hidden, trailing whitespace on a line too, between that line's last
+   token and the next's first. The user: "cant that be derived / inferred
+   from the tree when it matters... shouldnt everythign else show up in the
+   tree implicitly". What whitespace means, a Python line's block, is the
+   tree's shape: a line indented into a block, a statement moved into it.
+
+Nothing about names, values or meaning. Every settled case agrees with rules
+1 to 3; none yet draws a whitespace change.
 
 ## What the cases settle, by example
 
