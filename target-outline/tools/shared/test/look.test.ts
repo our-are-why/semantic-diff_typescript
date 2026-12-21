@@ -169,16 +169,18 @@ describe("a tree diff's looks", () => {
     expect(placed("say c + b;", replace([]))).toEqual(["diff$[0]: both nodes are Say and nothing moved up or down: the change belongs inside the node"])
   })
 
-  test("a structural case takes removals and inserts only, every pairing the semantic layer's; a semantic case takes them all", () => {
+  test("a structural or a semantic binary case takes removals and inserts only, every pairing the semantic taxonomic layer's; a semantic taxonomic case takes them all", () => {
     const move = { kind: "MOVE", run_original: run([0], 0), run_proposal: run([0], 0) }
     const token = { kind: "TOKEN_REPLACE", run_original: run([0], 0), run_proposal: run([0], 0) }
     const replace = { kind: "NODE_REPLACE", run_original: run([0], 1), run_proposal: run([0], 1), driver$: [], moved$: [] }
     const insert = { kind: "INSERT", place_original: { node: [0], before: 1 }, run_proposal: run([0], 1) }
-    const structural: Array<string> = [], semantic: Array<string> = []
+    const structural: Array<string> = [], binary: Array<string> = [], taxonomic: Array<string> = []
     expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", structural, "STRUCTURAL").map((diff) => diff.kind)).toEqual(["INSERT"])
-    expect(structural).toEqual(["diff$[0].kind: a MOVE, the semantic layer's, not a structural one", "diff$[1].kind: a TOKEN_REPLACE, the semantic layer's, not a structural one", "diff$[2].kind: a NODE_REPLACE, the semantic layer's, not a structural one"])
-    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", semantic, "SEMANTIC").map((diff) => diff.kind)).toEqual(["MOVE", "TOKEN_REPLACE", "NODE_REPLACE", "INSERT"])
-    expect(semantic).toEqual([])
+    expect(structural).toEqual(["diff$[0].kind: a MOVE, the semantic taxonomic layer's, not the structural's", "diff$[1].kind: a TOKEN_REPLACE, the semantic taxonomic layer's, not the structural's", "diff$[2].kind: a NODE_REPLACE, the semantic taxonomic layer's, not the structural's"])
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", binary, "SEMANTIC_BINARY").map((diff) => diff.kind)).toEqual(["INSERT"])
+    expect(binary).toEqual(["diff$[0].kind: a MOVE, the semantic taxonomic layer's, not the semantic binary's", "diff$[1].kind: a TOKEN_REPLACE, the semantic taxonomic layer's, not the semantic binary's", "diff$[2].kind: a NODE_REPLACE, the semantic taxonomic layer's, not the semantic binary's"])
+    expect(diff$Of__TreeDiff([move, token, replace, insert], "diff$", taxonomic, "SEMANTIC_TAXONOMIC").map((diff) => diff.kind)).toEqual(["MOVE", "TOKEN_REPLACE", "NODE_REPLACE", "INSERT"])
+    expect(taxonomic).toEqual([])
   })
 
   test("a rewrap between nodes of one variant is a change of its own", () => {

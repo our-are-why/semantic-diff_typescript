@@ -169,6 +169,36 @@ replace covering them; a nesting's new parts, .filter(f) round items,
 covered by the node replace or listed; whether a node replace with nothing
 kept names its token as a driver, as true made false might.
 
+## Three layers: structural, semantic binary, semantic taxonomic
+
+Since 2026-12-21, after structural round 10, the user: "maybe we want two
+semantic layers... like one that is just inserts and removals like we were
+doing... and then the more refined version... both of which would be
+downstream of the structural stuff"; and of a name, "pairing might be to
+narrow of a word... think copies for instane... maybe mapping"; then, of
+"identity" and "mapping" too, "maybe semantic-binary and then something like
+semantic-ontological/on or semantic-taxonomic", taxonomic picked, a change
+sorted into its kind, ontological being what things are, the binary
+layer's question.
+
+- **Structural,** `tree-diff/structural/`: how the tree changed, kinds,
+  places, text, the two rules and the list rule below. Strict: another kind
+  in a place taken out and put in whole.
+- **Semantic binary,** `tree-diff/semantic-binary/`: which things are the same things, by
+  what they mean, still only kept or taken out and put in. A function made
+  async is the same function, kept; a name renamed the same binding; two
+  things that traded places, each its own. The facts layer's questions,
+  names and "established" among them, land here; facts round 8's four kept
+  verdicts and the old facts drawings the structural rounds replaced are its
+  first material.
+- **Semantic taxonomic,** `tree-diff/semantic-taxonomic/`, the semantic
+  layer renamed: what became what, each change sorted into its kind, replaces, renames, retargets, moves, copies, one to many, swaps,
+  wraps, each with the changes inside it.
+
+Each layer reads both trees and the layer under it; all three describe the
+same changed text. Below, the semantic layer is the two semantic layers'
+questions under the one name.
+
 ## Two layers, renamed: structural and semantic
 
 Since 2026-12-21, after facts round 7 and the talk on its free names: the

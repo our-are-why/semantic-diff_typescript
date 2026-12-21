@@ -25,15 +25,19 @@ Each target is a folder of its own, judged and shown by the same tools:
 - `tree-diff/`: pairs of snippets in one language, each read as its tree,
   and the diffs between the two trees, of the diff target's kinds, each
   over runs of a node's parts and places between them instead of stretches
-  of text. Shared by every language, as the trees are. Two targets, a
+  of text. Shared by every language, as the trees are. Three targets, a
   layer each, with its own `cases/` and `rounds/`:
   - `structural/`: the tree's changes as they are: a node of the same
     kind in the same place kept, the text changed inside it taken out and
     put in, runs taken out and put in, nothing saying what became what.
-  - `semantic/`: what the changes mean, every pairing, replaces, renames,
-    retargets, moves, copies, swaps, wraps, read from both trees and free to
-    group the structural changes otherwise; both layers describe the same
-    changed text.
+  - `semantic-binary/`: which things are the same things, by what they
+    mean, each node still only kept or taken out and put in: a function made
+    async the same function.
+  - `semantic-taxonomic/`: what became what, each change sorted into its
+    kind, replaces, renames, retargets, moves, copies, swaps, wraps.
+
+  Each layer is read from both trees and the layer under it; all three
+  describe the same changed text.
   - `Case_TreeDiff.ts`: the format of a tree diff case;
     `Issue__Case_TreeDiff.ts`, of an issue.
   - `cases/`, `rounds/` and `issues/`, as the diff target has them.

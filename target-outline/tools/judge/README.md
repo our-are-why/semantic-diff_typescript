@@ -21,13 +21,15 @@ cases, each judged by the user, in this tool, before anything's built.
   says what it names, declared here, the line its declaration is on, or
   free, where the description, its language's or the sketch's, says what
   declares and what uses; listed under the snippet too, a row a name used.
-  The tree diffs are two
-  targets, a layer each: the structural, the tree's changes as they are, a
-  node of the same kind in the same place kept, the text changed inside it
-  taken out and put in, nothing saying what became what; and the semantic,
-  what the changes mean, every pairing, replaces, renames, retargets, moves,
-  copies, read from both trees and free to group the structural changes
-  otherwise, both describing the same changed text. In a language's
+  The tree diffs are three
+  targets, a layer each, each read from both trees and the layer under it:
+  the structural, the tree's changes as they are, a node of the same kind in
+  the same place kept, the text changed inside it taken out and put in; the
+  semantic binary, which things are the same things by what they mean, each
+  node still only kept or taken out and put in; and the semantic taxonomic,
+  what became what, each change sorted into its kind, replaces, renames,
+  retargets, moves, copies, swaps. All three describe the same
+  changed text. In a language's
   variants target, such as `target-outline/languages/typescript/variants/`,
   a frame is a snippet and one node in it, each sketch that node's reading:
   its variant, its parts, each a token or a child by the variant it is and

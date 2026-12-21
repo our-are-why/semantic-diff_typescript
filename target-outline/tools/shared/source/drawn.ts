@@ -65,7 +65,8 @@ const LOAD_KIND: { [__Kind__ in _Kind_Target_]: (file: { id: string, text: strin
   DIFF: (file) => ({ kind: "DIFF", loaded: loadCase_SemanticDiff(file) }),
   TREE: (file) => ({ kind: "TREE", loaded: loadCase_Tree(file) }),
   TREE_DIFF_STRUCTURAL: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "STRUCTURAL") }),
-  TREE_DIFF_SEMANTIC: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "SEMANTIC") }),
+  TREE_DIFF_SEMANTIC_BINARY: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "SEMANTIC_BINARY") }),
+  TREE_DIFF_SEMANTIC_TAXONOMIC: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "SEMANTIC_TAXONOMIC") }),
   VARIANT: (file) => ({ kind: "VARIANT", loaded: loadCase_Variant(file) })
 }
 

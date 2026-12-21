@@ -148,6 +148,13 @@ Proposed, two rules, the first first.
 Regions pair as the facts keep their nodes. Free names pair by their text,
 what's outside the snippet being the same on both sides.
 
+## Where names go now
+
+Since 2026-12-21's three layers (TREE_DIFF.md): which binding a name is, the
+same one renamed, another retargeted, a free one, "established", is the
+semantic binary layer's, kept or taken out and put in by it; a rename or a
+retarget as a record, the semantic taxonomic layer's. The structural layer reads no names.
+
 ## What the structural layer does with it: nothing
 
 Since 2026-12-21 (TREE_DIFF.md, the layers renamed): the structural layer

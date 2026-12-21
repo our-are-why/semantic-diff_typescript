@@ -95,23 +95,33 @@ const KIND$__TreeDiff: Array<_Kind_TreeDiff_> = [
   "PAIR"
 ]
 
-// the kinds the structural layer takes: what's taken out and what's put in
+// the kinds the structural and the semantic binary layers take: what's taken out
+// and what's put in
 const KIND$__Structural: Array<_Kind_Structural_TreeDiff_> = [
   "INSERT",
   "REMOVE"
 ]
 
-// the kinds each layer's records may be: the structural layer's, and every
-// kind for the semantic
+// the kinds each layer's records may be: removals and inserts for the
+// structural and the semantic binary, every kind for the semantic taxonomic
 const KIND$__Layer: Record<_Layer_TreeDiff_, Array<_Kind_TreeDiff_>> = {
   STRUCTURAL: KIND$__Structural,
-  SEMANTIC: KIND$__TreeDiff
+  SEMANTIC_BINARY: KIND$__Structural,
+  SEMANTIC_TAXONOMIC: KIND$__TreeDiff
+}
+
+// each layer as a problem names it
+const NAME__Layer: Record<_Layer_TreeDiff_, string> = {
+  STRUCTURAL: "structural",
+  SEMANTIC_BINARY: "semantic binary",
+  SEMANTIC_TAXONOMIC: "semantic taxonomic"
 }
 
 // the layer a tree diff target's kind reads its cases at
-const LAYER__Kind: Record<"TREE_DIFF_STRUCTURAL" | "TREE_DIFF_SEMANTIC", _Layer_TreeDiff_> = {
+const LAYER__Kind: Record<"TREE_DIFF_STRUCTURAL" | "TREE_DIFF_SEMANTIC_BINARY" | "TREE_DIFF_SEMANTIC_TAXONOMIC", _Layer_TreeDiff_> = {
   TREE_DIFF_STRUCTURAL: "STRUCTURAL",
-  TREE_DIFF_SEMANTIC: "SEMANTIC"
+  TREE_DIFF_SEMANTIC_BINARY: "SEMANTIC_BINARY",
+  TREE_DIFF_SEMANTIC_TAXONOMIC: "SEMANTIC_TAXONOMIC"
 }
 
 // a part a diff takes: the diff, by its index, its kind, and whether the
@@ -214,7 +224,7 @@ function diff$Of__TreeDiff(value: unknown, where: string, problem$: Array<string
     }
     const kind = record["kind"]
     if (KIND$__TreeDiff.includes(kind as _Kind_TreeDiff_) && !KIND$__Layer[layer].includes(kind as _Kind_TreeDiff_)) {
-      problem$.push(`${at}.kind: a ${kind}, the semantic layer's, not a structural one`)
+      problem$.push(`${at}.kind: a ${kind}, the semantic taxonomic layer's, not the ${NAME__Layer[layer]}'s`)
       return []
     }
     if (kind === "REPLACE" || kind === "MOVE") return [{ kind, ...map(record, at) }]

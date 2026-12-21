@@ -6,18 +6,18 @@
 // takes is the same before and after. Shared by every language, as the
 // trees are. The respaces aren't here: whitespace has no place in a tree yet.
 //
-// Two layers, each a target of its own. The structural: the tree's changes
-// as they are, no meaning read into them; a node of the same kind in the
-// same place kept, the text changed inside it taken out and put in, runs
-// taken out and runs put in, no record saying what became what. The
-// semantic: what the changes mean, every pairing, a token or a node
-// replaced, a rename, a retarget, a move, a copy, a swap, a wrap, each with
-// the changes inside it; read from both trees and the structural changes,
-// free to group them otherwise, two respelled operands one swap. Both
-// describe the same changed text, grouped differently: a semantic record
-// covers text the structural layer has changed, no more, no less. A
-// structural case holds removals and inserts only; read as a semantic one,
-// it leaves them as they are.
+// Three layers, each a target of its own, each read from both trees and the
+// layer under it. The structural: the tree's changes as they are, no meaning
+// read into them; a node of the same kind in the same place kept, the text
+// changed inside it taken out and put in. The semantic binary: which things
+// are the same things, by what they mean, each node still only kept or taken
+// out and put in; a function made async the same function, kept. The
+// semantic taxonomic: what became what, each change sorted into its kind, a token or a node replaced, a rename, a retarget, a move, a copy, a
+// swap, a wrap, each with the changes inside it. All three describe the same
+// changed text, grouped differently: a record covers text the structural
+// layer has changed, no more, no less. A structural or a semantic binary case
+// holds removals and inserts only; read as a semantic taxonomic one, it leaves them as
+// they are.
 
 import type {
   _Language_Case_,
@@ -66,7 +66,8 @@ interface _Case_TreeDiff_ {
 // which of the two a target's cases are read at
 type _Layer_TreeDiff_ =
   | "STRUCTURAL"
-  | "SEMANTIC"
+  | "SEMANTIC_BINARY"
+  | "SEMANTIC_TAXONOMIC"
 
 // a snippet and the tree it's read as, as a tree case has them
 interface _Side_TreeDiff_ {
@@ -90,8 +91,9 @@ type _Diff_TreeDiff_ =
 
 type _Kind_TreeDiff_ = _Diff_TreeDiff_["kind"]
 
-// a diff as the structural layer has it: a run taken out, or a run put in;
-// every other kind the semantic layer's, a semantic case taking them all
+// a diff as the structural and the semantic binary layers have it: a run
+// taken out, or a run put in; every other kind the semantic taxonomic
+// layer's, a semantic taxonomic case taking them all
 type _Diff_Structural_TreeDiff_ =
   | _INSERT_TreeDiff_
   | _REMOVE_TreeDiff_

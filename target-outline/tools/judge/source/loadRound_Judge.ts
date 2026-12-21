@@ -206,7 +206,7 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     return { label, where: where_Sketch, record: recordSketch }
   })
   if (base.argument.kind === "MADE" && !label$.includes(base.argument.sketch)) problem$.push(`${where}.argument.sketch: ${JSON.stringify(base.argument.sketch)} is none of the frame's sketches, ${label$.join(", ")}`)
-  if (kind === "TREE_DIFF_STRUCTURAL" || kind === "TREE_DIFF_SEMANTIC") {
+  if (kind === "TREE_DIFF_STRUCTURAL" || kind === "TREE_DIFF_SEMANTIC_BINARY" || kind === "TREE_DIFF_SEMANTIC_TAXONOMIC") {
     const layer = LAYER__Kind[kind]
     const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)
     const snippet_proposal = stringOf(record["snippet_proposal"], `${where}.snippet_proposal`, problem$)

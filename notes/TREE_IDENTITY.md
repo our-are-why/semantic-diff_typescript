@@ -75,6 +75,14 @@ These are the informed target's, as every case settled before the split is.
   18 and 19).
 - **Two pieces trading places:** a pair of two moves (round 20).
 
+## Three layers (2026-12-21)
+
+The identity this note is about is now a layer of its own, the semantic
+binary, `tree-diff/semantic-binary/`, between the structural and the
+semantic taxonomic (TREE_DIFF.md): which things are the same things, each
+node kept or taken out and put in. The pairings, moves, copies, swaps, are
+the semantic taxonomic layer's, each change sorted into its kind.
+
 ## What the structural layer keeps, what the semantic layer pairs
 
 Renamed 2026-12-21 (TREE_DIFF.md): the facts layer is the structural, the
