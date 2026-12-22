@@ -30,6 +30,7 @@ import { type _Node_Tree_ } from "./Node.ts"
 import { type _Part_Node_ } from "./Part.ts"
 import { automatonOf, type _Automaton_, type _Read_Automaton_, type _Ending_State_ } from "./automaton.ts"
 import { expandVariant } from "./expand.ts"
+import { kept } from "./kept.ts"
 
 export {
   readerOf,
@@ -495,12 +496,6 @@ function startsLine(text: string, at: number): boolean {
 // how many lines end between a place and what comes next
 function linesAfter(text: string, at: number): number {
   return [...text.slice(at, spaceEnd(text, at)).matchAll(LINE_BREAK)].length
-}
-
-// a value made once for its key, and kept
-function kept<Key, Value>(kept$: Map<Key, Value>, key: Key, made: () => Value): Value {
-  if (!kept$.has(key)) kept$.set(key, made())
-  return kept$.get(key)!
 }
 
 // ----- the tree

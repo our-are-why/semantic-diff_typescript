@@ -87,6 +87,15 @@ untouched: the judge and the gallery still run from there.
   and says how far it got. However long a list is, it's read in a loop; only
   nesting goes deeper, a thousand ( in one another read, three thousand too
   deep.
+- `structural/lineUp.ts`: two lists lined up, by what every longest run they
+  share needs, rule 3's anchors, in one pass; long lists cost what they
+  differ by. One wholly reordered costs the square of its length: a thousand
+  items, a third of a second.
+- `structural/diff.ts`: the structural diff between two trees, by the rules
+  below: a node's parts lined up by what's the same whole, then, between
+  those, by kind. By its test, all sixty-two settled cases, read from their
+  two snippets' text, are drawn as settled.
+- `tree/kept.ts`: a value made once for its key.
 - `structural/cases/`: the sixty-two settled structural cases, copied from
   the archive: each two snippets, their trees and the structural diff
   between them.
@@ -100,7 +109,8 @@ archive's, `legacy-archive/target-outline/languages/` and
 
 1. **Snippet to tree:** TypeScript read into our tree, by TypeScript's
    description. Built, for the variants the settled cases use.
-2. **Tree to structural diff:** the rules below.
+2. **Tree to structural diff:** the rules below. Built, but for a change in
+   whitespace alone, rule 4, which no record says yet.
 
 ## The rules
 
@@ -157,13 +167,18 @@ Nothing about names, values or meaning. Every settled case agrees with rules
    Not decided yet: a comment above an import. Not judged yet: a comment in
    an array, a parameter list or an import's names; a property named by a
    number, or by a string with a space in it; a doc comment, `/** */`.
-1. **Another kind, the same shape:** `async` put on a function, `+` made
+1. **Which of an item's copies is kept:** first with first, rule 3 as it
+   stands, makes `run(); run();` changed to `stop(); run();` a statement put
+   in at the top and one taken out at the end, where one name changed. To
+   judge: what's the same from the start, and from the end, kept where it is,
+   but not by a delimiter alone. Tried, it draws all sixty-two the same.
+2. **Another kind, the same shape:** `async` put on a function, `+` made
    `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
    only the word marked. Structural round 11, waiting to be judged, in the
    archive.
-2. **Two things of different kinds trading places:** one stretch out and in,
+3. **Two things of different kinds trading places:** one stretch out and in,
    or each on its own (structural round 10, idk).
-3. **Still to survey:** attributes, `export` or `private`; optional parts, a
+4. **Still to survey:** attributes, `export` or `private`; optional parts, a
    return type, a default, a `;`; wrapping, `f(x)` made `f(g(x))`; list
    corners, empty to one, duplicates; comments; empty blocks filled; quotes;
    a branch changing role; changes at several depths.
