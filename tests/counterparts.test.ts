@@ -8,19 +8,22 @@ type _Pair_ = [number, number]
 type _Alike_ = (pair: _Pair_) => boolean
 
 // an item by its kind and what's said in it: "a" and "aab" of one kind, "A"
-// and "AAB" of another; and a comma, a delimiter
-const kindOf = (item: string) => item === "," ? "a comma" : item === item.toLowerCase() ? "small" : "capital"
-const itemOf = (comma: number) => (item: string): _Item_ => {
-  const letter$ = [...item].map((letter) => letter.charCodeAt(0))
-  return { thing: item === "," ? comma : letter$.reduce((sum, each) => sum * 128 + each, 0), kind: ["a comma", "small", "capital"].indexOf(kindOf(item)), said$: () => item === "," ? [] : letter$ }
-}
-const paired = (one: Array<string>, other: Array<string>) => counterparts(one.map(itemOf(-1e6)), other.map(itemOf(-2e6)))
+// and "AAB" of another; and a comma, which says nothing, and is a thing only
+// its own list has
+const kindOf = (item: string) => item.replace(/[a-z]+/, "small").replace(/[A-Z]+/, "capital")
+const said = (item: string) => [...item.replace(",", "")]
+const numberOf = (text: string) => [...text].reduce((sum, letter) => sum * 128 + letter.charCodeAt(0), 0)
+const itemsOf = (list: Array<string>, comma: string) => list.map((item): _Item_ => ({ thing: numberOf(item.replace(",", comma)), kind: numberOf(kindOf(item)), said$: () => said(item).map(numberOf) }))
+const paired = (one: Array<string>, other: Array<string>) => counterparts(itemsOf(one, "<"), itemsOf(other, ">"))
 
 // how much two have in common, of one kind
 function common(a: string, b: string): number {
-  const left = [...b]
-  return kindOf(a) !== kindOf(b) || a === "," ? 0 : [...a].filter((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1)).length
+  const times = (item: string, letter: string) => said(item).filter((each) => each === letter).length
+  return kindOf(a) !== kindOf(b) ? 0 : [...new Set(said(a))].reduce((sum, letter) => sum + Math.min(times(a, letter), times(b, letter)), 0)
 }
+
+// whether a pair comes before another in both lists
+const before = ([i, j]: _Pair_, [a, b]: _Pair_) => i < a && j < b
 
 // every way to pair items that may be, in order
 function every([iFrom, jFrom]: _Pair_, [iTo, jTo]: _Pair_, may: _Alike_): Array<Array<_Pair_>> {
@@ -29,7 +32,10 @@ function every([iFrom, jFrom]: _Pair_, [iTo, jTo]: _Pair_, may: _Alike_): Array<
 }
 
 // where the lists shift against each other, from a gap's start to its end
-const shifts = (pair$: Array<_Pair_>, from: _Pair_, to: _Pair_) => [...pair$, to].filter(([i, j], place) => j - i !== (pair$[place - 1] ?? from)[1] - (pair$[place - 1] ?? from)[0]).length
+const shifts = (pair$: Array<_Pair_>, from: _Pair_, to: _Pair_) => {
+  const ahead$ = [from, ...pair$, to].map(([i, j]) => j - i)
+  return ahead$.slice(1).filter((ahead, place) => ahead !== ahead$[place]).length
+}
 
 function wrongIn(one: Array<string>, other: Array<string>): Array<string> {
   const pair$ = paired(one, other), ends: [_Pair_, _Pair_] = [[0, 0], [one.length, other.length]]
@@ -44,10 +50,10 @@ function wrongIn(one: Array<string>, other: Array<string>): Array<string> {
   const held = longest[0]!.filter(([i, j]) => needsOne(i) && needsOther(j))
   const counts: _Alike_ = (pair) => common(one[pair[0]]!, other[pair[1]]!) > 0 && !(same(pair) && !needsOne(pair[0]) && !needsOther(pair[1]))
   const edge$ = [[-1, -1] as _Pair_, ...held, ends[1]]
-  const inGap = (list: Array<_Pair_>, at: number) => list.filter(([i, j]) => i > edge$[at]![0] && i < edge$[at + 1]![0] && j > edge$[at]![1] && j < edge$[at + 1]![1])
+  const inGap = (list: Array<_Pair_>, at: number) => list.filter((pair) => before(edge$[at]!, pair) && before(pair, edge$[at + 1]!))
   const total = (list: Array<_Pair_>) => list.reduce((sum, [i, j]) => sum + common(one[i]!, other[j]!), 0)
   return [
-    ...pair$.filter(([i, j], place) => place > 0 && (i <= pair$[place - 1]![0] || j <= pair$[place - 1]![1])).map((pair) => `${pair} is out of order`),
+    ...pair$.slice(1).filter((pair, place) => !before(pair$[place]!, pair)).map((pair) => `${pair} is out of order`),
     ...held.filter(([i, j]) => !pair$.some(([a, b]) => a === i && b === j)).map((pair) => `${pair} surely held its place and isn't paired`),
     ...edge$.slice(1).flatMap((to, at) => {
       const from = edge$[at]!, way$ = every([from[0] + 1, from[1] + 1], to, counts), made = inGap(pair$, at).filter(counts), most = Math.max(...way$.map(total))

@@ -25,7 +25,7 @@ function wrongIn(one: Array<number>, other: Array<number>): Array<string> {
   const may: _Alike_ = (i, j) => alike(i, j) && (needsOne[i]! || needsOther[j]!)
   return [
     ...pair$.filter(([i, j]) => !may(i, j)).map((pair) => `${pair} isn't to be paired`),
-    ...pair$.filter(([i, j], place) => place > 0 && (i <= pair$[place - 1]![0] || j <= pair$[place - 1]![1])).map((pair) => `${pair} is out of order`),
+    ...pair$.slice(1).filter(([i, j], place) => !(pair$[place]![0] < i && pair$[place]![1] < j)).map((pair) => `${pair} is out of order`),
     ...(pair$.length === longest(one.length, other.length, may) ? [] : [`${pair$.length} pairs, not as many as there can be`])
   ]
 }

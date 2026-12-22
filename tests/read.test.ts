@@ -4,7 +4,7 @@
 // description hasn't, not read.
 
 import { describe, expect, test } from "bun:test"
-import { insideOf, tokensOf, type _Part_Of_Kind_ } from "./inside.ts"
+import { insideOf, tokensOf, treeOf, type _Part_Of_Kind_ } from "./inside.ts"
 import { case$, type _Node_Case_ } from "./settled.ts"
 import { readerOf } from "../tree/read.ts"
 import { type _Node_Tree_ } from "../tree/Node.ts"
@@ -28,13 +28,14 @@ test.each(case$.map(({ file, read$ }) => [file, read$] as const))("%s is read as
 })
 
 test("nothing read hangs on the order the description lists it in", () => {
-  const turned = (element: any): any => ({
-    ...element,
-    ...(element.fill$ && { fill$: element.fill$.toReversed() }),
-    ...(element.option$ && { option$: element.option$.toReversed().map(turned) }),
-    ...(element.element$ && { element$: element.element$.map(turned) }),
-    ...(element.inside$ && { inside$: element.inside$.map(turned) })
-  })
+  // of an element's lists, those with no order to them turned round
+  const TURNED__By_List: Record<string, (list: Array<any>) => Array<any>> = {
+    fill$: (fill$) => fill$.toReversed(),
+    option$: (option$) => option$.toReversed().map(turned),
+    element$: (element$) => element$.map(turned),
+    inside$: (inside$) => inside$.map(turned)
+  }
+  const turned = (element: any): any => ({ ...element, ...Object.fromEntries(Object.entries(TURNED__By_List).filter(([list]) => list in element).map(([list, turn]) => [list, turn(element[list])])) })
   const own = <Entry extends { own$: Array<_Element_Fragment_> }>(entry: Entry): Entry => ({ ...entry, own$: entry.own$.map(turned) })
   const TURNED: _Description_Language_ = {
     ...DESCRIPTION,
@@ -157,10 +158,9 @@ describe("a comment", () => {
 describe("prose", () => {
   // a comment's prose: its sentences and sources, each its pieces
   const said = (text: string) => {
-    const reading = read("SourceFile", `// ${text}`), character$ = [...`// ${text}`]
-    if (reading.kind === "UNREAD") return "unread"
+    const tree = treeOf(read("SourceFile", `// ${text}`)), character$ = [...`// ${text}`]
     const node$Of = (node: _Node_Tree_): any => node.part$.length === 1 && !("node" in node.part$[0]) ? character$.slice(...node.part$[0].span).join("") : node.part$.flatMap((part) => "node" in part ? [node$Of(part.node)] : part.kind === "CONTENT" ? [character$.slice(...part.span).join("")] : [])
-    return node$Of(reading.tree)[0][0]
+    return node$Of(tree)[0][0]
   }
 
   test("a sentence ends at its mark, with what closes round it, before a space or the end", () => {
@@ -221,10 +221,7 @@ describe("in another language", () => {
     base$: [{ base: "Expression", member$: ["Name", "Call", "Arrow"], take$: [] }],
     order$: [{ base: "Expression", level$: [["Call"], ["Arrow"]] }]
   })
-  const line$Of = (snippet: string) => {
-    const reading = other("Lines", snippet)
-    return reading.kind === "READ" ? reading.tree.part$.flatMap(insideOf).map(({ variant }) => variant) : reading
-  }
+  const line$Of = (snippet: string) => treeOf(other("Lines", snippet)).part$.flatMap(insideOf).map(({ variant }) => variant)
 
   test("a looser node isn't what a tighter one starts with, though nothing's left for the tighter one to be", () => {
     expect(line$Of("a ()")).toEqual(["Call"])
@@ -254,49 +251,46 @@ test("what's been read once is there when it's met again", () => {
     order$: [{ base: "Expression", level$: [["Sum"], ["Asked"]] }]
   })
   const kind$Of = (node: _Node_Tree_): Array<string> => [node.variant, ...node.part$.flatMap(insideOf).flatMap(kind$Of)]
-  const noted = (snippet: string) => { const reading = other("Note", snippet); return reading.kind === "READ" ? kind$Of(reading.tree) : reading }
+  const noted = (snippet: string) => kind$Of(treeOf(other("Note", snippet)))
   expect(noted("@ a + b ?")).toEqual(["Note", "Asked", "Sum", "Name", "Name"])
   expect(noted("@ a + b !")).toEqual(["Note", "Told", "Sum", "Name", "Name"])
 })
 
 describe("a long text", () => {
   // how many nodes deep a tree goes, and how many it has, counted in a loop
-  function sizeOf(snippet: string): { kind: string, deep: number, node$: number } {
-    const reading = read("SourceFile", snippet)
-    if (reading.kind === "UNREAD") return { kind: "UNREAD", deep: 0, node$: 0 }
+  function sizeOf(snippet: string): { deep: number, node$: number } {
     let deep = 0, node$ = 0
-    for (let level = [reading.tree]; level.length > 0; level = level.flatMap(({ part$ }) => part$).flatMap(insideOf)) {
+    for (let level = [treeOf(read("SourceFile", snippet))]; level.length > 0; level = level.flatMap(({ part$ }) => part$).flatMap(insideOf)) {
       deep++
       node$ += level.length
     }
-    return { kind: "READ", deep, node$ }
+    return { deep, node$ }
   }
 
   // every list, of statements, items or words, is read by the one loop
   test("is read however long its lists are, where a long one had overflowed the stack", () => {
-    expect(sizeOf(`// ${"word ".repeat(60_000)}`)).toEqual({ kind: "READ", deep: 5, node$: 60_004 })
+    expect(sizeOf(`// ${"word ".repeat(60_000)}`)).toEqual({ deep: 5, node$: 60_004 })
   })
 
   // each comment tried as the start of every statement there is, and the ones
   // after it with it, this took as many readings as the comments squared
   test("comments with a blank line under them are each tried once", () => {
-    expect(sizeOf(`${"//\n".repeat(3_000)}\na;`)).toEqual({ kind: "READ", deep: 3, node$: 3_003 })
+    expect(sizeOf(`${"//\n".repeat(3_000)}\na;`)).toEqual({ deep: 3, node$: 3_003 })
   })
 
   // read to its end at every +, this took a minute; bun test stops at five
   // seconds
   test("a sum's terms are each read once, where the rest of it had been at every +", () => {
-    expect(sizeOf(`a${" + a".repeat(2_000)};`)).toEqual({ kind: "READ", deep: 2_003, node$: 4_003 })
+    expect(sizeOf(`a${" + a".repeat(2_000)};`)).toEqual({ deep: 2_003, node$: 4_003 })
   })
 
   test("is read as deep as code goes", () => {
-    expect(sizeOf(`${"(".repeat(500)}a${")".repeat(500)};`)).toEqual({ kind: "READ", deep: 503, node$: 503 })
+    expect(sizeOf(`${"(".repeat(500)}a${")".repeat(500)};`)).toEqual({ deep: 503, node$: 503 })
   })
 })
 
 test("a token's place is in code points, an emoji one of them", () => {
-  const reading = read("SourceFile", "f(\"🎉\", a);")
-  expect(reading.kind === "READ" && tokensOf(reading.tree).map(({ span }) => span)).toEqual([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10]])
+  expect(tokensOf(treeOf(read("SourceFile", "f(\"🎉\", a);"))).map(({ span }) => span)).toEqual([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10]])
 })
 
 test("what the description hasn't isn't read, never read as something else, and says how far it got", () => {

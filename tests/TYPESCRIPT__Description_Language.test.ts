@@ -3,8 +3,9 @@
 // settled trees' nodes each fill a slot that takes them.
 
 import { describe, expect, test } from "bun:test"
-import { structural$, archived$, case$, type _Node_Case_ } from "./settled.ts"
+import { structural$, archived$, case$, held$Of, type _Node_Case_ } from "./settled.ts"
 import { expandVariant, type _Element_Expanded_ } from "../tree/expand.ts"
+import { type _Element_Leaf_ } from "../tree/Description.ts"
 import { TYPESCRIPT__Description_Language as DESCRIPTION } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
 import { DESCRIPTION__TYPESCRIPT } from "../legacy-archive/target-outline/languages/typescript/Variants_TypeScript.ts"
 import type { _Element_Template_ as _Element_Archive_ } from "../legacy-archive/target-outline/languages/Variant_Tree.ts"
@@ -15,23 +16,34 @@ const base$ = DESCRIPTION.base$.map(({ base }) => base)
 // each variant's template, and in it each place a node goes, by its label or
 // its axis, and what's named to fill it
 const template$ = new Map(DESCRIPTION.variant$.map((variant) => [variant.variant, expandVariant(DESCRIPTION, variant)]))
-const place$ = [...template$].flatMap(([variant, template]) => template.flatMap(place$Of).map((place) => ({ variant, ...place })))
+const place$ = [...template$].flatMap(([variant, template]) => leaf$Of(template).flatMap((leaf) => place$Of(leaf)).map((place) => ({ variant, ...place })))
 
-function place$Of(element: _Element_Expanded_): Array<{ place: string, fill$: Array<string> }> {
-  switch (element.kind) {
-    case "SLOT":
-      return [{ place: element.label, fill$: element.fill$ }]
-    case "SHARED":
-      return element.label$.map((label) => ({ place: label, fill$: element.fill$ }))
-    case "ATTRIBUTE":
-      return [{ place: `@${element.axis}`, fill$: DESCRIPTION.axis$.filter(({ axis }) => axis === element.axis).flatMap(({ option$ }) => option$) }]
-    case "GROUP":
-      return element.element$.flatMap(place$Of)
-    case "CHOICE":
-      return element.option$.flatMap(place$Of)
-    default:
-      return []
+type _Expanded_Of_Kind_<Kind extends _Element_Expanded_["kind"]> = Extract<_Element_Expanded_, { kind: Kind }>
+
+// a template's elements that read something, those in its groups and choices
+// too
+function leaf$Of(template: Array<_Element_Expanded_>): Array<_Element_Leaf_> {
+  return template.flatMap((element) => "element$" in element ? leaf$Of(element.element$) : "option$" in element ? leaf$Of(element.option$) : [element])
+}
+
+// a variant's leaves of a kind
+function leaf$OfKind<Kind extends _Element_Leaf_["kind"]>(variant: string, kind: Kind): Array<_Expanded_Of_Kind_<Kind>> {
+  return leaf$Of(template$.get(variant)!).filter((leaf): leaf is _Expanded_Of_Kind_<Kind> => leaf.kind === kind)
+}
+
+type _Place_ = { place: string, fill$: Array<string> }
+
+function place$Of<Kind extends _Element_Leaf_["kind"]>(leaf: Extract<_Element_Leaf_, { kind: Kind }>): Array<_Place_> {
+  const PLACE$__By_Kind: { [Kind in _Element_Leaf_["kind"]]: (leaf: Extract<_Element_Leaf_, { kind: Kind }>) => Array<_Place_> } = {
+    SYNTAX: () => [],
+    SYNTAX_PATTERN: () => [],
+    OMISSIBLE: () => [],
+    CONTENT: () => [],
+    SLOT: ({ label, fill$ }) => [{ place: label, fill$ }],
+    SHARED: ({ label$, fill$ }) => label$.map((place) => ({ place, fill$ })),
+    ATTRIBUTE: ({ axis }) => [{ place: `@${axis}`, fill$: DESCRIPTION.axis$.filter((each) => each.axis === axis).flatMap(({ option$ }) => option$) }]
   }
+  return PLACE$__By_Kind[leaf.kind](leaf)
 }
 
 // the variants a name stands for: a variant, itself; a base, every one
@@ -46,57 +58,52 @@ const admitted$ = new Set(place$.flatMap(({ variant, place, fill$ }) => fill$.fl
 describe("against the archive's", () => {
   // an element as the archive has it, in the slate's kinds: its SAYS,
   // whatever it says, CONTENT
-  function fromArchive(element: _Element_Archive_): unknown {
-    switch (element.kind) {
-      case "SAYS":
-        return { kind: "CONTENT", count: element.count }
-      case "SYNTAX_PATTERN":
-        return { kind: "SYNTAX_PATTERN", count: element.count }
-      case "GROUP":
-        return { ...element, element$: element.element$.map(fromArchive) }
-      case "CHOICE":
-        return { ...element, option$: element.option$.map(fromArchive) }
-      default:
-        return element
-    }
+  const FROM__By_Kind: { [Kind in _Element_Archive_["kind"]]: (element: Extract<_Element_Archive_, { kind: Kind }>) => unknown } = {
+    SYNTAX: (element) => element,
+    SYNTAX_PATTERN: ({ kind, count }) => ({ kind, count }),
+    SAYS: ({ count }) => ({ kind: "CONTENT", count }),
+    SLOT: (element) => element,
+    SHARED: (element) => element,
+    ATTRIBUTE: (element) => element,
+    GROUP: (element) => ({ ...element, element$: element.element$.map((each) => fromArchive(each)) }),
+    CHOICE: (element) => ({ ...element, option$: element.option$.map((each) => fromArchive(each)) })
+  }
+  function fromArchive<Kind extends _Element_Archive_["kind"]>(element: Extract<_Element_Archive_, { kind: Kind }>): unknown {
+    return FROM__By_Kind[element.kind](element)
   }
 
   // an element as the slate has it, but for what fills its slots and how
-  // tight that binds, which the archive never said, and what its tokens' patterns are, said here closer
-  function unfilled(element: _Element_Expanded_): unknown {
-    switch (element.kind) {
-      case "CONTENT":
-      case "SYNTAX_PATTERN":
-        return { kind: element.kind, count: element.count }
-      case "OMISSIBLE":
-        return { kind: "SYNTAX", text$: element.text$, count: "ZERO_OR_ONE" }
-      case "SLOT":
-        return { kind: "SLOT", label: element.label, count: element.count }
-      case "SHARED":
-        return { kind: "SHARED", label$: element.label$, count: element.count }
-      case "GROUP":
-        return { ...element, element$: element.element$.map(unfilled) }
-      case "CHOICE":
-        return oneSlot(element.option$) ?? { ...element, option$: element.option$.map(unfilled) }
-      default:
-        return element
-    }
+  // tight that binds, which the archive never said, and what its tokens'
+  // patterns are, said here closer
+  const UNFILLED__By_Kind: { [Kind in _Element_Expanded_["kind"]]: (element: _Expanded_Of_Kind_<Kind>) => unknown } = {
+    SYNTAX: (element) => element,
+    SYNTAX_PATTERN: ({ kind, count }) => ({ kind, count }),
+    OMISSIBLE: ({ text$ }) => ({ kind: "SYNTAX", text$, count: "ZERO_OR_ONE" }),
+    CONTENT: ({ kind, count }) => ({ kind, count }),
+    SLOT: ({ kind, label, count }) => ({ kind, label, count }),
+    SHARED: ({ kind, label$, count }) => ({ kind, label$, count }),
+    ATTRIBUTE: (element) => element,
+    GROUP: (element) => ({ ...element, element$: element.element$.map((each) => unfilled(each)) }),
+    CHOICE: (element) => oneSlot(element) ?? { ...element, option$: element.option$.map((each) => unfilled(each)) }
+  }
+  function unfilled<Kind extends _Element_Expanded_["kind"]>(element: _Expanded_Of_Kind_<Kind>): unknown {
+    return UNFILLED__By_Kind[element.kind](element)
   }
 
   // a choice of one slot or itself, told apart only by what fills it: one
   // slot to the archive
-  function oneSlot(option$: Array<_Element_Expanded_>): unknown {
-    const [first, ...more] = option$.map(unfilled)
+  function oneSlot({ option$ }: _Expanded_Of_Kind_<"CHOICE">): unknown {
+    const [first, ...more] = option$.map((option) => unfilled(option))
     return option$[0]!.kind === "SLOT" && more.every((option) => Bun.deepEquals(option, first)) ? first : undefined
   }
 
-  const archived = new Map(DESCRIPTION__TYPESCRIPT.variant$.map(({ variant, template }) => [variant, template.map(fromArchive)]))
+  const archived = new Map(DESCRIPTION__TYPESCRIPT.variant$.map(({ variant, template }) => [variant, template.map((element) => fromArchive(element))]))
 
   // the trees the user judged were drawn by the archive's, so none of them
   // changes; a template a later round changes leaves this comparison, the
   // round's cases holding it from then on
   test.each(variant$)("%s expands to the archive's template", (variant) => {
-    expect(template$.get(variant)!.map(unfilled)).toEqual(archived.get(variant)!)
+    expect(template$.get(variant)!.map((element) => unfilled(element))).toEqual(archived.get(variant)!)
   })
 
   test("each axis is the archive's", () => {
@@ -131,12 +138,7 @@ test("the settled trees held to it are every structural case's, and the archive'
 })
 
 describe("what fills each slot", () => {
-  function filled$Of(node: _Node_Case_): Array<string> {
-    return node.part$.flatMap(({ label, label$, axis, node: held }) => held === undefined ? [] : [
-      ...(label$ ?? [label ?? `@${axis}`]).map((place) => `${node.variant}.${place}: ${held.variant}`),
-      ...filled$Of(held)
-    ])
-  }
+  const filled$Of = (node: _Node_Case_): Array<string> => held$Of(node).flatMap(({ place$, node: held }) => [...place$.map((place) => `${node.variant}.${place}: ${held.variant}`), ...filled$Of(held)])
 
   test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is what its slot takes, in %s", (_file, read$) => {
     const filled$ = read$.flatMap(({ tree }) => filled$Of(tree))
@@ -174,23 +176,10 @@ describe("how tight what fills a slot binds", () => {
     TIGHTER: (fill, own) => fill < own
   }
 
-  function slot$Of(element: _Element_Expanded_): Array<_Element_Expanded_ & { kind: "SLOT" }> {
-    switch (element.kind) {
-      case "SLOT":
-        return [element]
-      case "GROUP":
-        return element.element$.flatMap(slot$Of)
-      case "CHOICE":
-        return element.option$.flatMap(slot$Of)
-      default:
-        return []
-    }
-  }
-
   // whether what fills a variant's slot may be of a variant with no ( ) round
   // it, by how tight it binds
   function holds(variant: string, label: string, fill: string): boolean {
-    return !ordered$.includes(fill) || template$.get(variant)!.flatMap(slot$Of).filter((slot) => slot.label === label).every(({ binds }) => BOUND[binds](levelOf(fill), levelOf(variant)))
+    return !ordered$.includes(fill) || leaf$OfKind(variant, "SLOT").filter((slot) => slot.label === label).every(({ binds }) => BOUND[binds](levelOf(fill), levelOf(variant)))
   }
 
   test("an order's levels are each of variants under its base, none in two", () => {
@@ -245,39 +234,24 @@ describe("how tight what fills a slot binds", () => {
   })
 
   test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is as tight as its slot asks, in %s", (_file, read$) => {
-    const held$Of = (node: _Node_Case_): Array<[string, string, string]> => node.part$.flatMap(({ label, node: held }): Array<[string, string, string]> => held === undefined ? [] : [...(label === undefined ? [] : [[node.variant, label, held.variant] as [string, string, string]]), ...held$Of(held)])
-    expect(read$.flatMap(({ tree }) => held$Of(tree)).filter((held) => !holds(...held))).toEqual([])
+    const place$Held = (node: _Node_Case_): Array<[string, string, string]> => held$Of(node).flatMap(({ place$, node: held }) => [...place$.map((place): [string, string, string] => [node.variant, place, held.variant]), ...place$Held(held)])
+    expect(read$.flatMap(({ tree }) => place$Held(tree)).filter((held) => !holds(...held))).toEqual([])
   })
 })
 
 describe("what the writer's tokens may be", () => {
-  function content$Of(element: _Element_Expanded_): Array<{ pattern: string, except$: Array<string> }> {
-    switch (element.kind) {
-      case "CONTENT":
-        return [element]
-      case "GROUP":
-        return element.element$.flatMap(content$Of)
-      case "CHOICE":
-        return element.option$.flatMap(content$Of)
-      default:
-        return []
-    }
-  }
-
   const whole = (pattern: string, text: string) => new RegExp(`^(?:${pattern})$`, "u").test(text)
 
   // whether a variant has a content token of the text
   function may(variant: string, text: string): boolean {
-    return template$.get(variant)!.flatMap(content$Of).some(({ pattern, except$ }) => whole(pattern, text) && !except$.includes(text))
+    return leaf$OfKind(variant, "CONTENT").some(({ pattern, except$ }) => whole(pattern, text) && !except$.includes(text))
   }
 
   // the texts of a tree's tokens the language doesn't decide, each with its
   // variant
   function written$Of(node: _Node_Case_, character$: Array<string>): Array<[string, string]> {
-    return node.part$.flatMap(({ kind, span, node: held }): Array<[string, string]> =>
-      held !== undefined ? written$Of(held, character$)
-        : span !== undefined && kind !== "SYNTAX" ? [[node.variant, character$.slice(...span).join("")]]
-        : [])
+    const own$ = node.part$.filter(({ kind }) => kind !== "SYNTAX").flatMap(({ span }) => span === undefined ? [] : [span])
+    return [...own$.map((span): [string, string] => [node.variant, character$.slice(...span).join("")]), ...held$Of(node).flatMap((held) => written$Of(held.node, character$))]
   }
 
   test.each(case$.map(({ file, read$ }) => [file, read$] as const))("is what they are in %s", (_file, read$) => {
@@ -333,7 +307,7 @@ describe("what the writer's tokens may be", () => {
   })
 
   test("a mark, a symbol and an escape are each whole, never a part, where 👍🏽 had been cut in two", () => {
-    const [mark, symbol, escape] = ["Punctuation", "Symbol", "EscapeSequence"].map((variant) => template$.get(variant)!.flatMap((element) => element.kind === "SYNTAX_PATTERN" ? [element.pattern] : [])[0]!)
+    const [mark, symbol, escape] = ["Punctuation", "Symbol", "EscapeSequence"].map((variant) => leaf$OfKind(variant, "SYNTAX_PATTERN")[0]!.pattern)
     const wrong = (pattern: string, taken$: Array<string>, refused$: Array<string>) => [...taken$.filter((text) => !whole(pattern, text)), ...refused$.filter((text) => whole(pattern, text))]
     expect(wrong(mark!, [".", "—", "«", "。", "_"], ["", "..", "a", "+"])).toEqual([])
     expect(wrong(symbol!, ["+", "©", "🎉", "👍🏽", "❤️", "👩‍🚀", "👨‍👩‍👧", "🇫🇷", "🏴󠁧󠁢󠁳󠁣󠁴󠁿"], ["", "++", "🎉🚀", "👍👍🏽", "a", "."])).toEqual([])
@@ -343,7 +317,7 @@ describe("what the writer's tokens may be", () => {
   test("a link stops before the mark that ends its sentence; code is what its backticks hold", () => {
     taken("Source", "https://example.com/retries", "https://example.com/", "http://a.b/c?d=e&f#g", "load()", "a.b")
     refused("Source", "a b", "`")
-    const [link] = template$.get("Source")!.flatMap(content$Of)
+    const [link] = leaf$OfKind("Source", "CONTENT")
     const linkIn = (text: string) => new RegExp(link!.pattern, "u").exec(text)?.[0]
     expect(linkIn("See https://example.com/retry.")).toBe("https://example.com/retry")
     expect(linkIn("(https://example.com/retry)")).toBe("https://example.com/retry")

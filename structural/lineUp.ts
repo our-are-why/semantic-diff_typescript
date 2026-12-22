@@ -21,6 +21,7 @@
 export {
   lineUp,
   neededIn,
+  holds,
   across,
   type _Pair_,
   type _Needed_
@@ -62,8 +63,13 @@ type _Row_ = Int32Array
 
 function lineUp(one: Array<number>, other: Array<number>, needed = neededIn(one, other)): Array<_Pair_> {
   const { one$, other$, list$ } = sharedOf(one, other)
-  return firstRun({ ...list$, alike: (i, j) => list$.alike(i, j) && (needed.one$[one$[i]!]! || needed.other$[other$[j]!]!) })
+  return firstRun({ ...list$, alike: (i, j) => list$.alike(i, j) && holds(needed, [one$[i]!, other$[j]!]) })
     .map(([i, j]) => [one$[i]!, other$[j]!])
+}
+
+// whether a pair's to be made at all: one of its items is needed
+function holds({ one$, other$ }: _Needed_, [i, j]: _Pair_): boolean {
+  return one$[i]! || other$[j]!
 }
 
 // an item only one list has is needed by none
@@ -93,23 +99,29 @@ function placesShared(list: Array<number>, other: Array<number>): Array<number> 
 // of each list, whether every longest run needs each item: without it, one up
 // to it and one from after it are shorter than the longest
 function neededOf(list$: _Lists_): _Needed_ {
-  const band = bandOf(list$)
+  const band = bandOf(list$), turned$ = turnedRound(list$)
   const one$ = new Int32Array(list$.one), other$ = new Int32Array(list$.other)
   // a row's places past the other list's ends set nothing: an array of this
   // kind takes no value there
   const withoutOther = (i: number, upTo: _Row_, on: _Row_) => {
-    for (let cell = 1, j = i + band.from; cell < on.length - 1; cell++, j++) other$[j] = Math.max(other$[j]!, upTo[cell]! + on[cell + 1]!)
+    for (let cell = 1, j = i + band.from; cell < on.length - 1; cell++, j++) other$[j] = Math.max(other$[j]!, upTo.at(-1 - cell)! + on[cell + 1]!)
   }
+  // how long a run may be up to each place, its last place first: the row of
+  // the lists turned round, whose band's the same
   let upTo = emptyRow(band)
   for (const { i, on, next } of rowsOf(list$, band)) {
     withoutOther(i, upTo, on)
-    for (let cell = 1; cell < on.length - 1; cell++) one$[i] = Math.max(one$[i]!, upTo[cell]! + next[cell - 1]!)
-    upTo = rowAfter(list$, band, i, upTo)
+    for (let cell = 1; cell < on.length - 1; cell++) one$[i] = Math.max(one$[i]!, upTo.at(-1 - cell)! + next[cell - 1]!)
+    upTo = rowBefore(turned$, band, list$.one - 1 - i, upTo)
   }
   withoutOther(list$.one, upTo, emptyRow(band))
-  const longest = upTo[cellOf(band, list$.one, list$.other)]!
+  const longest = upTo[cellOf(band, 0, 0)]!
   const needs = (without: number) => without < longest
   return { one$: Array.from(one$, needs), other$: Array.from(other$, needs) }
+}
+
+function turnedRound({ one, other, alike }: _Lists_): _Lists_ {
+  return { one, other, alike: (i, j) => alike(one - 1 - i, other - 1 - j) }
 }
 
 // the longest run, its items paired as early in both lists as they can be
@@ -191,9 +203,3 @@ function rowBefore({ alike }: _Lists_, band: _Band_, i: number, after: _Row_): _
   return row
 }
 
-// the row after row i, up to each place, by row i
-function rowAfter({ alike }: _Lists_, band: _Band_, i: number, before: _Row_): _Row_ {
-  const row = emptyRow(band)
-  for (let cell = 1, j = i + band.from; cell < row.length - 1; cell++, j++) row[cell] = Math.max(alike(i, j) ? before[cell]! + 1 : 0, before[cell + 1]!, row[cell - 1]!)
-  return row
-}

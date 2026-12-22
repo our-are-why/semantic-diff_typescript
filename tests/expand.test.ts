@@ -10,9 +10,8 @@ import type { _Description_Language_, _Element_Template_, _Fragment_Description_
 // a variant V expanded, in a description of the fragments and bases given:
 // plain data, held to elements written with the same helpers
 function expanded(given: Partial<_Description_Language_> & { take$?: Array<string>, own$: Array<_Element_Template_> }): unknown {
-  const variant = { variant: "V", take$: given.take$ ?? [], own$: given.own$ }
-  const description = { variant$: [variant], fragment$: given.fragment$ ?? [], base$: given.base$ ?? [], axis$: [], order$: [], word: "[a-z]+" }
-  return expandVariant(description, variant)
+  const { take$, own$, ...description } = { take$: [], fragment$: [], base$: [], ...given }, variant = { variant: "V", take$, own$ }
+  return expandVariant({ axis$: [], order$: [], word: "[a-z]+", ...description, variant$: [variant] }, variant)
 }
 
 // a fragment wrapping its taker in the brackets given

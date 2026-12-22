@@ -17,7 +17,7 @@
 // - what's of the same kind, in order.
 
 import { kept } from "../tree/kept.ts"
-import { across, lineUp, neededIn, type _Pair_ } from "./lineUp.ts"
+import { across, holds, lineUp, neededIn, type _Pair_ } from "./lineUp.ts"
 
 export {
   counterparts,
@@ -56,7 +56,7 @@ interface _Run_ {
 function counterparts(one: Array<_Item_>, other: Array<_Item_>): Array<_Pair_> {
   const thing$ = thingsOf(one, other), needed = neededIn(thing$.one, thing$.other)
   const held = lineUp(thing$.one, thing$.other, needed).filter(([i, j]) => needed.one$[i]! && needed.other$[j]!)
-  const trades = ([i, j]: _Pair_) => thing$.one[i] === thing$.other[j] && !needed.one$[i]! && !needed.other$[j]!
+  const trades = ([i, j]: _Pair_) => thing$.one[i] === thing$.other[j] && !holds(needed, [i, j])
   // the pairs, and what's paired in each gap between them
   const filled = (pair$: Array<_Pair_>, paired: (one: Array<_Item_>, other: Array<_Item_>, at: _Pair_) => Array<_Pair_>) => across(pair$, [one.length, other.length], {
     pair: (pair) => [pair],
@@ -123,9 +123,7 @@ function commonIn(list: Array<_Item_>): (item: _Item_) => Array<_Common_> {
 }
 
 function countsOf({ said$ }: _Item_): Map<number, number> {
-  const count$ = new Map<number, number>()
-  for (const said of said$()) count$.set(said, (count$.get(said) ?? 0) + 1)
-  return count$
+  return new Map([...Map.groupBy(said$(), (said) => said)].map(([said, all]) => [said, all.length]))
 }
 
 // the pairs with the most in common, in order. From the last part back, the

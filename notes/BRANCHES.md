@@ -19,7 +19,7 @@ something to hold it to:
 ## How
 
 1. **List every branch**, with its line: `if`, `?:`, `&&`, `||`, `??`,
-   `continue`, an early `return`, a loop's condition.
+   each `case` of a `switch`, `continue`, an early `return`, a loop's condition.
 2. **Ask of each: who can answer this, and how early?** Most are asked
    later than they need to be, or only because of how the data's shaped.
 
@@ -99,3 +99,24 @@ What it taught besides:
   place past the last it's seven, and the steps are as many shorter.
 - **See that the copy's checks run.** Its type check had no `node`, said so
   where nobody looked, and let an error through.
+
+## The third time: all of it again, the tests too
+
+The code 30 branches, now 27; the tests 108, now 57, five `switch`es on a
+kind among them, which the count hadn't been counting. In the code:
+
+- `lineUp.ts`, left alone the time before for want of an idea: how long a run
+  may be up to a place is how long it may be from it on, the lists turned
+  round, so one function does for the two that mirrored each other.
+
+Tried, and put back:
+
+- a template's steps with no asking whether a piece may be nothing: the same
+  for all of TypeScript's, and overflowing on a group repeated whose parts
+  may all be left out;
+- the best run kept without stopping early: a fifth slower on the worst list.
+
+**A test's branches are held to more than passing.** A test made shorter
+passes as easily when it's stopped looking. So the breaks are run on the old
+tests and the new, and each has to fail as many. What a slow check restates,
+the rule in plain conditions, stays as it is.

@@ -9,6 +9,7 @@ export {
   structural$,
   archived$,
   case$,
+  held$Of,
   type _Node_Case_,
   type _Read_Case_
 }
@@ -33,7 +34,13 @@ interface _Case_ {
 const ROOT = `${import.meta.dir}/..`
 const variant$ = new Set(TYPESCRIPT__Description_Language.variant$.map(({ variant }) => variant))
 
-const variant$Of = (node: _Node_Case_): Array<string> => [node.variant, ...node.part$.flatMap(({ node: held }) => held === undefined ? [] : variant$Of(held))]
+// the nodes a node's parts hold, each with where it's held: its slots' labels,
+// one or several, or its axis
+function held$Of({ part$ }: _Node_Case_): Array<{ place$: Array<string>, node: _Node_Case_ }> {
+  return part$.flatMap(({ node, label, label$ = [label], axis }) => node === undefined ? [] : [{ place$: label$.map((place) => place ?? `@${axis}`), node }])
+}
+
+const variant$Of = (node: _Node_Case_): Array<string> => [node.variant, ...held$Of(node).flatMap((held) => variant$Of(held.node))]
 
 async function caseOf(glob: string, read$Of: (value: any) => Array<_Read_Case_>): Promise<Array<_Case_>> {
   return Promise.all([...new Glob(glob).scanSync(ROOT)].sort().map(async (file) => ({ file, read$: read$Of(await Bun.file(`${ROOT}/${file}`).json()) })))

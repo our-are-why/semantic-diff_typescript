@@ -7,16 +7,12 @@ import { Glob } from "bun"
 import { diffOf } from "../structural/diff.ts"
 import { type _Diff_Structural_, type _Run_Structural_, type _Side_Structural_ } from "../structural/Case_Structural.ts"
 import { readerOf } from "../tree/read.ts"
-import { insideOf, tokensOf } from "./inside.ts"
+import { insideOf, tokensOf, treeOf } from "./inside.ts"
 import { TYPESCRIPT__Description_Language } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
 
 const read = readerOf(TYPESCRIPT__Description_Language)
 
-function sideOf(snippet: string): _Side_Structural_ {
-  const reading = read("SourceFile", snippet)
-  if (reading.kind === "UNREAD") throw new Error(`unread at ${reading.at}: ${snippet}`)
-  return { snippet, tree: reading.tree }
-}
+const sideOf = (snippet: string): _Side_Structural_ => ({ snippet, tree: treeOf(read("SourceFile", snippet)) })
 
 const ROOT = `${import.meta.dir}/../structural/cases`
 const case$ = await Promise.all([...new Glob("*.json").scanSync(ROOT)].sort().map(async (file) => [file, await Bun.file(`${ROOT}/${file}`).json()] as const))
