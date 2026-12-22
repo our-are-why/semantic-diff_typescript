@@ -28,7 +28,7 @@ import {
 } from "./Description.ts"
 import { type _Node_Tree_ } from "./Node.ts"
 import { type _Part_Node_ } from "./Part.ts"
-import { automatonOf, type _Automaton_, type _Read_Automaton_, type _Ending_State_ } from "./automaton.ts"
+import { automatonOf, type _Automaton_, type _Read_Automaton_ } from "./automaton.ts"
 import { expandVariant } from "./expand.ts"
 import { kept } from "./kept.ts"
 
@@ -99,8 +99,8 @@ interface _Ready_ {
 
 interface _Ready_Variant_ {
   automaton: _Automaton_
-  // by a leaf's place in the template, what it finds
-  find$: Array<_Find_<_Found_Part_>>
+  // by a leaf's place in the template, and the end's, what may be done there
+  option$: Array<_Find_<_Option_Next_>>
   // the nodes of the variant at a place, no looser than a level
   nodesAt: (text: _Text_, at: number, loosest: number) => Array<_Found_Node_>
 }
@@ -111,7 +111,6 @@ function readerOf(description: _Description_Language_): _Reader_ {
     const text = textOf(snippet, { at: 0 }), point$ = pointsOf(snippet)
     const read$ = nodesFrom(ready, text, variant, skipped(text, 0))
       .filter((node) => skipped(text, node.end) === snippet.length)
-      .filter((node) => node.rest.kind === "PART")
       .map((node): _Reading_ => ({ kind: "READ", tree: treeOf(node, point$) }))
     const [reading] = [...read$, { kind: "UNREAD" as const, at: point$[text.furthest.at]! }]
     return reading!
@@ -228,7 +227,7 @@ function readyOf(description: _Description_Language_): _Ready_ {
     ...name$.map((variant) => [variant, (text: _Text_, at: number) => nodesFrom(ready, text, variant, at)] as const),
     ...[...grown$].map((variant) => [variant, (text: _Text_, at: number, loosest: number) => chain(text, at, loosest).filter((node) => node.variant === variant)] as const)
   ])
-  for (const [variant, automaton] of automaton$) ready.variant$.set(variant, { automaton, find$: automaton.leaf$.map((leaf) => findOf(ready, leaf, variant)), nodesAt: nodesAt$.get(variant)! })
+  for (const [variant, automaton] of automaton$) ready.variant$.set(variant, { automaton, option$: [...automaton.leaf$.map((leaf, next) => goingOn(next, findOf(ready, leaf, variant))), ended], nodesAt: nodesAt$.get(variant)! })
   return ready
 }
 
@@ -239,7 +238,7 @@ interface _Start_ {
 }
 
 function startSlotsOf(automaton$: Map<string, _Automaton_>): Map<string, Array<_Start_>> {
-  return new Map([...automaton$].map(([variant, { leaf$, state$ }]) => [variant, state$.get("START")!.next$.flatMap((next) => startsOf(leaf$[next]!).map((leaf) => ({ next, leaf })))]))
+  return new Map([...automaton$].map(([variant, { leaf$, next$ }]) => [variant, next$.get("START")!.flatMap((next) => startsOf(leaf$[next]!).map((leaf) => ({ next, leaf })))]))
 }
 
 // the variants one may start with, and those they may, on and on
@@ -375,7 +374,7 @@ function chained(ready: _Ready_, start$: Map<string, Array<_Start_>>, grown$: Se
 // ----- a node's parts, a step at a time
 
 // a step: a place in a variant's template and in the text, and what may be
-// done there, the longest part first, always ending with a REST or a NONE
+// done there, the longest first, and always NONE last
 interface _Step_ {
   key: string
   option$: Array<_Option_Step_>
@@ -383,11 +382,15 @@ interface _Step_ {
 }
 
 // what may be done at a step: read a part, and go on after it; take the rest,
-// settled; or, with nothing left to do, go back
+// settled, or none, where the template may end; or, with nothing left to do,
+// go back
 type _Option_Step_ =
-  | { kind: "PART", next: number, part: _Found_Part_, end: number }
-  | { kind: "REST", rest: _Found_Rest_ }
+  | _Option_Next_
   | { kind: "NONE" }
+
+type _Option_Next_ =
+  | { kind: "PART", next: number, part: _Found_Part_, end: number }
+  | { kind: "REST", rest: _Found_Rest_, end: number }
 
 // a variant's parts being read: the steps gone through, the part read between
 // each two, and the rest, once it's found
@@ -415,10 +418,16 @@ const MOVE__By_Option: { [Kind in _Option_Step_["kind"]]: (walk: _Walk_, step: _
   }
 }
 
-// what's left to do at a step once every part's been tried
-const LAST__By_Ending: Record<_Ending_State_, (at: number) => _Option_Step_> = {
-  MAY_END: (at) => ({ kind: "REST", rest: { kind: "END", end: at } }),
-  GOES_ON: () => ({ kind: "NONE" })
+function goingOn(next: number, find: _Find_<_Found_Part_>): _Find_<_Option_Next_> {
+  return (text, at) => find(text, at).map((part) => ({ kind: "PART", next, part, end: part.end }))
+}
+
+function ended(_text: _Text_, at: number): Array<_Option_Next_> {
+  return [settled({ kind: "END", end: at })]
+}
+
+function settled(rest: _Found_Rest_): _Option_Next_ {
+  return { kind: "REST", rest, end: rest.end }
 }
 
 // the rest of a variant's parts from a place, a leaf of its template read, or
@@ -444,10 +453,8 @@ function stepOf({ ready, text, variant }: _Walk_, read: _Read_Automaton_, at: nu
   return { key, option$: text.settled$.get(key) ?? optionsAt(ready.variant$.get(variant)!, text, read, at), tried: 0 }
 }
 
-function optionsAt({ automaton, find$ }: _Ready_Variant_, text: _Text_, read: _Read_Automaton_, at: number): Array<_Option_Step_> {
-  const { next$, ending } = automaton.state$.get(read)!
-  const part$ = next$.flatMap((next) => find$[next]!(text, at).map((part) => ({ kind: "PART" as const, next, part, end: part.end })))
-  return [...part$.sort(longer), LAST__By_Ending[ending](at)]
+function optionsAt({ automaton, option$ }: _Ready_Variant_, text: _Text_, read: _Read_Automaton_, at: number): Array<_Option_Step_> {
+  return [...automaton.next$.get(read)!.flatMap((next) => option$[next]!(text, at)).sort(longer), { kind: "NONE" }]
 }
 
 // a step done with, how it came out kept for whenever it's met again
@@ -461,7 +468,7 @@ function settle({ text, path }: _Walk_, { key }: _Step_, option: _Option_Step_):
 function joined(walk: _Walk_, last: _Found_Rest_): _Found_Rest_ {
   return walk.part$.reduceRight<_Found_Rest_>((after, part) => {
     const rest: _Found_Rest_ = { kind: "PART", part, rest: after, end: after.end }
-    settle(walk, walk.path.at(-1)!, { kind: "REST", rest })
+    settle(walk, walk.path.at(-1)!, settled(rest))
     return rest
   }, last)
 }

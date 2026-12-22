@@ -10,11 +10,11 @@ type _Alike_ = (pair: _Pair_) => boolean
 // an item by its kind and what's said in it: "a" and "aab" of one kind, "A"
 // and "AAB" of another; and a comma, a delimiter
 const kindOf = (item: string) => item === "," ? "a comma" : item === item.toLowerCase() ? "small" : "capital"
-const itemOf = (item: string): _Item_ => {
+const itemOf = (comma: number) => (item: string): _Item_ => {
   const letter$ = [...item].map((letter) => letter.charCodeAt(0))
-  return { whole: letter$.reduce((sum, each) => sum * 128 + each, 0), kind: ["a comma", "small", "capital"].indexOf(kindOf(item)), delimiter: item === ",", said$: () => item === "," ? [] : letter$ }
+  return { thing: item === "," ? comma : letter$.reduce((sum, each) => sum * 128 + each, 0), kind: ["a comma", "small", "capital"].indexOf(kindOf(item)), said$: () => item === "," ? [] : letter$ }
 }
-const paired = (one: Array<string>, other: Array<string>) => counterparts(one.map(itemOf), other.map(itemOf))
+const paired = (one: Array<string>, other: Array<string>) => counterparts(one.map(itemOf(-1e6)), other.map(itemOf(-2e6)))
 
 // how much two have in common, of one kind
 function common(a: string, b: string): number {

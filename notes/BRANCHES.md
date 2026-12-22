@@ -73,3 +73,29 @@ One was forced and put back: "never starting with these" had become a
 a pattern match; is a token's text fixed or one of several; does it start
 with what it never may; is a comment above something; and two for
 remembering what's been worked out.
+
+## The second time: the rest of it
+
+The matching, the diff, a template's steps, the whitespace check: 32
+branches, now 16. What did the most:
+
+- a delimiter given a number the other side never has, where it's read, so
+  nothing after has to ask whether a part's one;
+- both ways on from a pair built, and the better of the two taken by the
+  comparison that was there already, nothing asked of which it may be;
+- a template's end one of the things that may come next, its place the one
+  past the last leaf.
+
+What it taught besides:
+
+- **A break nothing catches may be a branch that needn't be.** No test minded
+  a template never being nothing, since a node has a part at least: so the
+  steps never offer it, and the reader's check for it went.
+- **Time the copy, and look at its memory.** A count kept in a map read
+  better, and took four times as long: the branch it saved is back, with that
+  as its reason.
+- **Forced can be long as well as odd.** The template's end was first a kind
+  of leaf: a row in every table and eighteen lines more in the reader. As the
+  place past the last it's seven, and the steps are as many shorter.
+- **See that the copy's checks run.** Its type check had no `node`, said so
+  where nobody looked, and let an error through.

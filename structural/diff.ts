@@ -34,16 +34,18 @@ interface _Side_Node_ {
 }
 
 // a part ready to compare: a number for what it is whole, one for its kind,
-// the same in both trees for the same thing; whether it's a delimiter, a
-// token that's the language's, (, or a comma; what the writer says in it;
-// and, where it holds a node, that node
+// the same in both trees for the same thing; what the writer says in it;
+// whether it holds a node or is a token; and the parts inside it, a token's
+// none
 interface _Side_Part_ extends _Item_ {
-  inside: _Inside_Part_
+  whole: number
+  holds: _Holds_Part_
+  part$: Array<_Side_Part_>
 }
 
-type _Inside_Part_ =
-  | { kind: "TEXT" }
-  | { kind: "NODE", node: _Side_Node_ }
+type _Holds_Part_ =
+  | "NODE"
+  | "TOKEN"
 
 // a stretch of a node's parts, from one to before another
 type _Stretch_ = [
@@ -53,7 +55,7 @@ type _Stretch_ = [
 
 function diffOf(original: _Side_Structural_, proposal: _Side_Structural_): Array<_Diff_Structural_> {
   const number = numbering()
-  return diffNodes({ original: sideOf(original, number), proposal: sideOf(proposal, number) })
+  return diffNodes({ original: sideOf(original, "original", number), proposal: sideOf(proposal, "proposal", number) })
 }
 
 // ----- two nodes of the same kind
@@ -67,22 +69,35 @@ function diffNodes(node$: _Both_<_Side_Node_>): Array<_Diff_Structural_> {
   })
 }
 
-// two parts of the same kind: nothing where they're the same whole, what's
-// inside where they hold nodes, else the token out and in
-function diffParts(node$: _Both_<_Side_Node_>, [i, j]: _Pair_): Array<_Diff_Structural_> {
-  const original = node$.original.part$[i]!, proposal = node$.proposal.part$[j]!
-  return original.whole === proposal.whole ? []
-    : original.inside.kind === "NODE" && proposal.inside.kind === "NODE" ? diffNodes({ original: original.inside.node, proposal: proposal.inside.node })
-    : outAndIn(node$, { original: [i, i + 1], proposal: [j, j + 1] })
+// two parts of the same kind: nothing where they're the same whole
+function diffParts(node$: _Both_<_Side_Node_>, pair: _Pair_): Array<_Diff_Structural_> {
+  const original = node$.original.part$[pair[0]]!, proposal = node$.proposal.part$[pair[1]]!
+  return original.whole === proposal.whole ? [] : DIFFER__By_Holds[original.holds](node$, pair)
+}
+
+// two parts of the same kind that differ: what's inside where they hold
+// nodes, else the token out and in
+const DIFFER__By_Holds: Record<_Holds_Part_, (node$: _Both_<_Side_Node_>, pair: _Pair_) => Array<_Diff_Structural_>> = {
+  NODE: ({ original, proposal }, [i, j]) => diffNodes({ original: insideOf(original, i), proposal: insideOf(proposal, j) }),
+  TOKEN: (node$, [i, j]) => outAndIn(node$, { original: [i, i + 1], proposal: [j, j + 1] })
+}
+
+function insideOf({ path, part$ }: _Side_Node_, place: number): _Side_Node_ {
+  return { path: [...path, place], part$: part$[place]!.part$ }
 }
 
 // a stretch taken out, where the original has any of it, and put in, where
 // the proposal has
-function outAndIn(node$: _Both_<_Side_Node_>, { original, proposal }: _Both_<_Stretch_>): Array<_Diff_Structural_> {
+function outAndIn({ original, proposal }: _Both_<_Side_Node_>, stretch$: _Both_<_Stretch_>): Array<_Diff_Structural_> {
   return [
-    ...(original[1] > original[0] ? [{ kind: "REMOVE" as const, run_original: { node: node$.original.path, part: original }, place_proposal: { node: node$.proposal.path, before: proposal[0] } }] : []),
-    ...(proposal[1] > proposal[0] ? [{ kind: "INSERT" as const, place_original: { node: node$.original.path, before: original[0] }, run_proposal: { node: node$.proposal.path, part: proposal } }] : [])
+    ...runOf(stretch$.original).map((part) => ({ kind: "REMOVE" as const, run_original: { node: original.path, part }, place_proposal: { node: proposal.path, before: stretch$.proposal[0] } })),
+    ...runOf(stretch$.proposal).map((part) => ({ kind: "INSERT" as const, place_original: { node: original.path, before: stretch$.original[0] }, run_proposal: { node: proposal.path, part } }))
   ]
+}
+
+// a stretch, or none where it has no parts
+function runOf([from, to]: _Stretch_): Array<_Stretch_> {
+  return to > from ? [[from, to]] : []
 }
 
 // ----- a tree ready to compare
@@ -95,34 +110,40 @@ function numbering(): _Numbering_ {
   return (said) => kept(number$, said, () => number$.size)
 }
 
-function sideOf({ snippet, tree }: _Side_Structural_, number: _Numbering_): _Side_Node_ {
+function sideOf({ snippet, tree }: _Side_Structural_, side: string, number: _Numbering_): _Side_Node_ {
   const character$ = [...snippet]
-  const textOf = (from: number, to: number) => character$.slice(from, to).join("")
-  const part = (node: _Node_Tree_, path: _Path_Structural_): Array<_Side_Part_> => node.part$.map((each, place) => sided(each, number, textOf, (held) => ({ path: [...path, place], part$: part(held, [...path, place]) })))
-  return { path: [], part$: part(tree, []) }
+  const reading: _Siding_ = { number, textOf: ([from, to]) => character$.slice(from, to).join(""), delimiter: number(`a delimiter of the ${side}`) }
+  return { path: [], part$: tree.part$.map((part) => sided(reading, part)) }
 }
 
-type _Sided_ = { [Kind in _Part_Node_["kind"]]: (part: Extract<_Part_Node_, { kind: Kind }>, number: _Numbering_, textOf: (from: number, to: number) => string, node: (held: _Node_Tree_) => _Side_Node_) => _Side_Part_ }
+// what a side's parts are made ready by: a number for each different thing,
+// the text of a span, and the thing a delimiter of this side is
+interface _Siding_ {
+  number: _Numbering_
+  textOf: (span: [number, number]) => string
+  delimiter: number
+}
 
-const SIDED__By_Kind: _Sided_ = {
-  SYNTAX: (part, number, textOf) => {
-    const text = textOf(...part.span), whole = number(`syntax ${text}`)
-    return { whole, kind: { FIXED: whole, CHOSEN: number("syntax, chosen") }[part.freedom], delimiter: true, said$: () => [], inside: { kind: "TEXT" } }
+const SIDED__By_Kind: { [Kind in _Part_Node_["kind"]]: (siding: _Siding_, part: Extract<_Part_Node_, { kind: Kind }>) => _Side_Part_ } = {
+  SYNTAX: ({ number, textOf, delimiter }, { span, freedom }) => {
+    const whole = number(`syntax ${textOf(span)}`)
+    return { whole, thing: delimiter, kind: { FIXED: whole, CHOSEN: number("syntax, chosen") }[freedom], said$: () => [], holds: "TOKEN", part$: [] }
   },
-  CONTENT: (part, number, textOf) => {
-    const whole = number(`content ${textOf(...part.span)}`)
-    return { whole, kind: number("content"), delimiter: false, said$: () => [whole], inside: { kind: "TEXT" } }
+  CONTENT: ({ number, textOf }, { span }) => {
+    const whole = number(`content ${textOf(span)}`)
+    return { whole, thing: whole, kind: number("content"), said$: () => [whole], holds: "TOKEN", part$: [] }
   },
-  SLOT: (part, number, _textOf, node) => holding(`slot ${part.label}`, part.node, number, node),
-  SHARED: (part, number, _textOf, node) => holding(`shared ${part.label$.join(" ")}`, part.node, number, node),
-  ATTRIBUTE: (part, number, _textOf, node) => holding(`attribute ${part.axis}`, part.node, number, node)
+  SLOT: (siding, { label, node }) => holding(siding, `slot ${label}`, node),
+  SHARED: (siding, { label$, node }) => holding(siding, `shared ${label$.join(" ")}`, node),
+  ATTRIBUTE: (siding, { axis, node }) => holding(siding, `attribute ${axis}`, node)
 }
 
-function holding(holder: string, held: _Node_Tree_, number: _Numbering_, sidedNode: (held: _Node_Tree_) => _Side_Node_): _Side_Part_ {
-  const node = sidedNode(held), kind = `${holder} ${held.variant}`
-  return { whole: number(`${kind}: ${node.part$.map(({ whole }) => whole).join(" ")}`), kind: number(kind), delimiter: false, said$: () => node.part$.flatMap(({ said$ }) => said$()), inside: { kind: "NODE", node } }
+function holding(siding: _Siding_, holder: string, node: _Node_Tree_): _Side_Part_ {
+  const part$ = node.part$.map((part) => sided(siding, part)), kind = `${holder} ${node.variant}`
+  const whole = siding.number(`${kind}: ${part$.map((part) => part.whole).join(" ")}`)
+  return { whole, thing: whole, kind: siding.number(kind), said$: () => part$.flatMap(({ said$ }) => said$()), holds: "NODE", part$ }
 }
 
-function sided<Kind extends _Part_Node_["kind"]>(part: Extract<_Part_Node_, { kind: Kind }>, number: _Numbering_, textOf: (from: number, to: number) => string, node: (held: _Node_Tree_) => _Side_Node_): _Side_Part_ {
-  return SIDED__By_Kind[part.kind](part, number, textOf, node)
+function sided<Kind extends _Part_Node_["kind"]>(siding: _Siding_, part: Extract<_Part_Node_, { kind: Kind }>): _Side_Part_ {
+  return SIDED__By_Kind[part.kind](siding, part)
 }

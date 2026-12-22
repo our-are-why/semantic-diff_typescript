@@ -4,9 +4,11 @@
 // description hasn't, not read.
 
 import { describe, expect, test } from "bun:test"
+import { insideOf, tokensOf, type _Part_Of_Kind_ } from "./inside.ts"
 import { case$, type _Node_Case_ } from "./settled.ts"
 import { readerOf } from "../tree/read.ts"
 import { type _Node_Tree_ } from "../tree/Node.ts"
+import { type _Part_Node_ } from "../tree/Part.ts"
 import { type _Description_Language_, type _Element_Fragment_, type _Variant_Description_ } from "../tree/Description.ts"
 import { asTight, choice, content, cut, group, oneOrMore, slot, syntax, tighter, zeroOrOne } from "../tree/templates.ts"
 import { TYPESCRIPT__Description_Language as DESCRIPTION } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
@@ -49,14 +51,21 @@ test("nothing read hangs on the order the description lists it in", () => {
 function shown(snippet: string): string {
   const reading = read("SourceFile", snippet), character$ = [...snippet]
   if (reading.kind === "UNREAD") return `unread after ${character$.slice(0, reading.at).join("")}`
-  const textOf = (from: number, to: number) => character$.slice(from, to).join("")
-  const span$Of = (node: _Node_Tree_): Array<number> => node.part$.flatMap((part) => "node" in part ? span$Of(part.node) : part.span)
-  const node$Of = (node: _Node_Tree_): string => {
-    if (/^(?:Identifier\w+|BindingIdentifier|NumericLiteral|\w+Comment|StringLiteral)$/.test(node.variant)) return textOf(Math.min(...span$Of(node)), Math.max(...span$Of(node)))
-    const part$ = node.part$.flatMap((part) => part.kind === "SLOT" && /Trivia|comments/.test(part.label) ? [`${part.label}=${node$Of(part.node)}`] : "node" in part ? [node$Of(part.node)] : part.kind === "CONTENT" ? [textOf(...part.span)] : [])
-    return `${node.variant}(${part$.join(", ")})`
+  const SHOWN__By_Kind: { [Kind in _Part_Node_["kind"]]: (part: _Part_Of_Kind_<Kind>) => Array<string> } = {
+    SYNTAX: () => [],
+    CONTENT: ({ span }) => [character$.slice(...span).join("")],
+    SLOT: ({ label, node }) => [`${/Trivia|comments/.exec(label) ? `${label}=` : ""}${node$Of(node)}`],
+    SHARED: ({ node }) => [node$Of(node)],
+    ATTRIBUTE: ({ node }) => [node$Of(node)]
   }
-  return reading.tree.part$.map((part) => "node" in part ? (part.kind === "SLOT" && part.label === "comments" ? "comments=" : "") + node$Of(part.node) : "").join(" ")
+  const part$Of = <Kind extends _Part_Node_["kind"]>(part: _Part_Of_Kind_<Kind>) => SHOWN__By_Kind[part.kind](part)
+  const node$Of = (node: _Node_Tree_): string => {
+    const span$ = tokensOf(node).map(({ span }) => span)
+    return /^(?:Identifier\w+|BindingIdentifier|NumericLiteral|\w+Comment|StringLiteral)$/.test(node.variant)
+      ? character$.slice(span$[0]![0], span$.at(-1)![1]).join("")
+      : `${node.variant}(${node.part$.flatMap((part) => part$Of(part)).join(", ")})`
+  }
+  return reading.tree.part$.flatMap((part) => part$Of(part)).join(" ")
 }
 
 describe("the longest", () => {
@@ -214,7 +223,7 @@ describe("in another language", () => {
   })
   const line$Of = (snippet: string) => {
     const reading = other("Lines", snippet)
-    return reading.kind === "READ" ? reading.tree.part$.map((part) => "node" in part ? part.node.variant : part.kind) : reading
+    return reading.kind === "READ" ? reading.tree.part$.flatMap(insideOf).map(({ variant }) => variant) : reading
   }
 
   test("a looser node isn't what a tighter one starts with, though nothing's left for the tighter one to be", () => {
@@ -244,7 +253,7 @@ test("what's been read once is there when it's met again", () => {
     base$: [{ base: "Expression", member$: ["Name", "Sum", "Asked"], take$: [] }],
     order$: [{ base: "Expression", level$: [["Sum"], ["Asked"]] }]
   })
-  const kind$Of = (node: _Node_Tree_): Array<string> => [node.variant, ...node.part$.flatMap((part) => "node" in part ? kind$Of(part.node) : [])]
+  const kind$Of = (node: _Node_Tree_): Array<string> => [node.variant, ...node.part$.flatMap(insideOf).flatMap(kind$Of)]
   const noted = (snippet: string) => { const reading = other("Note", snippet); return reading.kind === "READ" ? kind$Of(reading.tree) : reading }
   expect(noted("@ a + b ?")).toEqual(["Note", "Asked", "Sum", "Name", "Name"])
   expect(noted("@ a + b !")).toEqual(["Note", "Told", "Sum", "Name", "Name"])
@@ -256,7 +265,7 @@ describe("a long text", () => {
     const reading = read("SourceFile", snippet)
     if (reading.kind === "UNREAD") return { kind: "UNREAD", deep: 0, node$: 0 }
     let deep = 0, node$ = 0
-    for (let level = [reading.tree]; level.length > 0; level = level.flatMap(({ part$ }) => part$.flatMap((part) => "node" in part ? [part.node] : []))) {
+    for (let level = [reading.tree]; level.length > 0; level = level.flatMap(({ part$ }) => part$).flatMap(insideOf)) {
       deep++
       node$ += level.length
     }
@@ -287,8 +296,7 @@ describe("a long text", () => {
 
 test("a token's place is in code points, an emoji one of them", () => {
   const reading = read("SourceFile", "f(\"🎉\", a);")
-  const span$Of = (node: _Node_Tree_): Array<[number, number]> => node.part$.flatMap((part) => "node" in part ? span$Of(part.node) : [part.span])
-  expect(reading.kind === "READ" && span$Of(reading.tree)).toEqual([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10]])
+  expect(reading.kind === "READ" && tokensOf(reading.tree).map(({ span }) => span)).toEqual([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10]])
 })
 
 test("what the description hasn't isn't read, never read as something else, and says how far it got", () => {

@@ -7,7 +7,7 @@ import { Glob } from "bun"
 import { diffOf } from "../structural/diff.ts"
 import { type _Diff_Structural_, type _Run_Structural_, type _Side_Structural_ } from "../structural/Case_Structural.ts"
 import { readerOf } from "../tree/read.ts"
-import { type _Part_Node_ } from "../tree/Part.ts"
+import { insideOf, tokensOf } from "./inside.ts"
 import { TYPESCRIPT__Description_Language } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
 
 const read = readerOf(TYPESCRIPT__Description_Language)
@@ -39,10 +39,10 @@ test.each(case$)("%s, from its two snippets' text, is as it's settled", (_file, 
 // proposal, in order
 function told(original: string, proposal: string): string {
   const one = sideOf(original), other = sideOf(proposal)
-  const spanOf = (part: _Part_Node_): Array<number> => "node" in part ? part.node.part$.flatMap(spanOf) : part.span
-  const textOf = ({ snippet, tree }: _Side_Structural_, { node, part: [from, to] }: _Run_Structural_) => {
-    const place$ = node.reduce((held, place) => { const part = held.part$[place]!; return "node" in part ? part.node : held }, tree).part$.slice(from, to).flatMap(spanOf)
-    return [...snippet].slice(Math.min(...place$), Math.max(...place$)).join("")
+  const textOf = ({ snippet, tree }: _Side_Structural_, { node, part }: _Run_Structural_) => {
+    const held = node.reduce((held, place) => insideOf(held.part$[place]!)[0]!, tree), run$ = held.part$.slice(...part)
+    const span$ = tokensOf({ ...held, part$: [run$[0]!, ...run$.slice(1)] }).map(({ span }) => span)
+    return [...snippet].slice(span$[0]![0], span$.at(-1)![1]).join("")
   }
   return diffOf(one, other).map((diff) => diff.kind === "REMOVE" ? `-${textOf(one, diff.run_original)}` : `+${textOf(other, diff.run_proposal)}`).join(" ")
 }

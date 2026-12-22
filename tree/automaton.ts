@@ -1,9 +1,12 @@
 // A template as steps: its leaves, the elements that read something, and
-// after each, which may come next and whether the template may end there.
+// after each, what may come next: another leaf, or the template's end.
 // Groups, choices and counts are only ways of saying that, so none is left:
 // whatever reads by a template asks what's next, and nothing else.
 //
-// - What may come next is in the template's order, each leaf once.
+// - What may come next is in the template's order, each leaf once, the end
+//   after them all.
+// - The end never comes first, whatever the template says: a node has a part
+//   at least.
 
 import {
   type _Element_Leaf_,
@@ -14,31 +17,19 @@ import { type _Element_Expanded_ } from "./expand.ts"
 export {
   automatonOf,
   type _Automaton_,
-  type _State_Automaton_,
-  type _Read_Automaton_,
-  type _Ending_State_
+  type _Read_Automaton_
 }
 
 interface _Automaton_ {
   leaf$: Array<_Element_Leaf_>
-  // what's so at the start, and once each leaf's read, by its place in leaf$
-  state$: Map<_Read_Automaton_, _State_Automaton_>
+  // what may come first, and what may once each leaf's read, all by their
+  // places in leaf$, the end's the one past the last
+  next$: Map<_Read_Automaton_, Array<number>>
 }
 
 type _Read_Automaton_ =
   | "START"
   | number
-
-// the leaves that may come next, by their places in leaf$; and whether the
-// template may end here or has to go on
-interface _State_Automaton_ {
-  next$: Array<number>
-  ending: _Ending_State_
-}
-
-type _Ending_State_ =
-  | "MAY_END"
-  | "GOES_ON"
 
 // a piece of a template: the leaves it may start with and end with, and
 // whether it may be nothing
@@ -81,18 +72,15 @@ const COUNTED__By_Count: Record<_Count_Element_, (laid: _Laid_, once: _Piece_) =
 
 function automatonOf(template: Array<_Element_Expanded_>): _Automaton_ {
   const laid: _Laid_ = { leaf$: [], follow$: [] }
-  const { first$, last$, empty } = sequence(laid, template)
+  const whole = sequence(laid, template), end = laid.leaf$.length
+  follow(laid, whole.last$, [end])
   return {
     leaf$: laid.leaf$,
-    state$: new Map<_Read_Automaton_, _State_Automaton_>([
-      ["START", stateOf(first$, empty)],
-      ...laid.follow$.map((follow, place) => [place, stateOf([...follow], last$.includes(place))] as const)
+    next$: new Map<_Read_Automaton_, Array<number>>([
+      ["START", whole.first$],
+      ...laid.follow$.map((follow, place): [_Read_Automaton_, Array<number>] => [place, [...follow]])
     ])
   }
-}
-
-function stateOf(next$: Array<number>, end: boolean): _State_Automaton_ {
-  return { next$, ending: end ? "MAY_END" : "GOES_ON" }
 }
 
 function piece<Kind extends _Element_Expanded_["kind"]>(laid: _Laid_, element: Extract<_Element_Expanded_, { kind: Kind }>): _Piece_ {
@@ -112,10 +100,15 @@ function sequence(laid: _Laid_, element$: Array<_Element_Expanded_>): _Piece_ {
 function then(laid: _Laid_, before: _Piece_, after: _Piece_): _Piece_ {
   follow(laid, before.last$, after.first$)
   return {
-    first$: before.empty ? [...before.first$, ...after.first$] : before.first$,
-    last$: after.empty ? [...before.last$, ...after.last$] : after.last$,
+    first$: [...before.first$, ...past(before, after.first$)],
+    last$: [...past(after, before.last$), ...after.last$],
     empty: before.empty && after.empty
   }
+}
+
+// what's on the far side of a piece: come to where the piece may be nothing
+function past({ empty }: _Piece_, place$: Array<number>): Array<number> {
+  return empty ? place$ : []
 }
 
 function either(one: _Piece_, other: _Piece_): _Piece_ {

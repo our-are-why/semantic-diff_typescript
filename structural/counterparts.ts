@@ -24,13 +24,12 @@ export {
   type _Item_
 }
 
-// a part, by a number for what it is whole and one for its kind; whether it's
-// a delimiter; and what the writer says in it, its names, numbers and words, a
-// number each
+// a part, by a number for the thing it is, the same whole the same thing, and
+// one for its kind; and what the writer says in it, its names, numbers and
+// words, a number each. A delimiter is a thing the other list never has
 interface _Item_ {
-  whole: number
+  thing: number
   kind: number
-  delimiter: boolean
   said$: () => Array<number>
 }
 
@@ -44,13 +43,14 @@ interface _Common_ {
 // common, and how many times the lists shift against each other. Only where
 // it shifts is kept, so a long run takes no more room than a short one: from
 // its first pair it's as far along in both until a place of the one list,
-// every pair that may be made on the way in it, and then it's the next
+// every pair that may be made on the way in it, and then it's the next. The
+// lists' end is a run of none, and the next of itself
 interface _Run_ {
   pair: _Pair_
   until: number
   common: number
   shifts: number
-  next?: _Run_
+  next: _Run_
 }
 
 function counterparts(one: Array<_Item_>, other: Array<_Item_>): Array<_Pair_> {
@@ -68,20 +68,14 @@ function counterparts(one: Array<_Item_>, other: Array<_Item_>): Array<_Pair_> {
 
 // ----- the same things
 
-// a delimiter's number, one the other list has for nothing
-const DELIMITER__By_List = { one: -1, other: -2 }
-
-// a number for what each part is: the same for the same whole, and, of those
-// the other list hasn't, for two that are each the other's one closest
+// a number for the thing each part is, and, of those the other list hasn't,
+// the same one for two that are each the other's one closest
 function thingsOf(one: Array<_Item_>, other: Array<_Item_>): { one: Array<number>, other: Array<number> } {
-  const wholes = (list: Array<_Item_>, none: number) => list.map(({ whole, delimiter }) => delimiter ? none : whole)
-  const thing$ = { one: wholes(one, DELIMITER__By_List.one), other: wholes(other, DELIMITER__By_List.other) }
+  const thing$ = { one: one.map(({ thing }) => thing), other: other.map(({ thing }) => thing) }
   const one$ = placesOnlyIn(thing$.one, thing$.other), other$ = placesOnlyIn(thing$.other, thing$.one)
   const some = one$.map((place) => one[place]!), others = other$.map((place) => other[place]!)
-  const closest = closestIn(some, others), closestBack = closestIn(others, some)
-  closest.forEach((j, i) => {
-    if (closestBack[j] === i) thing$.one[one$[i]!] = thing$.other[other$[j]!] = -3 - i
-  })
+  const back = new Map(closestIn(others, some))
+  for (const [i, j] of closestIn(some, others).filter(([i, j]) => back.get(j) === i)) thing$.one[one$[i]!] = thing$.other[other$[j]!] = -1 - i
   return thing$
 }
 
@@ -90,15 +84,16 @@ function placesOnlyIn(list: Array<number>, other: Array<number>): Array<number> 
   return [...list.keys()].filter((place) => !inOther.has(list[place]!))
 }
 
-// for each part, the place of the one that has the most in common with it,
-// or none, -1, where none has or several have as much
-function closestIn(one: Array<_Item_>, other: Array<_Item_>): Array<number> {
+// each part with the one that has the most in common with it, where one has
+// and no other has as much: two that do are enough to tell
+function closestIn(one: Array<_Item_>, other: Array<_Item_>): Array<_Pair_> {
   const commonWith = commonIn(other)
-  return one.map((item) => {
-    const common$ = commonWith(item), most = common$.reduce((top, { count }) => Math.max(top, count), 0)
-    const [first, second] = common$.filter(({ count }) => count === most)
-    return first !== undefined && second === undefined ? first.place : -1
-  })
+  return one.map((item, place) => mostOf(commonWith(item)).slice(0, 2).map((most): _Pair_ => [place, most.place])).filter(({ length }) => length === 1).flat()
+}
+
+function mostOf(common$: Array<_Common_>): Array<_Common_> {
+  const most = common$.reduce((top, { count }) => Math.max(top, count), 0)
+  return common$.filter(({ count }) => count === most)
 }
 
 // ----- what's in common
@@ -108,19 +103,19 @@ function closestIn(one: Array<_Item_>, other: Array<_Item_>): Array<number> {
 function commonIn(list: Array<_Item_>): (item: _Item_) => Array<_Common_> {
   // of each kind, by what's said, where, and how many times
   const saying = new Map<number, Map<number, Array<_Common_>>>()
-  list.forEach((item, place) => {
-    const ofKind = kept(saying, item.kind, () => new Map<number, Array<_Common_>>())
-    for (const [said, count] of countsOf(item)) kept(ofKind, said, () => []).push({ place, count })
-  })
+  const where = (kind: number, said: number) => kept(kept(saying, kind, () => new Map<number, Array<_Common_>>()), said, () => [])
+  list.forEach((item, place) => countsOf(item).forEach((count, said) => where(item.kind, said).push({ place, count })))
+  // counted in place, and only what's met looked at after: by a map it's four
+  // times as long
   const total$ = new Int32Array(list.length)
   return (item) => {
-    const place$: Array<number> = [], ofKind = kept(saying, item.kind, () => new Map<number, Array<_Common_>>())
-    for (const [said, most] of countsOf(item)) {
-      for (const { place, count } of ofKind.get(said) ?? []) {
+    const place$: Array<number> = []
+    countsOf(item).forEach((most, said) => {
+      for (const { place, count } of where(item.kind, said)) {
         if (total$[place] === 0) place$.push(place)
         total$[place]! += Math.min(most, count)
       }
-    }
+    })
     const common$ = place$.map((place) => ({ place, count: total$[place]! }))
     for (const place of place$) total$[place] = 0
     return common$
@@ -134,33 +129,39 @@ function countsOf({ said$ }: _Item_): Map<number, number> {
 }
 
 // the pairs with the most in common, in order. From the last part back, the
-// best run from each pair that may be made: it goes on with the best of those
-// after it in both lists, a shift more unless it's as far along in both
+// best run from each pair that may be made: straight on along both lists, or
+// on to the best of those after it in both, the better of the two
 function mostInCommon(one: Array<_Item_>, other: Array<_Item_>, trades: (pair: _Pair_) => boolean): Array<_Pair_> {
-  const end: _Run_ = { pair: [one.length, other.length], until: one.length, common: 0, shifts: 0 }
-  const commonWith = commonIn(other), after = bestAfter(end), along = new Map([[aheadOf(end.pair), end]])
+  const end = endOf(one.length, other.length)
+  const commonWith = commonIn(other), after = bestAfter(end), along = alongFrom(end)
   const mayBe = (i: number) => commonWith(one[i]!).filter(({ place }) => !trades([i, place]))
-  // what's best after a pair: going straight on, where that's as good
-  const nextOf = (pair: _Pair_): _Run_ => {
-    const best = after.from(pair[1] + 1), straight = along.get(aheadOf(pair)) ?? best
-    return straight.common === best.common && straight.shifts <= best.shifts + 1 ? straight : best
-  }
-  const runFrom = (pair: _Pair_, count: number): _Run_ => {
-    const next = nextOf(pair), common = count + next.common
-    return aheadOf(next.pair) === aheadOf(pair) ? { ...next, pair, common } : { pair, until: pair[0] + 1, common, shifts: next.shifts + 1, next }
-  }
+  const runFrom = (pair: _Pair_, count: number) => better(straightOn(pair, count, along.from(pair)), shifted(pair, count, after.from(pair[1] + 1)))
   for (let i = one.length - 1; i >= 0; i--) {
     for (const run of mayBe(i).map(({ place, count }) => runFrom([i, place], count))) {
       after.keep(run)
-      along.set(aheadOf(run.pair), run)
+      along.keep(run)
     }
   }
   const pair$: Array<_Pair_> = []
-  for (let run: _Run_ | undefined = nextOf([-1, -1]); run !== undefined; run = run.next) {
+  // from before both lists' first, which is no pair itself
+  for (let run = runFrom([-1, -1], 0); run !== end; run = run.next) {
     const ahead = aheadOf(run.pair)
-    for (let i = run.pair[0]; i < run.until; i++) pair$.push(...mayBe(i).filter(({ place }) => place - i === ahead).map(({ place }): _Pair_ => [i, place]))
+    for (let i = Math.max(run.pair[0], 0); i < run.until; i++) pair$.push(...mayBe(i).filter(({ place }) => place - i === ahead).map(({ place }): _Pair_ => [i, place]))
   }
   return pair$
+}
+
+// a pair before a run that's as far along in both, and before one that isn't
+function straightOn(pair: _Pair_, count: number, run: _Run_): _Run_ {
+  return { pair, until: run.until, common: count + run.common, shifts: run.shifts, next: run.next }
+}
+
+function shifted(pair: _Pair_, count: number, run: _Run_): _Run_ {
+  return { pair, until: pair[0] + 1, common: count + run.common, shifts: run.shifts + 1, next: run }
+}
+
+function endOf(one: number, other: number): _Run_ {
+  return { pair: [one, other], until: one, common: 0, shifts: 0, get next() { return this } }
 }
 
 // how much further along the other list a pair is than the one
@@ -172,6 +173,17 @@ function aheadOf([i, j]: _Pair_): number {
 function better(a: _Run_, b: _Run_): _Run_ {
   const by = b.common - a.common || a.shifts - b.shifts || a.pair[0] - b.pair[0] || a.pair[1] - b.pair[1]
   return by <= 0 ? a : b
+}
+
+// the last run kept of those as far along as a pair, or, where there's none,
+// one worse than any
+function alongFrom(end: _Run_): { keep: (run: _Run_) => void, from: (pair: _Pair_) => _Run_ } {
+  const [one, other] = end.pair, run$ = new Array<_Run_>(one + other + 1).fill({ ...end, common: -Infinity })
+  const keep = (run: _Run_) => {
+    run$[one + aheadOf(run.pair)] = run
+  }
+  keep(end)
+  return { keep, from: (pair) => run$[one + aheadOf(pair)]! }
 }
 
 // the best run kept so far of those from a place of the other list on, the
