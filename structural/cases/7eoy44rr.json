@@ -1,0 +1,318 @@
+{
+  "title": "The first of two alike made another thing",
+  "description": "flush() twice, the first made const count = 2",
+  "language": "JAVASCRIPT",
+  "original": {
+    "snippet": "flush();\nflush();\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "CallExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "callee",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              0,
+                              5
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "arguments",
+                      "node": {
+                        "variant": "ArgumentList",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              5,
+                              6
+                            ]
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              6,
+                              7
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  7,
+                  8
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "CallExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "callee",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              9,
+                              14
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "arguments",
+                      "node": {
+                        "variant": "ArgumentList",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              14,
+                              15
+                            ]
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              15,
+                              16
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  16,
+                  17
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "snippet": "const count = 2;\nflush();\n",
+    "tree": {
+      "variant": "SourceFile",
+      "part$": [
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ConstDeclaration",
+            "part$": [
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "kind": "SLOT",
+                "label": "name",
+                "node": {
+                  "variant": "BindingIdentifier",
+                  "part$": [
+                    {
+                      "kind": "NAME",
+                      "span": [
+                        6,
+                        11
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "kind": "SLOT",
+                "label": "value",
+                "node": {
+                  "variant": "NumericLiteral",
+                  "part$": [
+                    {
+                      "kind": "LITERAL",
+                      "span": [
+                        14,
+                        15
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  15,
+                  16
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "SLOT",
+          "label": "statements",
+          "node": {
+            "variant": "ExpressionStatement",
+            "part$": [
+              {
+                "kind": "SLOT",
+                "label": "expression",
+                "node": {
+                  "variant": "CallExpression",
+                  "part$": [
+                    {
+                      "kind": "SLOT",
+                      "label": "callee",
+                      "node": {
+                        "variant": "IdentifierReference",
+                        "part$": [
+                          {
+                            "kind": "REFERENCE",
+                            "span": [
+                              17,
+                              22
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "SLOT",
+                      "label": "arguments",
+                      "node": {
+                        "variant": "ArgumentList",
+                        "part$": [
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              22,
+                              23
+                            ]
+                          },
+                          {
+                            "kind": "SYNTAX",
+                            "freedom": "FIXED",
+                            "span": [
+                              23,
+                              24
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "SYNTAX",
+                "freedom": "FIXED",
+                "span": [
+                  24,
+                  25
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "diff$": [
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [],
+        "part": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "note$": []
+}

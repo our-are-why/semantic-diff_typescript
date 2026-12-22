@@ -89,6 +89,29 @@ describe("the longest", () => {
   })
 })
 
+describe("an arrow", () => {
+  test("takes in all that's after it, and nothing's made of it but by what's before it", () => {
+    expect(shown("f = () => a + b;")).toBe("ExpressionStatement(EqualsExpression(f, ArrowFunction(ParameterList(), PlusExpression(a, b))))")
+    expect(shown("f(() => a, b);")).toBe("ExpressionStatement(CallExpression(f, ArgumentList(ArrowFunction(ParameterList(), a), b)))")
+    expect(shown("(a) => (b);")).toBe("ExpressionStatement(ArrowFunction(ParameterList(Parameter(a)), ParenthesizedExpression(b)))")
+  })
+
+  test("with a { after it has a block, in ( ) an object", () => {
+    expect(shown("() => {};")).toBe("ExpressionStatement(ArrowFunction(ParameterList(), Block()))")
+    expect(shown("() => ({});")).toBe("ExpressionStatement(ArrowFunction(ParameterList(), ParenthesizedExpression(ObjectLiteralExpression())))")
+  })
+
+  test("ending with its block isn't called by what's on the next line", () => {
+    expect(shown("() => {}\n(b)")).toBe("ExpressionStatement(ArrowFunction(ParameterList(), Block())) ExpressionStatement(ParenthesizedExpression(b))")
+  })
+
+  test("async is a word of its own where no arrow or function follows", () => {
+    expect(shown("async () => a;")).toBe("ExpressionStatement(AsyncArrowFunction(ParameterList(), a))")
+    expect(shown("async();")).toBe("ExpressionStatement(CallExpression(async, ArgumentList()))")
+    expect(shown("async = 1;")).toBe("ExpressionStatement(EqualsExpression(async, 1))")
+  })
+})
+
 describe("an else and a {", () => {
   test("an else if is one, not an else holding an if; an else is its nearest if's", () => {
     expect(shown("if (a) b(); else if (c) d(); else e();")).toBe("ConditionalBlock(IfBlock(a, ExpressionStatement(CallExpression(b, ArgumentList()))), ElseIfBlock(c, ExpressionStatement(CallExpression(d, ArgumentList()))), ElseBlock(ExpressionStatement(CallExpression(e, ArgumentList()))))")
@@ -269,9 +292,9 @@ test("a token's place is in code points, an emoji one of them", () => {
 })
 
 test("what the description hasn't isn't read, never read as something else, and says how far it got", () => {
-  expect(shown("async function f() {}")).toBe("unread after async")
+  expect(shown("function* f() {}")).toBe("unread after function")
   expect(shown("a == b;")).toBe("unread after a =")
-  expect(shown("const f = (x) => x;")).toBe("unread after const f = (x) =")
+  expect(shown("const f = x => x;")).toBe("unread after const f = x")
   expect(shown("a b")).toBe("unread after a")
   expect(shown("a /* x */ + b;")).toBe("unread after a /* x */")
   expect(shown("")).toBe("unread after ")

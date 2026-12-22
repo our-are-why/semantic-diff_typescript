@@ -20,7 +20,10 @@
 
 export {
   lineUp,
-  type _Pair_
+  neededIn,
+  across,
+  type _Pair_,
+  type _Needed_
 }
 
 // an item of the one list and an item of the other, by their places
@@ -28,6 +31,12 @@ type _Pair_ = [
   number,
   number
 ]
+
+// of each list, whether every longest run needs each item
+interface _Needed_ {
+  one$: Array<boolean>
+  other$: Array<boolean>
+}
 
 // the lists, by how long each is, and which items may be paired: none past
 // either's ends
@@ -51,13 +60,28 @@ interface _Band_ {
 // is taken for 0, never more than it is
 type _Row_ = Int32Array
 
-function lineUp(one: Array<number>, other: Array<number>): Array<_Pair_> {
+function lineUp(one: Array<number>, other: Array<number>, needed = neededIn(one, other)): Array<_Pair_> {
+  const { one$, other$, list$ } = sharedOf(one, other)
+  return firstRun({ ...list$, alike: (i, j) => list$.alike(i, j) && (needed.one$[one$[i]!]! || needed.other$[other$[j]!]!) })
+    .map(([i, j]) => [one$[i]!, other$[j]!])
+}
+
+// an item only one list has is needed by none
+function neededIn(one: Array<number>, other: Array<number>): _Needed_ {
+  const { one$, other$, list$ } = sharedOf(one, other), needed = neededOf(list$)
+  const spread = (length: number, place$: Array<number>, needed$: Array<boolean>) => {
+    const spread$ = new Array<boolean>(length).fill(false)
+    place$.forEach((place, at) => spread$[place] = needed$[at]!)
+    return spread$
+  }
+  return { one$: spread(one.length, one$, needed.one$), other$: spread(other.length, other$, needed.other$) }
+}
+
+// the places of the items both lists have, and the lists of those alone
+function sharedOf(one: Array<number>, other: Array<number>): { one$: Array<number>, other$: Array<number>, list$: _Lists_ } {
   const one$ = placesShared(one, other), other$ = placesShared(other, one)
   const item$ = Int32Array.from(one$, (place) => one[place]!), otherItem$ = Int32Array.from(other$, (place) => other[place]!)
-  const list$: _Lists_ = { one: one$.length, other: other$.length, alike: (i, j) => item$[i] === otherItem$[j] }
-  const needed = neededOf(list$)
-  return firstRun({ ...list$, alike: (i, j) => list$.alike(i, j) && (needed.one$[i]! || needed.other$[j]!) })
-    .map(([i, j]) => [one$[i]!, other$[j]!])
+  return { one$, other$, list$: { one: one$.length, other: other$.length, alike: (i, j) => item$[i] === otherItem$[j] } }
 }
 
 // the places of a list's items that the other has too
@@ -68,7 +92,7 @@ function placesShared(list: Array<number>, other: Array<number>): Array<number> 
 
 // of each list, whether every longest run needs each item: without it, one up
 // to it and one from after it are shorter than the longest
-function neededOf(list$: _Lists_): { one$: Array<boolean>, other$: Array<boolean> } {
+function neededOf(list$: _Lists_): _Needed_ {
   const band = bandOf(list$)
   const one$ = new Int32Array(list$.one), other$ = new Int32Array(list$.other)
   // a row's places past the other list's ends set nothing: an array of this
@@ -99,6 +123,14 @@ function firstRun(list$: _Lists_): Array<_Pair_> {
     if (pairs()) pair$.push([i, j++])
   }
   return pair$
+}
+
+// what some pairs come to, and each gap between them, before the first and
+// after the last, in order. A gap's from a place of each list to before
+// another
+function across<Thing>(pair$: Array<_Pair_>, end: _Pair_, come: { pair: (pair: _Pair_) => Array<Thing>, gap: (from: _Pair_, to: _Pair_) => Array<Thing> }): Array<Thing> {
+  const from$: Array<_Pair_> = [[0, 0], ...pair$.map(([i, j]): _Pair_ => [i + 1, j + 1])]
+  return [...pair$.flatMap((pair, at) => [...come.gap(from$[at]!, pair), ...come.pair(pair)]), ...come.gap(from$.at(-1)!, end)]
 }
 
 // ----- the band

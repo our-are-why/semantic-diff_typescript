@@ -229,6 +229,17 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: [],
       own$: [content(NAME__Pattern, ...RESERVED$__Word)]
     },
+    // an arrow, what it takes before it and what it does after: a block, or
+    // an expression, never one starting with {, which starts a block
+    {
+      fragment: "Arrow",
+      take$: [],
+      own$: [
+        fragment("Signature"),
+        syntax("=>"),
+        choice(slot("body", "Block"), neverStarting(slot("body", "Expression"), "{"))
+      ]
+    },
     // a condition and what it decides, a branch's, on its own or after else
     {
       fragment: "If",
@@ -311,10 +322,28 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       take$: ["Trivia", "Exported"],
       own$: [syntax("function"), slot("name", "BindingIdentifier"), fragment("WithBody")]
     },
+    // async makes it another: it gives a promise, and may wait inside
+    {
+      variant: "AsyncFunctionDeclaration",
+      take$: ["Exported"],
+      own$: [syntax("async"), syntax("function"), slot("name", "BindingIdentifier"), fragment("WithBody")]
+    },
     {
       variant: "ClassDeclaration",
       take$: ["Trivia", "Decorated", "Exported"],
       own$: [
+        syntax("class"),
+        slot("name", "BindingIdentifier"),
+        zeroOrOne(slot("typeParameters", "TypeParameterList")),
+        slot("body", "ClassBody")
+      ]
+    },
+    // only for others to extend, never made itself
+    {
+      variant: "AbstractClassDeclaration",
+      take$: ["Decorated", "Exported"],
+      own$: [
+        syntax("abstract"),
         syntax("class"),
         slot("name", "BindingIdentifier"),
         zeroOrOne(slot("typeParameters", "TypeParameterList")),
@@ -477,11 +506,16 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       ]
     },
     { variant: "ParenthesizedExpression", take$: [], own$: [syntax("("), slot("expression", "Expression"), syntax(")")] },
+    { variant: "ArrowFunction", take$: [], own$: [fragment("Arrow")] },
+    { variant: "AsyncArrowFunction", take$: [], own$: [syntax("async"), fragment("Arrow")] },
     // each operator its own variant, named by its token, its operands from
     // its base, BinaryExpression
     { variant: "AsteriskExpression", take$: [], own$: [syntax("*")] },
     { variant: "SlashExpression", take$: [], own$: [syntax("/")] },
     { variant: "PlusExpression", take$: [], own$: [syntax("+")] },
+    { variant: "MinusExpression", take$: [], own$: [syntax("-")] },
+    { variant: "EqualsEqualsEqualsExpression", take$: [], own$: [syntax("===")] },
+    { variant: "ExclamationEqualsEqualsExpression", take$: [], own$: [syntax("!==")] },
     { variant: "AmpersandAmpersandExpression", take$: [], own$: [syntax("&&")] },
     // the same, its target and value from AssignmentExpression
     { variant: "EqualsExpression", take$: [], own$: [syntax("=")] },
@@ -594,6 +628,8 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         "AccessExpression",
         "CallExpression",
         "ConditionalExpression",
+        "ArrowFunction",
+        "AsyncArrowFunction",
         "BinaryExpression",
         "AssignmentExpression"
       ],
@@ -601,7 +637,15 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
     },
     {
       base: "BinaryExpression",
-      member$: ["AsteriskExpression", "SlashExpression", "PlusExpression", "AmpersandAmpersandExpression"],
+      member$: [
+        "AsteriskExpression",
+        "SlashExpression",
+        "PlusExpression",
+        "MinusExpression",
+        "EqualsEqualsEqualsExpression",
+        "ExclamationEqualsEqualsExpression",
+        "AmpersandAmpersandExpression"
+      ],
       take$: ["Binary"]
     },
     {
@@ -622,7 +666,9 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
         "ConstDeclaration",
         "LetDeclaration",
         "FunctionDeclaration",
+        "AsyncFunctionDeclaration",
         "ClassDeclaration",
+        "AbstractClassDeclaration",
         "InterfaceDeclaration"
       ],
       take$: []
@@ -640,10 +686,11 @@ const TYPESCRIPT__Description_Language: _Description_Language_ = {
       level$: [
         ["AccessExpression", "CallExpression"],
         ["AsteriskExpression", "SlashExpression"],
-        ["PlusExpression"],
+        ["PlusExpression", "MinusExpression"],
+        ["EqualsEqualsEqualsExpression", "ExclamationEqualsEqualsExpression"],
         ["AmpersandAmpersandExpression"],
         ["ConditionalExpression"],
-        ["AssignmentExpression"]
+        ["AssignmentExpression", "ArrowFunction", "AsyncArrowFunction"]
       ]
     }
   ],

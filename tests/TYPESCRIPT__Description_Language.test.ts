@@ -77,10 +77,17 @@ describe("against the archive's", () => {
       case "GROUP":
         return { ...element, element$: element.element$.map(unfilled) }
       case "CHOICE":
-        return { ...element, option$: element.option$.map(unfilled) }
+        return oneSlot(element.option$) ?? { ...element, option$: element.option$.map(unfilled) }
       default:
         return element
     }
+  }
+
+  // a choice of one slot or itself, told apart only by what fills it: one
+  // slot to the archive
+  function oneSlot(option$: Array<_Element_Expanded_>): unknown {
+    const [first, ...more] = option$.map(unfilled)
+    return option$[0]!.kind === "SLOT" && more.every((option) => Bun.deepEquals(option, first)) ? first : undefined
   }
 
   const archived = new Map(DESCRIPTION__TYPESCRIPT.variant$.map(({ variant, template }) => [variant, template.map(fromArchive)]))
@@ -119,7 +126,7 @@ describe("the names it gives", () => {
 })
 
 test("the settled trees held to it are every structural case's, and the archive's of the variants here, half of them", () => {
-  expect(structural$.length).toBe(62)
+  expect(structural$.length).toBe(92)
   expect(case$.length - structural$.length).toBeGreaterThanOrEqual(archived$.length / 2)
 })
 
@@ -223,6 +230,15 @@ describe("how tight what fills a slot binds", () => {
     expect(holds("CallExpression", "callee", "AccessExpression")).toBe(true)
     expect(holds("AccessExpression", "object", "CallExpression")).toBe(true)
     expect(holds("CallExpression", "callee", "PlusExpression")).toBe(false)
+    // a - b === c && d
+    expect(holds("PlusExpression", "left", "MinusExpression")).toBe(true)
+    expect(holds("EqualsEqualsEqualsExpression", "left", "MinusExpression")).toBe(true)
+    expect(holds("MinusExpression", "right", "EqualsEqualsEqualsExpression")).toBe(false)
+    expect(holds("AmpersandAmpersandExpression", "right", "ExclamationEqualsEqualsExpression")).toBe(true)
+    // an arrow's never an operand, nor called, but with ( ) round it
+    expect(holds("PlusExpression", "right", "ArrowFunction")).toBe(false)
+    expect(holds("CallExpression", "callee", "AsyncArrowFunction")).toBe(false)
+    expect(holds("ConditionalExpression", "whenTrue", "ArrowFunction")).toBe(true)
     // anything, with ( ) round it
     expect(holds("AsteriskExpression", "right", "ParenthesizedExpression")).toBe(true)
     expect(holds("CallExpression", "callee", "ParenthesizedExpression")).toBe(true)

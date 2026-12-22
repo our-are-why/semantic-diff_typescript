@@ -4,9 +4,9 @@
 //
 // - A node of the same kind in the same place is kept, and what's inside it
 //   compared; the text of a token that changed in it is taken out and put in.
-// - A node's parts line up as a list, twice (lineUp.ts): first the parts that
-//   are the same whole, then, between those, the parts of the same kind, in
-//   order. What pairs with nothing is taken out or put in.
+// - Which part is in whose place is the one that leaves the change deepest,
+//   the most inside as it is (counterparts.ts). A part with no counterpart is
+//   taken out or put in.
 // - Whitespace isn't looked at: a change in it alone has no record yet.
 
 import {
@@ -17,7 +17,8 @@ import {
 import { type _Node_Tree_ } from "../tree/Node.ts"
 import { type _Part_Node_ } from "../tree/Part.ts"
 import { kept } from "../tree/kept.ts"
-import { lineUp, type _Pair_ } from "./lineUp.ts"
+import { counterparts, type _Item_ } from "./counterparts.ts"
+import { across, type _Pair_ } from "./lineUp.ts"
 
 export { diffOf }
 
@@ -33,11 +34,10 @@ interface _Side_Node_ {
 }
 
 // a part ready to compare: a number for what it is whole, one for its kind,
-// the same in both trees for the same thing; and, where it holds a node,
-// that node
-interface _Side_Part_ {
-  whole: number
-  kind: number
+// the same in both trees for the same thing; whether it's a delimiter, a
+// token that's the language's, (, or a comma; what the writer says in it;
+// and, where it holds a node, that node
+interface _Side_Part_ extends _Item_ {
   inside: _Inside_Part_
 }
 
@@ -58,28 +58,13 @@ function diffOf(original: _Side_Structural_, proposal: _Side_Structural_): Array
 
 // ----- two nodes of the same kind
 
-// their parts that are the same whole, and between those, their parts of the
-// same kind; what's left between those is out and in
+// each part and its counterpart, and between those, what's out and in
 function diffNodes(node$: _Both_<_Side_Node_>): Array<_Diff_Structural_> {
-  const all: _Both_<_Stretch_> = { original: [0, node$.original.part$.length], proposal: [0, node$.proposal.part$.length] }
-  return linedUp(node$, all, "whole", {
-    pair: () => [],
-    between: (stretch$) => linedUp(node$, stretch$, "kind", {
-      pair: (place$) => diffParts(node$, place$),
-      between: (left$) => outAndIn(node$, left$)
-    })
+  const { original: { part$: one }, proposal: { part$: other } } = node$
+  return across(counterparts(one, other), [one.length, other.length], {
+    pair: (pair) => diffParts(node$, pair),
+    gap: ([i, j], [iTo, jTo]) => outAndIn(node$, { original: [i, iTo], proposal: [j, jTo] })
   })
-}
-
-// two stretches' parts lined up by what they are in one respect: what each
-// pair comes to, and what's between the pairs, in order
-function linedUp(node$: _Both_<_Side_Node_>, stretch$: _Both_<_Stretch_>, by: "whole" | "kind", come: { pair: (place$: _Pair_) => Array<_Diff_Structural_>, between: (stretch$: _Both_<_Stretch_>) => Array<_Diff_Structural_> }): Array<_Diff_Structural_> {
-  const { original: [oStart, oEnd], proposal: [pStart, pEnd] } = stretch$
-  const pair$ = lineUp(node$.original.part$.slice(oStart, oEnd).map((part) => part[by]), node$.proposal.part$.slice(pStart, pEnd).map((part) => part[by])).map(([i, j]): _Pair_ => [oStart + i, pStart + j])
-  // where each gap starts: at the stretch's start, and after each pair
-  const start$: Array<_Pair_> = [[oStart, pStart], ...pair$.map(([i, j]): _Pair_ => [i + 1, j + 1])]
-  const gap = (place: number, [i, j]: _Pair_) => come.between({ original: [start$[place]![0], i], proposal: [start$[place]![1], j] })
-  return [...pair$.flatMap((pair, place) => [...gap(place, pair), ...come.pair(pair)]), ...gap(pair$.length, [oEnd, pEnd])]
 }
 
 // two parts of the same kind: nothing where they're the same whole, what's
@@ -121,10 +106,13 @@ type _Sided_ = { [Kind in _Part_Node_["kind"]]: (part: Extract<_Part_Node_, { ki
 
 const SIDED__By_Kind: _Sided_ = {
   SYNTAX: (part, number, textOf) => {
-    const text = textOf(...part.span)
-    return { whole: number(`syntax ${text}`), kind: number({ FIXED: `syntax ${text}`, CHOSEN: "syntax, chosen" }[part.freedom]), inside: { kind: "TEXT" } }
+    const text = textOf(...part.span), whole = number(`syntax ${text}`)
+    return { whole, kind: { FIXED: whole, CHOSEN: number("syntax, chosen") }[part.freedom], delimiter: true, said$: () => [], inside: { kind: "TEXT" } }
   },
-  CONTENT: (part, number, textOf) => ({ whole: number(`content ${textOf(...part.span)}`), kind: number("content"), inside: { kind: "TEXT" } }),
+  CONTENT: (part, number, textOf) => {
+    const whole = number(`content ${textOf(...part.span)}`)
+    return { whole, kind: number("content"), delimiter: false, said$: () => [whole], inside: { kind: "TEXT" } }
+  },
   SLOT: (part, number, _textOf, node) => holding(`slot ${part.label}`, part.node, number, node),
   SHARED: (part, number, _textOf, node) => holding(`shared ${part.label$.join(" ")}`, part.node, number, node),
   ATTRIBUTE: (part, number, _textOf, node) => holding(`attribute ${part.axis}`, part.node, number, node)
@@ -132,7 +120,7 @@ const SIDED__By_Kind: _Sided_ = {
 
 function holding(holder: string, held: _Node_Tree_, number: _Numbering_, sidedNode: (held: _Node_Tree_) => _Side_Node_): _Side_Part_ {
   const node = sidedNode(held), kind = `${holder} ${held.variant}`
-  return { whole: number(`${kind}: ${node.part$.map(({ whole }) => whole).join(" ")}`), kind: number(kind), inside: { kind: "NODE", node } }
+  return { whole: number(`${kind}: ${node.part$.map(({ whole }) => whole).join(" ")}`), kind: number(kind), delimiter: false, said$: () => node.part$.flatMap(({ said$ }) => said$()), inside: { kind: "NODE", node } }
 }
 
 function sided<Kind extends _Part_Node_["kind"]>(part: Extract<_Part_Node_, { kind: Kind }>, number: _Numbering_, textOf: (from: number, to: number) => string, node: (held: _Node_Tree_) => _Side_Node_): _Side_Part_ {

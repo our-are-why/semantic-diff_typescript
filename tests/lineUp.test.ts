@@ -34,7 +34,7 @@ test("every two lists of up to four items, of three kinds, pair what every longe
   const list$ = [[[]], [[]], [[]], [[]], [[]]].reduce<Array<Array<number>>>((made) => [...made, ...made.filter((list) => list.length === made.at(-1)!.length).flatMap((list) => [0, 1, 2].map((item) => [...list, item]))], [[]]).filter((list) => list.length <= 4)
   expect(list$.length).toBe(121)
   const wrong = list$.flatMap((one) => list$.flatMap((other) => wrongIn(one, other).map((what) => `${one} | ${other}: ${what}`)))
-  expect(wrong).toEqual([])
+  expect(wrong.slice(0, 5)).toEqual([])
 })
 
 test("longer lists, one made from the other with items left out and put in, do too", () => {

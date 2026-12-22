@@ -41,8 +41,8 @@ untouched: the judge and the gallery still run from there.
   of element; what they give is the element itself.
 - `languages/typescript/TYPESCRIPT__Description_Language.ts`: TypeScript's
   description, the second piece of snippet to tree, reading JavaScript too.
-  Seventy-one variants, those the settled cases use, the words of their
-  attributes, and those only their slots need; fourteen fragments; eight
+  Seventy-eight variants, those the settled cases use, the words of their
+  attributes, and those only their slots need; fifteen fragments; eight
   bases, those that take a fragment or that a slot names; six axes. The
   other variants stay in the archive until a case needs them, the other
   bases until something reads them.
@@ -51,7 +51,7 @@ untouched: the judge and the gallery still run from there.
   `VARIANT_BASES.md` designed it. What may is the specification's to say,
   not a round's, as far as the variants here go; a round judges how a thing
   is drawn, which node it is. Syntax only: not whether a name is declared
-  or a value is of its type. By their test, all sixty-two cases' trees keep
+  or a value is of its type. By their test, all ninety-two cases' trees keep
   to it.
 - **Each content token says what its text may be**, a pattern, and the texts
   it's never: a name the specification's, a variable's never a reserved
@@ -83,21 +83,26 @@ untouched: the judge and the gallery still run from there.
   slot says in the description: how tight it binds, what it never starts
   with, where on its line it lies, where its text ends; and a `;` where it
   may be left out. By its test, every settled snippet of the variants here,
-  187, is read as its settled tree. What the description hasn't isn't read,
+  231, is read as its settled tree. What the description hasn't isn't read,
   and says how far it got. However long a list is, it's read in a loop; only
   nesting goes deeper, a thousand ( in one another read, three thousand too
   deep.
 - `structural/lineUp.ts`: two lists lined up, by what every longest run they
-  share needs, rule 3's anchors, in one pass; long lists cost what they
-  differ by. One wholly reordered costs the square of its length: a thousand
+  share needs, in one pass; long lists cost what they differ by. One wholly reordered costs the square of its length: a thousand
   items, a third of a second.
 - `structural/diff.ts`: the structural diff between two trees, by the rules
-  below: a node's parts lined up by what's the same whole, then, between
-  those, by kind. By its test, all sixty-two settled cases, read from their
-  two snippets' text, are drawn as settled.
+  below: each part and its counterpart compared, what has none out or in. By
+  its test, all ninety-two settled cases, read from their two snippets' text,
+  are drawn as settled.
+- `structural/counterparts.ts`: which part of a node is which of another's,
+  rule 2: what surely held its place, then what has the most in common, then
+  by kind. By its test, what the rule says of every two short lists, worked
+  out by trying every way to pair them. A list with every item changed costs
+  the square of its length: five thousand, under a second where each keeps a
+  name of its own, four where they're all alike in the rest.
 - `tree/kept.ts`: a value made once for its key.
-- `structural/cases/`: the sixty-two settled structural cases, copied from
-  the archive: each two snippets, their trees and the structural diff
+- `structural/cases/`: the ninety-two settled structural cases, the
+  archive's too: each two snippets, their trees and the structural diff
   between them.
 
 Everything comes in piece by piece, with the user looking over each: "we
@@ -114,17 +119,24 @@ archive's, `legacy-archive/target-outline/languages/` and
 
 ## The rules
 
-1. A node of the same kind in the same place is kept.
-2. The text that changed inside a kept node is taken out and put in.
-3. A node's parts line up as a list:
-   - identical parts anchor, in order, but only where every longest run of
-     them needs the part: two things trading places anchor neither; a copy
-     pairs first with first;
-   - between anchors, parts of the same kind pair in order, first with
-     first, the same way; each pair kept and compared inside, the rest
-     taken out or put in;
-   - the same delimiter between two items pairs as itself.
+The cases are the rule; these are only its words, and where the two part, the
+cases are right.
 
+1. **A change is as deep as it can be, with no node of another kind above
+   it.** A node of the same kind in the same place is kept, and what changed
+   inside it is looked for there, down to a token's text; one of another kind
+   is out and in whole, however much of it is the same.
+2. A slot's place is its label. In a list, which part is in whose place is
+   the one that leaves the most inside as it is:
+   - what surely held its place first: the same thing on both sides, where
+     every longest run of such things needs it. The same thing is the same
+     whole, or each the other's one closest, by what the writer says in it.
+     Two things trading places hold neither, so each place is kept;
+   - then what has the most in common, and of those ways, what's put in or
+     taken out together; then the first;
+   - then what's of the same kind, in order.
+3. A comma, or any token of the language's own, is no thing of its own: it
+   goes with what's beside it, and it's nothing in common.
 4. Whitespace is never a token. The structural diff works out whitespace
    changes from the tokens' spans: between two tokens kept on both sides,
    the text between them, changed, is a whitespace change there; whitespace
@@ -154,7 +166,16 @@ Nothing about names, values or meaning. Every settled case agrees with rules
 | `twice` made `three times` | `twice` kept as `three`, `times` put in |
 | a statement moved into a block | the block kept, the statement out at the top, in inside it |
 | a statement written twice | the first kept, the copy put in |
-| `const` made `let` | another kind: the declaration out and in whole |
+| `check(); check();` made `save(); check();` | the one at the end kept there, the first's name out and in |
+| `load(1);` made `save(x); load(2);` | the line put in, and the number out and in |
+| `start(a); stop(b);` made `stop(c);` | the first line out, the second's argument out and in |
+| a property moved to the top, another's value changed | the one out and in, the other's value out and in |
+| two lines trading places, a third changed | each kept in its place, respelled; the third's own change |
+| `load(first)` made `load(second); load(third);` | the first kept, respelled, the other put in |
+| `send(message)` made `send(trim(message))`, a statement given braces | another kind in its place: out and in whole |
+| `export`, a return type, a first argument, an `else`, a comment above, put on | the node kept, that alone put in |
+| `'Ada'` made `"Ada"` | the string kept, each quote out and in |
+| `const` made `let`, `+` made `-`, `===` made `!==`, `true` made `false`, `async` or `abstract` put on, a function made an arrow | another kind: out and in whole, however alike its shape |
 
 ## Open
 
@@ -167,21 +188,15 @@ Nothing about names, values or meaning. Every settled case agrees with rules
    Not decided yet: a comment above an import. Not judged yet: a comment in
    an array, a parameter list or an import's names; a property named by a
    number, or by a string with a space in it; a doc comment, `/** */`.
-1. **Which of an item's copies is kept:** first with first, rule 3 as it
-   stands, makes `run(); run();` changed to `stop(); run();` a statement put
-   in at the top and one taken out at the end, where one name changed. To
-   judge: what's the same from the start, and from the end, kept where it is,
-   but not by a delimiter alone. Tried, it draws all sixty-two the same.
-2. **Another kind, the same shape:** `async` put on a function, `+` made
-   `-`, `true` made `false`: out and in whole, rule 1 as it stands, or kept,
-   only the word marked. Structural round 11, waiting to be judged, in the
-   archive.
-3. **Two things of different kinds trading places:** one stretch out and in,
+1. **How much in common makes two things the same:** `({ size: 1, key: 2 })`
+   made `({ key: 2, rate: 1 })` has each place respelled, the `1` alone
+   making `size` and `rate` one thing that moved; with `rate: 3` it's
+   `size` out and `rate` in. To judge.
+2. **Two things of different kinds trading places:** one stretch out and in,
    or each on its own (structural round 10, idk).
-4. **Still to survey:** attributes, `export` or `private`; optional parts, a
-   return type, a default, a `;`; wrapping, `f(x)` made `f(g(x))`; list
-   corners, empty to one, duplicates; comments; empty blocks filled; quotes;
-   a branch changing role; changes at several depths.
+3. **Still to survey:** `private` and the like; a default, a `;`; comments
+   changed or moved; empty blocks filled; a branch changing role; changes at
+   several depths, and several in one list.
 
 ## Above it, for later
 
