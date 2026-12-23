@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks"
 import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Orientation_View } from "../../shared/source/Orientation_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
@@ -90,6 +91,26 @@ function View_Case({
         </section>
         <Notes_View note$={variant.case_Variant.note$} />
         <Raw_View text={variant.text} />
+      </main>
+    )
+  }
+  if (case_Target.kind === "ORIENTATION" && case_Target.loaded.kind === "PARSED") {
+    const orientation = case_Target.loaded
+    return (
+      <main class="container-view">
+        {back}
+        <h1 class="title-view">{orientation.case_Orientation.title}</h1>
+        <p class="description-view">{orientation.case_Orientation.description}</p>
+        <div class="labels-view">
+          <span class="label">{orientation.case_Orientation.language}</span>
+          <span class="label id-label">{orientation.id}</span>
+        </div>
+        <Problems_View problem$={orientation.problem$} />
+        <section class="section-view" aria-label="Orientation">
+          <Orientation_View drawn={orientation.case_Orientation} />
+        </section>
+        <Notes_View note$={orientation.case_Orientation.note$} />
+        <Raw_View text={orientation.text} />
       </main>
     )
   }

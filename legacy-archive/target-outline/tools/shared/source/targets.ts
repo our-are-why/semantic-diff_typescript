@@ -15,7 +15,8 @@ export {
 // tree, and the diffs between the two trees, structural, semantic binary or
 // semantic taxonomic;
 // a variant: a snippet, one node read in it and the description it's read
-// against
+// against; an orientation: two snippets, each's tree, and which nodes of the
+// one are still here in the other
 type _Kind_Target_ =
   | "DIFF"
   | "TREE"
@@ -23,6 +24,7 @@ type _Kind_Target_ =
   | "TREE_DIFF_SEMANTIC_BINARY"
   | "TREE_DIFF_SEMANTIC_TAXONOMIC"
   | "VARIANT"
+  | "ORIENTATION"
 
 // how a target's cases and frames are drawn: a tree diff's two layers alike
 type _Kind_Drawn_ =
@@ -30,6 +32,7 @@ type _Kind_Drawn_ =
   | "TREE"
   | "TREE_DIFF"
   | "VARIANT"
+  | "ORIENTATION"
 
 interface _Target_ {
   // its name in the judge's and the gallery's addresses
@@ -41,6 +44,7 @@ interface _Target_ {
 }
 
 const TARGET$: Array<_Target_> = [
+  { id: "orientation", kind: "ORIENTATION", title: "Orientation", path: "../../legacy-archive-orientation/orientation" },
   { id: "diff", kind: "DIFF", title: "Diffs", path: "diff" },
   { id: "typescript-variants", kind: "VARIANT", title: "TypeScript variants", path: "languages/typescript/variants" },
   { id: "typescript", kind: "TREE", title: "TypeScript trees", path: "languages/typescript" },

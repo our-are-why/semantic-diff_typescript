@@ -29,6 +29,8 @@ interface _Placed_Snippet_ {
   part: number
   kind: string
   role: _Role_Overlay_
+  // a word before its text, on its first line: none unless given
+  tag?: string
   overlay: _Overlay_Diff_
 }
 
@@ -188,6 +190,7 @@ function Snippet_View({
             isHovered ? "isHovered-box" : ""
           ].filter((name) => name !== "").join(" ")}
           data-kind={box.placed.kind}
+          data-tag={start === box.from && box.placed.tag !== "" ? box.placed.tag : undefined}
           onMouseEnter={() => setHover({ kind: "PART", index: box.placed.index, part: box.placed.part })}
           onMouseLeave={() => setHover({ kind: "NONE" })}
         >

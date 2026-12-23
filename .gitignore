@@ -9,9 +9,9 @@ node_modules/
 
 # the judge's rounds: working files, the frames to judge and the verdicts
 # given them, in each target; what a round settles goes into its target's cases,
-# which are kept: the archive's, and the fresh slate's
+# which are kept: each archive's
 legacy-archive/target-outline/**/rounds/
-structural/rounds/
+legacy-archive-orientation/**/rounds/
 
 # what a machine keeps for itself while working: the test runner's logs,
 # scripts/testrun.sh's, among them

@@ -16,7 +16,7 @@
 //   place is kept, and what's in it changed;
 // - what's of the same kind, in order.
 
-import { kept } from "../tree/kept.ts"
+import { kept } from "../../tree/kept.ts"
 import { across, holds, lineUp, neededIn, type _Pair_ } from "./lineUp.ts"
 
 export {

@@ -9,7 +9,7 @@
 // - A change in whitespace alone has no record yet: none of the settled
 //   cases has one, and how it's drawn is for a round to settle.
 
-import { type _Node_Tree_ } from "../tree/Node.ts"
+import { type _Node_Tree_ } from "../../tree/Node.ts"
 
 export {
   type _Case_Structural_,

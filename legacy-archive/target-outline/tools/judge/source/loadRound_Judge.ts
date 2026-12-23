@@ -14,6 +14,7 @@ import {
   nodeOf__Variant,
   placedOf__Variant
 } from "../../shared/source/loadCase_Variant.ts"
+import { match$Of, problem$Of__Orientation, sideOf__Orientation } from "../../shared/source/loadCase_Orientation.ts"
 import type { _Drawn_ } from "../../shared/source/drawn.ts"
 import type { _Kind_Target_ } from "../../shared/source/targets.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
@@ -26,6 +27,7 @@ import type {
   _TREE_Frame_,
   _TREE_DIFF_Frame_,
   _VARIANT_Frame_,
+  _ORIENTATION_Frame_,
   _Verdicts_Round_,
   _Verdict_Frame_,
   _Mark_Verdict_,
@@ -121,6 +123,9 @@ function drawn$Of__Frame(frame: _Frame_Round_): Array<{ label: string, drawn: _D
   }
   if (frame.kind === "VARIANT") {
     return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "VARIANT", variant: { language: frame.language, snippet: frame.snippet, node: sketch.node, proposed: sketch.proposed } } }))
+  }
+  if (frame.kind === "ORIENTATION") {
+    return frame.sketch$.map((sketch) => ({ label: sketch.label, drawn: { kind: "ORIENTATION", orientation: { original: frame.original, proposal: frame.proposal, match$: sketch.match$ } } }))
   }
   if (frame.kind === "DIFF") {
     return frame.sketch$.map((sketch) => ({
@@ -246,6 +251,17 @@ function frameOf(value: unknown, where: string, kind: _Kind_Target_, problem$: A
     })
     const [first, ...rest] = read$
     const frame: _VARIANT_Frame_ = { kind: "VARIANT", ...base, snippet, sketch$: first === undefined ? [{ label: "", node: { variant: "", part$: [{ kind: "SYNTAX", span: [0, 1], freedom: "FIXED" }] }, proposed: NOTHING_PROPOSED }] : [first, ...rest] }
+    return frame
+  }
+  if (kind === "ORIENTATION") {
+    const original = sideOf__Orientation(record["original"], `${where}.original`, problem$), proposal = sideOf__Orientation(record["proposal"], `${where}.proposal`, problem$)
+    const oriented$ = labelled$.map(({ label, where: where_Sketch, record: recordSketch }) => {
+      const match$ = match$Of(recordSketch["match$"], `${where_Sketch}.match$`, problem$)
+      placement$.push(...problem$Of__Orientation({ original, proposal, match$ }).map((problem) => `frame ${id}, sketch ${label}: ${problem}`))
+      return { label, match$ }
+    })
+    const [first, ...rest] = oriented$
+    const frame: _ORIENTATION_Frame_ = { kind: "ORIENTATION", ...base, original, proposal, sketch$: first === undefined ? [{ label: "", match$: [] }] : [first, ...rest] }
     return frame
   }
   const snippet_original = stringOf(record["snippet_original"], `${where}.snippet_original`, problem$)

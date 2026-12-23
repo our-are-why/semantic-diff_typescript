@@ -4,6 +4,7 @@ import { Diffs_View } from "./Diffs_View.tsx"
 import { Tree_View } from "./Tree_View.tsx"
 import { TreeDiff_View } from "./TreeDiff_View.tsx"
 import { Variant_View } from "./Variant_View.tsx"
+import { Orientation_View } from "./Orientation_View.tsx"
 import type { _Hover_View_ } from "./kinds.ts"
 import type { _Drawn_ } from "./drawn.ts"
 
@@ -21,6 +22,7 @@ function Drawn_View({
   if (drawn.kind === "TREE") return <Tree_View drawn={drawn.tree} />
   if (drawn.kind === "TREE_DIFF") return <TreeDiff_View drawn={drawn.treeDiff} />
   if (drawn.kind === "VARIANT") return <Variant_View drawn={drawn.variant} />
+  if (drawn.kind === "ORIENTATION") return <Orientation_View drawn={drawn.orientation} />
   return <Diff_View drawn={drawn} />
 }
 

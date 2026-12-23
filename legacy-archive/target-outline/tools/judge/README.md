@@ -41,6 +41,11 @@ cases, each judged by the user, in this tool, before anything's built.
   description and the triangle into the variants target's `cases/`. The
   variant rounds build a language's description from its primitives up, its
   trees and tree diffs then drawn again from it.
+  In the orientation target, put away in `legacy-archive-orientation/`, a frame is
+  two snippets and their trees, each sketch which nodes of the one are still
+  here in the other, the rest new or gone, and nothing of how a change is
+  shown; its title and description say only what's there before and after,
+  never which it is.
 - **Drawn** where the rule's built: semantic-diff's own reading of the case,
   its boxes outlined round the text they hold, cut to the original text and
   the proposed text, nothing else. **Sketched** where it isn't: written by

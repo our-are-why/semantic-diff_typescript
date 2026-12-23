@@ -14,9 +14,9 @@ import {
   type _Diff_Structural_,
   type _Path_Structural_
 } from "./Case_Structural.ts"
-import { type _Node_Tree_ } from "../tree/Node.ts"
-import { type _Part_Node_ } from "../tree/Part.ts"
-import { kept } from "../tree/kept.ts"
+import { type _Node_Tree_ } from "../../tree/Node.ts"
+import { type _Part_Node_ } from "../../tree/Part.ts"
+import { kept } from "../../tree/kept.ts"
 import { counterparts, type _Item_ } from "./counterparts.ts"
 import { across, type _Pair_ } from "./lineUp.ts"
 

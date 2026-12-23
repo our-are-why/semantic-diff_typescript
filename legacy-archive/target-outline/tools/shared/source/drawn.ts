@@ -26,6 +26,11 @@ import {
   type _Drawn_Variant_,
   type _Loaded_Variant_
 } from "./loadCase_Variant.ts"
+import {
+  loadCase_Orientation,
+  type _Drawn_Orientation_,
+  type _Loaded_Orientation_
+} from "./loadCase_Orientation.ts"
 import type { _Kind_Target_ } from "./targets.ts"
 import type { _Language_Case_ } from "../../../languages/Case_Tree.ts"
 
@@ -44,12 +49,14 @@ type _Drawn_ =
   | { kind: "TREE", tree: _Drawn_Tree_ }
   | { kind: "TREE_DIFF", treeDiff: _Drawn_TreeDiff_ }
   | { kind: "VARIANT", variant: _Drawn_Variant_ }
+  | { kind: "ORIENTATION", orientation: _Drawn_Orientation_ }
 
 type _Case_Target_ =
   | { kind: "DIFF", loaded: _Loaded_Case_ }
   | { kind: "TREE", loaded: _Loaded_Tree_ }
   | { kind: "TREE_DIFF", loaded: _Loaded_TreeDiff_ }
   | { kind: "VARIANT", loaded: _Loaded_Variant_ }
+  | { kind: "ORIENTATION", loaded: _Loaded_Orientation_ }
 
 // what every case says of itself, whatever its kind
 interface _About_Case_ {
@@ -67,7 +74,8 @@ const LOAD_KIND: { [__Kind__ in _Kind_Target_]: (file: { id: string, text: strin
   TREE_DIFF_STRUCTURAL: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "STRUCTURAL") }),
   TREE_DIFF_SEMANTIC_BINARY: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "SEMANTIC_BINARY") }),
   TREE_DIFF_SEMANTIC_TAXONOMIC: (file) => ({ kind: "TREE_DIFF", loaded: loadCase_TreeDiff(file, "SEMANTIC_TAXONOMIC") }),
-  VARIANT: (file) => ({ kind: "VARIANT", loaded: loadCase_Variant(file) })
+  VARIANT: (file) => ({ kind: "VARIANT", loaded: loadCase_Variant(file) }),
+  ORIENTATION: (file) => ({ kind: "ORIENTATION", loaded: loadCase_Orientation(file) })
 }
 
 function loadCase_Target(kind: _Kind_Target_, file: { id: string, text: string }): _Case_Target_ {
@@ -92,6 +100,10 @@ function aboutOf(case_Target: _Case_Target_): _About_Case_ | undefined {
     const each = case_Target.loaded.case_Variant
     return { title: each.title, description: each.description, language: each.language, note$: each.note$, search$: [each.snippet, each.node.variant] }
   }
+  if (case_Target.kind === "ORIENTATION" && case_Target.loaded.kind === "PARSED") {
+    const each = case_Target.loaded.case_Orientation
+    return { title: each.title, description: each.description, language: each.language, note$: each.note$, search$: [each.original.snippet, each.proposal.snippet] }
+  }
   return undefined
 }
 
@@ -100,6 +112,7 @@ function drawnOf__Case(case_Target: _Case_Target_): _Drawn_ | undefined {
   if (case_Target.kind === "TREE" && case_Target.loaded.kind === "PARSED") return { kind: "TREE", tree: { ...case_Target.loaded.case_Tree, proposed: NOTHING_PROPOSED } }
   if (case_Target.kind === "TREE_DIFF" && case_Target.loaded.kind === "PARSED") return { kind: "TREE_DIFF", treeDiff: { ...case_Target.loaded.case_TreeDiff, proposed: NOTHING_PROPOSED } }
   if (case_Target.kind === "VARIANT" && case_Target.loaded.kind === "PARSED") return { kind: "VARIANT", variant: { ...case_Target.loaded.case_Variant, proposed: NOTHING_PROPOSED } }
+  if (case_Target.kind === "ORIENTATION" && case_Target.loaded.kind === "PARSED") return { kind: "ORIENTATION", orientation: case_Target.loaded.case_Orientation }
   return undefined
 }
 
@@ -114,7 +127,9 @@ function isSame__Drawn(a: _Drawn_, b: _Drawn_): boolean {
       ? JSON.stringify([drawn.tree.snippet, drawn.tree.tree, drawn.tree.proposed])
       : drawn.kind === "TREE_DIFF"
         ? JSON.stringify([drawn.treeDiff.original, drawn.treeDiff.proposal, drawn.treeDiff.proposed, drawn.treeDiff.diff$])
-        : JSON.stringify([drawn.variant.snippet, drawn.variant.node, drawn.variant.proposed])
+        : drawn.kind === "VARIANT"
+          ? JSON.stringify([drawn.variant.snippet, drawn.variant.node, drawn.variant.proposed])
+          : JSON.stringify([drawn.orientation.original, drawn.orientation.proposal, drawn.orientation.match$])
   return a.kind === b.kind && keyOf(a) === keyOf(b)
 }
 

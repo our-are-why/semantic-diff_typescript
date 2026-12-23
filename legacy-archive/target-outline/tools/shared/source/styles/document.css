@@ -69,12 +69,17 @@
   --kindTint: var(--moveTint);
 }
 
-[data-kind="INSERT"] {
+[data-kind="STILL_HERE"] {
+  --kindInk: var(--textSoftBlack);
+  --kindTint: transparent;
+}
+
+[data-kind="INSERT"], [data-kind="NEW"] {
   --kindInk: var(--insertInk);
   --kindTint: var(--insertTint);
 }
 
-[data-kind="REMOVE"] {
+[data-kind="REMOVE"], [data-kind="GONE"] {
   --kindInk: var(--removeInk);
   --kindTint: var(--removeTint);
 }

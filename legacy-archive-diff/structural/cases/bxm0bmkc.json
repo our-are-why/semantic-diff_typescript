@@ -1,9 +1,9 @@
 {
-  "title": "A property moved to the top, another changed",
-  "description": "monthly moved before daily, weekly's 500 made 700",
-  "language": "JAVASCRIPT",
+  "title": "A property moved to the top",
+  "description": "monthly: 2000, moved before daily",
+  "language": "TYPESCRIPT",
   "original": {
-    "snippet": "const limits = {\n  daily: 100,\n  weekly: 500,\n  monthly: 2000\n};\n",
+    "snippet": "const limits = {\n  daily: 100,\n  weekly: 500,\n  monthly: 2000,\n};\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -15,11 +15,11 @@
             "part$": [
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
                   0,
                   5
-                ]
+                ],
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",
@@ -39,11 +39,11 @@
               },
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
                   13,
                   14
-                ]
+                ],
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",
@@ -53,11 +53,11 @@
                   "part$": [
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         15,
                         16
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -83,11 +83,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               24,
                               25
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -110,11 +110,11 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         29,
                         30
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -140,11 +140,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               39,
                               40
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -167,11 +167,11 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         44,
                         45
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -197,11 +197,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               55,
                               56
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -224,22 +224,30 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
-                        62,
-                        63
-                      ]
+                        61,
+                        62
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        63,
+                        64
+                      ],
+                      "freedom": "FIXED"
                     }
                   ]
                 }
               },
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
-                  63,
-                  64
-                ]
+                  64,
+                  65
+                ],
+                "freedom": "FIXED"
               }
             ]
           }
@@ -248,7 +256,7 @@
     }
   },
   "proposal": {
-    "snippet": "const limits = {\n  monthly: 2000,\n  daily: 100,\n  weekly: 700\n};\n",
+    "snippet": "const limits = {\n  monthly: 2000,\n  daily: 100,\n  weekly: 500,\n};\n",
     "tree": {
       "variant": "SourceFile",
       "part$": [
@@ -260,11 +268,11 @@
             "part$": [
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
                   0,
                   5
-                ]
+                ],
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",
@@ -284,11 +292,11 @@
               },
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
                   13,
                   14
-                ]
+                ],
+                "freedom": "FIXED"
               },
               {
                 "kind": "SLOT",
@@ -298,11 +306,11 @@
                   "part$": [
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         15,
                         16
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -328,11 +336,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               26,
                               27
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -355,11 +363,11 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         32,
                         33
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -385,11 +393,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               41,
                               42
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -412,11 +420,11 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
                         46,
                         47
-                      ]
+                      ],
+                      "freedom": "FIXED"
                     },
                     {
                       "kind": "SLOT",
@@ -442,11 +450,11 @@
                           },
                           {
                             "kind": "SYNTAX",
-                            "freedom": "FIXED",
                             "span": [
                               56,
                               57
-                            ]
+                            ],
+                            "freedom": "FIXED"
                           },
                           {
                             "kind": "SLOT",
@@ -469,22 +477,30 @@
                     },
                     {
                       "kind": "SYNTAX",
-                      "freedom": "FIXED",
                       "span": [
-                        62,
-                        63
-                      ]
+                        61,
+                        62
+                      ],
+                      "freedom": "FIXED"
+                    },
+                    {
+                      "kind": "SYNTAX",
+                      "span": [
+                        63,
+                        64
+                      ],
+                      "freedom": "FIXED"
                     }
                   ]
                 }
               },
               {
                 "kind": "SYNTAX",
-                "freedom": "FIXED",
                 "span": [
-                  63,
-                  64
-                ]
+                  64,
+                  65
+                ],
+                "freedom": "FIXED"
               }
             ]
           }
@@ -494,22 +510,98 @@
   },
   "diff$": [
     {
-      "kind": "INSERT",
-      "place_original": {
+      "kind": "REMOVE",
+      "run_original": {
         "node": [
           0,
-          3
-        ],
-        "before": 1
-      },
-      "run_proposal": {
-        "node": [
-          0,
-          3
-        ],
-        "part": [
+          3,
           1,
-          3
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          1,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "part": [
+          0,
+          1
         ]
       }
     },
@@ -520,6 +612,150 @@
           0,
           3,
           3,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          3,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [
+          0,
+          3,
+          3,
+          2
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          3,
+          3,
+          2
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          3,
+          2
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          3,
+          2
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [
+          0,
+          3,
+          5,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      },
+      "place_proposal": {
+        "node": [
+          0,
+          3,
+          5,
+          0
+        ],
+        "before": 0
+      }
+    },
+    {
+      "kind": "INSERT",
+      "place_original": {
+        "node": [
+          0,
+          3,
+          5,
+          0
+        ],
+        "before": 0
+      },
+      "run_proposal": {
+        "node": [
+          0,
+          3,
+          5,
+          0
+        ],
+        "part": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "REMOVE",
+      "run_original": {
+        "node": [
+          0,
+          3,
+          5,
           2
         ],
         "part": [
@@ -543,7 +779,7 @@
         "node": [
           0,
           3,
-          3,
+          5,
           2
         ],
         "before": 0
@@ -559,28 +795,10 @@
           0,
           1
         ]
-      }
-    },
-    {
-      "kind": "REMOVE",
-      "run_original": {
-        "node": [
-          0,
-          3
-        ],
-        "part": [
-          4,
-          6
-        ]
-      },
-      "place_proposal": {
-        "node": [
-          0,
-          3
-        ],
-        "before": 6
       }
     }
   ],
-  "note$": []
+  "note$": [
+    "Judged again, every place kept, where the item had been out and in: \"moved is for semantic-binary...\""
+  ]
 }

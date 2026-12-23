@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks"
 import { kind$Of__Loaded, type _Hover_View_ } from "../../shared/source/kinds.ts"
 import { Pair_Snippet } from "../../shared/source/Snippet_View.tsx"
+import { Orientation_View } from "../../shared/source/Orientation_View.tsx"
 import { Diffs_View } from "../../shared/source/Diffs_View.tsx"
 import { Tree_View } from "../../shared/source/Tree_View.tsx"
 import { TreeDiff_View } from "../../shared/source/TreeDiff_View.tsx"
@@ -41,7 +42,32 @@ function Card_Case({
         ? <TreeDiff_Card loaded={case_Target.loaded} href={href} />
         : case_Target.kind === "VARIANT" && case_Target.loaded.kind === "PARSED"
           ? <Variant_Card loaded={case_Target.loaded} href={href} />
-          : null
+          : case_Target.kind === "ORIENTATION" && case_Target.loaded.kind === "PARSED"
+            ? <Orientation_Card loaded={case_Target.loaded} href={href} />
+            : null
+}
+
+function Orientation_Card({
+  loaded,
+  href
+}: {
+  loaded: Extract<Extract<_Case_Target_, { kind: "ORIENTATION" }>["loaded"], { kind: "PARSED" }>
+  href: string
+}) {
+  const { title, description, language } = loaded.case_Orientation
+  return (
+    <article class={loaded.problem$.length > 0 ? "container-card isBroken-card" : "container-card"}>
+      <a class="title-card" href={href}>{title}</a>
+      <p class="description-card">{description}</p>
+      <div class="labels-card">
+        <span class="label">{language}</span>
+        {loaded.problem$.length > 0 ? <span class="label problem-label">{loaded.problem$.length} problems</span> : null}
+      </div>
+      <div class="snippets-card">
+        <Orientation_View drawn={loaded.case_Orientation} />
+      </div>
+    </article>
+  )
 }
 
 function Diff_Card({

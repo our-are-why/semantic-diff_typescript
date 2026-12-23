@@ -13,6 +13,7 @@ import type {
   _Case_TreeDiff_,
   _Diff_TreeDiff_
 } from "../../../tree-diff/Case_TreeDiff.ts"
+import type { _Case_Orientation_, _Match_Orientation_ } from "../../../../../legacy-archive-orientation/orientation/Case_Orientation.ts"
 import type { _Kind_Drawn_ } from "../../shared/source/targets.ts"
 
 export {
@@ -24,6 +25,7 @@ export {
   type _TREE_Frame_,
   type _TREE_DIFF_Frame_,
   type _VARIANT_Frame_,
+  type _ORIENTATION_Frame_,
   type _Origin_Frame_,
   type _NEW_Origin_,
   type _SETTLED_Origin_,
@@ -32,6 +34,7 @@ export {
   type _TREE_Sketch_,
   type _TREE_DIFF_Sketch_,
   type _VARIANT_Sketch_,
+  type _ORIENTATION_Sketch_,
   type _Verdicts_Round_,
   type _Verdict_Frame_,
   type _SKETCHED_Verdict_,
@@ -70,12 +73,15 @@ type _Stage_Round_ =
 // a tree diff's, two snippets, each sketch their trees, the templates it
 // proposes and the diffs between the trees; sketches sharing their trees ask
 // only of the diffs; a variant's, a snippet, each sketch one node read in it
-// and what it proposes of the description it's read against
+// and what it proposes of the description it's read against; an
+// orientation's, two snippets and their trees, each sketch which nodes of the
+// one are still here in the other
 type _Frame_Round_ =
   | _DIFF_Frame_
   | _TREE_Frame_
   | _TREE_DIFF_Frame_
   | _VARIANT_Frame_
+  | _ORIENTATION_Frame_
 
 interface _Base_Frame_<__Kind__ extends _Kind_Drawn_> {
   kind: __Kind__
@@ -132,6 +138,19 @@ interface _VARIANT_Frame_ extends
   ]
 }
 
+interface _ORIENTATION_Frame_ extends
+  _Base_Frame_<"ORIENTATION">,
+  Pick<
+    _Case_Orientation_,
+    | "original"
+    | "proposal"
+  > {
+  sketch$: [
+    _ORIENTATION_Sketch_,
+    ...Array<_ORIENTATION_Sketch_>
+  ]
+}
+
 type _Origin_Frame_ =
   | _NEW_Origin_
   | _SETTLED_Origin_
@@ -165,6 +184,7 @@ type _Sketch_Frame_ =
   | _TREE_Sketch_
   | _TREE_DIFF_Sketch_
   | _VARIANT_Sketch_
+  | _ORIENTATION_Sketch_
 
 interface _DIFF_Sketch_ {
   label: string
@@ -202,6 +222,13 @@ interface _VARIANT_Sketch_ {
   label: string
   node: _Node_Variant_
   proposed: _Proposal_Description_
+}
+
+// an orientation sketch: each node of the original's still here, and as which
+// of the proposal's
+interface _ORIENTATION_Sketch_ {
+  label: string
+  match$: Array<_Match_Orientation_>
 }
 
 // rounds/<n>/verdicts.json, the judge's: each judged

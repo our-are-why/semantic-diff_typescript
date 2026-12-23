@@ -46,6 +46,6 @@ async function caseOf(glob: string, read$Of: (value: any) => Array<_Read_Case_>)
   return Promise.all([...new Glob(glob).scanSync(ROOT)].sort().map(async (file) => ({ file, read$: read$Of(await Bun.file(`${ROOT}/${file}`).json()) })))
 }
 
-const structural$ = await caseOf("structural/cases/*.json", ({ original, proposal }) => [original, proposal])
+const structural$ = await caseOf("legacy-archive-diff/structural/cases/*.json", ({ original, proposal }) => [original, proposal])
 const archived$ = await caseOf("legacy-archive/target-outline/languages/typescript/cases/*.json", ({ snippet, tree }) => [{ snippet, tree }])
 const case$ = [...structural$, ...archived$.filter(({ read$ }) => read$.every(({ tree }) => variant$Of(tree).every((variant) => variant$.has(variant))))]

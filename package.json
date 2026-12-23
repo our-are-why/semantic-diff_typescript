@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "bun scripts/checkTrailingWhitespace.ts && tsc -p tsconfig.json && tsc -p legacy-archive/target-outline/tools/shared/tsconfig.json && tsc -p legacy-archive/target-outline/tools/gallery/tsconfig.json && tsc -p legacy-archive/target-outline/tools/judge/tsconfig.json",
+    "check": "bun scripts/checkTrailingWhitespace.ts && tsc -p tsconfig.json && tsc -p legacy-archive/target-outline/tools/shared/tsconfig.json && tsc -p legacy-archive/target-outline/tools/gallery/tsconfig.json && tsc -p legacy-archive/target-outline/tools/judge/tsconfig.json && tsc -p legacy-archive-orientation/orientation/walker/tsconfig.json",
     "gallery": "bun legacy-archive/target-outline/tools/gallery/serveGallery.ts",
     "judge": "bun legacy-archive/target-outline/tools/judge/serveJudge.ts",
-    "test": "bun test"
+    "test": "bun test",
+    "walk": "bun legacy-archive-orientation/orientation/walker/serveWalker.ts"
   },
   "devDependencies": {
     "@types/bun": "1.4.4",

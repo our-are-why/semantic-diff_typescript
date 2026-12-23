@@ -6,9 +6,9 @@ import { describe, expect, test } from "bun:test"
 import { Glob } from "bun"
 import { diffOf } from "../structural/diff.ts"
 import { type _Diff_Structural_, type _Run_Structural_, type _Side_Structural_ } from "../structural/Case_Structural.ts"
-import { readerOf } from "../tree/read.ts"
-import { insideOf, tokensOf, treeOf } from "./inside.ts"
-import { TYPESCRIPT__Description_Language } from "../languages/typescript/TYPESCRIPT__Description_Language.ts"
+import { readerOf } from "../../tree/read.ts"
+import { insideOf, tokensOf, treeOf } from "../../tests/inside.ts"
+import { TYPESCRIPT__Description_Language } from "../../languages/typescript/TYPESCRIPT__Description_Language.ts"
 
 const read = readerOf(TYPESCRIPT__Description_Language)
 
@@ -25,11 +25,19 @@ test("the settled cases are all ninety-two", () => {
   expect(case$.length).toBe(92)
 })
 
-test.each(case$)("%s, from its two snippets' text, is as it's settled", (_file, { original, proposal, diff$ }) => {
+// the five judged again after this was put away, each place kept: not drawn so,
+// and held to that, so one that comes to be leaves the list
+const JUDGED_SINCE = ["7h1pr8do", "bxm0bmkc", "mifdsv2x", "n8dk74xh", "xfp8t5f7"].map((id) => `${id}.json`)
+const drawn$ = case$.filter(([file]) => !JUDGED_SINCE.includes(file)), since$ = case$.filter(([file]) => JUDGED_SINCE.includes(file))
+
+test.each(drawn$)("%s, from its two snippets' text, is as it's settled", asSettled)
+test.failing.each(since$)("%s isn't yet as it was judged since", asSettled)
+
+function asSettled(_file: string, { original, proposal, diff$ }: { original: { snippet: string }, proposal: { snippet: string }, diff$: Array<_Diff_Structural_> }): void {
   const drawn = diffOf(sideOf(original.snippet), sideOf(proposal.snippet))
   expect(drawn.length).toBe(diff$.length)
   expect(inAnyOrder(drawn)).toEqual(inAnyOrder(diff$))
-})
+}
 
 // a diff in a line: each run's text, - out of the original, + into the
 // proposal, in order

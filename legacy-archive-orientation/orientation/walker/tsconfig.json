@@ -1,0 +1,14 @@
+{
+  // the walker's page, which runs in the browser: the DOM's types, and JSX
+  // made by Preact. Its server is Bun's, checked by the project's own
+  // tsconfig.json.
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["source/**/*", "../../../legacy-archive/target-outline/tools/shared/source/stylesheets.d.ts"],
+  "exclude": []
+}
